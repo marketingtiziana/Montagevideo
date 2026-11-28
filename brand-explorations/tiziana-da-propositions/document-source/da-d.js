@@ -28,7 +28,7 @@
 
   /* stories */
   add('story-1.jpg', 1080, 1920, box(1080, 1920, '#7a7a7a', studio() + cut('studio-vert-reflexion', 'left:160px;top:760px;width:860px') + T(`left:70px;right:70px;top:300px;${bb(200)}`, 'UNE QUESTION<br>SUR VOTRE PROJET') + A('left:120px;right:120px;top:1260px;background:#fff;border-radius:34px;padding:40px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)', `<div style="${i6(22, '#888')}">Posez votre question</div><div style="margin-top:24px;background:#eee;border-radius:20px;padding:30px;${tx(30, '#999')}">Écrivez ici…</div>`)))
-  add('story-2.jpg', 1080, 1920, box(1080, 1920, K, ph('bibliotheque-ordinateur', 'inset:0', '40% 35%') + A('inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.75))') + tag('Coulisses', 'left:70px;top:200px') + T(`left:70px;right:70px;bottom:260px;${bb(180)}`, 'AU BUREAU,<br>CE MATIN.')))
+  add('story-2.jpg', 1080, 1920, box(1080, 1920, K, ph('bibliotheque-ordinateur', 'inset:0', '40% 35%') + A('inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.75))') + tag('Coulisses', 'left:70px;top:200px') + T(`left:70px;right:70px;bottom:260px;${bb(180, 'rgb(255,255,255)')}`, 'AU BUREAU,<br>CE MATIN.')))
   add('story-3.jpg', 1080, 1920, box(1080, 1920, '#7a7a7a', studio() + T(`left:70px;top:260px;${i6(24, K)}`, 'Nouveau post') + A('left:140px;top:420px;width:800px;height:1066px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transform:rotate(-3deg);overflow:hidden', `<img src="../propositions/D-graphite-studio/post-07.jpg" style="width:100%;height:100%">`) + A('left:0;right:0;bottom:200px;text-align:center', `<span style="display:inline-block;background:#fff;border-radius:40px;padding:22px 44px;${i6(24, K)}">Voir la publication ↗</span>`)))
 
   /* identité */

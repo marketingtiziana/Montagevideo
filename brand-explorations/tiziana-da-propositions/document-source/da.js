@@ -161,7 +161,7 @@
     const studio = (h = H) => A('inset:0;background:radial-gradient(90% 70% at 50% 40%,#a4a4a4,#6a6a6a 70%,#4e4e4e)') + noise(0.07, 'soft-light')
     const sh = 'drop-shadow(0 40px 50px rgba(0,0,0,.45))'
     const tag = (s, css) => t(`${css};padding:10px 20px 8px;background:#141414;${i6(20)}`, s)
-    const photo = (k, pos, cap) => box(1080, H, '#5a5a5a', ph(d, k, 'inset:0', pos) + grad('rgba(0,0,0,0) 60%', 'rgba(0,0,0,.7)') + t(`left:70px;bottom:80px;${bb(110)}`, cap))
+    const photo = (k, pos, cap) => box(1080, H, '#5a5a5a', ph(d, k, 'inset:0', pos) + grad('rgba(0,0,0,0) 60%', 'rgba(0,0,0,.7)') + t(`left:70px;bottom:80px;${bb(110, 'rgb(255,255,255)')}`, cap))
     return {
       0: () => box(1080, H, '#7a7a7a', studio() + t(`left:-30px;right:-30px;top:150px;text-align:center;${bb(330, 'rgba(255,255,255,.92)')}`, 'TIZIANA') + cut(d, 'studio-marine', 'left:90px;top:300px;width:900px', sh) + tag('Fondatrice · Fynovates', 'left:70px;bottom:80px')),
       1: () => box(1080, H, '#7a7a7a', studio() + t(`left:70px;top:120px;width:900px;${bb(170)}`, 'JE PRÉFÈRE<br>COMPRENDRE<br>LE PROBLÈME') + cut(d, 'studio-vert-reflexion', 'left:430px;top:620px;width:720px', sh) + t(`left:70px;top:820px;width:420px;${bb(96, '#141414')}`, 'AVANT DE CHERCHER LA SOLUTION.') + tag(Q1[0], 'left:70px;bottom:80px')),
