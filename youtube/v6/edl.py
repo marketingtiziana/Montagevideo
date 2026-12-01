@@ -5,11 +5,14 @@ START, END = 30.10, 909.60          # après la lecture du titre du script → �
 # reprises / faux départs retirés : (début, fin, raison)
 DROPS = [
     (130.80, 134.22, "1re prise « notre ami Julien pourrait être imposé sur ses soins »"),
+    (120.25, 122.42, "« entre deux pays, entre deux pays » ×2 (V2)"),
     (165.98, 169.72, "« catégories de revenus, catégorie de revenus » ×2"),
     (264.70, 265.74, "« tu ne peux pas, tu ne peux rien »"),
+    (296.55, 299.62, "« les tie-breaker rules » ×2 (V2)"),
     (318.10, 322.50, "« On est… où est… on passe au deuxième » (reprise)"),
     (368.85, 370.18, "« Étape 1. Étape 1 réglée » ×2"),
     (381.92, 386.98, "« Étape 2. Et c'est le réflexe que je veux… » ×2"),
+    (406.30, 407.32, "« lire une con… lire une convention » (V2)"),
     (615.65, 619.42, "« Étape 3, la dernière » ×2"),
     (634.60, 637.78, "1re prise « Ton état de résidence renonce à l'impôt »"),
     (733.65, 735.38, "« elle acte progr… elle acte proprement »"),
@@ -17,12 +20,12 @@ DROPS = [
     (899.25, 902.78, "1re prise « Les conventions fiscales décident de la facture »"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
-GAP_SENT, KEEP_SENT = 0.45, 0.28      # entre deux phrases : > 0,70 s -> 0,40 s
-GAP_MID, KEEP_MID = 0.50, 0.30        # au milieu d'une phrase : > 1,0 s -> 0,55 s
-MIN_SEG = 0.7                          # pas de plan plus court que 1,5 s
+GAP_SENT, KEEP_SENT = 0.30, 0.24      # entre deux phrases : pause > 0,30 s ramenée à 0,24 s
+GAP_MID, KEEP_MID = 0.24, 0.18        # au milieu d'une phrase : pause > 0,24 s ramenée à 0,18 s
+MIN_SEG = 0.35                         # pas de fragment plus court que 0,35 s
 def silences():
     out=[]
-    for l in open(os.path.join(HERE,'silences.txt')):
+    for l in open(os.path.join(HERE,'silences_energy.txt')):
         a,b=map(float,l.split()); out.append((a,b))
     return out
 def words():

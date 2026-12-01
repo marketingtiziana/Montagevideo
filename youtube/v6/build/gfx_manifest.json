@@ -33,15 +33,15 @@
    1152,
    648
   ],
-  "start": 8.64,
-  "end": 24.56,
+  "start": 8.6,
+  "end": 23.24,
   "prev_split": false,
   "next_split": false,
   "beats": [
    0.3,
    0.5,
-   4.84,
-   10.18
+   4.2,
+   9.1
   ]
  },
  {
@@ -54,8 +54,8 @@
    1152,
    648
   ],
-  "start": 24.64,
-  "end": 31.76,
+  "start": 23.24,
+  "end": 29.24,
   "prev_split": false,
   "next_split": false,
   "beats": [
@@ -66,22 +66,18 @@
  {
   "id": "k_docs",
   "kind": "CARD",
-  "tpl": "lines",
+  "tpl": "safaricard",
   "box": [
    72,
    150,
    1152,
    648
   ],
-  "start": 26.08,
-  "end": 34.88,
+  "start": 24.24,
+  "end": 31.96,
   "prev_split": false,
   "next_split": false,
-  "beats": [
-   1.98,
-   3.08,
-   4.28
-  ]
+  "beats": []
  },
  {
   "id": "k_lire",
@@ -93,12 +89,12 @@
    1152,
    648
   ],
-  "start": 34.88,
-  "end": 40.84,
+  "start": 31.96,
+  "end": 36.72,
   "prev_split": false,
   "next_split": false,
   "beats": [
-   2.66
+   2.3
   ]
  },
  {
@@ -111,15 +107,15 @@
    1152,
    648
   ],
-  "start": 41.12,
-  "end": 61.76,
+  "start": 37.04,
+  "end": 53.24,
   "prev_split": false,
   "next_split": false,
   "beats": [
    0.45,
-   2.12,
-   5.62,
-   7.42
+   2.08,
+   5.1,
+   6.58
   ]
  },
  {
@@ -132,17 +128,17 @@
    560,
    315
   ],
-  "start": 62.08,
-  "end": 82.08,
+  "start": 53.52,
+  "end": 70.64,
   "prev_split": false,
   "next_split": false,
   "beats": [
    0.3,
-   9.68,
-   10.68,
-   12.28,
-   13.18,
-   14.5
+   8.8,
+   9.8,
+   11.2,
+   12.1,
+   13.06
   ]
  },
  {
@@ -155,9 +151,9 @@
    1152,
    648
   ],
-  "start": 83.44,
-  "end": 88.72,
-  "prev_split": false,
+  "start": 70.64,
+  "end": 74.88,
+  "prev_split": true,
   "next_split": false,
   "beats": [
    0.4
@@ -166,21 +162,18 @@
  {
   "id": "k_traite",
   "kind": "CARD",
-  "tpl": "lines",
+  "tpl": "safaricard",
   "box": [
    72,
    150,
    1152,
    648
   ],
-  "start": 88.96,
-  "end": 98.96,
+  "start": 74.96,
+  "end": 82.24,
   "prev_split": false,
   "next_split": false,
-  "beats": [
-   3.38,
-   4.18
-  ]
+  "beats": []
  },
  {
   "id": "double",
@@ -192,16 +185,16 @@
    560,
    315
   ],
-  "start": 99.24,
-  "end": 128.92,
+  "start": 82.4,
+  "end": 108.08,
   "prev_split": false,
   "next_split": true,
   "beats": [
    0.3,
    0.8,
-   9.16,
-   14.06,
-   27.08
+   8.04,
+   12.3,
+   23.6
   ]
  },
  {
@@ -214,35 +207,32 @@
    1152,
    648
   ],
-  "start": 128.92,
-  "end": 155.52,
+  "start": 108.08,
+  "end": 130.36,
   "prev_split": true,
   "next_split": false,
   "beats": [
    0.45,
-   3.9,
-   10.16,
-   17.0
+   2.54,
+   8.2,
+   13.28
   ]
  },
  {
   "id": "k_ocde",
   "kind": "CARD",
-  "tpl": "lines",
+  "tpl": "tabcard",
   "box": [
    72,
    150,
    1152,
    648
   ],
-  "start": 155.6,
-  "end": 174.92,
+  "start": 130.36,
+  "end": 147.36,
   "prev_split": true,
   "next_split": false,
-  "beats": [
-   8.02,
-   14.52
-  ]
+  "beats": []
  },
  {
   "id": "carte1",
@@ -254,15 +244,15 @@
    1152,
    648
   ],
-  "start": 175.04,
-  "end": 191.52,
+  "start": 147.36,
+  "end": 160.6,
   "prev_split": false,
   "next_split": false,
   "beats": [
-   2.48,
-   2.68,
-   5.08,
-   5.28
+   2.12,
+   2.32,
+   3.96,
+   4.16
   ]
  },
  {
@@ -275,8 +265,8 @@
    1152,
    648
   ],
-  "start": 191.92,
-  "end": 196.4,
+  "start": 160.84,
+  "end": 164.44,
   "prev_split": false,
   "next_split": false,
   "beats": [
@@ -293,15 +283,15 @@
    1152,
    648
   ],
-  "start": 196.64,
-  "end": 209.84,
+  "start": 164.56,
+  "end": 175.4,
   "prev_split": false,
   "next_split": true,
   "beats": [
    0.45,
-   3.68,
-   4.68,
-   5.88
+   3.08,
+   3.84,
+   5.04
   ]
  },
  {
@@ -314,37 +304,35 @@
    1152,
    648
   ],
-  "start": 209.84,
-  "end": 230.4,
+  "start": 175.4,
+  "end": 193.16,
   "prev_split": true,
   "next_split": false,
   "beats": [
    0.45,
-   7.08,
-   7.88,
-   11.38,
-   13.08,
-   15.88
+   6.24,
+   7.04,
+   10.14,
+   11.48,
+   13.48
   ]
  },
  {
   "id": "k_conflit",
   "kind": "CARD",
-  "tpl": "lines",
+  "tpl": "phonechat",
   "box": [
    72,
    150,
    1152,
    648
   ],
-  "start": 230.56,
-  "end": 254.48,
-  "prev_split": false,
+  "start": 193.2,
+  "end": 212.68,
+  "prev_split": true,
   "next_split": false,
   "beats": [
-   17.08,
-   19.88,
-   22.9
+   18.94
   ]
  },
  {
@@ -357,8 +345,8 @@
    1152,
    648
   ],
-  "start": 254.48,
-  "end": 267.08,
+  "start": 212.68,
+  "end": 220.64,
   "prev_split": false,
   "next_split": true,
   "beats": []
@@ -373,17 +361,17 @@
    560,
    315
   ],
-  "start": 267.08,
-  "end": 309.44,
+  "start": 220.64,
+  "end": 257.84,
   "prev_split": false,
-  "next_split": false,
+  "next_split": true,
   "beats": [
    0.3,
-   4.48,
-   13.12,
-   23.52,
-   27.52,
-   29.82
+   3.8,
+   10.96,
+   20.08,
+   23.72,
+   25.58
   ]
  },
  {
@@ -396,16 +384,16 @@
    1152,
    648
   ],
-  "start": 309.92,
-  "end": 326.8,
-  "prev_split": false,
+  "start": 257.84,
+  "end": 272.76,
+  "prev_split": true,
   "next_split": false,
   "beats": [
    0.45,
-   5.12,
-   8.62,
-   10.62,
-   15.6
+   4.32,
+   7.46,
+   9.4,
+   13.84
   ]
  },
  {
@@ -418,8 +406,8 @@
    1152,
    648
   ],
-  "start": 330.4,
-  "end": 336.8,
+  "start": 275.76,
+  "end": 281.04,
   "prev_split": false,
   "next_split": false,
   "beats": [
@@ -436,12 +424,12 @@
    1152,
    648
   ],
-  "start": 336.88,
-  "end": 364.88,
+  "start": 281.08,
+  "end": 305.88,
   "prev_split": false,
   "next_split": true,
   "beats": [
-   22.0
+   19.76
   ]
  },
  {
@@ -454,41 +442,37 @@
    560,
    315
   ],
-  "start": 364.88,
-  "end": 430.84,
+  "start": 305.88,
+  "end": 361.48,
   "prev_split": false,
   "next_split": false,
   "beats": [
    0.3,
-   3.4,
-   17.2,
-   26.64,
-   30.04,
-   32.74,
-   45.56,
-   52.9,
-   62.96
+   3.28,
+   14.76,
+   22.08,
+   25.36,
+   27.74,
+   38.72,
+   44.54,
+   52.96
   ]
  },
  {
   "id": "k_pensions",
   "kind": "CARD",
-  "tpl": "lines",
+  "tpl": "phonelist",
   "box": [
    72,
    150,
    1152,
    648
   ],
-  "start": 430.84,
-  "end": 443.28,
+  "start": 361.48,
+  "end": 370.84,
   "prev_split": true,
   "next_split": true,
-  "beats": [
-   1.9,
-   2.9,
-   6.14
-  ]
+  "beats": []
  },
  {
   "id": "familles2",
@@ -500,15 +484,15 @@
    560,
    315
   ],
-  "start": 443.36,
-  "end": 470.84,
+  "start": 370.84,
+  "end": 393.44,
   "prev_split": false,
   "next_split": true,
   "beats": [
    0.3,
    0.4,
-   9.08,
-   27.68
+   7.2,
+   22.8
   ]
  },
  {
@@ -521,13 +505,13 @@
    560,
    315
   ],
-  "start": 470.84,
-  "end": 505.36,
+  "start": 393.44,
+  "end": 421.8,
   "prev_split": true,
   "next_split": false,
   "beats": [
    0.3,
-   26.92
+   22.24
   ]
  },
  {
@@ -540,13 +524,13 @@
    1152,
    648
   ],
-  "start": 505.44,
-  "end": 511.56,
-  "prev_split": true,
-  "next_split": false,
+  "start": 421.92,
+  "end": 427.2,
+  "prev_split": false,
+  "next_split": true,
   "beats": [
-   2.72,
-   4.62
+   2.68,
+   4.34
   ]
  },
  {
@@ -559,14 +543,14 @@
    1152,
    648
   ],
-  "start": 511.68,
-  "end": 520.76,
+  "start": 427.2,
+  "end": 435.44,
   "prev_split": false,
   "next_split": false,
   "beats": [
    0.45,
-   5.38,
-   8.88
+   4.82,
+   8.08
   ]
  },
  {
@@ -579,8 +563,8 @@
    1152,
    648
   ],
-  "start": 520.76,
-  "end": 536.56,
+  "start": 435.44,
+  "end": 449.88,
   "prev_split": true,
   "next_split": false,
   "beats": []
@@ -588,21 +572,19 @@
  {
   "id": "k_nomades",
   "kind": "CARD",
-  "tpl": "lines",
+  "tpl": "phonelist",
   "box": [
    72,
    150,
    1152,
    648
   ],
-  "start": 536.56,
-  "end": 554.64,
+  "start": 449.88,
+  "end": 465.04,
   "prev_split": false,
   "next_split": false,
   "beats": [
-   3.4,
-   6.7,
-   11.0
+   12.38
   ]
  },
  {
@@ -615,8 +597,8 @@
    1152,
    648
   ],
-  "start": 554.76,
-  "end": 559.92,
+  "start": 465.12,
+  "end": 469.24,
   "prev_split": false,
   "next_split": false,
   "beats": [
@@ -633,35 +615,33 @@
    1152,
    648
   ],
-  "start": 563.56,
-  "end": 582.08,
+  "start": 472.28,
+  "end": 488.48,
   "prev_split": false,
   "next_split": false,
   "beats": [
    0.45,
-   5.2,
-   11.1,
-   14.24
+   5.0,
+   10.14,
+   12.12
   ]
  },
  {
   "id": "k_taux",
   "kind": "CARD",
-  "tpl": "lines",
+  "tpl": "phonelist",
   "box": [
    72,
    150,
    1152,
    648
   ],
-  "start": 582.2,
-  "end": 608.76,
-  "prev_split": false,
-  "next_split": false,
+  "start": 488.56,
+  "end": 511.4,
+  "prev_split": true,
+  "next_split": true,
   "beats": [
-   3.3,
-   16.36,
-   19.66
+   19.72
   ]
  },
  {
@@ -674,16 +654,33 @@
    1152,
    648
   ],
-  "start": 609.36,
-  "end": 643.72,
+  "start": 511.48,
+  "end": 531.72,
   "prev_split": false,
   "next_split": false,
   "beats": [
    0.45,
-   2.9,
-   4.5,
-   12.4,
-   26.46
+   2.5,
+   3.7,
+   9.96
+  ]
+ },
+ {
+  "id": "bank",
+  "kind": "CARD",
+  "tpl": "phonebank",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 531.72,
+  "end": 539.6,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   0.3
   ]
  },
  {
@@ -696,8 +693,8 @@
    1152,
    648
   ],
-  "start": 643.84,
-  "end": 666.8,
+  "start": 539.6,
+  "end": 557.68,
   "prev_split": false,
   "next_split": false,
   "beats": []
@@ -705,22 +702,18 @@
  {
   "id": "k_charniere",
   "kind": "CARD",
-  "tpl": "lines",
+  "tpl": "phonelist",
   "box": [
    72,
    150,
    1152,
    648
   ],
-  "start": 666.8,
-  "end": 677.6,
+  "start": 557.68,
+  "end": 567.28,
   "prev_split": false,
   "next_split": false,
-  "beats": [
-   0.32,
-   3.0,
-   6.18
-  ]
+  "beats": []
  },
  {
   "id": "ch5",
@@ -732,8 +725,8 @@
    1152,
    648
   ],
-  "start": 678.28,
-  "end": 682.56,
+  "start": 567.36,
+  "end": 571.32,
   "prev_split": false,
   "next_split": false,
   "beats": [
@@ -750,13 +743,13 @@
    1152,
    648
   ],
-  "start": 683.92,
-  "end": 701.76,
+  "start": 571.32,
+  "end": 586.64,
   "prev_split": false,
   "next_split": true,
   "beats": [
-   6.08,
-   10.28
+   5.44,
+   9.24
   ]
  },
  {
@@ -769,14 +762,14 @@
    560,
    315
   ],
-  "start": 701.76,
-  "end": 719.08,
+  "start": 586.64,
+  "end": 599.56,
   "prev_split": false,
   "next_split": false,
   "beats": [
    0.3,
-   1.12,
-   7.72
+   0.84,
+   6.56
   ]
  },
  {
@@ -789,8 +782,8 @@
    1152,
    648
   ],
-  "start": 719.08,
-  "end": 736.08,
+  "start": 599.56,
+  "end": 614.44,
   "prev_split": true,
   "next_split": false,
   "beats": []
@@ -805,14 +798,14 @@
    1152,
    648
   ],
-  "start": 736.08,
-  "end": 743.24,
+  "start": 614.44,
+  "end": 620.12,
   "prev_split": false,
   "next_split": false,
   "beats": [
-   2.2,
-   3.7,
-   5.4
+   1.76,
+   2.9,
+   4.2
   ]
  },
  {
@@ -825,35 +818,33 @@
    1152,
    648
   ],
-  "start": 743.24,
-  "end": 750.96,
+  "start": 620.12,
+  "end": 627.0,
   "prev_split": false,
   "next_split": false,
   "beats": [
    0.3,
    0.5,
-   2.4,
-   2.6
+   1.88,
+   2.08
   ]
  },
  {
   "id": "k_ordre",
   "kind": "CARD",
-  "tpl": "lines",
+  "tpl": "phonelist",
   "box": [
    72,
    150,
    1152,
    648
   ],
-  "start": 753.16,
-  "end": 771.4,
+  "start": 627.08,
+  "end": 643.2,
   "prev_split": false,
   "next_split": false,
   "beats": [
-   9.0,
-   10.5,
-   12.7
+   13.36
   ]
  },
  {
@@ -866,35 +857,33 @@
    1152,
    648
   ],
-  "start": 771.68,
-  "end": 793.12,
+  "start": 643.28,
+  "end": 662.32,
   "prev_split": false,
   "next_split": false,
   "beats": [
-   2.22,
-   6.58,
-   18.9
+   1.86,
+   5.26,
+   15.26
   ]
  },
  {
   "id": "cta",
   "kind": "CARD",
-  "tpl": "cta",
+  "tpl": "phonebook",
   "box": [
    72,
    150,
    1152,
    648
   ],
-  "start": 793.2,
-  "end": 820.84,
+  "start": 662.64,
+  "end": 688.28,
   "prev_split": false,
   "next_split": false,
   "beats": [
-   0.8,
-   19.04,
-   20.94,
-   23.14
+   0.3,
+   6.46
   ]
  },
  {
@@ -907,13 +896,13 @@
    1152,
    648
   ],
-  "start": 821.08,
-  "end": 826.24,
+  "start": 688.52,
+  "end": 692.44,
   "prev_split": false,
   "next_split": false,
   "beats": [
    1.0,
-   3.1
+   2.42
   ]
  },
  {
@@ -926,8 +915,8 @@
    1152,
    648
   ],
-  "start": 827.4399999999999,
-  "end": 836.64,
+  "start": 693.12,
+  "end": 702.32,
   "prev_split": false,
   "next_split": false,
   "beats": [

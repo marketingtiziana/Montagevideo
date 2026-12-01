@@ -1,6 +1,7 @@
 """Construit la timeline de sortie : clips (source -> sortie), cadrages, et conversion des temps."""
 import json, os
 from timeline import FPS, COLD_OPEN, TITLE_DUR, END_DUR, CLOSE, G, load_edl, HERE
+import json as _j
 
 def fr(t): return int(round(t * FPS))
 
@@ -15,6 +16,7 @@ def build_clips():
         clips.append(dict(kind='src', s_f=a, e_f=b, o_f=o)); o += b - a
     clips.append(dict(kind='end', n_f=fr(END_DUR), o_f=o)); o += fr(END_DUR)
     assign_framing(clips)
+    smooth_framing(clips)
     return clips, o
 
 def _overlaps(a, b, lo, hi): return a < hi and b > lo
@@ -48,6 +50,28 @@ def assign_framing(clips):
             s, e = c['s_f'] / FPS, c['e_f'] / FPS
             locked = any(_overlaps(s, e, *g['src']) for g in G if g['kind'] in ('CARD', 'LT'))
             c['framing'] = 'W2' if locked else 'M'
+        prev = c
+
+def smooth_framing(clips):
+    """V2 (coupes de silence serrées) : le cadrage ne change qu'en début de phrase, au plus toutes les 4 s ;
+    les micro-coupes de silence gardent le cadrage du plan précédent. Les contraintes graphiques restent prioritaires."""
+    W = json.load(open(os.path.join(HERE, 'words_flat.json')))
+    ends = sorted(w['e'] for w in W if w['w'].strip()[-1:] in '.?!')
+    split = [g['src'] for g in G if g['kind'] == 'SPLIT']
+    wide = [g['src'] for g in G if g['kind'] in ('CARD', 'LT')]
+    prev, last_change = None, -99
+    for c in clips:
+        if c['kind'] != 'src' or c.get('cold'): prev = None; continue
+        s, e = c['s_f'] / FPS, c['e_f'] / FPS
+        if any(_overlaps(s, e, *r) for r in split): allowed = ['M', 'C']
+        elif any(_overlaps(s, e, *r) for r in wide): allowed = ['W', 'W2']
+        else: allowed = ['W', 'C', 'W2', 'M']
+        sent_start = any(0 <= s - x < 0.6 for x in ends)
+        change = prev is None or prev['framing'] not in allowed or (sent_start and s - last_change >= 4.0)
+        if not change: c['framing'] = prev['framing']
+        elif prev is not None:
+            c['framing'] = next(f for f in allowed if f != prev['framing']) if c['framing'] == prev['framing'] or c['framing'] not in allowed else c['framing']
+        if prev is None or c['framing'] != prev['framing']: last_change = s
         prev = c
 
 def src2out(t, clips):

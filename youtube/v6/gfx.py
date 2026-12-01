@@ -1077,6 +1077,141 @@ def t_mapterrain(g):
             f'<div class="lab" style="left:1070px;{A("fadeUp", d(g["t2"]) + .2, .6, "var(--spring)")}"><div class="k">{esc(g["k2"])}</div><div class="v">{esc(g["v2"])}</div></div></div></div>')
     return page(body, css, dur)
 
+# ============================================================================= V6.2 : incrustations d'appareils sur le plan large
+DEV_X = 1380            # bord gauche de l'iPhone incrusté (zone libre à droite de l'intervenante)
+
+def dev_page(g, inner, css=""):
+    a, b = span(g); dur = b - a
+    base = PAPER_CSS + PHONE_CSS + f"""
+.o{{position:absolute;inset:0;{out_anim(dur, .35)}}}
+.app{{padding:6px 22px 0}} .apph{{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px}}
+.apph b{{font:700 30px var(--serif);color:#14102a}} .apph span{{font:600 15px var(--sans);color:#5B4BFF}}
+.tagk{{font:600 13px/1 var(--wide);letter-spacing:.12em;text-transform:uppercase;color:#7a7590;margin:0 0 10px}}
+{css}"""
+    return page(f'<div class="o">{inner}</div>', base, dur)
+
+def t_phonechat(g):
+    """iPhone Messages : échange entre deux « pays », puis alerte système."""
+    d = lambda t: max(.35, rel(g, t))
+    msgs = ""
+    for who, side, txt, t in g['msgs']:
+        if side == 'sys':
+            msgs += f'<div class="sys" style="{A("popIn", d(t), .5, "var(--spring)")}">{esc(txt)}</div>'
+        else:
+            msgs += (f'<div class="row {side}" style="{A("bubIn", d(t), .45, "var(--spring)")}"><div class="who">{esc(who)}</div>'
+                     f'<div class="bub">{esc(txt)}</div></div>')
+    css = """
+.chat{padding:4px 16px} .chd{text-align:center;padding:6px 0 14px;border-bottom:1px solid #e4e2ec;margin-bottom:12px}
+.chd .av{width:56px;height:56px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#5B4BFF,#A99FFF);color:#fff;display:flex;align-items:center;justify-content:center;font:700 26px var(--serif)}
+.chd b{display:block;font:700 18px var(--sans);margin-top:8px} .chd small{font:500 13px var(--sans);color:#7a7590}
+.row{display:flex;flex-direction:column;margin:10px 0;max-width:82%} .row.l{align-items:flex-start} .row.r{align-items:flex-end;margin-left:auto}
+.who{font:600 12px/1 var(--wide);letter-spacing:.08em;text-transform:uppercase;color:#7a7590;margin:0 8px 5px}
+.bub{padding:12px 16px;border-radius:20px;font:500 19px/1.3 var(--sans)}
+.l .bub{background:#E9E7F0;color:#14102a;border-bottom-left-radius:6px} .r .bub{background:#5B4BFF;color:#fff;border-bottom-right-radius:6px}
+@keyframes bubIn{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+.sys{margin:18px 6px 0;padding:14px;border-radius:14px;background:#FDECEC;border:2px solid #E5484D;color:#B4262B;font:700 18px/1.25 var(--sans);text-align:center}"""
+    inner = (f'<div class="chat"><div class="chd"><div class="av">{esc(g["avatar"])}</div><b>{esc(g["title"])}</b><small>{esc(g["sub"])}</small></div>{msgs}</div>')
+    return dev_page(g, phone_shell(inner, DEV_X, 120, .05), css)
+
+def t_phonelist(g):
+    """iPhone : liste / note qui se coche au fil de la parole (✓ vert, ! rouge, • neutre)."""
+    d = lambda t: max(.35, rel(g, t))
+    rows = ""
+    for it in g['items']:
+        txt, t = it[0], it[1]; tone = it[2] if len(it) > 2 else 'ok'
+        ic = {'ok': '✓', 'warn': '!', 'info': '•'}[tone]
+        rows += (f'<div class="li {tone}" style="{A("liIn", d(t), .45, "var(--spring)")}"><span class="ck">{ic}</span>'
+                 f'<div>{esc(txt)}</div></div>')
+    css = """
+.li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:16px;padding:15px 16px;margin:10px 0;font:600 19px/1.3 var(--sans);color:#14102a;box-shadow:0 2px 8px rgba(20,16,42,.06)}
+.ck{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:800 17px var(--sans);color:#fff;background:#2F9E6B}
+.warn .ck{background:#E5484D} .info .ck{background:#5B4BFF}
+@keyframes liIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.foot3{margin:16px 4px 0;padding:14px 16px;border-radius:14px;background:#0D082E;color:#fff;font:600 18px/1.3 var(--serif)}"""
+    foot = f'<div class="foot3" style="{A("fadeUp", d(g["foot"][1]), .5, "var(--spring)")}">{esc(g["foot"][0])}</div>' if g.get('foot') else ''
+    inner = (f'<div class="app"><div class="apph"><b>{esc(g["title"])}</b><span>{esc(g.get("app", "Notes"))}</span></div>'
+             + (f'<div class="tagk">{esc(g["kicker"])}</div>' if g.get('kicker') else '') + rows + foot + '</div>')
+    return dev_page(g, phone_shell(inner, DEV_X, 120, .05), css)
+
+def t_phonebank(g):
+    """iPhone : appli bancaire générique, opération décomposée ligne à ligne (montants seulement si fournis)."""
+    d = lambda t: max(.35, rel(g, t))
+    rows = "".join(f'<div class="op {tone}" style="{A("liIn", d(t), .45, "var(--spring)")}"><div><b>{esc(h)}</b><small>{esc(s_)}</small></div><em>{esc(v)}</em></div>'
+                   for h, s_, v, t, tone in g['rows'])
+    css = """
+.card2{margin:4px 0 16px;border-radius:22px;padding:22px;background:linear-gradient(135deg,#1B1550,#5B4BFF);color:#fff}
+.card2 small{font:600 13px/1 var(--wide);letter-spacing:.12em;text-transform:uppercase;opacity:.8} .card2 b{display:block;font:700 30px var(--serif);margin-top:10px}
+.op{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 2px 8px rgba(20,16,42,.06)}
+.op b{display:block;font:700 17px/1.25 var(--sans);color:#14102a} .op small{display:block;font:500 14px/1.3 var(--sans);color:#7a7590;margin-top:3px}
+.op em{font:800 18px var(--serif);font-style:normal;color:#14102a;white-space:nowrap} .op.ok em{color:#2F9E6B} .op.warn em{color:#E5484D}
+@keyframes liIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.nt{margin:12px 4px 0;font:500 13px/1.35 var(--sans);color:#7a7590}"""
+    inner = (f'<div class="app"><div class="apph"><b>{esc(g["title"])}</b><span>{esc(g.get("app", "Banque"))}</span></div>'
+             f'<div class="card2" style="{A("fadeUp", .3, .5, "var(--spring)")}"><small>{esc(g["card_k"])}</small><b>{esc(g["card_v"])}</b></div>{rows}'
+             + (f'<div class="nt">{esc(g["note"])}</div>' if g.get('note') else '') + '</div>')
+    return dev_page(g, phone_shell(inner, DEV_X, 120, .05), css)
+
+def t_phonebook(g):
+    """iPhone : réservation d'un appel (créneaux génériques, aucun horaire réel)."""
+    d = lambda t: max(.35, rel(g, t))
+    days = "".join(f'<div class="dy{" on" if i == 2 else ""}"><small>{x}</small><b>{i + 8}</b></div>' for i, x in enumerate(["LUN", "MAR", "MER", "JEU", "VEN"]))
+    items = "".join(f'<div class="li" style="{A("liIn", d(t), .45, "var(--spring)")}"><span class="ck">✓</span><div>{esc(x)}</div></div>' for x, t in g['items'])
+    css = """
+.days{display:flex;gap:8px;margin:4px 0 14px} .dy{flex:1;text-align:center;padding:10px 0;border-radius:14px;background:#fff}
+.dy small{display:block;font:600 11px var(--wide);color:#7a7590} .dy b{display:block;font:700 22px var(--serif);color:#14102a;margin-top:4px}
+.dy.on{background:#5B4BFF} .dy.on small,.dy.on b{color:#fff}
+.slot{display:inline-block;margin:0 8px 8px 0;padding:10px 14px;border-radius:12px;border:2px solid #5B4BFF;font:700 16px var(--sans);color:#5B4BFF}
+.li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;font:600 17px/1.25 var(--sans);color:#14102a}
+.ck{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:800 15px var(--sans);color:#fff;background:#2F9E6B}
+@keyframes liIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.cta2{margin-top:14px;padding:16px;border-radius:16px;background:#0D082E;color:#fff;text-align:center;font:700 20px var(--serif)}"""
+    inner = (f'<div class="app"><div class="apph"><b>{esc(g["title"])}</b><span>Fynovates</span></div><div class="tagk">{esc(g["kicker"])}</div>'
+             f'<div class="days" style="{A("fadeUp", .3, .5, "var(--spring)")}">{days}</div>'
+             f'<div style="{A("fade", .6, .4)}"><span class="slot">Créneau 1</span><span class="slot">Créneau 2</span><span class="slot">Créneau 3</span></div>'
+             f'{items}<div class="cta2" style="{A("popIn", d(g["t_btn"]), .5, "var(--spring)")}">Réserver l\'appel · lien en description</div></div>')
+    return dev_page(g, phone_shell(inner, DEV_X, 120, .05), css)
+
+def t_safaricard(g):
+    """Fenêtre Safari flottante (capture réelle) incrustée à droite de l'intervenante, surlignages synchronisés."""
+    a, b = span(g); dur = b - a
+    x0, y0, x1, y1 = g['crop']; WW = g.get('w', 820); sc = WW / (x1 - x0); HH = (y1 - y0) * sc
+    mk = "".join(f'<div class="wmk" style="left:{(bx0-x0)*sc-6:.0f}px;top:{(by0-y0)*sc-4:.0f}px;width:{(bx1-bx0)*sc+12:.0f}px;height:{(by1-by0)*sc+8:.0f}px;{A("wipeIn", max(.5, rel(g, t)), .45)}"></div>'
+                 for (bx0, by0, bx1, by1), t in g['marks'])
+    css = PAPER_CSS + f"""
+.o{{position:absolute;inset:0;{out_anim(dur, .35)}}}
+.sw{{position:absolute;right:56px;top:{g.get('top', 150)}px;width:{WW}px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 90px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1);animation:winIn .6s var(--spring) .05s both, drift {dur:.2f}s linear both}}
+@keyframes winIn{{from{{opacity:0;transform:translateY(60px) scale(.9)}}to{{opacity:1;transform:none}}}}
+@keyframes drift{{from{{translate:0 0}}to{{translate:0 -14px}}}}
+.swbar{{height:44px;background:#ECEBF0;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #d9d7df}}
+.swbar i{{width:12px;height:12px;border-radius:50%;display:block;background:#FF5F57}} .swbar i:nth-child(2){{background:#FEBC2E}} .swbar i:nth-child(3){{background:#28C840}}
+.swbar span{{margin:0 auto;background:#fff;border-radius:7px;padding:6px 18px;font:500 15px var(--sans);color:#3c3a44}}
+.shot{{position:relative;height:{HH:.0f}px;background-image:url('{ASSETS}/{g["img"]}');background-repeat:no-repeat;background-size:{g.get('img_w', 2880)*sc:.0f}px auto;background-position:{-x0*sc:.0f}px {-y0*sc:.0f}px}}
+.wmk{{position:absolute;border:3px solid #5B4BFF;background:rgba(91,75,255,.12);border-radius:5px}}
+.cap{{position:absolute;right:56px;top:{g.get('top', 150) + HH + 64:.0f}px;width:{WW}px;font:500 15px var(--sans);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);{A("fade", .6, .5)}}}"""
+    body = (f'<div class="o"><div class="sw"><div class="swbar"><i></i><i></i><i></i><span>{esc(g["url"])}</span></div><div class="shot">{mk}</div></div>'
+            f'<div class="cap">{esc(g.get("source", ""))}</div></div>')
+    return page(body, css, dur)
+
+def t_tabcard(g):
+    """iPad (portrait réduit) incrusté : document générique dont les lignes-clés s'allument."""
+    a, b = span(g); dur = b - a
+    d = lambda t: max(.35, rel(g, t))
+    rows = "".join(f'<div class="tl" style="animation:tlOn .4s var(--ease) {d(t):.2f}s both"><span>{esc(n)}</span>{esc(x)}</div>' for n, x, t in g['rows'])
+    css = PAPER_CSS + f"""
+.o{{position:absolute;inset:0;{out_anim(dur, .35)}}}
+.tab{{position:absolute;left:1300px;top:110px;width:560px;height:780px;border-radius:40px;background:#0F0A13;padding:20px;box-shadow:0 60px 120px -40px rgba(0,0,0,.85),inset 0 0 0 3px #2d2742;animation:phIn .8s var(--spring) .05s both}}
+@keyframes phIn{{from{{opacity:0;transform:translateY(100px) scale(.93)}}to{{opacity:1;transform:none}}}}
+.ts{{width:100%;height:100%;border-radius:24px;background:#fff;overflow:hidden;padding:34px 34px}}
+.tk{{font:600 13px/1 var(--wide);letter-spacing:.12em;text-transform:uppercase;color:#7a7590}}
+.tt{{font:700 30px/1.15 var(--serif);color:#14102a;margin:12px 0 22px}}
+.tl{{display:flex;gap:14px;padding:14px 12px;border-radius:12px;font:600 20px/1.25 var(--sans);color:#3c3852;margin:4px 0}}
+.tl span{{min-width:58px;font:700 15px var(--sans);color:#5B4BFF;padding-top:3px}}
+@keyframes tlOn{{from{{background:rgba(91,75,255,0)}}to{{background:rgba(91,75,255,.12);color:#14102a}}}}
+.ln2{{height:10px;border-radius:5px;background:#ECEAF2;margin:14px 12px}}"""
+    filler = "".join(f'<div class="ln2" style="width:{w}%"></div>' for w in (88, 94, 70, 90, 60))
+    body = (f'<div class="o"><div class="tab"><div class="ts"><div class="tk">{esc(g["kicker"])}</div><div class="tt">{esc(g["title"])}</div>{rows}{filler}</div></div></div>')
+    return page(body, css, dur)
+
 TPL = {k[2:]: v for k, v in globals().items() if k.startswith('t_')}
 
 def build(ids=None):
