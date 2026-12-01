@@ -150,6 +150,39 @@ function Phone({ t, k, big = false }: { t: Tex; k: number; big?: boolean }) {
 }
 
 interface Prop { n: number; t: Tex; lv: (typeof LEVELS)[number] }
+/* Propositions de logo : même numérotation que le feed (texture × intensité) */
+function LogoCard({ p }: { p: Prop }) {
+  const k = p.lv.k
+  const dark = (bg: string): CSSProperties => ({ background: `${p.t.layers(WHITE, k * 1.1)},${bg}` })
+  const light = (bg: string): CSSProperties => ({ background: `${p.t.layers(NAVY, k * 0.9)},${bg}` })
+  return (
+    <article className="overflow-hidden rounded-2xl border border-line bg-surface p-3">
+      <div className="flex items-baseline justify-between gap-2">
+        <div className="display text-[22px] leading-none">Proposition {p.n}</div>
+        <span className="text-[10.5px] text-ink-3">{p.t.fam}</span>
+      </div>
+      <div className="pb-2 pt-1 text-[12.5px] font-semibold">Logo — {p.t.name}, {p.lv.name}</div>
+      <div className="flex aspect-[16/7] items-center justify-center rounded-lg" style={dark('#0D082E')}>
+        <img src={`${BASE}brand/fynovates-logo-white.svg`} alt="FYNOVATES" className="w-[58%]" />
+      </div>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        <div className="flex aspect-square items-center justify-center rounded-lg border border-line" style={light('#F1F1F3')}>
+          <img src={`${BASE}brand/fynovates-logo-navy.svg`} alt="" className="w-[80%]" />
+        </div>
+        <div className="flex aspect-square items-center justify-center rounded-lg" style={dark('#0F0A13')}>
+          <img src={`${BASE}brand/fynovates-logo-white.svg`} alt="" className="w-[80%]" />
+        </div>
+        <div className="flex aspect-square items-center justify-center rounded-full" style={dark('#0D082E')}>
+          <img src={`${BASE}brand/fynovates-logo-white.svg`} alt="" className="w-[70%]" />
+        </div>
+      </div>
+      <div className="mt-2 flex aspect-[16/7] items-center justify-center rounded-lg border border-line" style={light('#E7E4DD')}>
+        <img src={`${BASE}brand/fynovates-logo-navy.svg`} alt="" className="w-[50%]" />
+      </div>
+    </article>
+  )
+}
+
 const PROPS: Prop[] = LEVELS.flatMap((lv) => TEX.map((t) => ({ t, lv, n: 0 }))).map((p, i) => ({ ...p, n: i + 1 }))
 const FAMS = ['Tout', ...Array.from(new Set(TEX.map((t) => t.fam)))]
 
@@ -188,8 +221,7 @@ export default function FynTextures() {
         </div>
       </Section>
 
-      <Section title="Feed Instagram Fynovates — déclinaisons en textures" aside={<span className="text-[11.5px] text-ink-3">Proposition 1 → {PROPS.length}</span>}>
-        <div className="mb-4 flex flex-wrap gap-1.5">
+      <div className="sticky top-0 z-10 -mx-1 mb-4 flex flex-wrap gap-1.5 bg-[var(--bg)] px-1 py-2">
           {FAMS.map((f) => (
             <button key={f} type="button" onClick={() => setFam(f)} className={`rounded-full border px-3 py-1 text-[12px] ${fam === f ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2 hover:text-ink'}`}>{f}</button>
           ))}
@@ -198,6 +230,14 @@ export default function FynTextures() {
             <button key={id} type="button" onClick={() => setLvl(id)} className={`rounded-full border px-3 py-1 text-[12px] ${lvl === id ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2 hover:text-ink'}`}>{l}</button>
           ))}
         </div>
+      <Section title="Logo Fynovates — déclinaisons en textures" aside={<span className="text-[11.5px] text-ink-3">Proposition 1 → {PROPS.length} · même numérotation que le feed</span>}>
+        <p className="mb-3 text-[12.5px] text-ink-3">Le logo officiel (fichier vectoriel, jamais redessiné) sur chaque texture : bleu nuit, gris perle, quasi-noir, photo de profil ronde et beige. Les filtres (famille, intensité) trient le logo et le feed.</p>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {list.map((p) => <LogoCard key={p.n} p={p} />)}
+        </div>
+      </Section>
+
+      <Section title="Feed Instagram Fynovates — déclinaisons en textures" aside={<span className="text-[11.5px] text-ink-3">Proposition 1 → {PROPS.length}</span>}>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {list.map((p) => (
             <article key={p.n} className="overflow-hidden rounded-2xl border border-line bg-surface">
