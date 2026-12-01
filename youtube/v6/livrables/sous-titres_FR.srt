@@ -1,0 +1,986 @@
+1
+00:00:00,000 --> 00:00:03,120
+Voilà pourquoi le choix du pays
+de résidence est une décision
+
+2
+00:00:03,160 --> 00:00:05,670
+d'architecture, pas de météo.
+
+3
+00:00:08,720 --> 00:00:12,132
+« T'inquiète, il y a une convention
+fiscale entre les deux pays ».
+
+4
+00:00:12,172 --> 00:00:15,264
+Cette phrase tu l'as lue mille
+fois dans les commentaires,
+
+5
+00:00:15,304 --> 00:00:18,290
+dans les groupes Facebook d'expatriés,
+dans les vidéos YouTube.
+
+6
+00:00:18,713 --> 00:00:19,793
+Et neuf fois sur dix,
+
+7
+00:00:19,833 --> 00:00:24,790
+la personne qui l'écrit n'a jamais
+ouvert une convention fiscale de sa vie.
+
+8
+00:00:24,850 --> 00:00:29,830
+Parce que oui, ces documents existent,
+ils sont publics, gratuits,
+
+9
+00:00:29,887 --> 00:00:34,950
+et ils décident littéralement d'où
+et de combien tu paies d'impôts.
+
+10
+00:00:35,016 --> 00:00:38,268
+Mais personne ne t'a
+jamais appris à les lire.
+
+11
+00:00:38,308 --> 00:00:40,870
+Aujourd'hui, on répare ça.
+
+12
+00:00:41,244 --> 00:00:42,000
+Dans dix minutes,
+
+13
+00:00:42,040 --> 00:00:46,310
+tu sauras exactement comment
+fonctionne une convention fiscale,
+
+14
+00:00:46,752 --> 00:00:51,374
+dans quel ordre la lire et surtout
+les trois questions à te poser pour
+
+15
+00:00:51,414 --> 00:00:54,790
+savoir où un revenu est imposé.
+
+16
+00:00:56,830 --> 00:01:02,894
+C'est probablement la compétence la plus
+rentable de toute ta vie d'expatrié.
+
+17
+00:01:02,934 --> 00:01:06,990
+Et pour que ce soit concret,
+on va suivre un fil rouge.
+
+18
+00:01:07,428 --> 00:01:10,330
+Julien, entrepreneur français
+installé à l'étranger,
+
+19
+00:01:10,455 --> 00:01:16,330
+qui a gardé un appartement loué en France
+et qui touche des dividendes de sa société.
+
+20
+00:01:16,653 --> 00:01:20,930
+Tu vas voir à la fin,
+son cas n'aura plus aucun secret pour toi.
+
+21
+00:01:21,200 --> 00:01:22,350
+C'est parti !
+
+22
+00:01:23,694 --> 00:01:28,990
+Partie 1. C'est quoi une convention
+fiscale et pourquoi ça existe ?
+
+23
+00:01:29,104 --> 00:01:30,200
+Commençons par la base.
+
+24
+00:01:30,240 --> 00:01:32,030
+Une convention fiscale,
+
+25
+00:01:32,070 --> 00:01:39,210
+c'est un traité signé entre deux pays
+pour répondre à un problème simple.
+
+26
+00:01:39,340 --> 00:01:44,064
+Quand tu as un pied dans chaque pays,
+les deux veulent t'imposer.
+
+27
+00:01:44,104 --> 00:01:48,450
+Sans convention, notre ami Julien
+pourrait être imposé sur ses loyers
+
+28
+00:01:48,490 --> 00:01:52,793
+français, à la fois par la France
+parce que l'appartement est en France,
+
+29
+00:01:52,833 --> 00:01:57,630
+et par son pays de résidence,
+parce qu'il y déclare ses revenus mondiaux.
+
+30
+00:01:57,760 --> 00:02:00,130
+Le même euro taxé deux fois.
+
+31
+00:02:00,560 --> 00:02:06,303
+C'est ce qu'on appelle la double
+imposition et c'est précisément ce que les
+
+32
+00:02:06,343 --> 00:02:08,770
+conventions viennent empêcher.
+
+33
+00:02:09,080 --> 00:02:11,710
+Comment ? En faisant deux choses.
+
+34
+00:02:12,187 --> 00:02:12,887
+1.
+
+35
+00:02:12,927 --> 00:02:18,710
+La convention répartit le pouvoir d'imposer
+catégories par catégorie de revenus.
+
+36
+00:02:19,150 --> 00:02:21,030
+Les loyers, tel pays.
+
+37
+00:02:21,470 --> 00:02:23,530
+Les dividendes : tel partage.
+
+38
+00:02:23,685 --> 00:02:25,250
+Les salaires : telle règle.
+
+39
+00:02:26,007 --> 00:02:26,710
+2.
+
+40
+00:02:26,750 --> 00:02:30,210
+Quand les deux pays gardent
+un droit d'imposer,
+
+41
+00:02:30,323 --> 00:02:35,710
+elle organise la neutralisation pour que tu
+ne payes pas deux fois l'impôt.
+
+42
+00:02:35,770 --> 00:02:38,227
+Une précision importante
+avant d'aller plus loin.
+
+43
+00:02:38,267 --> 00:02:43,270
+La plupart des conventions dans le monde
+s'inspirent d'un modèle commun,
+
+44
+00:02:43,533 --> 00:02:45,530
+le modèle de l'OCDE.
+
+45
+00:02:46,410 --> 00:02:51,150
+C'est pratique parce qu'une fois que tu
+as compris la logique du modèle,
+
+46
+00:02:51,300 --> 00:02:54,770
+tu peux naviguer dans presque
+toutes les conventions.
+
+47
+00:02:55,176 --> 00:02:57,370
+Mais retiens dès
+maintenant la règle d'or.
+
+48
+00:02:57,633 --> 00:02:59,770
+Le modèle, c'est la carte.
+
+49
+00:03:00,207 --> 00:03:04,147
+La convention signée entre deux pays,
+c'est le terrain.
+
+50
+00:03:04,187 --> 00:03:08,162
+Et chaque convention a ses
+spécificités négociées.
+
+51
+00:03:08,202 --> 00:03:11,790
+On y reviendra :
+c'est le piège final de la vidéo.
+
+52
+00:03:12,051 --> 00:03:16,695
+Partie 2. Étape 1 de la lecture :
+où est ta résidence ?
+
+53
+00:03:16,735 --> 00:03:17,735
+Maintenant,
+
+54
+00:03:18,040 --> 00:03:23,690
+la méthode de lecture, elle tient en 3 étapes,
+toujours dans le même ordre.
+
+55
+00:03:23,820 --> 00:03:27,650
+Et l'étape numéro 1,
+c'est la question avant toutes les autres,
+
+56
+00:03:27,800 --> 00:03:29,964
+où est ta résidence fiscale ?
+
+57
+00:03:30,004 --> 00:03:31,840
+Pourquoi commencer par là ?
+
+58
+00:03:31,880 --> 00:03:36,810
+Parce que toute la convention est
+construite autour de deux rôles.
+
+59
+00:03:36,920 --> 00:03:42,810
+L'état de résidence, celui où tu vis fiscalement,
+et l'État de source,
+
+60
+00:03:42,963 --> 00:03:45,590
+celui d'où provient le revenu.
+
+61
+00:03:45,720 --> 00:03:50,390
+Tant que tu n'as pas déterminé qui joue quel rôle,
+tu ne rien lire d'autre.
+
+62
+00:03:50,740 --> 00:03:55,915
+Le problème, c'est que chaque pays a
+ses propres critères de résidence dans
+
+63
+00:03:55,955 --> 00:03:57,710
+son droit interne.
+
+64
+00:03:58,340 --> 00:04:04,038
+Et il arrive très souvent qu'une
+même personne soit considérée comme
+
+65
+00:04:04,078 --> 00:04:07,510
+résidente par les deux
+pays en même temps.
+
+66
+00:04:07,653 --> 00:04:10,705
+La France dit :
+« Il est résident chez nous ».
+
+67
+00:04:10,745 --> 00:04:13,336
+Le pays dit : « Non, c'est chez nous ».
+
+68
+00:04:13,376 --> 00:04:14,600
+Il y a un conflit.
+
+69
+00:04:14,640 --> 00:04:18,170
+C'est là que la convention sort
+son outil le plus élégant,
+
+70
+00:04:21,530 --> 00:04:23,050
+les tie-breaker rules.
+
+71
+00:04:23,500 --> 00:04:26,930
+Littéralement, les règles de départage.
+
+72
+00:04:27,280 --> 00:04:31,290
+C'est une cascade de critères
+dans un ordre strict.
+
+73
+00:04:31,590 --> 00:04:35,330
+Premier critère,
+où est ton foyer d'habitation permanent ?
+
+74
+00:04:35,940 --> 00:04:39,990
+Si tu en as un dans les deux pays,
+on passe au deuxième.
+
+75
+00:04:40,227 --> 00:04:42,950
+Où est le centre
+de tes intérêts vitaux ?
+
+76
+00:04:42,990 --> 00:04:46,310
+C'est-à-dire tes liens personnels
+et économiques les plus forts,
+
+77
+00:04:46,360 --> 00:04:48,850
+ta famille, ton activité,
+ton patrimoine.
+
+78
+00:04:49,324 --> 00:04:50,600
+Toujours pas départagé ?
+
+79
+00:04:50,640 --> 00:04:56,730
+On regarde où tu séjournes habituellement,
+et ainsi de suite jusqu'à la nationalité.
+
+80
+00:04:57,020 --> 00:05:01,310
+À la fin de la cascade,
+il ne reste plus qu'une seule résidence fiscale.
+
+81
+00:05:01,384 --> 00:05:04,270
+Une. C'est le principe fondamental.
+
+82
+00:05:04,487 --> 00:05:09,710
+La convention interdit d'être résident
+dans deux pays en même temps à ses yeux.
+
+83
+00:05:10,080 --> 00:05:15,010
+Pour Julien, disons que la cascade
+le désigne résident dans son pays d'accueil.
+
+84
+00:05:15,050 --> 00:05:17,810
+Son foyer permanent y est, sa vie y est.
+
+85
+00:05:17,925 --> 00:05:20,680
+Parfait ! Son pays d'accueil
+est l'État de résidence.
+
+86
+00:05:20,720 --> 00:05:25,210
+Et la France devient l'État
+de source pour ses revenus français.
+
+87
+00:05:25,593 --> 00:05:26,930
+Étape 1 réglée.
+
+88
+00:05:27,060 --> 00:05:30,330
+On peut maintenant ouvrir
+le cœur de la convention.
+
+89
+00:05:30,517 --> 00:05:31,630
+Partie 3.
+
+90
+00:05:31,930 --> 00:05:36,940
+Étape 2.
+Quelle est la nature de ton revenu ?
+
+91
+00:05:36,980 --> 00:05:39,336
+Et c'est le réflexe
+que je veux t'installer.
+
+92
+00:05:39,376 --> 00:05:46,070
+Dans une convention, il n'existe pas une règle,
+il existe une règle par type de revenus.
+
+93
+00:05:46,117 --> 00:05:48,450
+Chaque catégorie a son propre article.
+
+94
+00:05:48,700 --> 00:05:53,590
+Les revenus immobiliers,
+les bénéfices d'entreprise, les dividendes,
+
+95
+00:05:53,675 --> 00:05:55,910
+les intérêts, les salaires,
+les pensions.
+
+96
+00:05:56,404 --> 00:05:57,690
+Lire une convention,
+
+97
+00:05:58,870 --> 00:06:03,930
+c'est identifier la nature exacte de ton revenu,
+puis aller lire son article.
+
+98
+00:06:04,156 --> 00:06:05,060
+Rien d'autre.
+
+99
+00:06:05,100 --> 00:06:08,340
+Et ces articles rangent les revenus
+dans trois grandes familles.
+
+100
+00:06:08,380 --> 00:06:12,750
+Première famille,
+l'imposition exclusive dans l'État de résidence,
+
+101
+00:06:12,790 --> 00:06:15,650
+c'est le cas le plus fréquent,
+et c'est logique.
+
+102
+00:06:15,767 --> 00:06:20,570
+Le modèle privilégie ton pays
+de résidence pour simplifier ta vie.
+
+103
+00:06:20,813 --> 00:06:25,610
+On y trouve typiquement les bénéfices
+de ton entreprise tant que tu n'as pas
+
+104
+00:06:25,650 --> 00:06:28,210
+d'installation dans l'autre pays.
+
+105
+00:06:29,753 --> 00:06:31,010
+On y revient dans une minute.
+
+106
+00:06:31,610 --> 00:06:34,830
+Les redevances de propriété
+intellectuelle,
+
+107
+00:06:34,985 --> 00:06:37,416
+les plus-values sur titres en général,
+
+108
+00:06:37,456 --> 00:06:44,010
+et les salaires pour des missions courtes,
+souvent moins de 183 jours dans l'autre pays.
+
+109
+00:06:44,470 --> 00:06:49,090
+Exclusif, ça veut dire que l'autre
+pays n'a aucun droit d'imposer.
+
+110
+00:06:49,387 --> 00:06:55,716
+Zéro. Deuxième famille, plus rare,
+l'imposition exclusive dans l'État de source.
+
+111
+00:06:55,756 --> 00:07:01,360
+Quelques cas particuliers,
+comme les rémunérations et pensions publiques.
+
+112
+00:07:01,400 --> 00:07:07,788
+Si tu as été fonctionnaire, ta pension reste
+en principe imposée par l'État qui la verse.
+
+113
+00:07:07,828 --> 00:07:10,650
+Ou les jetons de présence
+d'administrateurs.
+
+114
+00:07:10,840 --> 00:07:16,910
+Retiens surtout ceci, pensions privées et pensions
+publiques ne suivent pas la même règle.
+
+115
+00:07:17,060 --> 00:07:23,030
+C'est un grand classique des mauvaises
+surprises chez les retraités expatriés.
+
+116
+00:07:23,606 --> 00:07:28,765
+Troisième famille, la plus subtile,
+l'imposition partagée.
+
+117
+00:07:28,805 --> 00:07:30,770
+Les deux pays gardent un droit.
+
+118
+00:07:30,910 --> 00:07:33,650
+L'exemple parfait,
+ce sont les loyers de Julien.
+
+119
+00:07:34,040 --> 00:07:38,524
+L'immobilier est toujours imposé
+en priorité là où il se situe,
+
+120
+00:07:38,564 --> 00:07:41,350
+donc la France, taxe ses loyers.
+
+121
+00:07:41,784 --> 00:07:45,410
+Mais son pays de résidence peut
+aussi les prendre en compte.
+
+122
+00:07:45,763 --> 00:07:47,220
+Double imposition ?
+
+123
+00:07:47,260 --> 00:07:50,730
+Non ! Et c'est l'étape 3 qui règle ça.
+
+124
+00:07:51,110 --> 00:07:55,230
+Autre grand cas de partage,
+les dividendes et les intérêts.
+
+125
+00:07:55,270 --> 00:08:01,247
+L'état de source peut prélever une retenue
+à la source mais la convention la
+
+126
+00:08:01,287 --> 00:08:06,790
+plafonne et c'est là que les conventions
+deviennent de l'or massif.
+
+127
+00:08:07,033 --> 00:08:13,550
+Le droit interne d'un pays peut prévoir
+une retenue de 25 % et la convention
+
+128
+00:08:13,660 --> 00:08:17,150
+la ramener à 10, 5 voire 0 %.
+
+129
+00:08:17,824 --> 00:08:22,747
+Même revenu, même montage,
+mais selon le couple de pays,
+
+130
+00:08:22,787 --> 00:08:25,070
+le résultat change du tout au tout.
+
+131
+00:08:25,550 --> 00:08:28,640
+Voilà pourquoi le choix du pays
+de résidence est une décision
+
+132
+00:08:28,680 --> 00:08:31,190
+d'architecture, pas de météo.
+
+133
+00:08:31,847 --> 00:08:36,830
+Le dernier mot sur le piège des entrepreneurs,
+l'établissement stable.
+
+134
+00:08:37,085 --> 00:08:40,670
+Ton entreprise est imposée
+dans ton État de résidence,
+
+135
+00:08:41,016 --> 00:08:45,453
+sauf si tu as une installation
+fixe d'affaires dans l'autre pays.
+
+136
+00:08:45,493 --> 00:08:49,230
+Un bureau, un atelier,
+une présence matérielle durable.
+
+137
+00:08:49,404 --> 00:08:50,404
+Dans ce cas,
+
+138
+00:08:50,650 --> 00:08:56,390
+l'autre pays récupère le droit d'imposer
+les bénéfices liés à cette installation.
+
+139
+00:08:56,710 --> 00:08:59,850
+C'est le point que les nomades
+sous-estiment.
+
+140
+00:09:00,047 --> 00:09:04,267
+Tu veux vivre à l'étranger et recréer,
+sans le savoir,
+
+141
+00:09:04,307 --> 00:09:10,830
+un établissement stable en France,
+en continuant d'y piloter ton activité.
+
+142
+00:09:10,953 --> 00:09:14,894
+Et là, la belle mécanique
+s'inverse contre toi.
+
+143
+00:09:14,934 --> 00:09:20,810
+Partie 4, étape 3,
+comment la double imposition est éliminée.
+
+144
+00:09:21,683 --> 00:09:23,410
+Étape 3, la dernière.
+
+145
+00:09:23,727 --> 00:09:28,787
+Quand les deux pays gardent un droit d'imposer,
+comment on évite de payer deux fois ?
+
+146
+00:09:28,827 --> 00:09:32,412
+La convention prévoit toujours
+l'une de ces deux méthodes,
+
+147
+00:09:32,452 --> 00:09:34,330
+parfois les deux selon les revenus.
+
+148
+00:09:34,680 --> 00:09:36,960
+Méthode 1, l'exonération.'impôt.
+
+149
+00:09:37,000 --> 00:09:42,184
+Ton État de résidence renonce à imposer
+le revenu déjà taxé à la source.
+
+150
+00:09:42,224 --> 00:09:48,050
+Mais attention à la subtilité française,
+l'exonération avec taux effectif.
+
+151
+00:09:48,193 --> 00:09:51,656
+La France exonère le revenu étranger,
+d'accord ?
+
+152
+00:09:51,696 --> 00:09:56,455
+Mais elle prend quand même en compte
+pour calculer ton taux d'imposition sur
+
+153
+00:09:56,495 --> 00:09:58,170
+tes autres revenus français.
+
+154
+00:09:58,604 --> 00:10:01,832
+Résultat,
+le revenu étranger n'est pas taxé,
+
+155
+00:10:01,872 --> 00:10:05,049
+mais il peut faire monter
+le taux applicable au reste.
+
+156
+00:10:05,089 --> 00:10:09,410
+Beaucoup de gens tombent
+des nues en découvrant ça.
+
+157
+00:10:09,720 --> 00:10:12,170
+Méthode 2, le crédit d'impôt.
+
+158
+00:10:12,310 --> 00:10:13,876
+Les deux pays imposent,
+
+159
+00:10:13,916 --> 00:10:21,270
+mais ton État de résidence te donne un crédit
+correspondant à l'impôt payé à l'étranger.
+
+160
+00:10:21,826 --> 00:10:26,590
+Généralement plafonné à ce que tu
+aurais payé chez lui sur ce revenu.
+
+161
+00:10:26,910 --> 00:10:28,610
+C'est la méthode moderne,
+
+162
+00:10:28,793 --> 00:10:34,510
+celle qu'on retrouve dans la plupart
+des conventions récentes de la France,
+
+163
+00:10:34,748 --> 00:10:37,490
+notamment pour les dividendes de Julien.
+
+164
+00:10:37,800 --> 00:10:43,870
+La retenue à la source française devient
+un crédit dans son pays de résidence.
+
+165
+00:10:44,067 --> 00:10:49,850
+Un mot sur la paperasse,
+parce que la théorie ne vaut rien sans conformité.
+
+166
+00:10:50,008 --> 00:10:55,030
+Côté français, les revenus étrangers
+passent par des formulaires dédiés.
+
+167
+00:10:55,240 --> 00:10:58,030
+Et surtout, l'année de ton départ,
+
+168
+00:10:58,247 --> 00:11:03,910
+il existe une déclaration spécifique
+qui coupe l'année en deux,
+
+169
+00:11:04,043 --> 00:11:06,690
+avant et après
+ton transfert de résidence.
+
+170
+00:11:06,920 --> 00:11:08,830
+C'est un moment charnière.
+
+171
+00:11:09,804 --> 00:11:12,790
+Bien remplie,
+elle acte proprement ta sortie.
+
+172
+00:11:13,065 --> 00:11:18,150
+Bâclée, elle laisse traîner des ambiguïtés
+qui ressortent des années plus tard.
+
+173
+00:11:18,489 --> 00:11:20,510
+Partie 5, le piège final.
+
+174
+00:11:20,687 --> 00:11:22,630
+Le modèle n'est pas la convention.
+
+175
+00:11:24,053 --> 00:11:27,040
+Il nous reste le piège final
+et c'est le plus important.
+
+176
+00:11:27,080 --> 00:11:32,590
+Tout ce que je viens de te décrire,
+c'est la logique du modèle OCDE.
+
+177
+00:11:32,848 --> 00:11:37,320
+Mais chaque convention est une négociation
+bilatérale et certains pays
+
+178
+00:11:37,360 --> 00:11:41,810
+s'écartent du modèle
+sur des points stratégiques.
+
+179
+00:11:42,240 --> 00:11:46,130
+Les conventions signées par
+la France avec les Émirats,
+
+180
+00:11:46,316 --> 00:11:49,090
+avec l'Indonésie ou
+avec l'Estonie par exemple,
+
+181
+00:11:49,468 --> 00:11:55,806
+contiennent chacune des particularités
+qui peuvent complètement changer un
+
+182
+00:11:55,846 --> 00:11:57,450
+raisonnement standard.
+
+183
+00:11:59,241 --> 00:12:01,790
+Concrètement, ça veut dire une chose.
+
+184
+00:12:02,200 --> 00:12:04,647
+Ne raisonne jamais en général.
+
+185
+00:12:04,687 --> 00:12:08,970
+Va chercher la convention
+entre la France et ton pays.
+
+186
+00:12:09,120 --> 00:12:13,530
+Elle est disponible gratuitement
+sur le site des impôts et lis les articles
+
+187
+00:12:13,570 --> 00:12:15,990
+qui concernent tes revenus.
+
+188
+00:12:16,130 --> 00:12:18,210
+Trois étapes, toujours les mêmes.
+
+189
+00:12:18,307 --> 00:12:23,250
+Ta résidence, la nature du revenu,
+la méthode d'élimination.
+
+190
+00:12:23,607 --> 00:12:27,410
+Le modèle est la carte,
+la convention est le terrain.
+
+191
+00:12:27,553 --> 00:12:30,890
+On ne construit pas avec la carte
+d'un autre pays.
+
+192
+00:12:33,280 --> 00:12:39,073
+Voilà, tu sais maintenant ce que 99 %
+des gens qui écrivent « t'inquiète,
+
+193
+00:12:39,113 --> 00:12:41,730
+il y a une convention » ne savent pas.
+
+194
+00:12:42,218 --> 00:12:48,410
+Résidence d'abord, nature de revenus ensuite,
+méthode d'élimination enfin.
+
+195
+00:12:48,600 --> 00:12:51,670
+Trois étapes qui décident
+d'où part ton argent.
+
+196
+00:12:51,812 --> 00:12:55,450
+Mais soyons lucides une seconde,
+savoir lire une convention,
+
+197
+00:12:56,010 --> 00:12:57,830
+c'est comprendre les règles du jeu.
+
+198
+00:12:58,280 --> 00:13:02,730
+Construire ta stratégie avec,
+croiser ta situation personnelle,
+
+199
+00:13:02,845 --> 00:13:06,990
+tes types de revenus,
+ta structure et le bon pays.
+
+200
+00:13:07,140 --> 00:13:12,302
+C'est une autre affaire et c'est exactement
+là que les erreurs à cinq ou six
+
+201
+00:13:12,342 --> 00:13:13,373
+chiffres se jouent.
+
+202
+00:13:13,413 --> 00:13:18,850
+Si tu prépares une expatriation ou si
+tu as déjà des revenus qui traversent
+
+203
+00:13:19,030 --> 00:13:21,253
+les frontières,
+réserve un appel avec mon équipe.
+
+204
+00:13:21,293 --> 00:13:22,750
+Le lien est dans la description.
+
+205
+00:13:23,133 --> 00:13:27,440
+On analyse ta situation revenu par revenu,
+convention en main,
+
+206
+00:13:27,480 --> 00:13:31,830
+et à la fin de cet appel,
+tu repars avec un plan précis pour ton projet.
+
+207
+00:13:32,300 --> 00:13:36,157
+Où sera ta résidence fiscale,
+comment chacun de tes revenus sera traité,
+
+208
+00:13:36,197 --> 00:13:40,230
+et les étapes concrètes
+pour tout structurer proprement.
+
+209
+00:13:41,125 --> 00:13:46,030
+Les conventions fiscales décident de ta facture,
+autant qu'elles jouent pour toi.
+
+210
+00:13:46,107 --> 00:13:47,310
+Je te dis à très vite.
+
+211
+00:13:47,387 --> 00:13:48,387
+Ciao !
+
