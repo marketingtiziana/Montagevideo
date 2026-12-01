@@ -1,29 +1,20 @@
-"""Edit decision list for video 5 — all times in local seconds (t=0 <=> video 1:00:10)."""
+"""Liste des coupes, vidéo 6 « Comment lire une convention fiscale ? » : temps locaux (t=0 <=> 1:21:10 du rush)."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-START, END = 58.20, 887.75
-# retakes / false starts removed (each: (from, to), reason)
+START, END = 30.10, 909.60          # après la lecture du titre du script → « Ciao ! »
+# reprises / faux départs retirés : (début, fin, raison)
 DROPS = [
-    (153.62, 154.42, "faux départ « ton act… » (V3)"),
-    (156.92, 158.78, "faux départ « Chaque euro de »"),
-    (172.30, 175.08, "« la… la préservation » (V3)"),
-    (197.40, 203.95, "prises hésitantes « la coût de la vie » + silence (V3)"),
-    (205.05, 206.56, "faux départ « pour… pour un bénéfice »"),
-    (360.05, 361.65, "« Mais il existe » ×2 (V3)"),
-    (279.36, 284.52, "répétition « Sur Instagram, c'est le même mode de vie »"),
-    (307.38, 310.78, "reprise « accumulent en un passif fiscal et accumule… »"),
-    (368.45, 369.58, "reprise après « pour construire » (V4)"),
-    (431.20, 434.18, "faux départ « Trois, tu restes… »"),
-    (477.38, 482.78, "« Donc en général, on s'organise » ×2"),
-    (517.10, 518.80, "hésitation après « ne vis qu'avec » (V4)"),
-    (661.05, 663.62, "hésitation « dans le… même pays » (à réécouter)"),
-    (709.05, 711.62, "hésitation « des… des supports » (à réécouter)"),
-    (725.40, 726.98, "reprise après « efficaces » (à réécouter)"),
-    (798.36, 801.18, "lapsus « Un, clarifie ta phrase »"),
-    (815.60, 817.85, "« C'est le cœur du » ×2 (V3)"),
-    (842.50, 847.98, "1re prise « Si tu es prêt à passer de l'envie au projet »"),
-    (850.25, 851.28, "« réserve un » ×2 (V3)"),
-    (854.75, 859.72, "1re prise « On fait le point de ta situation… »"),
+    (130.80, 134.22, "1re prise « notre ami Julien pourrait être imposé sur ses soins »"),
+    (165.98, 169.72, "« catégories de revenus, catégorie de revenus » ×2"),
+    (264.70, 265.74, "« tu ne peux pas, tu ne peux rien »"),
+    (318.10, 322.50, "« On est… où est… on passe au deuxième » (reprise)"),
+    (368.85, 370.18, "« Étape 1. Étape 1 réglée » ×2"),
+    (381.92, 386.98, "« Étape 2. Et c'est le réflexe que je veux… » ×2"),
+    (615.65, 619.42, "« Étape 3, la dernière » ×2"),
+    (634.60, 637.78, "1re prise « Ton état de résidence renonce à l'impôt »"),
+    (733.65, 735.38, "« elle acte progr… elle acte proprement »"),
+    (869.47, 875.95, "« des revenus qui trans… » : reprise de la phrase du CTA"),
+    (899.25, 902.78, "1re prise « Les conventions fiscales décident de la facture »"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
 GAP_SENT, KEEP_SENT = 0.45, 0.28      # entre deux phrases : > 0,70 s -> 0,40 s
