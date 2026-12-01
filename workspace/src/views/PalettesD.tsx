@@ -63,6 +63,40 @@ function Chip({ n, h }: { n: string; h: string }) {
   )
 }
 
+
+/* Aperçu « profil Instagram » sur téléphone : en-tête, bio, stories à la une, grille des 12 posts. */
+function Phone({ p, big = false }: { p: Pal; big?: boolean }) {
+  const hl = p.swatches.slice(0, 4)
+  return (
+    <div className={`mx-auto overflow-hidden rounded-[28px] border-[6px] border-[#111] bg-white text-[#111] shadow-lg ${big ? 'max-w-[420px]' : 'max-w-[300px]'}`}>
+      <div className="flex items-center justify-between px-3 pb-1 pt-2 text-[10px] font-semibold"><span>9:41</span><span>tiziana.caci</span><span>•••</span></div>
+      <div className="flex items-center gap-3 px-3 py-2">
+        <img src={`${BASE}da-palettes/avatar.jpg`} alt="" className="h-14 w-14 rounded-full object-cover" style={{ boxShadow: `0 0 0 2px #fff, 0 0 0 4px ${p.swatches[p.swatches.length - 1].h}` }} />
+        <div className="grid flex-1 grid-cols-3 text-center text-[10px] leading-tight">
+          <div><b className="block text-[12px]">12</b>publications</div>
+          <div><b className="block text-[12px]">—</b>followers</div>
+          <div><b className="block text-[12px]">—</b>suivi(e)s</div>
+        </div>
+      </div>
+      <div className="px-3 text-[10.5px] leading-snug">
+        <b>Tiziana Caci</b>
+        <div>Fondatrice &amp; directrice de @fynovates</div>
+        <div className="text-[#555]">The reality behind business.</div>
+      </div>
+      <div className="flex gap-2.5 px-3 py-2.5">
+        {hl.map((s, i) => (
+          <div key={i} className="flex w-11 flex-col items-center gap-0.5 text-[8.5px]">
+            <span className="h-11 w-11 rounded-full border border-[#ddd] p-[2px]"><span className="block h-full w-full rounded-full" style={{ background: s.h }} /></span>
+            <span className="truncate">{['À propos', 'Méthode', 'Cabinet', 'Actus'][i]}</span>
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-3 border-t border-[#eee] text-center text-[9px] text-[#777]"><span className="border-b-2 border-[#111] py-1 text-[#111]">▦</span><span className="py-1">▷</span><span className="py-1">◎</span></div>
+      <img src={img(p.id, 'board.jpg')} alt={`Feed Instagram — proposition ${p.n}`} loading="lazy" className="block w-full" />
+    </div>
+  )
+}
+
 function Card({ p, onOpen }: { p: Pal; onOpen: () => void }) {
   return (
     <article id={p.id} className="overflow-hidden rounded-2xl border border-line bg-surface">
@@ -74,7 +108,7 @@ function Card({ p, onOpen }: { p: Pal; onOpen: () => void }) {
       <p className="px-4 pt-1 text-[12px] leading-relaxed text-ink-3">{p.desc}</p>
       <div className="flex gap-1.5 px-4 pt-3">{p.swatches.map((s) => <Chip key={s.n + s.h} {...s} />)}</div>
       <button type="button" onClick={onOpen} className="mt-3 block w-full bg-surface-2 p-3" aria-label={`Voir la proposition ${p.n} en grand`}>
-        <img src={img(p.id, 'board.jpg')} alt={`Feed DA D — proposition ${p.n}`} loading="lazy" className="mx-auto w-full rounded-md" />
+        <Phone p={p} />
       </button>
       <div className="px-4 py-2 text-[10.5px] text-ink-3">Source : {p.src}{p.texture !== 'satin' ? ` · fond ${p.texture === 'pinstripe' ? 'rayé' : 'filets diagonaux'}` : ' · fond satin'}</div>
     </article>
@@ -92,7 +126,7 @@ export default function PalettesD() {
         title="DA D bleu satin & or — toutes les propositions de couleurs"
         description={
           <>
-            La mise en page de la DA D « bleu satin & or » (fond satin, mots géants, liseré du cadre) reste la même ; seules les couleurs changent. Les {ALL.length} propositions reprennent tous les codes couleur vus depuis le début, plus ceux relevés sur les images partagées le 1er décembre (bannières satin or rose, bannières rayées, site Fynovates, portrait studio). Clique sur une couleur pour copier son code, sur un feed pour l’agrandir.
+            La mise en page de la DA D « bleu satin & or » (fond satin, mots géants, liseré du cadre) reste la même ; seules les couleurs changent. Les {ALL.length} propositions reprennent tous les codes couleur vus depuis le début, plus ceux relevés sur les images partagées le 1er décembre (bannières satin or rose, bannières rayées, site Fynovates, portrait studio). Chaque proposition est montrée comme un vrai profil Instagram sur téléphone. Clique sur une couleur pour copier son code, sur un feed pour l’agrandir avec les posts en grand.
           </>
         }
       />
@@ -120,7 +154,7 @@ export default function PalettesD() {
               <button type="button" onClick={() => setOpen(null)} className="rounded-md border border-line px-3 py-1 text-[12px]">Fermer</button>
             </div>
             <div className="mt-4 grid gap-4 md:grid-cols-[1fr_1.3fr]">
-              <img src={img(open.id, 'board.jpg')} alt="" className="w-full rounded-lg" />
+              <Phone p={open} big />
               <div className="grid grid-cols-2 gap-3 self-start">
                 {['post-01.jpg', 'post-02.jpg', 'post-07.jpg', 'post-09.jpg'].map((f) => <img key={f} src={img(open.id, f)} alt="" loading="lazy" className="w-full rounded-lg" />)}
                 <div className="col-span-2 flex gap-1.5">{open.swatches.map((s) => <Chip key={s.n + s.h} {...s} />)}</div>
