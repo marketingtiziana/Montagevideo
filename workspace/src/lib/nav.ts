@@ -62,6 +62,7 @@ export const NAV: NavGroup[] = [
     label: 'Direction artistique',
     items: [
       { path: '/da/FN', label: 'Charte Fynovates' },
+      { path: '/da/fn-textures', label: 'Fynovates — feed & charte en textures' },
       { path: '/da/TZ', label: 'Charte Tiziana' },
       { path: '/da/tz-palettes', label: 'DA D satin — toutes les couleurs' },
       { path: '/templates', label: 'Templates' },

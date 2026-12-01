@@ -13,6 +13,7 @@ import LongForms from './views/LongForms'
 import Matrix from './views/Matrix'
 import Overview from './views/Overview'
 import PalettesD from './views/PalettesD'
+import FynTextures from './views/FynTextures'
 import RhythmView from './views/Rhythm'
 import Templates from './views/Templates'
 import BrandDoc from './views/brand/BrandDoc'
@@ -72,6 +73,7 @@ export default function App() {
                 <Route path="/rhythm" element={<RhythmView />} />
                 <Route path="/channel/:id" element={<Channel />} />
                 <Route path="/da/tz-palettes" element={<PalettesD />} />
+                <Route path="/da/fn-textures" element={<FynTextures />} />
                 <Route path="/da/:id" element={<Charter />} />
                 <Route path="/templates" element={<Templates />} />
                 <Route path="/gallery" element={<Gallery />} />

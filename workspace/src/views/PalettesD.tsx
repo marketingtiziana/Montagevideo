@@ -1,5 +1,5 @@
 import { Check, Copy } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { Page } from '../components/AppShell'
 import { PageHeader, Section } from '../components/ui'
 import palettes from '../lib/seed/palettesD.json'
@@ -7,7 +7,9 @@ import palettes from '../lib/seed/palettesD.json'
 /* DA D « bleu satin & or » : la même DA déclinée dans toutes les propositions de code couleur vues depuis le début.
    Visuels générés depuis brand-explorations/tiziana-da-propositions/document-source (render-allpal.cjs). */
 
-interface Pal {
+export interface Pal {
+  fam?: string
+  tone?: string
   n: number
   id: string
   src: string
@@ -16,11 +18,11 @@ interface Pal {
   texture: string
   swatches: { n: string; h: string }[]
 }
-const ALL = palettes as Pal[]
 const BASE = import.meta.env.BASE_URL
-const img = (id: string, f: string) => `${BASE}da-palettes/${id}/${f}`
+interface Profile { handle: string; name: string; bio: string[]; avatar: 'tiziana' | 'fynovates'; hl: string[] }
+interface Cfg { all: Pal[]; dir: string; family: (p: Pal) => string; profile: Profile; eyebrow: string; title: string; description: ReactNode; note: (p: Pal) => string }
 
-const family = (src: string) =>
+const tzFamily = (src: string) =>
   src.startsWith('Images partagées') ? 'Nouvelles — images partagées'
   : src.startsWith('Palette photo') ? 'Palette photo (denim & beige peau)'
   : src.startsWith('DA Y') ? 'Premium affaires & médias'
@@ -30,7 +32,6 @@ const family = (src: string) =>
   : src.includes('beige') ? 'Beige'
   : src.includes('12 palettes') ? '12 palettes'
   : 'DA D d’origine'
-const FAMILIES = ['Tout', ...Array.from(new Set(ALL.map((p) => family(p.src))))]
 
 function contrast(hex: string) {
   const n = parseInt(hex.slice(1), 16)
@@ -65,13 +66,20 @@ function Chip({ n, h }: { n: string; h: string }) {
 
 
 /* Aperçu « profil Instagram » sur téléphone : en-tête, bio, stories à la une, grille des 12 posts. */
-function Phone({ p, big = false }: { p: Pal; big?: boolean }) {
+function Phone({ p, big = false, c }: { p: Pal; big?: boolean; c: Cfg }) {
+  const img = (id: string, f: string) => `${BASE}${c.dir}/${id}/${f}`
   const hl = p.swatches.slice(0, 4)
   return (
     <div className={`mx-auto overflow-hidden rounded-[28px] border-[6px] border-[#111] bg-white text-[#111] shadow-lg ${big ? 'max-w-[420px]' : 'max-w-[300px]'}`}>
-      <div className="flex items-center justify-between px-3 pb-1 pt-2 text-[10px] font-semibold"><span>9:41</span><span>tiziana.caci</span><span>•••</span></div>
+      <div className="flex items-center justify-between px-3 pb-1 pt-2 text-[10px] font-semibold"><span>9:41</span><span>{c.profile.handle}</span><span>•••</span></div>
       <div className="flex items-center gap-3 px-3 py-2">
-        <img src={`${BASE}da-palettes/avatar.jpg`} alt="" className="h-14 w-14 rounded-full object-cover" style={{ boxShadow: `0 0 0 2px #fff, 0 0 0 4px ${p.swatches[p.swatches.length - 1].h}` }} />
+        {c.profile.avatar === 'tiziana' ? (
+          <img src={`${BASE}da-palettes/avatar.jpg`} alt="" className="h-14 w-14 rounded-full object-cover" style={{ boxShadow: `0 0 0 2px #fff, 0 0 0 4px ${p.swatches[p.swatches.length - 1].h}` }} />
+        ) : (
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0D082E] p-2" style={{ boxShadow: '0 0 0 2px #fff, 0 0 0 4px #E7E4DD' }}>
+            <img src={`${BASE}brand/fynovates-logo-white.svg`} alt="FYNOVATES" className="w-full" />
+          </span>
+        )}
         <div className="grid flex-1 grid-cols-3 text-center text-[10px] leading-tight">
           <div><b className="block text-[12px]">12</b>publications</div>
           <div><b className="block text-[12px]">—</b>followers</div>
@@ -79,15 +87,14 @@ function Phone({ p, big = false }: { p: Pal; big?: boolean }) {
         </div>
       </div>
       <div className="px-3 text-[10.5px] leading-snug">
-        <b>Tiziana Caci</b>
-        <div>Fondatrice &amp; directrice de @fynovates</div>
-        <div className="text-[#555]">The reality behind business.</div>
+        <b>{c.profile.name}</b>
+        {c.profile.bio.map((b, i) => <div key={i} className={i ? 'text-[#555]' : ''}>{b}</div>)}
       </div>
       <div className="flex gap-2.5 px-3 py-2.5">
         {hl.map((s, i) => (
           <div key={i} className="flex w-11 flex-col items-center gap-0.5 text-[8.5px]">
             <span className="h-11 w-11 rounded-full border border-[#ddd] p-[2px]"><span className="block h-full w-full rounded-full" style={{ background: s.h }} /></span>
-            <span className="truncate">{['À propos', 'Méthode', 'Cabinet', 'Actus'][i]}</span>
+            <span className="truncate">{c.profile.hl[i]}</span>
           </div>
         ))}
       </div>
@@ -97,50 +104,45 @@ function Phone({ p, big = false }: { p: Pal; big?: boolean }) {
   )
 }
 
-function Card({ p, onOpen }: { p: Pal; onOpen: () => void }) {
+function Card({ p, onOpen, c }: { p: Pal; onOpen: () => void; c: Cfg }) {
   return (
     <article id={p.id} className="overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="flex items-baseline justify-between gap-3 px-4 pt-4">
         <div className="display text-[26px] leading-none">Proposition {p.n}</div>
-        <span className="rounded-md bg-surface-2 px-2 py-0.5 text-[10.5px] text-ink-3">{family(p.src)}</span>
+        <span className="rounded-md bg-surface-2 px-2 py-0.5 text-[10.5px] text-ink-3">{c.family(p)}</span>
       </div>
       <div className="px-4 pt-1.5 text-[14px] font-semibold">{p.name}</div>
       <p className="px-4 pt-1 text-[12px] leading-relaxed text-ink-3">{p.desc}</p>
       <div className="flex gap-1.5 px-4 pt-3">{p.swatches.map((s) => <Chip key={s.n + s.h} {...s} />)}</div>
       <button type="button" onClick={onOpen} className="mt-3 block w-full bg-surface-2 p-3" aria-label={`Voir la proposition ${p.n} en grand`}>
-        <Phone p={p} />
+        <Phone p={p} c={c} />
       </button>
-      <div className="px-4 py-2 text-[10.5px] text-ink-3">Source : {p.src}{p.texture !== 'satin' ? ` · fond ${p.texture === 'pinstripe' ? 'rayé' : 'filets diagonaux'}` : ' · fond satin'}</div>
+      <div className="px-4 py-2 text-[10.5px] text-ink-3">{c.note(p)}</div>
     </article>
   )
 }
 
-export default function PalettesD() {
+function Gallery({ c }: { c: Cfg }) {
+  const ALL = c.all
+  const FAMILIES = ['Tout', ...Array.from(new Set(ALL.map(c.family)))]
+  const img = (id: string, f: string) => `${BASE}${c.dir}/${id}/${f}`
   const [fam, setFam] = useState('Tout')
   const [open, setOpen] = useState<Pal | null>(null)
-  const list = useMemo(() => ALL.filter((p) => fam === 'Tout' || family(p.src) === fam), [fam])
+  const list = useMemo(() => ALL.filter((p) => fam === 'Tout' || c.family(p) === fam), [fam, ALL, c])
   return (
     <Page wide>
-      <PageHeader
-        eyebrow="Direction artistique · Tiziana"
-        title="DA D bleu satin & or — toutes les propositions de couleurs"
-        description={
-          <>
-            La mise en page de la DA D « bleu satin & or » (fond satin, mots géants, liseré du cadre) reste la même ; seules les couleurs changent. Les {ALL.length} propositions reprennent tous les codes couleur vus depuis le début, plus ceux relevés sur les images partagées le 1er décembre (bannières satin or rose, bannières rayées, site Fynovates, portrait studio). Chaque proposition est montrée comme un vrai profil Instagram sur téléphone. Clique sur une couleur pour copier son code, sur un feed pour l’agrandir avec les posts en grand.
-          </>
-        }
-      />
+      <PageHeader eyebrow={c.eyebrow} title={c.title} description={c.description} />
       <div className="mb-6 flex flex-wrap gap-1.5">
         {FAMILIES.map((f) => (
           <button key={f} type="button" onClick={() => setFam(f)} className={`rounded-full border px-3 py-1 text-[12px] ${fam === f ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2 hover:text-ink'}`}>
             {f}
-            {f !== 'Tout' && <span className="ml-1 text-ink-3">{ALL.filter((p) => family(p.src) === f).length}</span>}
+            {f !== 'Tout' && <span className="ml-1 text-ink-3">{ALL.filter((p) => c.family(p) === f).length}</span>}
           </button>
         ))}
       </div>
       <Section title={`${list.length} proposition${list.length > 1 ? 's' : ''}`} aside={<span className="text-[11.5px] text-ink-3">Proposition 1 → {ALL.length}</span>}>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {list.map((p) => <Card key={p.id} p={p} onOpen={() => setOpen(p)} />)}
+          {list.map((p) => <Card key={p.id} p={p} c={c} onOpen={() => setOpen(p)} />)}
         </div>
       </Section>
       {open && (
@@ -154,7 +156,7 @@ export default function PalettesD() {
               <button type="button" onClick={() => setOpen(null)} className="rounded-md border border-line px-3 py-1 text-[12px]">Fermer</button>
             </div>
             <div className="mt-4 grid gap-4 md:grid-cols-[1fr_1.3fr]">
-              <Phone p={open} big />
+              <Phone p={open} big c={c} />
               <div className="grid grid-cols-2 gap-3 self-start">
                 {['post-01.jpg', 'post-02.jpg', 'post-07.jpg', 'post-09.jpg'].map((f) => <img key={f} src={img(open.id, f)} alt="" loading="lazy" className="w-full rounded-lg" />)}
                 <div className="col-span-2 flex gap-1.5">{open.swatches.map((s) => <Chip key={s.n + s.h} {...s} />)}</div>
@@ -165,4 +167,23 @@ export default function PalettesD() {
       )}
     </Page>
   )
+}
+
+const TZ: Cfg = {
+  all: palettes as Pal[],
+  dir: 'da-palettes',
+  family: (p) => tzFamily(p.src),
+  profile: { handle: 'tiziana.caci', name: 'Tiziana Caci', bio: ['Fondatrice & directrice de @fynovates', 'The reality behind business.'], avatar: 'tiziana', hl: ['À propos', 'Méthode', 'Cabinet', 'Actus'] },
+  eyebrow: 'Direction artistique · Tiziana',
+  title: 'DA D bleu satin & or — toutes les propositions de couleurs',
+  description: (
+    <>
+      La mise en page de la DA D « bleu satin & or » (fond satin, mots géants, liseré du cadre) reste la même ; seules les couleurs changent. Les {(palettes as Pal[]).length} propositions reprennent tous les codes couleur vus depuis le début, plus ceux relevés sur les images partagées le 1er décembre (bannières satin or rose, bannières rayées, site Fynovates, portrait studio). Chaque proposition est montrée comme un vrai profil Instagram sur téléphone. Clique sur une couleur pour copier son code, sur un feed pour l’agrandir avec les posts en grand.
+    </>
+  ),
+  note: (p) => `Source : ${p.src}${p.texture !== 'satin' ? ` · fond ${p.texture === 'pinstripe' ? 'rayé' : 'filets diagonaux'}` : ' · fond satin'}`,
+}
+
+export default function PalettesD() {
+  return <Gallery c={TZ} />
 }

@@ -1,12 +1,13 @@
 """Planche de feed + posts allégés pour le workspace (workspace/public/da-palettes/pNN/) et planche par proposition
 dans plaquette-D-toutes-palettes/pNN/planche-feed.jpg. Usage : python3 export-allpal-web.py"""
-import json, os
+import json, os, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, '..', 'plaquette-D-toutes-palettes')
-WEB = os.path.join(HERE, '..', '..', '..', 'workspace', 'public', 'da-palettes')
-pals = json.load(open(os.path.join(HERE, 'allpal.json')))
+A = sys.argv[1:] or ['allpal.json', 'plaquette-D-toutes-palettes', 'da-palettes']
+SRC = os.path.join(HERE, '..', A[1])
+WEB = os.path.join(HERE, '..', '..', '..', 'workspace', 'public', A[2])
+pals = json.load(open(os.path.join(HERE, A[0])))
 TW, TH, G = 270, 360, 3
 for p in pals:
     d = os.path.join(SRC, p['id'])
