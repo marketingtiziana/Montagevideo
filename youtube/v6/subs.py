@@ -40,6 +40,8 @@ FIX = [
     (r"Ciao!", "Ciao !"), (r"ciao!", "Ciao !"), (r"\. Ciao", ". Ciao"),
     (r"99 ?%", "99 %"), (r"« t'inquiète, il y a une convention »", "« t'inquiète, il y a une convention »"),
     (r"^Voilà pourquoi", "Voilà pourquoi"),
+    (r"ça existe Commençons", "ça existe ? Commençons"),
+    (r"C'est parti Partie 1", "C'est parti ! Partie 1"),
 ]
 HIGHLIGHT = [r"\b\d[\d  ]*(?: ?%| ?€| euros| jours| km| ans)?", r"10-3-5", r"exit tax", r"résidence fiscale",
              r"résidence fiscale"]
