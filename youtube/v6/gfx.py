@@ -1020,7 +1020,7 @@ def t_ipad(g):
                     for n, x, t in g['arts'])
     css = PAPER_CSS + f"""
 .all{{position:absolute;inset:0;{A("fade", 0, .3)}}} .o{{{out_anim(dur, .35)}}}
-.ipad{{position:absolute;left:230px;top:120px;width:1460px;height:860px;border-radius:44px;background:#0F0A13;padding:26px;
+.ipad{{position:absolute;left:290px;top:80px;width:1340px;height:790px;border-radius:44px;background:#0F0A13;padding:26px;
   box-shadow:0 60px 120px -40px rgba(0,0,0,.85),inset 0 0 0 3px #2d2742;animation:phIn .9s var(--spring) .05s both}}
 @keyframes phIn{{from{{opacity:0;transform:translateY(100px) scale(.93)}}to{{opacity:1;transform:none}}}}
 .scr{{position:relative;width:100%;height:100%;border-radius:22px;background:#F4F3F8;overflow:hidden;display:flex;flex-direction:column}}
@@ -1039,7 +1039,7 @@ def t_ipad(g):
 @keyframes pg{{from{{opacity:0;transform:translateY(40px)}}to{{opacity:1;transform:none}}}}
 .art{{font:700 30px var(--serif);text-align:center;color:#14102a}} .ttl{{font:600 26px var(--serif);text-align:center;color:#5B4BFF;margin:10px 0 30px}}
 .ln{{height:12px;border-radius:6px;background:#E6E4EE;margin:16px 0}}
-.rule{{position:absolute;left:430px;right:0;bottom:150px;text-align:center}}
+.rule{{position:absolute;left:430px;right:0;bottom:250px;text-align:center}}
 .rule span{{display:inline-block;padding:18px 30px;border-radius:12px;background:var(--ink);color:#fff;font:700 40px/1 var(--serif);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);{A("popIn", d(g['t_rule']), .55, "var(--spring)")}}}
 .rule b{{color:var(--gold2)}}"""
     body = (f'<div class="all o"><div class="all"><div class="ink"></div><div class="ipad"><div class="scr">'
