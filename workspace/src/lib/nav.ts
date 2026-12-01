@@ -63,6 +63,7 @@ export const NAV: NavGroup[] = [
     items: [
       { path: '/da/FN', label: 'Charte Fynovates' },
       { path: '/da/TZ', label: 'Charte Tiziana' },
+      { path: '/da/tz-palettes', label: 'DA D satin — toutes les couleurs' },
       { path: '/templates', label: 'Templates' },
       { path: '/gallery', label: 'Galerie visuelle' },
     ],
