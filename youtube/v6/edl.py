@@ -48,7 +48,7 @@ def build():
         sent=sentence_end_before(a,W)
         gap,keep=(GAP_SENT,KEEP_SENT) if sent else (GAP_MID,KEEP_MID)
         if b-a<=gap: continue
-        tail=keep*0.45; head=keep-tail
+        tail=max(0.10, keep*0.5); head=max(0.08, keep-tail)        # marge après le dernier son / avant le suivant
         ca,cb=a+tail,b-head
         if cb-ca<0.12: continue
         trial=subtract(segs,ca,cb)

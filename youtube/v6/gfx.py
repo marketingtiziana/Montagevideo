@@ -981,7 +981,7 @@ def t_rates(g):
     """Retenue à la source : barre du droit interne vs barre plafonnée par la convention (valeurs animées)."""
     d = lambda t: max(.4, rel(g, t))
     steps = [(d(t), v) for v, t in g['conv']]
-    PX = 18     # pixels par point de pourcentage
+    PX = 15     # pixels par point de pourcentage
     js = f"""
 const ST={json.dumps(steps)}, BASE={g['base']}, T0={d(g['t_base']):.2f}, PX={PX};
 const ez=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
@@ -994,7 +994,7 @@ window.onT=function(t){{
 }};
 window.READY=true; window.onT(0);"""
     css = """
-.chart{position:absolute;left:180px;top:470px;width:1000px;height:500px;border-bottom:3px solid rgba(255,255,255,.35)}
+.chart{position:absolute;left:180px;top:430px;width:1000px;height:440px;border-bottom:3px solid rgba(255,255,255,.35)}
 .bar{position:absolute;bottom:0;width:260px;border-radius:12px 12px 0 0}
 #b0{left:110px;background:linear-gradient(180deg,#FF8A8E,#E5484D)} #b1{left:600px;background:linear-gradient(180deg,#7BE0B1,#2F9E6B)}
 .val{position:absolute;width:260px;text-align:center;font:700 64px/1 var(--serif);color:#fff}
