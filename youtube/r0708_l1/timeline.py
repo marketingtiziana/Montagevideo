@@ -130,7 +130,7 @@ G = [
              ("paie quelqu'un qui a déjà le résultat", T("paye", 586), "accent")]),
 
  # ---------------------------------------------------------------- 6
- dict(id="ch6", kind="FULL", tpl="chapter", src=(594.7, 599.9), n=6, title="Penser en actifs, pas en revenus"),
+ dict(id="ch6", kind="FULL", tpl="chapter", src=(595.94, 599.9), n=6, title="Penser en actifs, pas en revenus"),
  dict(id="actif", kind="SPLIT", tpl="compare", src=(606.8, 631.0), title="Revenu ou actif ?",
       left=dict(h="Un revenu", tone="ok", at=T("revenu", 608.4), rows=[("S'arrête quand tu t'arrêtes", T("arrete", 609.3)),
                                                                    ("Le chirurgien qui arrête d'opérer gagne zéro", T("chirurgien", 618))]),

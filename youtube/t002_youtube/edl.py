@@ -43,6 +43,7 @@ DROPS = [
     (2359.30, 2360.75, "« si vous êtes reconnus » ×2"),
     (836.92, 840.00, "« et qui n'ont aucune idée » ×2"),
     (852.05, 854.45, "« mais qui haussent les épaules » ×2"),
+    (731.45, 737.80, "toux (main devant la bouche) après « Le silence parfait. »"),
     (898.00, 899.55, "bruit de bouche après « maintenant. » (blanc de 2 s)"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu

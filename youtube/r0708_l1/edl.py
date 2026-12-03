@@ -9,6 +9,7 @@ DROPS = [
     (61.68, 81.90, "première prise « Dans cette vidéo… comportements précis »"),
     (81.75, 86.95, "reprise « Dans cette vidéo, je te donne les six que j'ai… »"),
     (451.30, 454.70, "blanc de 3,5 s après « il explose ! »"),
+    (592.25, 596.02, "toux (main devant la bouche) + premier « 6. » ; on garde le second « 6. »"),
     (270.00, 280.40, "non sourcé : « 40 % de leur argent »"),
     (304.40, 308.70, "non sourcé : « 90 % de tes décisions sont des portes à double sens »"),
     (383.80, 386.66, "reprise « la version que personne ne t'enseigne »"),
