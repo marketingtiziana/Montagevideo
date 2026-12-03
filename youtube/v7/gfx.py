@@ -4,7 +4,7 @@ usage : python3 gfx.py [id ...]   (sans argument : tous)
 Les pages HTML sont dans build/gfx/<id>/index.html, les images dans build/gfx/<id>/f0000.png ...
 """
 import json, os, sys, html, subprocess, shutil
-from timeline import G, FPS, TITLE_DUR, END_DUR, HERE, CHAP_WORD, HUD_LABELS
+from timeline import G, FPS, TITLE_DUR, END_DUR, HERE, CHAP_WORD, HUD_LABELS, CHAP_TOTAL
 from plan import build_clips, src2out_near
 
 ASSETS = os.environ.get('V6_ASSETS', os.path.join(HERE, 'assets'))   # polices, libs carto, captures
@@ -478,7 +478,7 @@ def t_title(g):
 
 def t_chapter(g):
     a, b = span(g); dur = b - a
-    dots = "".join(f'<div class="dot{" on" if i+1 == g["n"] else (" done" if i+1 < g["n"] else "")}"></div>' for i in range(5))
+    dots = "".join(f'<div class="dot{" on" if i+1 == g["n"] else (" done" if i+1 < g["n"] else "")}"></div>' for i in range(CHAP_TOTAL))
     css = PAPER_CSS + f"""
 .all{{position:absolute;inset:0;animation:wipeOut .4s cubic-bezier(.7,0,.2,1) {dur-.4:.2f}s forwards}}
 @keyframes wipeOut{{to{{clip-path:inset(0 0 0 100%)}}}}
@@ -492,7 +492,7 @@ def t_chapter(g):
 .dot{{width:70px;height:6px;background:rgba(255,255,255,.16);border-radius:3px}} .dot.done{{background:rgba(169,159,255,.55)}} .dot.on{{background:var(--gold2);{A("grow", .8, .5)};transform-origin:left}}
 .icon{{position:absolute;right:120px;top:110px;width:52px;{A("fade", .5, .5)}}}"""
     body = f"""<div class="all"><div class="bg"></div><div class="bar"></div><div class="num">0{g['n']}</div>
-<div class="txt"><div class="kicker k">{esc(CHAP_WORD)} {g['n']} sur 5</div><div class="t">{esc(g['title'])}</div></div>
+<div class="txt"><div class="kicker k">{esc(CHAP_WORD)} {g['n']} sur {CHAP_TOTAL}</div><div class="t">{esc(g['title'])}</div></div>
 <div class="prog">{dots}</div><img class="icon" src="{BRAND}/icon_white_knockout.png"></div>"""
     return page(body, css, dur)
 
@@ -547,7 +547,7 @@ def t_pop(g):
 def t_hud(g):
     """Repère permanent discret : étape en cours + logo (rendu en une seule image fixe)."""
     n = g['n']
-    segs = "".join(f'<i class="{"on" if i+1 == n else ("done" if i+1 < n else "")}"></i>' for i in range(5))
+    segs = "".join(f'<i class="{"on" if i+1 == n else ("done" if i+1 < n else "")}"></i>' for i in range(CHAP_TOTAL))
     css = """
 .h{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;background:rgba(13,8,46,.78);border-radius:8px}
 .h img{width:34px}
@@ -1168,7 +1168,7 @@ def t_phonebook(g):
     inner = (f'<div class="app"><div class="apph"><b>{esc(g["title"])}</b><span>Fynovates</span></div><div class="tagk">{esc(g["kicker"])}</div>'
              f'<div class="days" style="{A("fadeUp", .3, .5, "var(--spring)")}">{days}</div>'
              f'<div style="{A("fade", .6, .4)}"><span class="slot">Créneau 1</span><span class="slot">Créneau 2</span><span class="slot">Créneau 3</span></div>'
-             f'{items}<div class="cta2" style="{A("popIn", d(g["t_btn"]), .5, "var(--spring)")}">Réserver l\'appel · lien en description</div></div>')
+             f'{items}<div class="cta2" style="{A("popIn", d(g["t_btn"]), .5, "var(--spring)")}">{esc(g.get("btn", "Réserver l’appel · lien en description"))}</div></div>')
     return dev_page(g, phone_shell(inner, DEV_X, 120, .05), css)
 
 def t_safaricard(g):

@@ -1,25 +1,20 @@
-"""Liste des coupes, vidéo 6 « Comment lire une convention fiscale ? » : temps locaux (t=0 <=> 1:21:10 du rush)."""
+"""Liste des coupes, vidéo 7 « LLC sans vente : vous devez peut-être déjà 25 000 $ » : temps du rush 330_0424 (son T005 calé à +1,723 s)."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-START, END = 30.10, 909.60          # après la lecture du titre du script → « Ciao ! »
-# reprises / faux départs retirés : (début, fin, raison)
+START, END = 49.50, 571.62          # 2e prise « Si vous avez une LLC américaine… » → « … dans votre dossier. »
 DROPS = [
-    (130.80, 134.22, "1re prise « notre ami Julien pourrait être imposé sur ses soins »"),
-    (81.05, 82.18, "« C'est pro… c'est probablement » (V3)"),
-    (120.25, 122.42, "« entre deux pays, entre deux pays » ×2 (V2)"),
-    (165.98, 169.72, "« catégories de revenus, catégorie de revenus » ×2"),
-    (264.70, 265.74, "« tu ne peux pas, tu ne peux rien »"),
-    (296.55, 299.62, "« les tie-breaker rules » ×2 (V2)"),
-    (318.10, 322.50, "« On est… où est… on passe au deuxième » (reprise)"),
-    (368.85, 370.18, "« Étape 1. Étape 1 réglée » ×2"),
-    (381.62, 386.98, "« Étape 2. Et c'est le réflexe que je veux… » ×2"),
-    (406.05, 407.30, "« lire une con… lire une convention » (V2)"),
-    (438.30, 439.45, "« l'autre pays » répété (V3)"),
-    (615.40, 621.45, "« Étape 3, la dernière » ×2, et 2e « étape 3 » juste après le titre (V3)"),
-    (634.60, 637.78, "1re prise « Ton état de résidence renonce à l'impôt »"),
-    (733.42, 735.38, "« elle acte progr… elle acte proprement »"),
-    (869.47, 875.95, "« des revenus qui trans… » : reprise de la phrase du CTA"),
-    (899.25, 902.78, "1re prise « Les conventions fiscales décident de la facture »"),
+    (63.25, 66.70, "« Aujourd'hui, pendant que vous regardez cette vidéo » ×2"),
+    (129.00, 131.60, "« Je suis là pour que… je suis là pour vous montrer »"),
+    (153.10, 158.40, "« en 5 minutes sans panique gratuite » ×2"),
+    (192.45, 195.30, "« comme une corporation » ×2"),
+    (313.50, 315.70, "« n'est juste fausse, n'est pas juste fausse »"),
+    (327.30, 331.90, "« ok mais moi j'ai déjà fait remplir » ×2"),
+    (383.60, 397.50, "affirmation non sourcée : « l'IRS rejette les signatures électroniques… traité comme jamais déposé » (voir VERIFICATIONS.md)"),
+    (442.20, 446.85, "« ce qui, je vous le donne en mille » ×2"),
+    (449.92, 454.50, "« traité comme un dépôt, comme un défaut de dépôt »"),
+    (267.60, 270.40, "« dès sa première année. Dès sa première année d'existence »"),
+    (488.60, 490.90, "« ce n'est pas le même, ce n'est pas la même chose »"),
+    (546.95, 549.78, "« Le lien est juste en dessous » ×2"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
 GAP_SENT, KEEP_SENT = 0.30, 0.24      # entre deux phrases : pause > 0,30 s ramenée à 0,24 s
@@ -48,7 +43,7 @@ def energy():
     global _E
     if _E is None:
         import subprocess, numpy as np
-        src = os.environ.get('V6_A16K', '/tmp/claude-0/-home-user-Montagevideo/c23a969a-4b44-5e26-b3c0-97a3dc6e6851/scratchpad/v6/a16k.wav')
+        src = os.environ.get('V7_A16K', '/tmp/claude-0/-home-user-Montagevideo/c23a969a-4b44-5e26-b3c0-97a3dc6e6851/scratchpad/proj2/v7/a16k.wav')
         a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-af', 'highpass=f=90', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
         n = len(a) // 320
         _E = 20 * np.log10(np.sqrt((a[:n * 320].reshape(n, 320) ** 2).mean(1)) + 1e-9)

@@ -7,7 +7,7 @@ MED = os.path.join(HERE, 'build', 'media'); os.makedirs(MED, exist_ok=True)
 GRADE = ("curves=master='0/0.015 0.2/0.19 0.5/0.505 0.8/0.81 0.93/0.905 1/0.94',"
          "colorbalance=rs=-0.01:bs=0.01:rh=-0.012:bh=0.008,eq=saturation=1.03:contrast=1.02")
 # cadrages : (largeur de recadrage, x, y) sur l'image 1920x1080, remis à l'échelle en 1920x1080
-FRAMES = {'W': None, 'W2': (1811, 110, 30), 'M': (1714, 60, 28), 'C': (1500, 170, 12)}
+FRAMES = {'W': None, 'W2': (1811, 109, 40), 'M': (1714, 120, 50), 'C': (1500, 230, 40)}
 ENC = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
 
 def vf(fr):
