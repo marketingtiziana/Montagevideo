@@ -2,6 +2,59 @@
 import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIX = [
+    # --- T002 ---
+    (r"qui vous laisserez", "qui vous laisserait"), (r"n'a encaissé pas un seul euro", "n'a pas encaissé un seul euro"),
+    (r"être tranquille\.", "être tranquilles."), (r"soit à Delaware", "soit au Delaware"), (r"un Stripe ou vers un Mercury", "un Stripe ou un Mercury"),
+    (r"Reveux de Business", "Revolut Business"), (r"et considérer que le volet illustratif", "et considéré que le volet administratif"),
+    (r"parce si c'est", "parce que si c'est"), (r"[Ll]a nature de cette [Ll]a plupart", "La nature de cette amende. La plupart"),
+    (r"est-ce que l'administration américaine Appelle", "c'est ce que l'administration américaine appelle"),
+    (r"ou incorrecte\.", "ou incorrect."), (r"absent en retard au jugé incomplet", "absent, en retard ou jugé incomplet"),
+    (r"Le mot incomplet »", "Le mot « incomplet »"), (r"comme jamais reçu\b", "comme jamais reçus"),
+    (r"25 ?,5 dollars", "25 000 dollars"), (r"passez un délai", "passé un délai"),
+    (r"Un constraite suspendu, un mercurie bloqué", "Un compte Stripe suspendu, un Mercury bloqué"),
+    (r"front, parce que la majorité", "front, que la majorité"), (r"l'Amérique votre propre", "l'Amérique, votre propre"),
+    (r"société est non déclaré", "société et non déclaré"), (r"porte ouverte \?", "porte ouverte."), (r"croisé, Ce type", "croisé, ce type"),
+    (r"80%, 80%", "80 %"), (r"80%", "80 %"), (r"80 %, [Vv]ous voyez", "80 %. Vous voyez"), (r"maintenant, allez perdre", "maintenant, vous allez perdre"), (r"le piège Beaucoup", "le piège ? Beaucoup"),
+    (r"seul problème\. [Aa]méricains\.", "seul problème : américain."),
+    (r"ce que cette peut donner l'impression'elle n'est pas sans-issue", "ce que cette situation peut laisser croire, elle n'est pas sans issue"),
+    (r"remonte à plusieurs y compris", "remonte à plusieurs années, y compris"), (r"d'avoir mal Il existe", "d'avoir mal fait. Il existe"),
+    (r"parler de quelqu Marc", "parler de quelqu'un : Marc"), (r"bien\. [Aa] deux ans", "bien. Il y a deux ans"),
+    (r"des milliers d via", "des milliers d'autres, via"), (r"en quelques pour quelques", "en quelques clics, pour quelques"),
+    (r"« Votre société américaine en cinq minutes\.", "« Votre société américaine en cinq minutes »."),
+    (r"exactement qu'il a obtenu", "exactement ce qu'il a obtenu"), (r"le vol administratif", "le volet administratif"),
+    (r"aucune alarme, aucun le silence", "aucune alarme, le silence"), (r"lu le poste", "lu le post"),
+    (r"cliqué sur créer ma société", "cliqué sur « Créer ma société »"),
+    (r"l'argent C'est logique\.'est intuitif c'est exactement le mauvais instrument parce", "l'argent ? C'est logique, c'est intuitif, et c'est exactement le mauvais instrument. Parce"),
+    (r"chiffre d'affaires ils regardent pas votre transaction déclarable", "chiffre d'affaires, ils regardent vos transactions déclarables"),
+    (r"ce que vous croyez compté et que l'administration", "ce que vous croyez compter et ce que l'administration"),
+    (r"n'oublirez jamais plus", "n'oublierez plus jamais"), (r"Et bien, votre LLC", "Eh bien, votre LLC"),
+    (r"qui n'est déjà déclarée", "qui naît déjà déclarée"), (r"elle enle dans le système avec des obligations Qu'elle", "elle entre dans le système avec des obligations. Qu'elle"),
+    (r"Vous comprenez(?! \?)", "Vous comprenez ?"), (r"un site-project", "un side project"), (r"le registre d'agent", "le Registered Agent"),
+    (r"tout ça Presque certainement", "tout ça ? Presque certainement"), (r"on est d'accord Aux yeux", "on est d'accord ? Aux yeux"),
+    (r"démarré\.(?:'existence\.)?'est pour ça", "démarré. C'est pour ça"),
+    (r"je n'ai pas fait le chiffre d'affaires, donc je n'ai rien à déclarer est", "je n'ai pas fait de chiffre d'affaires, donc je n'ai rien à déclarer » est"),
+    (r"le 11-20-10-PRO format", "le 1120 pro forma"), (r"C'est l'alias que", "C'est la liasse que"), (r"transparente détenu par", "transparente détenue par"),
+    (r"(?<![Vv]ous )[Vv]ous souvenez quand", "Vous vous souvenez quand"), (r"existe deux dépôts", "existe des dépôts"),
+    (r"à l'OBGEN dans l'UTA", "à Ogden, dans l'Utah"), (r"Envoyer ailleurs, eh ben en fait elle", "Envoyée ailleurs, eh bien en fait, elle"),
+    (r"incomplet et qui vaut à jamais déposer", "incomplet équivaut à jamais déposé"), (r"le problème On peut", "le problème ? On peut"),
+    (r"la Monde pleine", "l'amende pleine"), (r"dans ce domaine plus dangereuse", "dans ce domaine est plus dangereuse"),
+    (r"enfin en qu'il pouvait", "enfin comme il pouvait"), (r"Sauf l'enveloppe", "Sauf que l'enveloppe"),
+    (r"quelque de pire", "quelque chose de pire"), (r"une LLC qui croyait déclarée", "une LLC qu'il croyait déclarée"),
+    (r"tournait toujours en Alors", "tournait toujours, en fait. Alors"), (r"ce motif j'aurais dit que", "ce motif dont je vous ai dit que"),
+    (r"promis d'en parler", "promis de parler"), (r"de bonne sa propre jurisprudence", "de bonne foi. Et sa propre jurisprudence"),
+    (r"peut dans les bons cas peut demander", "peut, dans les bons cas, demander"),
+    (r"Ce n'est jamais automatique et l'IRS reste seul des dictionnaires", "ce n'est jamais automatique et l'IRS reste seul décisionnaire"),
+    (r"(?<!Sur )[Ll]e papier, c'est limpide", "Sur le papier, c'est limpide"), (r"d'endosser ce redressement", "d'adosser ce redressement"),
+    (r"Vous voyez(?! ?[?l])", "Vous voyez ?"), (r"Pourquoi eux Vous", "Pourquoi eux ? Vous"),
+    (r"offres le coste sont ce qu'on appelle des préparateurs en fait", "offres low cost sont ce qu'on appelle des préparateurs fantômes, en fait"),
+    (r"formulaire en caisse, leur zone horaire, et refusent", "formulaire, encaissent leurs honoraires, et refusent"),
+    (r"rien fait qu'économiser", "rien fait économiser"),
+    (r"laissé s'enfiler, l'a signé par un CP agréé", "laissé sans filet. Une liasse signée par un CPA agréé"),
+    (r"mon pays ne sera jamais que générecé et se compte", "mon pays ne saura jamais que j'ai une LLC et ce compte"),
+    (r"devant la seconde Et le", "devant la seconde ? Et le"), (r"majeuration", "majoration"), (r"\bLC\b", "LLC"),
+    (r"imposables, Cette convention", "imposables. Cette convention"),
+    (r"d'impôt, américain, ne s'oppose pas", "d'impôt américain ne s'opposent pas"), (r"La seule c'est de déclarer", "La seule condition, c'est de déclarer"),
+    # --- T001 ---
     (r"La monde tombe", "L'amende tombe"), (r"il ne le sait pas !", "il ne le sait pas."),
     (r"le post-reddit", "le post Reddit"), (r"ventre en action déclarable", "une transaction déclarable"),
     (r"anistratif", "administratif"), (r"hélicité", "LLC"),
@@ -84,7 +137,7 @@ def stream(words, t0, t1, mapper):
                 if o is None: o = mapper(tt); mid = tt
         dur = w['e'] - w['s']; kt = dur * kept / 41
         # mot presque entièrement coupé : pas de sous-titre (un mot « étiré » sur un silence compressé reste)
-        if o is None or (dur > 0 and kt < max(0.10, min(0.4 * dur, 0.25))): continue
+        if o is None or (dur > 0 and kept / 41 < 0.4 and kt < 0.25): continue
         ds = o - mid
         ts = w['s'] + ds; te = ts + min(w['e'] - w['s'], 0.8)   # mot « étiré » : durée plafonnée
         raw = w['w'] if (w['w'].startswith(' ') or w['w'][:1] in "'-,.?!") else ' ' + w['w']

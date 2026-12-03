@@ -4,6 +4,8 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 START, END = 0.0, 2500.0
 DROPS = [
+    (107.25, 108.45, "« vous perdriez, »"),
+    (1194.00, 1204.85, "généralisation non nuancée : « toutes les LLC… réalisent une transaction déclarable »"),
     (29.00, 44.70, "première prise de l'accroche"),
     (191.10, 200.80, "reprise « Et je peux déjà vous dire direct… »"),
     (213.20, 216.00, "faux départ « Et enfin, ce qui… »"),
@@ -12,7 +14,7 @@ DROPS = [
     (374.00, 390.70, "calcul non vérifiable « peut tripler par trimestre » + reprise"),
     (413.60, 423.80, "invérifiable : « vos processeurs de paiement transmettent vos flux financiers »"),
     (482.00, 483.90, "« avec une majoritie »"),
-    (487.30, 491.10, "répétition « qui peut atteindre 80 % »"),
+    (487.80, 491.75, "répétition « qui peut atteindre 80 % »"),
     (500.70, 505.85, "reprise « En réalité, ils sont exposés à deux côtés »"),
     (520.20, 522.30, "reprise « Maintenant, je vous dis pas ça… »"),
     (694.30, 701.30, "non sourcé : « une démarche que 9 entrepreneurs sur 10 prennent pour un gage de conformité »"),
