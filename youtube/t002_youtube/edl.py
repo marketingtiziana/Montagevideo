@@ -6,6 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RANGES = [(44.80, 1569.45), (2158.50, 2353.90), (2354.25, 2370.70), (2392.85, 2401.00)]
 START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
+    (669.36, 672.60, "reprise « le volet administratif »"),
+    (785.05, 790.40, "reprise « Parce qu'en quelques minutes, Marc a compris trois choses »"),
     (357.55, 361.30, "reprise « Si le manquement persiste après l'annification »"),
     (107.25, 108.45, "« vous perdriez, »"),
     (1194.00, 1204.85, "généralisation non nuancée : « toutes les LLC… réalisent une transaction déclarable »"),

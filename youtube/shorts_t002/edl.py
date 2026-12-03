@@ -4,6 +4,8 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 START, END = 0.0, 2500.0
 DROPS = [
+    (669.36, 672.60, "reprise « le volet administratif »"),
+    (785.05, 790.40, "reprise « Parce qu'en quelques minutes, Marc a compris trois choses »"),
     (357.55, 361.30, "reprise « Si le manquement persiste après l'annification »"),
     (107.25, 108.45, "« vous perdriez, »"),
     (1194.00, 1204.85, "généralisation non nuancée : « toutes les LLC… réalisent une transaction déclarable »"),

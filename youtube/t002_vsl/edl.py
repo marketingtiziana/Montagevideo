@@ -5,6 +5,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RANGES = [(44.80, 2401.00)]
 START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
+    (669.36, 672.60, "reprise « le volet administratif »"),
+    (785.05, 790.40, "reprise « Parce qu'en quelques minutes, Marc a compris trois choses »"),
     (357.55, 361.30, "reprise « Si le manquement persiste après l'annification »"),
     # --- propres à la VSL (partie commerciale) ---
     (1739.75, 1741.00, "inexact : « agréé par l'IRS » (un CPA est agréé par un État ; l'IRS délivre le PTIN)"),
