@@ -1,0 +1,86 @@
+"""Manifeste des Shorts de la vidéo 7 « LLC sans vente : le piège du formulaire 5472 ».
+Temps source : t=0 <=> début de 330_0424 (son T005 décalé de 1,723 s). Mêmes coupes que le montage YouTube (build/edl.json).
+Règles : rien d'inventé ; aucune statistique non sourcée à l'écran ; « par mois » corrigé en « par période de 30 jours » (voir livrables/VERIFICATIONS.md).
+"""
+SMLLC = dict(img="irs_smllc.png", crop=(280, 380, 2620, 1500))
+I5472 = dict(img="irs_5472_file.png", crop=(1040, 0, 2620, 900))
+PEN = dict(img="irs_5472_pen.png", crop=(1040, 260, 2620, 900))
+GHOST = dict(img="irs_ghost.png", crop=(280, 160, 2620, 1400))
+PTIN = dict(img="irs_ptin.png", crop=(280, 180, 2620, 1050))
+SHORTS = [
+ dict(id="short_01", topic="Aucune vente… et déjà 25 000 $ ?", src=(49.9, 119.6),
+      scenes=[
+        dict(type="search_phone", t0=49.9, t1=59.4, kicker="Aucune vente cette année ?", query="sans vente, rien à déclarer", type_t=50.4, strike_t=54.6,
+             results=["LLC américaine", "Non-résident"], lines=[("Vous devez peut-être déjà", 55.0, ""), ("25 000 $ à l'IRS", 57.1, "warn")]),
+        dict(type="checklist_phone", t0=59.4, t1=83.7, kicker="Personne ne vous prévient", title="L'amende tombe en silence",
+             app_title="Courrier", app_sub="Aucun message",
+             items=[("Lettre amiable", 70.7, "warn", {"mark": "cross"}), ("Rappel", 72.4, "warn", {"mark": "cross"})],
+             cards=[dict(y=300, h="Pas l'an prochain", v="Aujourd'hui", t=60.6), dict(y=470, h="L'amende", v="tombe toute seule", tone="warn", t=77.0)]),
+        dict(type="checklist_phone", t0=83.7, t1=105.8, kicker="Ce qu'on vous dit", title="« Pas de revenus, rien à déclarer »",
+             app_title="Ils vous ont prévenu ?", app_sub="Spoiler : non",
+             items=[("Votre comptable en France", 84.4, "people", {"mark": "cross"}), ("La plateforme de création", 87.4, "briefcase", {"mark": "cross"}),
+                    ("Le post lu sur un forum", 94.2, "search", {"mark": "cross"})],
+             cards=[dict(y=500, h="Ils se trompent", v="lourdement", tone="warn", t=100.3)]),
+        dict(type="compare_cards", t0=105.8, t1=119.6, kicker="Deux mesures différentes", title="Ce ne sont pas du tout les mêmes",
+             cards=[dict(h="Ce que vous mesurez", v="Votre chiffre d'affaires", icon="chart", t=109.1),
+                    dict(h="Ce que l'IRS mesure", v="Les transactions déclarables", icon="search", tone="warn", t=112.4)]),
+      ]),
+ dict(id="short_02", topic="Ce que l'IRS voit dans votre LLC", src=(163.9, 211.4),
+      scenes=[
+        dict(type="safari_phone", t0=163.9, t1=172.6, kicker="Aux yeux de l'IRS", title="Pas une petite structure inactive", url="irs.gov", **SMLLC,
+             marks=[((300, 490, 1790, 580), 164.4), ((880, 950, 2000, 1060), 168.6)],
+             cards=[dict(y=330, h="LLC à membre unique", v="détenue par un non-résident", t=165.0)],
+             source="irs.gov · Single member limited liability companies"),
+        dict(type="compare_cards", t0=172.6, t1=195.7, kicker="Il la classe comme", title="Une « foreign-owned U.S. DE »",
+             cards=[dict(h="Une entité transparente", v="détenue par un étranger", icon="people", t=176.6),
+                    dict(h="Règlement du Trésor §1.6038A-1(c)", v="Traitée comme une corporation pour ses déclarations", icon="shield", t=186.7)]),
+        dict(type="safari_tablet", t0=195.7, t1=211.4, kicker="Chaque année", title="Form 5472 + Form 1120 pro forma", url="irs.gov/instructions/i5472", **I5472,
+             marks=[((1070, 392, 1432, 432), 197.1), ((1070, 432, 2560, 520), 205.4)],
+             source="irs.gov · Instructions for Form 5472 (rév. 12/2024)"),
+      ]),
+ dict(id="short_03", topic="L'effet « acte de naissance »", src=(234.2, 306.0),
+      scenes=[
+        dict(type="checklist_phone", t0=234.2, t1=259.4, kicker="Transaction déclarable", title="Payé depuis votre compte perso",
+             app_title="Compte perso", app_sub="Dépenses pour la LLC",
+             items=[("Frais de création", 242.6, "briefcase"), ("Renouvellement du Registered Agent", 244.8, "briefcase")],
+             cards=[dict(y=480, h="Aux yeux de l'IRS", v="Un apport = une transaction déclarable", t=252.6)]),
+        dict(type="stamp_phone", t0=259.4, t1=292.8, kicker="Même une LLC totalement inactive", title="Déclarable dès le premier jour",
+             stamp="Jour 1", stamp_t=272.7, sub="L'effet « acte de naissance »", sub_t=278.3),
+        dict(type="search_phone", t0=292.8, t1=306.0, kicker="« Je ne fais pas encore de chiffre »", query="pas de chiffre = pas de risque", type_t=293.4, strike_t=300.7,
+             results=[], lines=[("L'horloge des 25 000 $", 302.7, "warn"), ("a déjà démarré", 304.2, "")]),
+      ]),
+ dict(id="short_04", topic="Les préparateurs fantômes", src=(325.2, 383.0),
+      scenes=[
+        dict(type="chat_phone", t0=325.2, t1=346.7, kicker="Vous vous dites peut-être", title="« J'ai déjà fait remplir mes formulaires »",
+             sender="Plateforme pas chère", bubbles=[("Vos formulaires sont remplis ✓", 333.8)],
+             cards=[dict(y=430, h="Écoutez bien", v="Deux pièges peuvent invalider votre dépôt", tone="warn", t=339.9)]),
+        dict(type="safari_tablet", t0=346.7, t1=366.1, kicker="Piège 1", title="Les préparateurs fantômes", url="irs.gov/newsroom", **GHOST,
+             marks=[((885, 756, 1230, 804), 352.7), ((885, 880, 2560, 970), 360.3)],
+             source="irs.gov · IRS Tax Tip 2026-27 « Ghost preparers »"),
+        dict(type="safari_phone", t0=366.1, t1=373.1, kicker="Préparateur rémunéré", title="Signature + PTIN obligatoires", url="irs.gov", **PTIN,
+             marks=[((300, 280, 1820, 370), 366.6), ((880, 620, 2000, 740), 369.4)],
+             source="irs.gov · PTIN requirements for tax return preparers"),
+        dict(type="checklist_phone", t0=373.1, t1=383.0, kicker="Le résultat", title="Vous êtes seul face à l'amende",
+             app_title="Votre dossier", app_sub="Aux yeux de l'IRS",
+             items=[("Un responsable identifié", 375.5, "warn", {"mark": "cross"}), ("Dossier à l'abri d'un rejet", 378.0, "warn", {"mark": "cross"})]),
+      ]),
+ dict(id="short_05", topic="L'adresse que personne ne connaît", src=(401.9, 477.0),
+      scenes=[
+        dict(type="maps_phone", t0=401.9, t1=418.3, kicker="Piège 2 · l'acheminement", title="Pas le centre habituel",
+             cam=[(None, -96.0, 39.0, 600), (410.9, -111.97, 41.22, 2600)], pins=[("Ogden (Utah)", -111.97, 41.22, 414.5)], search="Ogden, Utah",
+             sheets=[dict(t=415.5, h="Ogden, Utah", s="Adresse dédiée de l'IRS", chips=[("Foreign-owned U.S. DE", 416.0, "")])]),
+        dict(type="checklist_phone", t0=418.3, t1=431.7, kicker="L'adresse exacte (instructions 5472)", title="1973 Rulon White Blvd.",
+             app_title="Internal Revenue Service", app_sub="Pas de dépôt électronique",
+             items=[("M/S 6112 · Attn: PIN Unit", 422.8, "pin"), ("Ogden, UT 84201", 427.6, "pin"), ("Ou fax : 855-887-7737", 429.0, "check")]),
+        dict(type="checklist_phone", t0=431.7, t1=446.8, kicker="Sinon", title="Un dépôt « substantiellement incomplet »",
+             app_title="Avant d'envoyer", app_sub="À vérifier",
+             items=[("La bonne adresse", 432.6, "pin"), ("Votre numéro fiscal étranger (FTIN)", 434.3, "lock")]),
+        dict(type="safari_phone", t0=446.8, t1=463.5, kicker="Instructions du 5472", title="= un défaut de dépôt", url="irs.gov", **PEN,
+             marks=[((1070, 535, 2260, 582), 448.4)],
+             cards=[dict(y=360, h="Amende", v="25 000 $ par formulaire", tone="warn", t=452.0)],
+             source="irs.gov · Instructions for Form 5472 (rév. 12/2024)"),
+        dict(type="compare_cards", t0=463.5, t1=477.0, kicker="Une fausse sécurité", title="Le vrai danger",
+             cards=[dict(h="Un effort de bonne foi", v="transformé en faux dépôt", icon="warn", tone="warn", t=467.4),
+                    dict(h="Plus dangereux", v="que de n'avoir rien fait", icon="cross", t=473.6)]),
+      ]),
+]

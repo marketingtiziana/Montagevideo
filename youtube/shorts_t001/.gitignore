@@ -1,0 +1,12 @@
+build/media/
+build/gfx/
+*.mp4
+*.wav
+build/test/
+build/*.log
+__pycache__/
+build/qc*/
+build/test*/
+shorts/build/short_*/
+shorts/output/
+shorts/build/cta_full/*.png
