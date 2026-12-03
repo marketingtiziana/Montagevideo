@@ -5,6 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RANGES = [(835.4, 1613.6)]
 START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
+    (1226.30, 1227.22, "blanc après « un contenu par jour »"),
     (851.80, 863.35, "première prise « pas cinq ans, pas un jour… le travail avec des »"),
     (840.90, 845.30, "« durée » (lecture du script)"),
     (889.20, 892.65, "lapsus « ton plan des 80 prochains »"),
@@ -71,6 +72,22 @@ def drops_snapped():
             if sb > b and sa <= b + 0.35 and sb - sa > 0.2: b = max(b, sb - 0.12)
         out.append((a, b, r))
     return out
+
+# V3 : blancs restants (souffle, bruit de bouche au-dessus du seuil de silence) : toute pause > 0,7 s entre deux mots
+# est ramenée à ~0,4 s, sauf s'il y a de la parole dedans (garde-fou sur l'énergie)
+WGAP, WTAIL, WHEAD, WMAXDB = 0.70, 0.24, 0.16, -30
+def word_gaps(segs, W):
+    E = energy()
+    for i in range(1, len(W)):
+        a, b = W[i - 1]['e'] + WTAIL, W[i]['s'] - WHEAD
+        if W[i]['s'] - W[i - 1]['e'] <= WGAP or b - a < 0.15: continue
+        if not any(s <= a and b <= e for s, e in segs):
+            # la pause chevauche une coupe existante : on ne retaille que la partie gardée
+            pass
+        seg = E[int(a / 0.02):int(b / 0.02) + 1]
+        if len(seg) and seg.max() > WMAXDB: continue
+        segs = subtract(segs, a, b)
+    return segs
 def build():
     W=words()
     segs=[tuple(r) for r in RANGES]
@@ -90,6 +107,7 @@ def build():
             if any(E[int(s/0.02):max(int(s/0.02)+1,int(e/0.02))].max()>-38 for s,e in new): continue
             for s,e in new: trial=subtract(trial,s-1e-4,e+1e-4)
         segs=trial
+    segs=word_gaps(segs,W)
     return [(round(s,3),round(e,3)) for s,e in segs if e-s>0.25]
 if __name__=='__main__':
     segs=build()

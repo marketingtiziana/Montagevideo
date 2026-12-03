@@ -7,6 +7,8 @@ START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
     (39.60, 45.90, "non sourcé : « des clients qui payent 5 % … toi tu en payes 45 »"),
     (61.68, 81.90, "première prise « Dans cette vidéo… comportements précis »"),
+    (81.75, 86.95, "reprise « Dans cette vidéo, je te donne les six que j'ai… »"),
+    (451.30, 454.70, "blanc de 3,5 s après « il explose ! »"),
     (270.00, 280.40, "non sourcé : « 40 % de leur argent »"),
     (304.40, 308.70, "non sourcé : « 90 % de tes décisions sont des portes à double sens »"),
     (383.80, 386.66, "reprise « la version que personne ne t'enseigne »"),
@@ -63,6 +65,22 @@ def drops_snapped():
             if sb > b and sa <= b + 0.35 and sb - sa > 0.2: b = max(b, sb - 0.12)
         out.append((a, b, r))
     return out
+
+# V3 : blancs restants (souffle, bruit de bouche au-dessus du seuil de silence) : toute pause > 0,7 s entre deux mots
+# est ramenée à ~0,4 s, sauf s'il y a de la parole dedans (garde-fou sur l'énergie)
+WGAP, WTAIL, WHEAD, WMAXDB = 0.70, 0.24, 0.16, -30
+def word_gaps(segs, W):
+    E = energy()
+    for i in range(1, len(W)):
+        a, b = W[i - 1]['e'] + WTAIL, W[i]['s'] - WHEAD
+        if W[i]['s'] - W[i - 1]['e'] <= WGAP or b - a < 0.15: continue
+        if not any(s <= a and b <= e for s, e in segs):
+            # la pause chevauche une coupe existante : on ne retaille que la partie gardée
+            pass
+        seg = E[int(a / 0.02):int(b / 0.02) + 1]
+        if len(seg) and seg.max() > WMAXDB: continue
+        segs = subtract(segs, a, b)
+    return segs
 def build():
     W=words()
     segs=[tuple(r) for r in RANGES]
@@ -82,6 +100,7 @@ def build():
             if any(E[int(s/0.02):max(int(s/0.02)+1,int(e/0.02))].max()>-38 for s,e in new): continue
             for s,e in new: trial=subtract(trial,s-1e-4,e+1e-4)
         segs=trial
+    segs=word_gaps(segs,W)
     return [(round(s,3),round(e,3)) for s,e in segs if e-s>0.25]
 if __name__=='__main__':
     segs=build()
