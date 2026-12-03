@@ -5,6 +5,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RANGES = [(44.80, 2401.00)]
 START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
+    (1066.40, 1067.94, "faux départ « Vous, vous voyez, »"),
+    (1322.56, 1324.70, "« Troisièmement » (la numérotation n'a plus lieu d'être, la signature étant coupée)"),
+    (1508.14, 1508.62, "« peut » en double"),
+    (1556.80, 1558.15, "« la signature, » (point coupé car non sourcé)"),
     (669.36, 672.60, "reprise « le volet administratif »"),
     (785.05, 790.40, "reprise « Parce qu'en quelques minutes, Marc a compris trois choses »"),
     (357.55, 361.30, "reprise « Si le manquement persiste après l'annification »"),
@@ -36,7 +40,7 @@ DROPS = [
     (1289.90, 1307.70, "non sourcé : « signature électronique standard rejetée… traité comme non déposé » + « Deuxièmement »"),
     (1323.70, 1324.90, "« Troisièmement » (la liste passe à deux points)"),
     (1412.20, 1414.10, "non sourcé : « il avait signé électroniquement »"),
-    (1427.30, 1431.30, "non sourcé : « sa signature n'était pas valable pour ce type d'entité et »"),
+    (1425.90, 1431.40, "non sourcé : « Sauf que sa signature n'était pas valable pour ce type d'entité et »"),
     (1510.10, 1513.80, "reprise « demander les pénalités de retard »"),
     (1577.20, 1579.25, "« et comment on assure »"),
     (2019.90, 2020.75, "inexact : « chaque mois »"),
