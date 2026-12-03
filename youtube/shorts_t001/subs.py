@@ -22,6 +22,38 @@ FIX = [
     (r"agri-IRS", "agréé IRS"), (r"mécanisme\. Administratif", "mécanisme administratif"), (r"peur, je suis là", "peur. Je suis là"),
     (r"déclarable Dès", "déclarable dès"), (r"nourrisson\. Aurait", "nourrisson qui aurait"), (r"chiffre, C'est", "chiffre, c'est"),
     (r"monde entier le lien", "monde entier. Le lien"), (r"normes Ou si", "normes ou si"), (r"irréductibles En", "irréductibles. En"),
+    # --- T001 ---
+    (r"que vous déjà", "que vous deviez déjà"), (r"pas si vous réussissez maintenant", "pas si vous réussissez : maintenant"),
+    (r"post reddit", "post Reddit"), (r"Il regarde votre transaction", "Il regarde vos transactions"),
+    (r"votre société née, déclarée", "votre société est née déclarante"), (r"nourrisson qui avait", "nourrisson qui aurait"),
+    (r"En 90 jours, après notification, elles grimpent", "90 jours après notification, elle grimpe"),
+    (r"dollars supplémentaires\.? Pire", "dollars supplémentaires par période de 30 jours. Pire"),
+    (r"elles se comptent par année 3 ans", "elles se comptent par année. 3 ans"), (r"3 fois la monde", "3 fois l'amende"),
+    (r"54\.712", "5472"), (r"54\.72", "5472"), (r"54\.\.\.", "5472"),
+    (r"votre stripe sera", "votre Stripe sera"), (r"une F-O-U-S-D-E", "une « foreign-owned U.S. DE »"),
+    (r"contre-perceau", "compte perso"), (r"une conformité", "une non-conformité"),
+    (r"votre stripe, votre mercurie ou votre voice, gelé", "votre Stripe, votre Mercury ou votre Wise gelés"),
+    (r"coupés en Deuxième", "coupés. Deuxième"), (r"Etats-Unis", "États-Unis"), (r"faux\. et un compte", "faux. Un compte"),
+    (r"faux, un compte", "faux. Un compte"), (r"faux\. un compte", "faux. Un compte"),
+    (r"activité occulte majorissée, majoration 80%", "activité occulte, majoration de 80 %"), (r"détail que prouve", "détail qui prouve"),
+    (r"à l'OJGUN dans l'UTA", "à Ogden, dans l'Utah"), (r"à L'Obsgen, dans l'UTA", "à Ogden, dans l'Utah"),
+    (r"il se perd à Montplaine", "il se perd, amende pleine"), (r"au Crible côté IRS et côté Déclarations", "au crible côté IRS et côté déclarations"),
+    (r"Commentez Diagnostique", "Commentez DIAGNOSTIC"), (r"Commentez diagnostic", "Commentez DIAGNOSTIC"),
+    (r"le mot « diagnostic »", "le mot « DIAGNOSTIC »"), (r"messages privés", "message privé"),
+    (r"pas de déclarations Et", "pas de déclaration. Et"), (r"cinq minutes en caisse", "cinq minutes chrono"),
+    (r"ne n'est pas de votre activité, elle n'est d'une", "ne naît pas de votre activité, elle naît d'une"),
+    (r"Restored Agent", "Registered Agent"), (r"est née déclarée", "est née déclarante"),
+    (r"le 11-20 pro format", "le 1120 pro forma"), (r"un 11-20 pro-format", "un 1120 pro forma"),
+    (r"port de sortie discrète", "porte de sortie discrète"), (r"vérifie vous-même", "vérifiez vous-même"),
+    (r"guide anti-amende 25K", "guide anti-amende 25 K"), (r"n'est pas devenu", "n'est pas devenue"), (r"Elle est devenue le jour", "Elle l'est devenue le jour"),
+    (r"Une NLC", "Une LLC"), (r"du Code Fiscal Américain", "de la réglementation fiscale américaine"),
+    (r"au premier redépensés", "au premier euro dépensé"), (r"traitez comme", "traité comme"),
+    (r"de substances essentielles incomplètes, de substantiellement", "de substantiellement"),
+    (r"votre l'IAS", "votre liasse"), (r"l'Identifiant Officiel de Préparateur", "l'identifiant officiel de préparateur"),
+    (r"un ghost préparé", "Un « ghost preparer »"), (r"face à la montre", "face à l'amende"),
+    (r"vérifiez qui tient", "vérifiez ce qui tient"), (r"gratuit contre chaque", "gratuit contrôle chaque"),
+    (r"routage organe, FTN, complitude", "routage vers Ogden, FTIN, complétude"),
+    (r"en dehors dossier", "en dehors, dossier"), (r"125 %", "125 %"),
     (r"naissance, Votre", "naissance : votre"), (r"ce ce n'est", "ce n'est"), (r"comme comme", "comme"),
 ]
 HIGHLIGHT = [r"\b\d[\d  ]*(?: ?%| ?€| euros| jours| km| ans)?", r"10-3-5", r"exit tax", r"résidence fiscale",
@@ -111,7 +143,7 @@ def two_lines(t, maxl=40):
     weak = {'de', 'la', 'le', 'les', 'à', 'et', 'un', 'une', 'des', 'du', 'ta', 'ton', 'tes', 'en', 'au', 'sur', 'pas', 'ne', 'que', 'qui', 'pour', 'avec', 'dans', "l'", "d'"}
     def score(i):
         prev = t[:i].split(' ')[-1].lower()
-        return abs(i - len(t) / 2) - (14 if t[i-1] in ',:;.?!' else 0) + (12 if prev in weak else 0)
+        return abs(i - len(t) / 2) - (14 if t[i-1] in ',:;.?!' else 0) + (12 if prev in weak else 0) + (100 if max(i, len(t) - i - 1) > 46 else 0)
     best = min(sp, key=score)
     return [t[:best], t[best+1:]]
 

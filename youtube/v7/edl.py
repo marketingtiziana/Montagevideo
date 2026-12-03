@@ -9,11 +9,11 @@ DROPS = [
     (192.45, 195.30, "« comme une corporation » ×2"),
     (313.50, 315.70, "« n'est juste fausse, n'est pas juste fausse »"),
     (327.30, 331.90, "« ok mais moi j'ai déjà fait remplir » ×2"),
-    (383.60, 397.50, "affirmation non sourcée : « l'IRS rejette les signatures électroniques… traité comme jamais déposé » (voir VERIFICATIONS.md)"),
+    (382.95, 401.85, "affirmation non sourcée : « l'IRS rejette les signatures électroniques… traité comme jamais déposé » (voir VERIFICATIONS.md)"),
     (442.20, 446.85, "« ce qui, je vous le donne en mille » ×2"),
     (449.92, 454.50, "« traité comme un dépôt, comme un défaut de dépôt »"),
     (267.60, 270.40, "« dès sa première année. Dès sa première année d'existence »"),
-    (488.60, 490.90, "« ce n'est pas le même, ce n'est pas la même chose »"),
+    (488.12, 490.90, "« ce n'est pas le même, ce n'est pas la même chose »"),
     (546.95, 549.78, "« Le lien est juste en dessous » ×2"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu

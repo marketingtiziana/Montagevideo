@@ -1,20 +1,23 @@
-"""Liste des coupes, vidéo 7 « LLC sans vente : vous devez peut-être déjà 25 000 $ » : temps du rush 330_0424 (son T005 calé à +1,723 s)."""
+"""Liste des coupes des 5 Shorts scriptés (rush 330_0420, son T001 calé : vidéo = audio + 4,375 s).
+Les coupes ne s'appliquent qu'à l'intérieur des plages des Shorts (voir shorts/manifest.py)."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-START, END = 49.50, 571.62          # 2e prise « Si vous avez une LLC américaine… » → « … dans votre dossier. »
+START, END = 0.0, 918.0
 DROPS = [
-    (63.25, 66.70, "« Aujourd'hui, pendant que vous regardez cette vidéo » ×2"),
-    (129.00, 131.60, "« Je suis là pour que… je suis là pour vous montrer »"),
-    (153.10, 158.40, "« en 5 minutes sans panique gratuite » ×2"),
-    (192.45, 195.30, "« comme une corporation » ×2"),
-    (313.50, 315.70, "« n'est juste fausse, n'est pas juste fausse »"),
-    (327.30, 331.90, "« ok mais moi j'ai déjà fait remplir » ×2"),
-    (383.60, 397.50, "affirmation non sourcée : « l'IRS rejette les signatures électroniques… traité comme jamais déposé » (voir VERIFICATIONS.md)"),
-    (442.20, 446.85, "« ce qui, je vous le donne en mille » ×2"),
-    (449.92, 454.50, "« traité comme un dépôt, comme un défaut de dépôt »"),
-    (267.60, 270.40, "« dès sa première année. Dès sa première année d'existence »"),
-    (488.60, 490.90, "« ce n'est pas le même, ce n'est pas la même chose »"),
-    (546.95, 549.78, "« Le lien est juste en dessous » ×2"),
+    (79.40, 88.60, "non sourcé : « 60 % des entrepreneurs avec une LLC l'ignorent »"),
+    (180.55, 182.80, "inexact : « et par mois » (la règle : par période de 30 jours après 90 jours)"),
+    (293.95, 296.55, "« sans aucune alarme, sans qu'aucune alarme ne sonne »"),
+    (319.85, 323.05, "« donc mon pays ne le saura jamais » ×2"),
+    (326.50, 330.45, "non vérifiable : « votre processeur de paiement transmet vos flux »"),
+    (363.85, 366.70, "« à Ogden dans l'Utah » ×2"),
+    (452.95, 454.40, "« Et si, et c'est vous »"),
+    (465.60, 468.75, "reprise : « L'obligation de déposer le formulaire 54… »"),
+    (663.88, 667.75, "« substances essentielles incomplètes, de substantiellement incomplètes »"),
+    (199.25, 200.78, "« Alors, alors »"),
+    (706.85, 713.25, "« Et si je vous parie… » ×2"),
+    (749.00, 754.45, "« Aux yeux de l'IRS, votre dossier n'a aucun responsable » ×2"),
+    (850.80, 854.40, "reprise : « Une vérification de quelques minutes que… »"),
+    (763.60, 782.15, "non sourcé : « l'IRS rejette les signatures électroniques… jamais déposé » + « Deuxième piège, l'adresse »"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
 GAP_SENT, KEEP_SENT = 0.30, 0.24      # entre deux phrases : pause > 0,30 s ramenée à 0,24 s
@@ -43,7 +46,7 @@ def energy():
     global _E
     if _E is None:
         import subprocess, numpy as np
-        src = os.environ.get('V7_A16K', '/tmp/claude-0/-home-user-Montagevideo/c23a969a-4b44-5e26-b3c0-97a3dc6e6851/scratchpad/proj2/v7/a16k.wav')
+        src = os.environ.get('V7_A16K', '/tmp/claude-0/-home-user-Montagevideo/c23a969a-4b44-5e26-b3c0-97a3dc6e6851/scratchpad/proj2/s1/a16k.wav')
         a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-af', 'highpass=f=90', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
         n = len(a) // 320
         _E = 20 * np.log10(np.sqrt((a[:n * 320].reshape(n, 320) ** 2).mean(1)) + 1e-9)
@@ -53,7 +56,15 @@ def snap(t, lo, hi):
     e = energy(); i0, i1 = int((t + lo) / 0.02), int((t + hi) / 0.02)
     k = min(range(i0, i1 + 1), key=lambda i: e[i]); return round(k * 0.02, 3) if e[k] < -40 else t
 def drops_snapped():
-    return [(snap(a, -0.15, 0.25), snap(b, -0.30, 0.06), r) for a, b, r in DROPS]
+    out = []
+    for a, b, r in DROPS:
+        a, b = snap(a, -0.15, 0.25), snap(b, -0.30, 0.06)
+        # une pause collée à la coupe (à moins de 0,35 s) ne serait jamais compressée : on l'absorbe dans la coupe
+        for sa, sb in silences():
+            if sa < a and sb >= a - 0.35 and sb - sa > 0.2: a = min(a, sa + 0.12)
+            if sb > b and sa <= b + 0.35 and sb - sa > 0.2: b = max(b, sb - 0.12)
+        out.append((a, b, r))
+    return out
 def build():
     W=words()
     segs=[(START,END)]
