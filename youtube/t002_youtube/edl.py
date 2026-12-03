@@ -41,6 +41,9 @@ DROPS = [
     (2265.80, 2269.40, "invérifiable : « Stripe et PayPal transmettent vos flux »"),
     (2314.10, 2316.30, "« Et la dernière ? » ×2"),
     (2359.30, 2360.75, "« si vous êtes reconnus » ×2"),
+    (836.92, 840.00, "« et qui n'ont aucune idée » ×2"),
+    (852.05, 854.45, "« mais qui haussent les épaules » ×2"),
+    (898.00, 899.55, "bruit de bouche après « maintenant. » (blanc de 2 s)"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
 GAP_SENT, KEEP_SENT = 0.30, 0.24      # entre deux phrases : pause > 0,30 s ramenée à 0,24 s
@@ -49,7 +52,10 @@ MIN_SEG = 0.35                         # pas de fragment plus court que 0,35 s
 def silences():
     out=[]
     for l in open(os.path.join(HERE,'silences_energy.txt')):
-        a,b=map(float,l.split()); out.append((a,b))
+        a,b=map(float,l.split())
+        # deux silences séparés par un souffle de moins de 0,2 s = un seul blanc
+        if out and a-out[-1][1]<0.2: out[-1]=(out[-1][0],b)
+        else: out.append((a,b))
     return out
 def words():
     return json.load(open(os.path.join(HERE,'words_flat.json')))
