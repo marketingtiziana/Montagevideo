@@ -7,7 +7,7 @@ DROPS = [
     (107.25, 108.45, "« vous perdriez, »"),
     (1194.00, 1204.85, "généralisation non nuancée : « toutes les LLC… réalisent une transaction déclarable »"),
     (29.00, 44.70, "première prise de l'accroche"),
-    (191.10, 200.80, "reprise « Et je peux déjà vous dire direct… »"),
+    (191.40, 199.95, "reprise « Et je peux déjà vous dire direct… »"),
     (213.20, 216.00, "faux départ « Et enfin, ce qui… »"),
     (289.62, 291.30, "« appelle une non ? »"),
     (367.50, 368.42, "inexact : « par mois » (règle : par période de 30 jours, après 90 jours suivant la notification)"),
