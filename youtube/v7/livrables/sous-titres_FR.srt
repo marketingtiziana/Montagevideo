@@ -196,242 +196,242 @@ première année d'existence,
 dès le jour 1.
 
 42
-00:02:49,897 --> 00:02:55,270
+00:02:46,377 --> 00:02:51,750
 C'est ce que j'appelle l'effet acte de naissance :
 votre LLC est une entité
 
 43
-00:02:55,310 --> 00:03:00,250
+00:02:51,790 --> 00:02:56,730
 née déclarante, comme un nourrisson
 qui aurait déjà un dossier fiscal ouvert
 
 44
-00:03:00,290 --> 00:03:02,970
+00:02:56,770 --> 00:02:59,450
 avant d'avoir gagné un seul centime.
 
 45
-00:03:03,010 --> 00:03:06,724
+00:02:59,490 --> 00:03:03,204
 Le moment exact où vous vous
 sentez le plus en sécurité,
 
 46
-00:03:06,764 --> 00:03:09,156
+00:03:03,244 --> 00:03:05,636
 parce que je ne fais
 pas encore du chiffre,
 
 47
-00:03:09,196 --> 00:03:14,104
+00:03:05,676 --> 00:03:10,584
 c'est le moment précis où l'horloge
 des 25 000 dollars a démarré.
 
 48
-00:03:14,144 --> 00:03:18,487
+00:03:10,624 --> 00:03:14,967
 La croyance de pas de revenu donc rien
 à déclarer n'est pas juste fausse.
 
 49
-00:03:18,527 --> 00:03:23,699
+00:03:15,007 --> 00:03:20,179
 C'est la cause numéro 1 des amendes
 de 25 000 dollars sur ce marché.
 
 50
-00:03:23,739 --> 00:03:27,050
+00:03:20,219 --> 00:03:23,530
 Maintenant peut-être que vous vous dites
 ok mais moi j'ai déjà fait remplir
 
 51
-00:03:27,110 --> 00:03:29,770
+00:03:23,590 --> 00:03:26,250
 mes formulaires par
 une plateforme pas chère.
 
 52
-00:03:29,863 --> 00:03:34,087
+00:03:26,343 --> 00:03:30,567
 Alors, écoutez très attentivement parce
 qu'il y a deux pièges techniques qui
 
 53
-00:03:34,142 --> 00:03:38,657
+00:03:30,622 --> 00:03:35,137
 peuvent rendre votre dépôt
 invalide sans que vous le sachiez.
 
 54
-00:03:38,697 --> 00:03:43,264
+00:03:35,177 --> 00:03:39,744
 Premier piège, les préparateurs fantômes,
 oui, les ghost preparers,
 
 55
-00:03:43,304 --> 00:03:47,357
+00:03:39,784 --> 00:03:43,837
 ce sont des plateformes ou des individus
 qui rédigent vos formulaires,
 
 56
-00:03:47,397 --> 00:03:53,207
+00:03:43,877 --> 00:03:49,687
 mais qui refusent de les signer
 et d'y apposer leur numéro PTIN,
 
 57
-00:03:53,457 --> 00:03:56,830
+00:03:49,937 --> 00:03:53,310
 l'identification officielle
 de préparateur IRS.
 
 58
-00:03:56,870 --> 00:03:58,627
+00:03:53,350 --> 00:03:55,107
 Le résultat aux yeux de l'IRS.
 
 59
-00:03:58,667 --> 00:04:03,585
+00:03:55,147 --> 00:04:00,065
 Votre document n'a aucun responsable
 et si ce dossier est rejeté ou égaré,
 
 60
-00:04:03,625 --> 00:04:06,767
+00:04:00,105 --> 00:04:02,721
 vous êtes légalement
 seuls face à l'amende.
 
 61
-00:04:08,561 --> 00:04:10,727
+00:04:02,761 --> 00:04:04,927
 Deuxième piège, l'acheminement.
 
 62
-00:04:11,027 --> 00:04:12,452
+00:04:05,227 --> 00:04:06,652
 Les liasses foreign-owned U.S.
 
 63
-00:04:12,492 --> 00:04:16,007
+00:04:06,692 --> 00:04:10,207
 DE ne partent pas au centre
 standard des sociétés.
 
 64
-00:04:16,070 --> 00:04:21,357
+00:04:10,270 --> 00:04:15,557
 Elles vont à une entité ultra spécifique
 de l'IRS à Ogden, dans l'Utah.
 
 65
-00:04:21,397 --> 00:04:28,000
+00:04:15,597 --> 00:04:22,200
 L'adresse exacte,
 c'est le 1973 Rulon White Blvd, M/S 6112,
 
 66
-00:04:28,040 --> 00:04:32,747
+00:04:22,240 --> 00:04:26,947
 Attn: PIN Unit, Ogden, UT 84201.
 
 67
-00:04:33,797 --> 00:04:37,754
+00:04:27,997 --> 00:04:31,954
 Envoyez vos formulaires ailleurs ou
 oubliez votre numéro fiscal étranger,
 
 68
-00:04:37,794 --> 00:04:42,767
+00:04:31,994 --> 00:04:36,967
 votre FTIN et votre dépôt deviennent
 substantiellement incomplets.
 
 69
-00:04:42,807 --> 00:04:47,057
+00:04:37,007 --> 00:04:41,257
 Ce qui, je vous le donne en mille,
 est traité comme un défaut de dépôt.
 
 70
-00:04:47,097 --> 00:04:50,770
+00:04:41,297 --> 00:04:44,970
 Si vous ne connaissiez ni cette
 adresse ni cette règle de signature,
 
 71
-00:04:50,810 --> 00:04:51,827
+00:04:45,010 --> 00:04:46,027
 ce n'est pas un détail.
 
 72
-00:04:51,867 --> 00:04:57,689
+00:04:46,067 --> 00:04:51,889
 C'est exactement le genre de faille
 qui transforme un effort de bonne foi en
 
 73
-00:04:57,729 --> 00:05:02,670
+00:04:51,929 --> 00:04:56,870
 faux dépôt, une fausse sécurité,
 plus dangereuse que de n'avoir rien fait du tout.
 
 74
-00:05:02,710 --> 00:05:07,295
+00:04:56,910 --> 00:05:01,495
 Voilà maintenant vous savez ce
 que personne ne vous avait dit mais
 
 75
-00:05:07,335 --> 00:05:11,590
+00:05:01,535 --> 00:05:05,070
 comprendre que le piège existe,
 ce n'est pas la même chose que d'en sortir.
 
 76
-00:05:11,917 --> 00:05:12,764
+00:05:05,397 --> 00:05:06,244
 La vraie question,
 
 77
-00:05:12,804 --> 00:05:17,962
+00:05:06,284 --> 00:05:11,442
 c'est : est-ce que votre structure
 à vous est déjà exposée et si oui,
 
 78
-00:05:18,002 --> 00:05:22,727
+00:05:11,482 --> 00:05:16,207
 comment la rendre carrée des deux côtés
 de l'Atlantique sans jamais ouvrir
 
 79
-00:05:22,810 --> 00:05:24,077
+00:05:16,290 --> 00:05:17,557
 un manuel de l'IRS.
 
 80
-00:05:24,117 --> 00:05:28,785
+00:05:17,597 --> 00:05:22,265
 J'ai préparé une présentation
 complète qui répond exactement à ça.
 
 81
-00:05:28,825 --> 00:05:34,250
+00:05:22,305 --> 00:05:27,730
 Elle vous montre étape par étape
 comment on reconstruit l'empreinte de
 
 82
-00:05:34,290 --> 00:05:37,887
+00:05:27,770 --> 00:05:31,367
 conformité d'une LLC
 depuis sa naissance ?
 
 83
-00:05:37,927 --> 00:05:41,797
+00:05:31,407 --> 00:05:35,277
 Comment on dépose une liasse
 qui résiste au rejet ?
 
 84
-00:05:41,837 --> 00:05:47,087
+00:05:35,317 --> 00:05:40,567
 Signature manuscrite, routage vers Ogden,
 FTIN, validation par un CPA,
 
 85
-00:05:47,425 --> 00:05:52,454
+00:05:40,905 --> 00:05:45,934
 agréé IRS et comment on synchronise tout
 ça avec votre déclaration locale en
 
 86
-00:05:52,494 --> 00:05:56,456
+00:05:45,974 --> 00:05:49,936
 France ou en Belgique ou en Suisse
 ou peu importe dans le monde entier.
 
 87
-00:05:56,496 --> 00:06:00,627
+00:05:49,976 --> 00:05:54,107
 Le lien est juste en dessous
 dans la description et commencez par le plus
 
 88
-00:06:00,667 --> 00:06:03,727
+00:05:54,147 --> 00:05:57,207
 simple, le test de conformité gratuit.
 
 89
-00:06:04,090 --> 00:06:05,250
+00:05:57,570 --> 00:05:58,730
 En quelques minutes,
 
 90
-00:06:05,290 --> 00:06:12,260
+00:05:58,770 --> 00:06:05,740
 il vous dit si votre formulaire 5472
 a été déposé selon les normes ou si
 
 91
-00:06:12,300 --> 00:06:17,030
+00:06:05,780 --> 00:06:10,510
 l'horloge des 25 000 dollars tourne déjà,
 en silence, dans votre dossier.
 
