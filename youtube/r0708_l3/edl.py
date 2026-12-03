@@ -5,6 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RANGES = [(1619.1, 2386.6)]
 START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
+    (1731.45, 1733.36, "toux (main devant la bouche) après « Porte à sens unique. »"),
     (1760.40, 1775.00, "première prise de « La règle : décision réversible, 24 heures »"),
     (1792.45, 1803.20, "non sourcé : « ces outils éliminent 80 % de tes hésitations »"),
     (1857.30, 1863.60, "lapsus « d'impôts inévitables » (reprise juste après)"),
