@@ -167,10 +167,12 @@ def apply_fixes(chars):
         while True:
             txt = ''.join(c[0] for c in chars)
             m = re.search(pat, txt)
-            if not m or txt[m.start():m.end()] == rep: break
+            if not m: break
+            r = m.expand(rep)
+            if txt[m.start():m.end()] == r: break
             i, j = m.start(), m.end()
             ts, te = chars[i][1], chars[j - 1][2]
-            new = [[ch, ts + (te - ts) * k / len(rep), ts + (te - ts) * (k + 1) / len(rep)] for k, ch in enumerate(rep)]
+            new = [[ch, ts + (te - ts) * k / len(r), ts + (te - ts) * (k + 1) / len(r)] for k, ch in enumerate(r)]
             chars = chars[:i] + new + chars[j:]
             if rep.find(re.sub(r'\\.', '', pat)) >= 0: break
     return chars
