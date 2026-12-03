@@ -1,0 +1,1448 @@
+1
+00:00:00,064 --> 00:00:03,954
+Croire avoir déclaré n'est
+pas avoir spécialement déclaré.
+
+2
+00:00:06,484 --> 00:00:12,194
+L'IRS peut vous réclamer 25 000 $
+sans jamais vous envoyer de facture.
+
+3
+00:00:12,309 --> 00:00:15,184
+Pas de procès, pas de lettres
+d'avertissement à l'amiable,
+
+4
+00:00:15,224 --> 00:00:19,054
+pas de relance polie qui vous
+laisserait le temps de réagir.
+
+5
+00:00:19,134 --> 00:00:21,034
+L'amende tombe automatiquement,
+
+6
+00:00:21,384 --> 00:00:26,364
+même si votre société américaine n'a
+pas encaissé un seul euro cette année.
+
+7
+00:00:26,404 --> 00:00:29,491
+Et si vous êtes en train de vous dire,
+ça ne me concerne pas,
+
+8
+00:00:29,531 --> 00:00:32,024
+je n'ai pas fait de chiffre d'affaires,
+restez avec moi,
+
+9
+00:00:32,064 --> 00:00:36,654
+parce que c'est précisément cette
+phrase qui coûte aujourd'hui 25 000
+
+10
+00:00:36,694 --> 00:00:41,627
+dollars à des entrepreneurs francophones
+qui pensaient eux aussi être tranquilles.
+
+11
+00:00:41,667 --> 00:00:43,604
+Soyons clairs sur une chose,
+
+12
+00:00:43,644 --> 00:00:46,954
+cette vidéo n'est pas pour ceux
+qui cherchent une astuce,
+
+13
+00:00:47,024 --> 00:00:50,484
+un raccourci ou une façon
+de passer entre les gouttes.
+
+14
+00:00:50,524 --> 00:00:54,232
+Si c'est ce que vous cherchez,
+honnêtement, fermez-la maintenant,
+
+15
+00:00:54,272 --> 00:00:55,548
+vous allez perdre votre temps.
+
+16
+00:00:55,588 --> 00:00:59,599
+Elle est pour vous,
+si vous avez créé une LLC américaine,
+
+17
+00:00:59,639 --> 00:01:03,475
+que ce soit au Delaware, au Wyoming,
+au Nouveau-Mexique, peu importe,
+
+18
+00:01:03,515 --> 00:01:07,014
+depuis la France, depuis la Belgique,
+la Suisse ou depuis l'étranger,
+
+19
+00:01:07,054 --> 00:01:11,967
+peu importe, si vous avez branché
+un Stripe ou un Mercury ou un Wise ou un
+
+20
+00:01:12,007 --> 00:01:15,177
+Revolut Business ou un Relay,
+peu importe aussi,
+
+21
+00:01:15,217 --> 00:01:18,617
+et considéré que le volet
+administratif était réglé,
+
+22
+00:01:18,657 --> 00:01:23,091
+alors écoutez-moi bien,
+parce que si c'est votre cas,
+
+23
+00:01:23,131 --> 00:01:28,420
+il y a une probabilité sérieuse qu'une
+obligation déclarative ait démarré
+
+24
+00:01:28,460 --> 00:01:33,614
+dans votre dossier sans que vous
+en ayez jamais été informé.
+
+25
+00:01:33,654 --> 00:01:36,072
+C'est l'ignorance
+de beaucoup d'entrepreneurs.
+
+26
+00:01:36,112 --> 00:01:39,774
+Dans les prochaines minutes,
+je vais vous montrer trois choses.
+
+27
+00:01:39,814 --> 00:01:45,314
+D'abord, la transaction exacte qui a déclenché
+cette obligation dans votre dossier.
+
+28
+00:01:45,877 --> 00:01:49,134
+Et je peux déjà vous dire
+que vous l'avez réalisée,
+
+29
+00:01:49,174 --> 00:01:52,122
+parce que certainement,
+sans vous en rendre compte.
+
+30
+00:01:52,162 --> 00:01:56,537
+Ensuite, pourquoi cette amende ne vous
+a pas encore été notifiée et pourquoi
+
+31
+00:01:56,577 --> 00:02:00,567
+ce silence n'est pas une bonne nouvelle,
+mais le pire des signaux.
+
+32
+00:02:00,607 --> 00:02:06,016
+Et enfin, ce qu'il est possible de faire
+proprement et dans les règles pour
+
+33
+00:02:06,056 --> 00:02:08,794
+redresser une situation même ancienne.
+
+34
+00:02:08,944 --> 00:02:09,944
+À la fin,
+
+35
+00:02:10,351 --> 00:02:14,554
+je vous indiquerai comment faire
+vérifier votre cas précis.
+
+36
+00:02:14,968 --> 00:02:19,234
+Mais d'abord,
+vous devez comprendre à quoi vous avez affaire.
+
+37
+00:02:19,286 --> 00:02:21,384
+Commençons par le plus dérangeant.
+
+38
+00:02:21,424 --> 00:02:23,267
+La nature de cette amende.
+
+39
+00:02:23,307 --> 00:02:28,651
+La plupart des sanctions fiscales que vous
+connaissez fonctionnent par étapes.
+
+40
+00:02:28,691 --> 00:02:33,734
+Un courrier, un rappel, un délai pour s'expliquer,
+une négociation parfois.
+
+41
+00:02:33,784 --> 00:02:35,616
+Vous avez le temps de voir venir.
+
+42
+00:02:35,656 --> 00:02:37,854
+Mais celle-ci, non ?
+
+43
+00:02:37,894 --> 00:02:41,074
+L'amende liée au formulaire 5472,
+
+44
+00:02:42,149 --> 00:02:45,874
+c'est ce que l'administration américaine
+appelle une pénalité automatique.
+
+45
+00:02:46,411 --> 00:02:51,408
+25 000 $ par an et par formulaire
+manquant ou incorrect.
+
+46
+00:02:51,448 --> 00:02:55,536
+Elle ne dépend pas d'un agent
+qui décide de vous viser,
+
+47
+00:02:55,576 --> 00:03:00,765
+elle s'applique de façon quasi robotique
+dès lors que le dépôt est absent,
+
+48
+00:03:00,805 --> 00:03:03,494
+en retard ou jugé incomplet.
+
+49
+00:03:03,557 --> 00:03:07,314
+Et voici ce que presque
+personne ne réalise.
+
+50
+00:03:07,384 --> 00:03:10,897
+Le mot « incomplet » est
+un piège à lui seul.
+
+51
+00:03:10,937 --> 00:03:15,377
+Il existe des dépôts que leur auteur
+croit envoyer et que l'IRS considère
+
+52
+00:03:15,417 --> 00:03:16,611
+comme jamais reçus.
+
+53
+00:03:16,651 --> 00:03:20,413
+Je vous montrerai tout à l'heure
+les détails techniques exacts qui font
+
+54
+00:03:20,453 --> 00:03:24,654
+basculer un formulaire de l'un à l'autre,
+mais pour l'instant,
+
+55
+00:03:24,774 --> 00:03:29,551
+retenez simplement ceci,
+croire avoir déclaré n'est pas avoir spécialement déclaré.
+
+56
+00:03:29,591 --> 00:03:30,177
+Et l'amende ne reste pas figée.
+
+57
+00:03:30,217 --> 00:03:31,217
+Après
+
+58
+00:03:34,024 --> 00:03:35,484
+la notification de l'IRS,
+
+59
+00:03:35,524 --> 00:03:42,144
+une pénalité supplémentaire de 25 000 dollars s'enclenche,
+passé un délai de 90 jours.
+
+60
+00:03:42,184 --> 00:03:45,701
+Mais l'amende elle-même
+n'est que la partie visible.
+
+61
+00:03:45,741 --> 00:03:48,720
+Parce que pendant que ce dossier dort,
+votre activité,
+
+62
+00:03:48,760 --> 00:03:50,654
+elle tourne et elle laisse des traces.
+
+63
+00:03:50,804 --> 00:03:56,794
+Et le jour où une non-conformité remonte,
+le risque n'est pas théorique, c'est le gel.
+
+64
+00:03:56,937 --> 00:04:01,954
+Un compte Stripe suspendu,
+un Mercury bloqué, du jour au lendemain,
+
+65
+00:04:02,219 --> 00:04:04,774
+vos revenus coupés net et sans préavis.
+
+66
+00:04:04,984 --> 00:04:09,274
+Et il y a un deuxième front,
+que la majorité ignore complètement.
+
+67
+00:04:09,386 --> 00:04:12,684
+Pendant que vous regardez
+vers l'Amérique,
+
+68
+00:04:12,724 --> 00:04:16,131
+votre propre administration fiscale,
+elle regarde vers vous.
+
+69
+00:04:16,171 --> 00:04:20,184
+Un compte bancaire ouvert à l'étranger
+au nom de votre société et non déclaré.
+
+70
+00:04:20,224 --> 00:04:21,504
+C'est une porte ouverte.
+
+71
+00:04:21,544 --> 00:04:22,996
+Lors d'un contrôle croisé,
+
+72
+00:04:23,036 --> 00:04:26,774
+ce type d'omission ne passe
+pas pour une étourderie,
+
+73
+00:04:26,940 --> 00:04:32,976
+elle peut être qualifiée en activité occulte
+avec une majoration qui peut atteindre 80 %.
+
+74
+00:04:33,016 --> 00:04:34,569
+Vous voyez le piège ?
+
+75
+00:04:34,609 --> 00:04:39,277
+Beaucoup d'entrepreneurs croient n'avoir
+qu'un seul problème : américain.
+
+76
+00:04:39,317 --> 00:04:43,441
+En réalité, ils sont exposés des deux
+côtés de l'Atlantique en même temps.
+
+77
+00:04:43,481 --> 00:04:47,024
+Maintenant, je ne vous dis pas tout
+cela pour vous faire peur.
+
+78
+00:04:47,064 --> 00:04:50,871
+Je vous le dis parce que vous avez
+le droit de le savoir et parce que
+
+79
+00:04:50,911 --> 00:04:55,719
+contrairement à ce que cette situation peut
+laisser croire, elle n'est pas sans issue.
+
+80
+00:04:55,759 --> 00:04:58,564
+Une chose doit être absolument
+claire dans votre esprit,
+
+81
+00:04:58,604 --> 00:05:00,874
+il existe une manière propre,
+
+82
+00:05:01,288 --> 00:05:04,794
+documentée et reconnue
+de redresser tout cela,
+
+83
+00:05:04,834 --> 00:05:08,264
+y compris quand le retard
+remonte à plusieurs années,
+
+84
+00:05:08,304 --> 00:05:13,597
+y compris quand on a déjà essayé soi-même
+et qu'on a peur d'avoir mal fait.
+
+85
+00:05:13,637 --> 00:05:16,534
+Il existe même une notion
+juridique précise,
+
+86
+00:05:16,611 --> 00:05:19,279
+un motif que l'administration
+américaine accepte,
+
+87
+00:05:19,319 --> 00:05:24,264
+qui permet dans les bons cas de solliciter
+l'annulation des pénalités passées.
+
+88
+00:05:24,304 --> 00:05:27,344
+Je vous expliquerai exactement
+comment elle fonctionne,
+
+89
+00:05:27,384 --> 00:05:32,464
+mais avant cela, vous devez comprendre pourquoi
+vous êtes presque certainement concerné.
+
+90
+00:05:32,504 --> 00:05:36,388
+Et pour ça, laissez-moi vous
+parler de quelqu'un, Marc.
+
+91
+00:05:36,428 --> 00:05:38,224
+Marc a 34 ans.
+
+92
+00:05:38,264 --> 00:05:40,434
+Il vend en ligne, un peu d'e-commerce,
+
+93
+00:05:40,646 --> 00:05:43,961
+quelques prestations de services
+à des clients à l'étranger.
+
+94
+00:05:44,001 --> 00:05:45,334
+Rien. Rien d'aggravant.
+
+95
+00:05:45,417 --> 00:05:49,675
+Un entrepreneur sérieux, prudent,
+qui voulait faire les choses bien.
+
+96
+00:05:49,715 --> 00:05:52,531
+Il y a deux ans,
+il a créé une LLC aux États-Unis,
+
+97
+00:05:52,571 --> 00:05:55,477
+comme des milliers d'autres,
+via une plateforme en ligne,
+
+98
+00:05:55,517 --> 00:05:57,974
+en quelques clics,
+pour quelques centaines de dollars.
+
+99
+00:05:58,037 --> 00:06:01,771
+Le site lui promettait « Votre
+société américaine en cinq minutes ».
+
+100
+00:06:01,811 --> 00:06:04,228
+Et c'est exactement ce qu'il a obtenu.
+
+101
+00:06:04,268 --> 00:06:06,784
+Cinq minutes plus tard,
+il avait une société.
+
+102
+00:06:06,824 --> 00:06:10,694
+Il a donc branché son Stripe,
+ouvert un Mercury, tout fonctionnait.
+
+103
+00:06:10,740 --> 00:06:10,977
+Pour lui, le dossier était bouclé,
+
+104
+00:06:11,017 --> 00:06:16,973
+rangé dans la case réglée et il
+pouvait se concentrer donc sur ce qui
+
+105
+00:06:17,013 --> 00:06:19,144
+comptait le plus pour lui
+et faire tourner son activité.
+
+106
+00:06:19,184 --> 00:06:23,509
+Et Marc a même fait une chose qu'il
+considérait comme une preuve de sérieux.
+
+107
+00:06:23,549 --> 00:06:27,561
+Je vais vous révéler laquelle un peu
+plus loin parce que c'est précisément
+
+108
+00:06:27,601 --> 00:06:33,674
+cette démarche censée le protéger qui a
+aggravé cette situation au lieu de l'assainir.
+
+109
+00:06:33,832 --> 00:06:37,244
+Mais sur le moment Marc dormait tranquille,
+sa structure tournait,
+
+110
+00:06:37,284 --> 00:06:40,214
+aucune alarme, le silence parfait.
+
+111
+00:06:40,964 --> 00:06:44,688
+Et puis, une nuit,
+il était presque deux heures du matin.
+
+112
+00:06:44,728 --> 00:06:48,491
+Marc faisait défiler un forum d'entrepreneurs,
+un fil de discussion,
+
+113
+00:06:48,531 --> 00:06:52,674
+et quelqu'un racontait avoir reçu
+un courrier de l'IRS, une amende,
+
+114
+00:06:52,724 --> 00:06:56,228
+25 000 dollars,
+pour un formulaire dont cette personne,
+
+115
+00:06:56,268 --> 00:06:59,227
+elle non plus,
+n'avait jamais entendu parler.
+
+116
+00:06:59,267 --> 00:07:02,094
+Marc, il a lu le post deux fois,
+puis les commentaires,
+
+117
+00:07:02,136 --> 00:07:05,494
+puis il a tapé le numéro
+du formulaire dans une recherche.
+
+118
+00:07:05,564 --> 00:07:10,244
+Et là, ce qu'il a décrit ensuite,
+je l'ai entendu des dizaines de fois, mot pour mot.
+
+119
+00:07:10,284 --> 00:07:15,909
+J'ai senti le sol se dérober, d'un coup.
+
+120
+00:07:15,949 --> 00:07:17,657
+Que cette obligation existait,
+
+121
+00:07:17,697 --> 00:07:21,812
+qu'elle s'appliquait à lui et que l'horloge
+tournait en silence depuis le
+
+122
+00:07:21,852 --> 00:07:26,056
+jour où il avait cliqué sur « Créer
+ma société » deux ans plus tôt.
+
+123
+00:07:26,096 --> 00:07:29,724
+Pour être honnête,
+si je connais l'histoire de Marc aussi précisément,
+
+124
+00:07:29,764 --> 00:07:34,339
+c'est parce que je passe mes journées
+à l'intersection exacte de deux mondes
+
+125
+00:07:34,379 --> 00:07:35,814
+qui ne se parlent pas.
+
+126
+00:07:35,854 --> 00:07:38,121
+D'un côté, les cabinets américains,
+
+127
+00:07:38,161 --> 00:07:41,434
+techniquement compétents
+mais inaccessibles,
+
+128
+00:07:41,792 --> 00:07:44,474
+hors de prix et qui n'ont aucune idée de
+
+129
+00:07:45,837 --> 00:07:49,849
+ce qu'est une déclaration de compte
+à l'étranger, et de l'autre,
+
+130
+00:07:49,889 --> 00:07:53,014
+les comptables européens,
+sérieux sur le fisc local,
+
+131
+00:07:53,276 --> 00:07:59,894
+mais qui haussent les épaules
+dès qu'on prononce le mot IRS.
+
+132
+00:07:59,991 --> 00:08:01,645
+Entre les deux, il y a un fossé.
+
+133
+00:08:01,685 --> 00:08:04,823
+Et dans ce fossé,
+des milliers de personnes comme Marc.
+
+134
+00:08:04,863 --> 00:08:08,184
+Ce que j'ai découvert
+en étudiant ces dossiers,
+
+135
+00:08:08,224 --> 00:08:11,954
+c'est que le problème n'est
+presque jamais la mauvaise foi,
+
+136
+00:08:11,994 --> 00:08:15,849
+c'est un mécanisme,
+un mécanisme précis, contre-intuitif,
+
+137
+00:08:15,889 --> 00:08:20,584
+qui fait qu'une LLC devient déclarable
+bien avant que son propriétaire ne
+
+138
+00:08:20,624 --> 00:08:24,197
+s'en doute et c'est exactement ce
+mécanisme que je vais vous montrer
+
+139
+00:08:24,237 --> 00:08:25,237
+maintenant et
+
+140
+00:08:27,504 --> 00:08:31,514
+je vous préviens une fois que vous
+l'aurez compris votre façon de voir votre
+
+141
+00:08:31,554 --> 00:08:33,488
+LLC ne sera plus jamais la même.
+
+142
+00:08:33,528 --> 00:08:37,714
+En fait, tout repose sur un malentendu,
+un seul, mais il est fondamental.
+
+143
+00:08:38,127 --> 00:08:42,344
+Vous, vous mesurez votre situation avec un instrument,
+le chiffre d'affaires.
+
+144
+00:08:42,384 --> 00:08:44,024
+Est-ce que j'ai vendu ?
+
+145
+00:08:44,064 --> 00:08:46,004
+Est-ce que j'ai gagné de l'argent ?
+
+146
+00:08:46,044 --> 00:08:46,574
+C'est logique.
+
+147
+00:08:46,614 --> 00:08:50,244
+C'est intuitif c'est exactement
+le mauvais instrument parce qu'en fait
+
+148
+00:08:50,284 --> 00:08:52,899
+l'IRS, lui,
+ne mesure pas du tout la même chose,
+
+149
+00:08:52,939 --> 00:08:54,689
+ils ne regardent pas votre
+chiffre d'affaires,
+
+150
+00:08:54,729 --> 00:08:56,651
+ils regardent vos
+transactions déclarables,
+
+151
+00:08:56,691 --> 00:09:00,588
+ce sont deux mondes en fait totalement
+différents et le fossé entre ce que
+
+152
+00:09:00,628 --> 00:09:04,886
+vous croyez compter et ce
+que l'administration compte réellement c'est
+
+153
+00:09:04,926 --> 00:09:08,484
+précisément dans ce fossé
+que tombent les 25 000 dollars.
+
+154
+00:09:08,524 --> 00:09:13,652
+Laissez-moi vous expliquer ce que ça
+signifie concrètement et pour ça je
+
+155
+00:09:13,692 --> 00:09:17,014
+vais vous donner une image
+que vous n'oublierez plus jamais.
+
+156
+00:09:17,126 --> 00:09:20,514
+Imaginez un nouveau-né,
+quelques secondes après sa naissance,
+
+157
+00:09:20,557 --> 00:09:22,954
+il n'a rien fait,
+il n'a rien dit, rien produit,
+
+158
+00:09:23,100 --> 00:09:26,611
+rien gagné et pourtant il
+existe déjà administrativement.
+
+159
+00:09:26,651 --> 00:09:29,171
+Un acte de naissance est établi,
+un dossier est ouvert,
+
+160
+00:09:29,211 --> 00:09:30,717
+un numéro lui est attribué,
+
+161
+00:09:30,757 --> 00:09:34,904
+il est enregistré avant même
+d'avoir vécu sa première journée,
+
+162
+00:09:34,944 --> 00:09:38,114
+on est d'accord Eh bien,
+votre LLC, c'est exactement ça.
+
+163
+00:09:38,154 --> 00:09:41,314
+C'est une entité fédérale
+qui naît déjà déclarée,
+
+164
+00:09:41,354 --> 00:09:47,057
+à la seconde où elle est créée,
+elle enle dans le système avec des obligations attachées.
+
+165
+00:09:47,097 --> 00:09:49,924
+Qu'elle ait gagné un million,
+ou pas un centime,
+
+166
+00:09:49,964 --> 00:09:52,204
+c'est ce que j'appelle
+l'effet acte de naissance.
+
+167
+00:09:52,244 --> 00:09:52,617
+Vous comprenez ?
+
+168
+00:09:52,657 --> 00:09:54,514
+Et voilà pourquoi c'est vicieux.
+
+169
+00:09:54,844 --> 00:09:57,764
+Vous croyez être
+dans une sorte de bac à sable,
+
+170
+00:09:57,804 --> 00:09:59,414
+un side project inoffensif,
+
+171
+00:09:59,454 --> 00:10:03,292
+une petite société qui dort où les règles
+sérieuses ne s'appliqueront que
+
+172
+00:10:03,332 --> 00:10:05,914
+plus tard, le jour où vous
+gagnerez vraiment de l'argent.
+
+173
+00:10:06,024 --> 00:10:06,899
+C'est faux, en fait.
+
+174
+00:10:06,939 --> 00:10:09,091
+Les règles sont là dès
+la première seconde.
+
+175
+00:10:09,131 --> 00:10:12,484
+Le piège n'attend pas votre
+succès pour se refermer.
+
+176
+00:10:12,524 --> 00:10:17,134
+Il se referme au moment exact où vous
+vous sentez le plus en sécurité.
+
+177
+00:10:17,174 --> 00:10:18,689
+Quand votre société est inactive,
+
+178
+00:10:18,729 --> 00:10:22,684
+par exemple... Je vous avais promis
+au début de cette vidéo de vous montrer
+
+179
+00:10:22,724 --> 00:10:27,751
+la transaction précise qui est déclenchée,
+cette obligation, dans votre dossier.
+
+180
+00:10:27,791 --> 00:10:30,854
+La voici. Rappelez-vous,
+quand vous avez créé votre LLC,
+
+181
+00:10:30,920 --> 00:10:33,014
+vous avez payé les frais de création,
+
+182
+00:10:33,184 --> 00:10:39,071
+le Registered Agent,
+peut-être un abonnement à un outil,
+
+183
+00:10:39,111 --> 00:10:41,297
+un nom de domaine,
+et vous avez tout ça ?
+
+184
+00:10:41,337 --> 00:10:45,325
+Presque certainement depuis votre
+compte personnel, on est d'accord ?
+
+185
+00:10:45,365 --> 00:10:48,424
+Aux yeux de l'IRS,
+ce geste anodin porte un nom.
+
+186
+00:10:48,464 --> 00:10:50,754
+C'est un apport en capital.
+
+187
+00:10:51,004 --> 00:10:54,814
+C'est à dire une transaction entre vous,
+le propriétaire étranger,
+
+188
+00:10:54,897 --> 00:10:57,134
+et votre société américaine.
+
+189
+00:10:57,246 --> 00:11:00,964
+Autrement dit,
+une transaction déclarable, un mouvement.
+
+190
+00:11:01,004 --> 00:11:03,271
+Vous saisissez ce
+qui vient de se passer,
+
+191
+00:11:03,311 --> 00:11:08,755
+le simple fait de payer la naissance
+de votre société est en lui-même la
+
+192
+00:11:08,795 --> 00:11:10,284
+première transaction déclarable.
+
+193
+00:11:10,324 --> 00:11:11,648
+Vous n'avez vendu à personne,
+
+194
+00:11:11,688 --> 00:11:16,344
+vous n'avez encaissé aucun client
+et l'obligation a quand même démarré.
+
+195
+00:11:16,384 --> 00:11:19,593
+C'est pour ça que la phrase « je
+n'ai pas fait de chiffre d'affaires,
+
+196
+00:11:19,633 --> 00:11:22,494
+donc je n'ai rien à déclarer »
+est si dangereuse.
+
+197
+00:11:22,848 --> 00:11:25,877
+Elle est construite sur le mauvais
+instrument de mesure.
+
+198
+00:11:25,917 --> 00:11:30,614
+Le chiffre d'affaires n'a jamais été la question,
+peu importe le montant.
+
+199
+00:11:31,178 --> 00:11:34,374
+Concrètement, cette obligation
+prend la forme d'un document,
+
+200
+00:11:34,544 --> 00:11:36,594
+le formulaire 5472,
+
+201
+00:11:37,489 --> 00:11:43,534
+qui doit obligatoirement être rattaché à un autre,
+le 1120 pro forma.
+
+202
+00:11:43,684 --> 00:11:45,144
+L'un ne va pas sans l'autre.
+
+203
+00:11:45,184 --> 00:11:49,973
+C'est la liasse que votre statut
+d'entité transparente détenue par un
+
+204
+00:11:50,013 --> 00:11:53,764
+étranger vous impose
+de déposer chaque année.
+
+205
+00:11:53,804 --> 00:11:56,996
+Et maintenant, je referme la boucle
+que j'ai ouverte tout à l'heure.
+
+206
+00:11:57,036 --> 00:12:01,878
+Vous vous souvenez quand je vous disais
+qu'il existe des dépôts que leur
+
+207
+00:12:01,918 --> 00:12:02,918
+auteur croit envoyer et que l'IRS
+considère comme jamais reçus ?
+
+208
+00:12:06,644 --> 00:12:08,014
+Voici comment ça arrive.
+
+209
+00:12:08,094 --> 00:12:13,620
+L'adresse. Cette liasse ne part pas vers
+le centre de traitement habituel des sociétés.
+
+210
+00:12:13,660 --> 00:12:18,574
+Elle a une destination spécifique,
+une entité dédiée à Ogden, dans l'Utah.
+
+211
+00:12:18,614 --> 00:12:20,994
+Envoyée ailleurs,
+eh bien en fait, elle se perd.
+
+212
+00:12:21,211 --> 00:12:22,434
+La complétude.
+
+213
+00:12:22,474 --> 00:12:24,931
+S'il manque votre
+numéro fiscal étranger,
+
+214
+00:12:24,971 --> 00:12:27,711
+votre numéro fiscal personnel
+français par exemple,
+
+215
+00:12:27,751 --> 00:12:29,277
+belge ou suisse ou peu importe,
+
+216
+00:12:29,317 --> 00:12:32,754
+ou si une case reste
+vide sans explication,
+
+217
+00:12:32,857 --> 00:12:36,051
+le dossier est jugé
+substantiellement incomplet.
+
+218
+00:12:36,091 --> 00:12:41,524
+Et aux yeux de l'IRS, substantiellement
+incomplet équivaut à jamais déposé.
+
+219
+00:12:41,564 --> 00:12:42,184
+C'est rejeté.
+
+220
+00:12:42,224 --> 00:12:43,440
+Vous voyez le problème ?
+
+221
+00:12:43,480 --> 00:12:46,841
+On peut faire tout le travail,
+y consacrer des heures,
+
+222
+00:12:46,881 --> 00:12:50,514
+poster l'enveloppe et déclencher
+quand même l'amende pleine.
+
+223
+00:12:50,554 --> 00:12:53,534
+L'effort produit une fausse sécurité.
+
+224
+00:12:54,017 --> 00:12:57,297
+Et une fausse sécurité dans ce domaine
+est plus dangereuse que l'ignorance
+
+225
+00:12:57,337 --> 00:12:59,557
+parce qu'elle vous endort.
+
+226
+00:12:59,597 --> 00:13:02,624
+Et c'est exactement ce
+qui est arrivé à Marc.
+
+227
+00:13:02,664 --> 00:13:03,464
+Vous vous rappelez,
+
+228
+00:13:03,504 --> 00:13:06,699
+je vous parlais de cette démarche qu'il
+avait faite et qu'il prenait pour
+
+229
+00:13:06,739 --> 00:13:08,311
+une preuve de sérieux.
+
+230
+00:13:08,351 --> 00:13:11,471
+La voici,
+Marc avait téléchargé le formulaire,
+
+231
+00:13:11,511 --> 00:13:14,011
+il l'avait rempli soigneusement,
+enfin comme il pouvait,
+
+232
+00:13:14,051 --> 00:13:19,131
+et envoyé dans sa tête, il était en règle,
+il avait fait sa déclaration.
+
+233
+00:13:19,171 --> 00:13:22,174
+Et l'enveloppe n'est
+pas partie au bon endroit.
+
+234
+00:13:22,412 --> 00:13:26,568
+Marc n'avait pas une LLC non déclarée,
+il avait quelque chose de pire,
+
+235
+00:13:26,608 --> 00:13:32,684
+sans le savoir, une LLC qu'il croyait déclarée
+et qui pour l'IRS ne l'avait jamais été.
+
+236
+00:13:32,724 --> 00:13:34,761
+Le compteur tournait toujours, en fait.
+
+237
+00:13:34,801 --> 00:13:37,914
+Alors que fait-on
+dans une situation pareille ?
+
+238
+00:13:37,954 --> 00:13:41,884
+Surtout quand le retard remonte à 1,
+2 ou trois ans,
+
+239
+00:13:41,924 --> 00:13:45,871
+ce motif dont je vous ai dit
+que l'administration américaine accepte et dont
+
+240
+00:13:45,911 --> 00:13:48,354
+je vous avais promis de parler.
+
+241
+00:13:48,437 --> 00:13:51,194
+Il porte un nom, la cause raisonnable.
+
+242
+00:13:51,651 --> 00:13:53,174
+Le principe est le suivant,
+
+243
+00:13:53,254 --> 00:13:58,564
+l'IRS reconnaît que certaines situations
+ne relèvent pas de la mauvaise foi
+
+244
+00:13:58,604 --> 00:14:05,634
+mais de l'erreur commise de bonne
+Et sa propre jurisprudence admet qu'un
+
+245
+00:14:06,636 --> 00:14:11,191
+contribuable qui s'est fié de bonne
+foi à ce qu'il pensait être la bonne
+
+246
+00:14:11,231 --> 00:14:15,913
+démarche à suivre dans les bons cas
+peut demander que les pénalités de
+
+247
+00:14:15,953 --> 00:14:17,197
+retard soient levées.
+
+248
+00:14:17,237 --> 00:14:23,296
+Je pèse mes mots, demander, ce n'est jamais
+automatique et l'IRS reste seul décisionnaire.
+
+249
+00:14:23,336 --> 00:14:27,811
+Mais la voie existe et elle est faite
+précisément pour les gens comme Marc.
+
+250
+00:14:27,851 --> 00:14:33,254
+Le principe de la solution donc n'est
+pas de rattraper un retard au petit bonheur.
+
+251
+00:14:33,294 --> 00:14:39,055
+C'est de reconstruire proprement toute
+l'histoire de conformité de l'entité
+
+252
+00:14:39,095 --> 00:14:45,709
+depuis sa naissance et d'adosser ce redressement
+à un dossier de cause raisonnable solide.
+
+253
+00:14:45,749 --> 00:14:48,024
+Sur le papier, c'est limpide.
+
+254
+00:14:48,064 --> 00:14:52,194
+En pratique, chaque détail technique
+que je viens de vous décrire,
+
+255
+00:14:52,234 --> 00:14:54,172
+l'adresse, la complétude,
+
+256
+00:14:54,212 --> 00:14:58,821
+doit être irréprochable sans quoi
+le redressement reproduit l'erreur qu'il
+
+257
+00:14:58,861 --> 00:15:00,468
+était censé corriger.
+
+258
+00:15:00,508 --> 00:15:01,101
+Vous voyez ?
+
+259
+00:15:01,141 --> 00:15:05,217
+Avant de vous laisser, je veux répondre
+à trois questions qui reviennent toujours.
+
+260
+00:15:05,257 --> 00:15:07,767
+Parce que je sais qu'elles
+peuvent vous retenir.
+
+261
+00:15:07,807 --> 00:15:12,252
+La première, j'ai vu des prestataires
+qui font ça pour beaucoup moins cher.
+
+262
+00:15:12,292 --> 00:15:12,964
+Pourquoi eux ?
+
+263
+00:15:13,004 --> 00:15:16,524
+Vous pouvez,
+mais sachez précisément ce que vous achetez.
+
+264
+00:15:16,590 --> 00:15:21,184
+Beaucoup de ces offres low cost sont ce qu'on
+appelle des préparateurs fantômes, en fait.
+
+265
+00:15:21,224 --> 00:15:24,811
+Ils remplissent votre formulaire,
+encaissent leurs honoraires,
+
+266
+00:15:24,851 --> 00:15:29,884
+et refusent d'y apposer leur signature
+et leur numéro de préparateur officiel.
+
+267
+00:15:30,119 --> 00:15:31,234
+Aux yeux de l'IRS,
+
+268
+00:15:31,274 --> 00:15:36,499
+votre déclaration n'a aucun responsable
+identifiable et le jour où le
+
+269
+00:15:36,539 --> 00:15:42,146
+dossier est rejeté, égaré ou jugé incomplet,
+vous découvrez la vérité de la pire façon.
+
+270
+00:15:42,186 --> 00:15:45,781
+Vous êtes seul, seul face aux 25 000 $.
+
+271
+00:15:45,821 --> 00:15:48,224
+Le prix bas de
+
+272
+00:15:49,965 --> 00:15:51,924
+départ ne vous a rien fait économiser.
+
+273
+00:15:52,121 --> 00:15:54,202
+Il vous a juste laissé sans filet.
+
+274
+00:15:54,242 --> 00:15:59,064
+Une liasse signée par un CPA agréé dont
+le numéro engage sa responsabilité.
+
+275
+00:15:59,134 --> 00:16:02,984
+C'est exactement l'inverse,
+un dossier qui a un nom derrière lui.
+
+276
+00:16:03,156 --> 00:16:06,419
+Deuxième question,
+et c'est la plus dangereuse de toutes,
+
+277
+00:16:06,459 --> 00:16:08,784
+les États-Unis n'ont pas signé le CRS.
+
+278
+00:16:08,824 --> 00:16:12,981
+Donc, mon pays ne saura jamais
+que j'ai une LLC et ce compte.
+
+279
+00:16:13,021 --> 00:16:13,927
+Pourquoi déclarer ?
+
+280
+00:16:13,967 --> 00:16:14,741
+Je vais être directe.
+
+281
+00:16:14,781 --> 00:16:18,644
+Parce que cette croyance a déjà
+coûté très cher à beaucoup de monde.
+
+282
+00:16:19,254 --> 00:16:22,124
+L'absence de CRS ne vous
+rend pas invisible.
+
+283
+00:16:22,306 --> 00:16:24,401
+Elle vous donne juste
+l'illusion de l'être.
+
+284
+00:16:24,441 --> 00:16:29,837
+Et un compte étranger non déclaré
+ressort lors des contrôles croisés de
+
+285
+00:16:29,877 --> 00:16:31,184
+votre propre administration.
+
+286
+00:16:31,366 --> 00:16:35,352
+Vous croyez vous cacher d'une caméra
+en restant pile devant la seconde ?
+
+287
+00:16:35,392 --> 00:16:39,844
+Et le résultat n'est pas une simple
+régularisation à l'amiable,
+
+288
+00:16:39,904 --> 00:16:43,750
+c'est une requalification
+possible en activité occulte.
+
+289
+00:16:43,790 --> 00:16:47,244
+Avec une majoration
+qui peut atteindre 80 %,
+
+290
+00:16:48,234 --> 00:16:52,094
+vous aurez optimisé une seule frontière
+en laissant l'autre grande ouverte.
+
+291
+00:16:52,134 --> 00:16:56,521
+La vraie sécurité, la seule,
+c'est de fermer les deux fronts en même temps.
+
+292
+00:16:56,561 --> 00:17:00,231
+La dernière,
+est-ce que c'est seulement légal tout ça ?
+
+293
+00:17:00,271 --> 00:17:02,824
+Gérer une LLC depuis l'Europe,
+oui, totalement,
+
+294
+00:17:03,064 --> 00:17:06,987
+c'est encadré par la convention fiscale entre
+la France et les États-Unis, par exemple.
+
+295
+00:17:07,027 --> 00:17:09,784
+Si vous n'avez ni bureaux
+ni salariés aux États-Unis,
+
+296
+00:17:09,824 --> 00:17:14,724
+vos bénéfices n'y sont pas imposables,
+mais c'est tout le sujet de cette vidéo.
+
+297
+00:17:14,794 --> 00:17:18,024
+Cette convention n'est
+pas une dispense de déclaration.
+
+298
+00:17:18,206 --> 00:17:23,544
+Être en règle et ne pas payer d'impôt
+américain ne s'opposent pas, ça va ensemble.
+
+299
+00:17:23,887 --> 00:17:28,274
+La seule condition,
+c'est de déclarer correctement des deux côtés.
+
+300
+00:17:28,314 --> 00:17:32,867
+Alors si une seule chose que j'ai
+dite aujourd'hui a résonné,
+
+301
+00:17:32,907 --> 00:17:34,414
+si vous vous êtes reconnu,
+
+302
+00:17:34,454 --> 00:17:36,984
+ne serait-ce qu'un instant
+dans l'histoire de Marc,
+
+303
+00:17:37,161 --> 00:17:41,841
+ne refermez pas cette vidéo en vous
+disant que bon je verrai ça plus tard.
+
+304
+00:17:41,881 --> 00:17:43,564
+La seule mauvaise décision,
+
+305
+00:17:43,604 --> 00:17:48,414
+c'est de continuer à attendre un signal
+que l'IRS ne vous enverra jamais.
+
+306
+00:17:48,454 --> 00:17:49,484
+C'est ça le problème.
+
