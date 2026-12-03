@@ -5,6 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RANGES = [(44.80, 2401.00)]
 START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
+    (357.55, 361.30, "reprise « Si le manquement persiste après l'annification »"),
     # --- propres à la VSL (partie commerciale) ---
     (1739.75, 1741.00, "inexact : « agréé par l'IRS » (un CPA est agréé par un État ; l'IRS délivre le PTIN)"),
     (1788.50, 1792.75, "reprise « Lui, ça change tout »"),
@@ -99,8 +100,12 @@ def build():
         ca,cb=a+tail,b-head
         if cb-ca<0.12: continue
         trial=subtract(segs,ca,cb)
-        # refuser une coupe qui créerait un plan trop court
-        if any(e-s<MIN_SEG for s,e in trial if not any(abs(s-x)<1e-6 and abs(e-y)<1e-6 for x,y in segs)): continue
+        # plan trop court créé par la coupe : on l'absorbe s'il est muet, sinon on refuse la coupe
+        new=[(s,e) for s,e in trial if e-s<MIN_SEG and not any(abs(s-x)<1e-6 and abs(e-y)<1e-6 for x,y in segs)]
+        if new:
+            E=energy()
+            if any(E[int(s/0.02):max(int(s/0.02)+1,int(e/0.02))].max()>-38 for s,e in new): continue
+            for s,e in new: trial=subtract(trial,s-1e-4,e+1e-4)
         segs=trial
     return [(round(s,3),round(e,3)) for s,e in segs if e-s>0.25]
 if __name__=='__main__':
