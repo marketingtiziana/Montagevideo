@@ -19,13 +19,22 @@ GRADE = ("curves=master='0/0.015 0.2/0.19 0.5/0.505 0.8/0.81 0.93/0.905 1/0.94',
 # cadrages verticaux (recadrage du 16:9 vers 1080x960, visage centré) : (largeur, x, y)
 VFRAMES = {'V': (1535, 263, 0), 'VC': (1290, 385, 40)}
 
-def segments(a, b):
-    """Plans gardés dans [a, b] (mêmes coupes d'hésitations et de silences que le montage YouTube)."""
+def segments(a, b, skip=()):
+    """Plans gardés dans [a, b] (mêmes coupes d'hésitations et de silences que le montage YouTube),
+    moins les plages « skip » propres au Short (ex. : accroche puis saut direct à l'explication)."""
     edl = json.load(open(os.path.join(ROOT, 'build', 'edl.json')))
     out = []
     for s, e in edl:
-        s2, e2 = max(s, a), min(e, b)
-        if e2 - s2 > 0.2: out.append((round(s2 * FPS), round(e2 * FPS)))
+        parts = [(max(s, a), min(e, b))]
+        for x, y in skip:
+            nxt = []
+            for p, q in parts:
+                if y <= p or x >= q: nxt.append((p, q)); continue
+                if p < x: nxt.append((p, x))
+                if y < q: nxt.append((y, q))
+            parts = nxt
+        for s2, e2 in parts:
+            if e2 - s2 > 0.2: out.append((round(s2 * FPS), round(e2 * FPS)))
     return out
 
 def picture_segments(segs, min_len=2.2):
@@ -110,7 +119,7 @@ def stage_audio(sh, segs, o, total):
 
 def stage_subs(sh, segs, o, total):
     import subs as SB
-    words = SB.load_words()
+    words = [w for w in SB.load_words() if not any(x <= (w['s'] + w['e']) / 2 < y for x, y in sh.get('skip', ()))]
     seg_s = [(s / FPS, e / FPS) for s, e in segs]
     def mp(t):
         for s, e in seg_s:
@@ -193,7 +202,7 @@ def stage_compose(sh, segs, total, preview=False):
 
 def run(sid, stages, preview):
     sh = next(s for s in SHORTS if s['id'] == sid)
-    segs = segments(*sh['src']); o, total = mapper(segs)
+    segs = segments(*sh['src'], sh.get('skip', ())); o, total = mapper(segs)
     print(sid, f'{total / FPS:.1f}s', len(segs), 'plans', flush=True)
     psegs = picture_segments(segs)
     if 'presenter' in stages: stage_presenter(sh, psegs)

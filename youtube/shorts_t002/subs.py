@@ -76,12 +76,15 @@ def stream(words, t0, t1, mapper):
         mid = (w['s'] + w['e']) / 2
         if not (t0 <= mid < t1): continue
         # point gardé le plus proche du milieu du mot (un mot « étiré » peut chevaucher une coupe de silence)
-        o = None
-        if True:
-            for k in range(0, 41):           # premier point gardé en partant du début du mot
-                tt = w['s'] + k * (w['e'] - w['s']) / 40
-                if mapper(tt) is not None: o = mapper(tt); mid = tt; break
-        if o is None: continue
+        o = None; kept = 0
+        for k in range(0, 41):               # premier point gardé en partant du début du mot
+            tt = w['s'] + k * (w['e'] - w['s']) / 40
+            if mapper(tt) is not None:
+                kept += 1
+                if o is None: o = mapper(tt); mid = tt
+        dur = w['e'] - w['s']; kt = dur * kept / 41
+        # mot presque entièrement coupé : pas de sous-titre (un mot « étiré » sur un silence compressé reste)
+        if o is None or (dur > 0 and kt < max(0.10, min(0.4 * dur, 0.25))): continue
         ds = o - mid
         ts = w['s'] + ds; te = ts + min(w['e'] - w['s'], 0.8)   # mot « étiré » : durée plafonnée
         raw = w['w'] if (w['w'].startswith(' ') or w['w'][:1] in "'-,.?!") else ' ' + w['w']

@@ -1,9 +1,35 @@
-"""Liste des coupes des 5 Shorts scriptés (rush 330_0420, son T001 calé : vidéo = audio + 4,375 s).
-Les coupes ne s'appliquent qu'à l'intérieur des plages des Shorts (voir shorts/manifest.py)."""
+"""Coupes du rush T002 (330_0421, son 260612-T002 calé : vidéo = audio - 3,396 s).
+Liste maîtresse commune aux Shorts, à la version YouTube et à la version VSL."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 START, END = 0.0, 2500.0
 DROPS = [
+    (29.00, 44.70, "première prise de l'accroche"),
+    (191.10, 200.80, "reprise « Et je peux déjà vous dire direct… »"),
+    (213.20, 216.00, "faux départ « Et enfin, ce qui… »"),
+    (289.62, 291.30, "« appelle une non ? »"),
+    (367.50, 368.42, "inexact : « par mois » (règle : par période de 30 jours, après 90 jours suivant la notification)"),
+    (374.00, 390.70, "calcul non vérifiable « peut tripler par trimestre » + reprise"),
+    (413.60, 423.80, "invérifiable : « vos processeurs de paiement transmettent vos flux financiers »"),
+    (482.00, 483.90, "« avec une majoritie »"),
+    (487.30, 491.10, "répétition « qui peut atteindre 80 % »"),
+    (500.70, 505.85, "reprise « En réalité, ils sont exposés à deux côtés »"),
+    (520.20, 522.30, "reprise « Maintenant, je vous dis pas ça… »"),
+    (694.30, 701.30, "non sourcé : « une démarche que 9 entrepreneurs sur 10 prennent pour un gage de conformité »"),
+    (841.80, 843.75, "lapsus : « un formulaire 2047 »"),
+    (861.00, 866.30, "reprise « et dans ce fossé, des milliers de marques »"),
+    (945.30, 947.10, "« et c'est exactement » ×2"),
+    (955.40, 959.05, "reprise « Parce qu'en fait l'IRS, lui, ne mesure pas »"),
+    (1289.90, 1307.70, "non sourcé : « signature électronique standard rejetée… traité comme non déposé » + « Deuxièmement »"),
+    (1323.70, 1324.90, "« Troisièmement » (la liste passe à deux points)"),
+    (1412.20, 1414.10, "non sourcé : « il avait signé électroniquement »"),
+    (1427.30, 1431.30, "non sourcé : « sa signature n'était pas valable pour ce type d'entité et »"),
+    (1510.10, 1513.80, "reprise « demander les pénalités de retard »"),
+    (1577.20, 1579.25, "« et comment on assure »"),
+    (2019.90, 2020.75, "inexact : « chaque mois »"),
+    (2265.80, 2269.40, "invérifiable : « Stripe et PayPal transmettent vos flux »"),
+    (2314.10, 2316.30, "« Et la dernière ? » ×2"),
+    (2359.30, 2360.75, "« si vous êtes reconnus » ×2"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
 GAP_SENT, KEEP_SENT = 0.30, 0.24      # entre deux phrases : pause > 0,30 s ramenée à 0,24 s
