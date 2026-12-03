@@ -24,7 +24,7 @@ LOCK = [(g['start'], g['end']) for g in man if g['kind'] in ('CARD', 'LT')]
 PUNCH_OUT = [o for o in (src2out(t, CLIPS) for t in PUNCH) if o is not None and not any(a <= o < b for a, b in LOCK)]
 # repère d'étape : entre la fin d'un carton de chapitre et le début du suivant
 CH = sorted([g for g in man if g['tpl'] == 'chapter'], key=lambda g: g['start'])
-REC = [g for g in man if g['id'] == 'recap'][0]
+REC = next((g for g in man if g['id'] == 'recap'), None) or next(g for g in man if g['id'] == 'endcard')
 HUD = [(c['end'], (CH[i + 1]['start'] if i + 1 < len(CH) else REC['start']), i + 1) for i, c in enumerate(CH)]
 HIDE = [(g['start'], g['end']) for g in man if g['kind'] in ('FULL', 'SPLIT')]
 
