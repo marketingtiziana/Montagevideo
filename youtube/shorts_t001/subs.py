@@ -23,6 +23,7 @@ FIX = [
     (r"déclarable Dès", "déclarable dès"), (r"nourrisson\. Aurait", "nourrisson qui aurait"), (r"chiffre, C'est", "chiffre, c'est"),
     (r"monde entier le lien", "monde entier. Le lien"), (r"normes Ou si", "normes ou si"), (r"irréductibles En", "irréductibles. En"),
     # --- T001 ---
+    (r"Une peut vous", "Une vérification de quelques minutes peut vous"), (r"valeur réelle en dehors, dossier", "valeur réelle. En dehors, dossier"),
     (r"par année 3 ans", "par année. 3 ans"), (r"transactions déclarable\b", "transactions déclarables"),
     (r"vos transactions déclarable\.", "vos transactions déclarables."), (r"Pire encore, elles se comptent", "Pire encore, elle se compte"),
     (r"« foreign-owned U\.S\. DE »", "« foreign-owned US DE »"), (r"elle n'est d'une", "elle naît d'une"),
