@@ -49,7 +49,7 @@ sauf l'offre qui rapporte.
 
 11
 00:00:52,573 --> 00:00:57,350
-Première chose, jours \1 à 7,
+Première chose, jours 1 à 7,
 la simplification brutale.
 
 12
@@ -159,7 +159,7 @@ il n'a rien ajouté, il a enlevé.
 34
 00:02:24,296 --> 00:02:28,650
 Augmente tes prix,
-jours \1 à 14, le repricing.
+jours 8 à 14, le repricing.
 
 35
 00:02:28,733 --> 00:02:31,910
@@ -255,7 +255,7 @@ Installe une machine
 
 54
 00:03:41,778 --> 00:03:49,010
-Troisième chose jours \1 à 45,
+Troisième chose, jours 15 à 45,
 un seul canal d'acquisition poussé à saturation.
 
 55
@@ -370,7 +370,7 @@ La suite est la plus rentable.
 
 79
 00:05:10,764 --> 00:05:12,430
-Jours \1 à
+Jours 45 à
 
 80
 00:05:14,190 --> 00:05:18,032
@@ -474,7 +474,7 @@ taux de closing énorme.
 
 102
 00:06:29,432 --> 00:06:31,497
-Jours \1 à 90.
+Jours 60 à 90.
 
 103
 00:06:31,537 --> 00:06:35,653
@@ -599,13 +599,13 @@ tu montes tes prix de 20 à 30 %.
 
 128
 00:08:07,700 --> 00:08:12,070
-Jours \1 à 45,
+Jours 15 à 45,
 tu satures un canal d'acquisition.
 
 129
 00:08:12,140 --> 00:08:17,333
-Jours \1 à 60,
-tu réactives ta base client et jours \1 à 90,
+Jours 45 à 60,
+tu réactives ta base client et jours 60 à 90,
 
 130
 00:08:17,373 --> 00:08:20,770
