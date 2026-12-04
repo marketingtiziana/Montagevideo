@@ -19,17 +19,17 @@ const COLORS = [
 ]
 
 /* ---------- générateur de textures ---------- */
-type Ink = [number, number, number]
+export type Ink = [number, number, number]
 const WHITE: Ink = [255, 255, 255]
 const NAVY: Ink = [13, 8, 46]
-const rgba = (c: Ink, a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`
+export const rgba = (c: Ink, a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`
 const noise = (fr: string | number, oct: number, a: number, c: Ink, type = 'fractalNoise') => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><filter id="n"><feTurbulence type="${type}" baseFrequency="${fr}" numOctaves="${oct}" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 ${c[0] / 255} 0 0 0 0 ${c[1] / 255} 0 0 0 0 ${c[2] / 255} ${a} 0 0 0 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
 }
 /* chaque texture renvoie une liste de calques CSS pour une encre (claire ou foncée) et une intensité k */
-interface Tex { id: string; name: string; fam: string; desc: string; layers: (c: Ink, k: number) => string }
-const TEX: Tex[] = [
+export interface Tex { id: string; name: string; fam: string; desc: string; layers: (c: Ink, k: number) => string }
+export const TEX: Tex[] = [
   { id: 'satin', name: 'Satin', fam: 'Tissus', desc: 'Plis lumineux en diagonale, comme la DA bleu satin.', layers: (c, k) => `linear-gradient(118deg,${rgba(c, 0)} 26%,${rgba(c, 0.16 * k)} 42%,${rgba(c, 0)} 56%),linear-gradient(64deg,${rgba(c, 0)} 48%,${rgba(c, 0.1 * k)} 68%,${rgba(c, 0)} 84%)` },
   { id: 'velours', name: 'Velours', fam: 'Tissus', desc: 'Côtes verticales douces.', layers: (c, k) => `repeating-linear-gradient(90deg,${rgba(c, 0)} 0 30px,${rgba(c, 0.09 * k)} 52px,${rgba(c, 0)} 80px),${noise(0.9, 2, 0.08 * k, c)}` },
   { id: 'rayure', name: 'Rayure tennis', fam: 'Tissus', desc: 'Fines rayures de costume.', layers: (c, k) => `repeating-linear-gradient(90deg,${rgba(c, 0)} 0 16px,${rgba(c, 0.12 * k)} 16px 17px)` },
