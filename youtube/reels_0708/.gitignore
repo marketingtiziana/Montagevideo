@@ -12,3 +12,5 @@ shorts/output/
 shorts/build/cta_full/*.png
 shorts/build/*.log
 shorts/build/cta_*/*.png
+shorts/build/*/
+shorts/ids.txt
