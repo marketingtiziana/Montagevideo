@@ -13,7 +13,8 @@ DROPS = [
     (312.20, 316.45, "« Mais ne t'inquiète pas, on en parle dès le début, sans doute, sans détour » ×2 : on garde la 2e prise"),
     (391.56, 391.90, "« de partie » (bafouillage)"),
     (417.10, 419.70, "à confirmer : « c'est pour ça que c'est l'une de nos cinq prestations »"),
-    (490.45, 496.21, "à nuancer : « une seule erreur de conformité coûte bien plus cher que l'accompagnement. »"),
+    (489.50, 496.00, "à nuancer : « Tu peux, mais une seule erreur de conformité coûte bien plus cher que l'accompagnement. »"),
+    (353.38, 353.76, "« ben » (tic de langage)"),
     (514.30, 528.90, "1re prise de la réponse « Un échange où on analyse… »"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
