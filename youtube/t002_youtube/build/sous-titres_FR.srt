@@ -1139,12 +1139,12 @@ l'IRS reconnaît que certaines situations
 ne relèvent pas de la mauvaise foi
 
 241
-00:13:47,484 --> 00:13:52,154
+00:13:47,484 --> 00:13:53,860
 mais de l'erreur commise de bonne
-Et sa propre jurisprudence'un
+Et sa propre jurisprudence admet qu'un
 
 242
-00:13:53,756 --> 00:13:58,311
+00:13:53,900 --> 00:13:58,311
 contribuable qui s'est fié de bonne
 foi à ce qu'il pensait être la bonne
 
