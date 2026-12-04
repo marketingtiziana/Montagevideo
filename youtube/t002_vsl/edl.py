@@ -13,6 +13,13 @@ DROPS = [
     (669.36, 672.60, "reprise « le volet administratif »"),
     (785.05, 790.40, "reprise « Parce qu'en quelques minutes, Marc a compris trois choses »"),
     (357.55, 361.30, "reprise « Si le manquement persiste après l'annification »"),
+    (1634.50, 1637.42, "faux départ « où est-il dans une la… » : on garde « Où est-il dans l'association… »"),
+    (854.25, 855.94, "reprise « décompr… le mot, » : on garde « … le mot IRS »"),
+    (1662.50, 1665.68, "« pas une estimation, » ×2 : on garde « pas une estimation à la louche »"),
+    (1680.15, 1681.80, "faux départ « Voici ce que… »"),
+    (1810.15, 1813.90, "1re prise « nous vous donnons aussi la marche à suivre côté, »"),
+    (1829.70, 1831.04, "« la façon, » avant « deux façons »"),
+    (2133.15, 2134.00, "« de ce que… » ×2 : on garde « de ce qui vous protège »"),
     # --- propres à la VSL (partie commerciale) ---
     (1739.75, 1741.00, "inexact : « agréé par l'IRS » (un CPA est agréé par un État ; l'IRS délivre le PTIN)"),
     (1785.30, 1792.30, "reprise « et une signature derrière, lui » (on garde la 2e prise)"),
@@ -123,7 +130,30 @@ def build():
             if any(E[int(s/0.02):max(int(s/0.02)+1,int(e/0.02))].max()>-38 for s,e in new): continue
             for s,e in new: trial=subtract(trial,s-1e-4,e+1e-4)
         segs=trial
+    segs=[(s,e) for s,e in segs if e-s>0.25]
+    segs=trim_joins(segs,W)
     return [(round(s,3),round(e,3)) for s,e in segs if e-s>0.25]
+def _quiet(i):
+    E=energy(); return E[max(0,min(len(E)-1,i))] < -35
+def trim_joins(segs,W):
+    """V3 : aux raccords, la fin muette du plan A + le début muet du plan B s'additionnent : on plafonne le total."""
+    out=[list(x) for x in segs]
+    for k in range(len(out)-1):
+        a,b=out[k],out[k+1]
+        if b[0]-a[1]<0.02: continue
+        sent=sentence_end_before(a[1],W)
+        keep=KEEP_SENT if sent else KEEP_MID
+        i=int(a[1]/0.02)-1; t=0
+        while t<40 and _quiet(i-t): t+=1
+        j=int(b[0]/0.02); h=0
+        while h<40 and _quiet(j+h): h+=1
+        tail,head=t*0.02,h*0.02
+        if tail+head<=keep+0.04: continue
+        kt=min(tail,max(0.10,keep*0.55)); kh=min(head,max(0.06,keep-kt))
+        na=a[1]-(tail-kt); nb=b[0]+(head-kh)
+        if na-a[0]>=MIN_SEG: a[1]=round(na,3)
+        if b[1]-nb>=MIN_SEG: b[0]=round(nb,3)
+    return [tuple(x) for x in out]
 if __name__=='__main__':
     segs=build()
     tot=sum(e-s for s,e in segs)
