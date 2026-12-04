@@ -219,7 +219,7 @@ SHORTS = [
                                                                       ("Petit cadeau ponctuel proportionné", T("petit", 1614), "check")],
          cards=[K(600, "Le seul cas sans impôt", "Le présent d'usage", T("ponctuel", 1615), "acc", s="Occasion précise, montant proportionné · service-public.fr")]),
     dict(type="compare_cards", t0=1629.8, t1=1664.3, kicker="Le fisc peut demander", title="D'où vient chaque somme",
-         cards=[C("Privé ≠ invisible", "Le fisc peut te demander de justifier les sommes reçues", "search", T("genre", 1642), "warn", "LPF art. L16 et L69"),
+         cards=[C("Privé ≠ invisible", "Le fisc peut demander des justificatifs", "search", T("genre", 1642), "warn", "LPF art. L16 et L69"),
                 C("Revenus irréguliers", "Ça se structure, 100 % en règle", "shield", T("revenus", 1649), "acc"),
                 C("Sans jugement", "Commente « CADEAU »", "check", T("jugement", 1661))]),
  ]),

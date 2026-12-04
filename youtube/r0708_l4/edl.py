@@ -20,8 +20,8 @@ DROPS = [
 # mots prononcés très bas (sous le seuil de silence) : plages toujours gardées
 KEEPS = []
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
-GAP_SENT, KEEP_SENT = 0.30, 0.24      # entre deux phrases : pause > 0,30 s ramenée à 0,24 s
-GAP_MID, KEEP_MID = 0.24, 0.18        # au milieu d'une phrase : pause > 0,24 s ramenée à 0,18 s
+GAP_SENT, KEEP_SENT = 0.50, 0.38   # V5 : rythme naturel      # entre deux phrases : pause > 0,30 s ramenée à 0,24 s
+GAP_MID, KEEP_MID = 0.38, 0.26        # au milieu d'une phrase : pause > 0,24 s ramenée à 0,18 s
 MIN_SEG = 0.35                         # pas de fragment plus court que 0,35 s
 def _gapmax(a,b):
     E=energy(); return E[int(a/0.02):max(int(a/0.02)+1,int(b/0.02))].max()
@@ -32,7 +32,14 @@ def silences():
         # deux silences séparés par un souffle de moins de 0,2 s = un seul blanc
         if out and a-out[-1][1]<0.2 and _gapmax(out[-1][1],a)<-32: out[-1]=(out[-1][0],b)   # V4 : pas si l'écart contient un mot bas
         else: out.append((a,b))
-    return out
+    # V5 : on ne garde du blanc que son cœur vraiment muet (< -48 dB) : les fins de mots basses (s, e muet, souffle de fin) restent
+    E=energy(); ref=[]
+    for a,b in out:
+        i,j=int(a/0.02),int(b/0.02)
+        while i<j and E[i]>-48: i+=1
+        while j>i and E[j-1]>-48: j-=1
+        if (j-i)*0.02>=0.15: ref.append((i*0.02,j*0.02))
+    return ref
 def words():
     return json.load(open(os.path.join(HERE,'words_flat.json')))
 def sentence_end_before(t, W):
@@ -100,7 +107,7 @@ def build():
         sent=sentence_end_before(a,W)
         gap,keep=(GAP_SENT,KEEP_SENT) if sent else (GAP_MID,KEEP_MID)
         if b-a<=gap: continue
-        tail=max(0.10, keep*0.5); head=max(0.08, keep-tail)        # marge après le dernier son / avant le suivant
+        tail=max(0.14, keep*0.55); head=max(0.10, keep-tail)        # marge après le dernier son / avant le suivant
         ca,cb=a+tail,b-head
         if cb-ca<0.12: continue
         trial=subtract(segs,ca,cb)
@@ -129,7 +136,7 @@ def build():
         segs=m
     return [(round(s,3),round(e,3)) for s,e in segs if e-s>0.25]
 def _quiet(i):
-    E=energy(); return E[max(0,min(len(E)-1,i))] < -35
+    E=energy(); return E[max(0,min(len(E)-1,i))] < -48
 def trim_joins(segs,W,CORES=()):
     """V3 : aux raccords, la fin muette du plan A + le début muet du plan B s'additionnent : on plafonne le total."""
     out=[list(x) for x in segs]
@@ -144,7 +151,7 @@ def trim_joins(segs,W,CORES=()):
         while h<40 and _quiet(j+h): h+=1
         tail,head=t*0.02,h*0.02
         if tail+head<=keep+0.04: continue
-        kt=min(tail,max(0.10,keep*0.55)); kh=min(head,max(0.06,keep-kt))
+        kt=min(tail,max(0.14,keep*0.55)); kh=min(head,max(0.10,keep-kt))
         na=a[1]-(tail-kt); nb=b[0]+(head-kh)
         for cs,ce in CORES:                          # V4 : on ne rogne pas un mot prononcé bas
             if cs<a[1] and ce>na: na=max(na,min(ce,a[1]))
