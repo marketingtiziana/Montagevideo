@@ -15,7 +15,7 @@ DROPS = [
     # R2 OnlyFans
     (779.95, 787.75, "1re prise « tu peux voir disparaître quasiment la moitié de ce… »"),
     (809.30, 824.50, "2e prise « Et c'est là qu'il faut réfléchir… » + blanc"),
-    (834.00, 850.10, "« voilà, voilà » hors champ + blanc"),
+    (834.00, 852.26, "« voilà, voilà » hors champ + blanc + 1re prise « si tu veux savoir comment, comm… »"),
     # R3 poker
     (864.22, 869.55, "non sourçable : « ton adresse vaut littéralement des dizaines de milliers d'euros par an »"),
     (873.90, 879.60, "lapsus « donc c'est quasiment imposable » + blanc"),
