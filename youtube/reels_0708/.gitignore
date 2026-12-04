@@ -11,3 +11,4 @@ shorts/build/short_*/
 shorts/output/
 shorts/build/cta_full/*.png
 shorts/build/*.log
+shorts/build/cta_*/*.png
