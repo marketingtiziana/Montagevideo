@@ -5,6 +5,7 @@
 set -e
 cd "$(dirname "$0")"
 OUT=Fynovates_comptes_bancaires_1080p.mp4
+[ -s build/media/$OUT ] && [ "$1" != "--force" ] && { echo "déjà rendu : build/media/$OUT"; exit 0; }
 for f in build/lines.json build/media/voice_proc.wav words_flat.json; do [ -s "$f" ] || { echo "manque $f : lancer d'abord python3 tts.py --voice kael puis align_words.py"; exit 1; }; done
 # 1. pages HTML des graphismes + manifeste
 python3 gfx.py > build/gfx.log 2>&1; head -1 build/gfx.log
