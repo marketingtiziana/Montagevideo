@@ -1,0 +1,910 @@
+[
+ {
+  "id": "title",
+  "kind": "FULL",
+  "tpl": "title",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 6.48,
+  "end": 9.68,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.35,
+   0.45,
+   0.55,
+   0.62,
+   0.69,
+   0.76,
+   0.83,
+   0.9,
+   0.97,
+   1.04
+  ]
+ },
+ {
+  "id": "lt_name",
+  "kind": "LT",
+  "tpl": "lowerthird",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 9.88,
+  "end": 16.56,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   0.55
+  ]
+ },
+ {
+  "id": "k_promesse",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 19.68,
+  "end": 31.0,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "methode",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 34.68,
+  "end": 52.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   3.9,
+   8.1,
+   11.12,
+   14.62
+  ]
+ },
+ {
+  "id": "k_piege",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 52.48,
+  "end": 61.0,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   1.44,
+   3.38,
+   5.08
+  ]
+ },
+ {
+  "id": "k_change",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 63.56,
+  "end": 78.8,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "ch1",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 79.52,
+  "end": 81.2,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "fraude",
+  "kind": "SPLIT",
+  "tpl": "compare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 81.28,
+  "end": 85.8,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   0.74,
+   1.08
+  ]
+ },
+ {
+  "id": "k_reel",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 87.52,
+  "end": 95.44,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.5,
+   4.98
+  ]
+ },
+ {
+  "id": "k_cout",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 95.52,
+  "end": 99.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.06,
+   5.22
+  ]
+ },
+ {
+  "id": "k_pourqui",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 99.84,
+  "end": 110.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   4.06,
+   8.68
+  ]
+ },
+ {
+  "id": "k_controle",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 110.96,
+  "end": 123.52,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   4.16,
+   7.08,
+   8.84
+  ]
+ },
+ {
+  "id": "k_echange",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 123.52,
+  "end": 137.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_loi",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 137.36,
+  "end": 144.72,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.06,
+   4.04
+  ]
+ },
+ {
+  "id": "k_offshore",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 144.72,
+  "end": 160.0,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   8.8,
+   12.3,
+   14.52
+  ]
+ },
+ {
+  "id": "ch2",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 160.08,
+  "end": 163.16,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "k_niveau",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 163.16,
+  "end": 169.76,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.2,
+   3.58
+  ]
+ },
+ {
+  "id": "k_salarie",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 169.92,
+  "end": 179.48,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.58,
+   3.72
+  ]
+ },
+ {
+  "id": "k_societe",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 179.6,
+  "end": 189.44,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_online",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 189.56,
+  "end": 199.92,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   4.42,
+   8.82
+  ]
+ },
+ {
+  "id": "k_criteres",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 200.12,
+  "end": 211.76,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "ch3",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 211.84,
+  "end": 213.6,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "k_appart",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 213.6,
+  "end": 219.24,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.22,
+   4.54
+  ]
+ },
+ {
+  "id": "k_famille",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 219.24,
+  "end": 228.32,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.86,
+   4.64,
+   6.38
+  ]
+ },
+ {
+  "id": "k_pays",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 228.36,
+  "end": 236.16,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   2.18,
+   3.88
+  ]
+ },
+ {
+  "id": "dubai",
+  "kind": "SPLIT",
+  "tpl": "compare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 236.24,
+  "end": 246.0,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   4.52,
+   5.34,
+   5.96,
+   6.96
+  ]
+ },
+ {
+  "id": "k_europe",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 246.0,
+  "end": 254.04,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   3.58,
+   5.7
+  ]
+ },
+ {
+  "id": "k_retour",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 254.04,
+  "end": 261.72,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.32,
+   3.3
+  ]
+ },
+ {
+  "id": "ch4",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 262.4,
+  "end": 264.8,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "ltd",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 264.8,
+  "end": 273.72,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   4.04,
+   4.9,
+   6.7,
+   7.74
+  ]
+ },
+ {
+  "id": "k_tva",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 273.72,
+  "end": 282.84,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   2.1,
+   6.78
+  ]
+ },
+ {
+  "id": "k_clients",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 282.96,
+  "end": 293.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.0,
+   4.54
+  ]
+ },
+ {
+  "id": "k_paye",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 293.44,
+  "end": 303.4,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_banque",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 303.52,
+  "end": 310.4,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.5,
+   3.32
+  ]
+ },
+ {
+  "id": "k_delai",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 310.4,
+  "end": 317.48,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.54,
+   5.14
+  ]
+ },
+ {
+  "id": "ch5",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 317.48,
+  "end": 320.92,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "tout",
+  "kind": "SPLIT",
+  "tpl": "compare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 320.92,
+  "end": 326.72,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   1.64,
+   3.56,
+   3.88
+  ]
+ },
+ {
+  "id": "k_apres",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 326.72,
+  "end": 338.0,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   1.76,
+   3.1,
+   5.08
+  ]
+ },
+ {
+  "id": "k_frais",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 344.88,
+  "end": 352.32,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.1,
+   2.06
+  ]
+ },
+ {
+  "id": "k_youtube",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 352.32,
+  "end": 359.0,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.96,
+   3.58
+  ]
+ },
+ {
+  "id": "k_honnete",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 359.0,
+  "end": 368.44,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   5.86,
+   7.36
+  ]
+ },
+ {
+  "id": "k_diag",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 368.44,
+  "end": 381.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_contact",
+  "kind": "CARD",
+  "tpl": "phonechat",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 381.4,
+  "end": 386.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_preparer",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 386.16,
+  "end": 394.68,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_payant",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 394.68,
+  "end": 403.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.7,
+   7.78
+  ]
+ },
+ {
+  "id": "k_pas_sure",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 403.2,
+  "end": 411.72,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   4.68,
+   7.32
+  ]
+ },
+ {
+  "id": "k_tous",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 411.72,
+  "end": 424.52,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.56,
+   9.82,
+   11.86
+  ]
+ },
+ {
+  "id": "endcard",
+  "kind": "FULL",
+  "tpl": "outro",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 424.32,
+  "end": 433.52,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.45,
+   3.4,
+   3.7,
+   4.0
+  ]
+ }
+]

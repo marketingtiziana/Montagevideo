@@ -1,24 +1,20 @@
-"""L1 « Les 6 comportements des 1 % » — rush 08/07 (T001), temps = mezz (audio − 2430 s, caméras calées).
-Coupes : reprises, faux départs, et toute statistique non sourcée (5 % vs 45 %, « 90 % de tes décisions », « 40 % de leur argent »)."""
+"""L4 « Les questions qu'on nous pose avant de s'expatrier » (FAQ Fynovates) : rush 08/07, T001.
+Temps = mezz (son 260708-T001 − 3 s ; caméras 1 et 2 calées dessus).
+Coupes : reprises, faux départs, et toute affirmation non sourcée ou inexacte (fact-check : scratchpad/r0708b/factcheck.md)."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-RANGES = [(35.7, 742.2)]
+RANGES = [(24.0, 596.5)]
 START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
-    (39.60, 45.90, "non sourcé : « des clients qui payent 5 % … toi tu en payes 45 »"),
-    (61.68, 81.90, "première prise « Dans cette vidéo… comportements précis »"),
-    (81.75, 86.95, "reprise « Dans cette vidéo, je te donne les six que j'ai… »"),
-    (451.30, 454.70, "blanc de 3,5 s après « il explose ! »"),
-    (592.25, 596.02, "toux (main devant la bouche) + premier « 6. » ; on garde le second « 6. »"),
-    (270.00, 280.40, "non sourcé : « 40 % de leur argent »"),
-    (304.40, 308.70, "non sourcé : « 90 % de tes décisions sont des portes à double sens »"),
-    (383.80, 386.66, "reprise « la version que personne ne t'enseigne »"),
-    (421.70, 424.70, "faux départ « Un entrepreneur qui passe à… »"),
-    (568.10, 573.85, "« Voilà le vrai prix de la gratuité » ×3"),
-    (547.60, 550.40, "reprise « les 197 erreurs »"),
-    (600.20, 600.98, "« 1 % » isolé"),
-    (644.95, 648.45, "inexact : « ton salaire, tu ne peux rien en faire fiscalement »"),
-    (723.80, 728.15, "faux départ de l'appel à l'action"),
+    (52.30, 56.15, "non sourcé : « C'est justement là que naissent 90 % des problèmes »"),
+    (115.55, 117.25, "à nuancer : « l'évasion c'est caché » (l'évasion peut être légale ; c'est la fraude qui cache)"),
+    (124.60, 139.80, "1re prise « Pour que ce soit solide, oui. » + blanc"),
+    (298.75, 301.50, "« Mais ne t'inquiète pas, on te les explique » (redondant avec la phrase suivante)"),
+    (312.20, 316.45, "« Mais ne t'inquiète pas, on en parle dès le début, sans doute, sans détour » ×2 : on garde la 2e prise"),
+    (391.56, 391.90, "« de partie » (bafouillage)"),
+    (417.10, 419.70, "à confirmer : « c'est pour ça que c'est l'une de nos cinq prestations »"),
+    (490.45, 496.21, "à nuancer : « une seule erreur de conformité coûte bien plus cher que l'accompagnement. »"),
+    (514.30, 528.90, "1re prise de la réponse « Un échange où on analyse… »"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
 GAP_SENT, KEEP_SENT = 0.30, 0.24      # entre deux phrases : pause > 0,30 s ramenée à 0,24 s
@@ -27,7 +23,10 @@ MIN_SEG = 0.35                         # pas de fragment plus court que 0,35 s
 def silences():
     out=[]
     for l in open(os.path.join(HERE,'silences_energy.txt')):
-        a,b=map(float,l.split()); out.append((a,b))
+        a,b=map(float,l.split())
+        # deux silences séparés par un souffle de moins de 0,2 s = un seul blanc
+        if out and a-out[-1][1]<0.2: out[-1]=(out[-1][0],b)
+        else: out.append((a,b))
     return out
 def words():
     return json.load(open(os.path.join(HERE,'words_flat.json')))
@@ -66,22 +65,6 @@ def drops_snapped():
             if sb > b and sa <= b + 0.35 and sb - sa > 0.2: b = max(b, sb - 0.12)
         out.append((a, b, r))
     return out
-
-# V3 : blancs restants (souffle, bruit de bouche au-dessus du seuil de silence) : toute pause > 0,7 s entre deux mots
-# est ramenée à ~0,4 s, sauf s'il y a de la parole dedans (garde-fou sur l'énergie)
-WGAP, WTAIL, WHEAD, WMAXDB = 0.70, 0.24, 0.16, -30
-def word_gaps(segs, W):
-    E = energy()
-    for i in range(1, len(W)):
-        a, b = W[i - 1]['e'] + WTAIL, W[i]['s'] - WHEAD
-        if W[i]['s'] - W[i - 1]['e'] <= WGAP or b - a < 0.15: continue
-        if not any(s <= a and b <= e for s, e in segs):
-            # la pause chevauche une coupe existante : on ne retaille que la partie gardée
-            pass
-        seg = E[int(a / 0.02):int(b / 0.02) + 1]
-        if len(seg) and seg.max() > WMAXDB: continue
-        segs = subtract(segs, a, b)
-    return segs
 def build():
     W=words()
     segs=[tuple(r) for r in RANGES]
@@ -90,7 +73,7 @@ def build():
         sent=sentence_end_before(a,W)
         gap,keep=(GAP_SENT,KEEP_SENT) if sent else (GAP_MID,KEEP_MID)
         if b-a<=gap: continue
-        tail=max(0.20, keep*0.8); head=max(0.08, keep-tail)        # marge après le dernier son / avant le suivant
+        tail=max(0.10, keep*0.5); head=max(0.08, keep-tail)        # marge après le dernier son / avant le suivant
         ca,cb=a+tail,b-head
         if cb-ca<0.12: continue
         trial=subtract(segs,ca,cb)
@@ -101,8 +84,30 @@ def build():
             if any(E[int(s/0.02):max(int(s/0.02)+1,int(e/0.02))].max()>-38 for s,e in new): continue
             for s,e in new: trial=subtract(trial,s-1e-4,e+1e-4)
         segs=trial
-    segs=word_gaps(segs,W)
+    segs=[(s,e) for s,e in segs if e-s>0.25]
+    segs=trim_joins(segs,W)
     return [(round(s,3),round(e,3)) for s,e in segs if e-s>0.25]
+def _quiet(i):
+    E=energy(); return E[max(0,min(len(E)-1,i))] < -35
+def trim_joins(segs,W):
+    """V3 : aux raccords, la fin muette du plan A + le début muet du plan B s'additionnent : on plafonne le total."""
+    out=[list(x) for x in segs]
+    for k in range(len(out)-1):
+        a,b=out[k],out[k+1]
+        if b[0]-a[1]<0.02: continue
+        sent=sentence_end_before(a[1],W)
+        keep=KEEP_SENT if sent else KEEP_MID
+        i=int(a[1]/0.02)-1; t=0
+        while t<40 and _quiet(i-t): t+=1
+        j=int(b[0]/0.02); h=0
+        while h<40 and _quiet(j+h): h+=1
+        tail,head=t*0.02,h*0.02
+        if tail+head<=keep+0.04: continue
+        kt=min(tail,max(0.10,keep*0.55)); kh=min(head,max(0.06,keep-kt))
+        na=a[1]-(tail-kt); nb=b[0]+(head-kh)
+        if na-a[0]>=MIN_SEG: a[1]=round(na,3)
+        if b[1]-nb>=MIN_SEG: b[0]=round(nb,3)
+    return [tuple(x) for x in out]
 if __name__=='__main__':
     segs=build()
     tot=sum(e-s for s,e in segs)

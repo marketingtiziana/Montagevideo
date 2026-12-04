@@ -9,17 +9,15 @@ CLIPS, TOTAL_F = build_clips()
 # Corrections relues à partir de l'audio (transcription automatique -> texte exact).
 # ⚠ = passage à réécouter (voir VERIFICATIONS.md)
 FIX = [
-    (r"Je conçois tous les jours", "Je côtoie tous les jours"), (r"à 7 chiffres,", "à 7 chiffres."),
-    (r"ne se calculent pas en euros", "ne calculent pas en euros"), (r"Pour toi, 400 euros, C'est", "Pour toi, 400 euros, c'est"),
-    (r"faire fois 7", "faire ×7"), (r"mais délégleux", "délègue-le."), (r"Il joue avec les règles", "Ils jouent avec les règles"),
-    (r"les a lu et pas les autres qui gagnent", "les a lues, et pas les autres. Qui gagne ?"), (r"classe moine", "classe moyenne"),
-    (r"plus de cher", "plus cher"), (r"école\.'est", "école. C'est"), (r"On continue 4\.", "On continue ? 4."),
-    (r"Ils entourent", "Ils s'entourent"), (r"la phrase Tu es la moyenne des cinq personnes que tu fréquentes \?", "la phrase « Tu es la moyenne des cinq personnes que tu fréquentes » ?"),
-    (r"Les 1 % si effroidement\.", "Les 1 %, si. Et froidement."), (r"qu'il mépris\b", "qu'il méprise"), (r"sur ce qui voit", "sur ce qu'il voit"),
-    (r"Combien parler? de", "Combien parlent de"), (r"tu m'étras", "tu mettras"), (r"structurez mon", "structurer mon"),
-    (r"depuis de six mois", "depuis plus de six mois"), (r"(\w) '(\w)", r"\1'\2"), (r"l'échec qui est mondial", "l'échiquier mondial"),
-    (r"payez les factures", "payer les factures"), (r"dans un an\?", "dans un an ?"), (r"abonne-moi", "abonne-toi"),
-    (r"A la semaine prochaine", "À la semaine prochaine !"), (r"gratité", "gratuité"), (r"coutait", "coûtait"), (r"Six mois de réflexion\.", "Six mois de réflexion,"),
+    (r"Fin?ovit[sz]?\b", "Fynovates"), (r"conseils qui est les entrepreneurs", "conseil qui aide les entrepreneurs"),
+    (r"copé-collé", "copié-collé"), (r"on reste comptabilité", "on reste : comptabilité"), (r"on est vite sains", "on est vigilants"),
+    (r"une fiscale qui", "une fiscalité qui"), (r"on sent de vie\. Reste donc\.", "ton centre de vie reste, donc."),
+    (r"l'aide de Rado", "l'Eldorado"), (r"prévaut aussi la sortie de sortie", "prévoit aussi la porte de sortie"),
+    (r"UKLTD", "UK LTD"), (r"logique fiscale différentes", "logiques fiscales différentes"), (r"bourses d'établissement", "bons établissements"),
+    (r"Et s'il y a la change", "Et si la loi change ?"), (r"au short dans des paradis", "offshore dans des paradis fiscaux ?"),
+    (r"on a juste si", "on ajuste si"), (r"d'aides clients", "de tes clients"), (r"on ne te le dira", "on te le dira"),
+    (r"on ne te donne un calendrier", "on te donne un calendrier"), (r"tu m'écris de diagnostic", "tu m'écris « diagnostic »"),
+    (r"(\w) '(\w)", r"\1'\2"),
 ]
 HIGHLIGHT = [r"\b\d[\d  ]*(?: ?%| ?€| euros| jours| km| ans)?", r"10-3-5", r"exit tax", r"résidence fiscale",
              r"résidence fiscale"]
