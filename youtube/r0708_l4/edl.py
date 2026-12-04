@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RANGES = [(24.0, 596.5)]
 START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
+    (401.90, 402.82, "reprise « Comment je, comment je me paye » : on garde la 2e"),
     (93.55, 99.05, "reprise « Ce que ça change pour toi, ton business et ta structure » ×2 : on garde la 2e"),
     (265.30, 266.55, "faux départ « c'est, hum, » : on garde « c'est même le profil idéal »"),
     (52.30, 56.15, "non sourcé : « C'est justement là que naissent 90 % des problèmes »"),

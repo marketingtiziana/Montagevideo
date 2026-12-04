@@ -7,6 +7,7 @@ RANGES = [(609.0, 720.3), (721.5, 853.9), (861.2, 1053.9), (1061.7, 1196.3), (11
           (1493.3, 1664.3), (1707.8, 1914.9), (1920.4, 2066.4), (2078.45, 2241.9), (2248.45, 2440.75)]
 START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
+    (2210.70, 2212.76, "R10 faux départ « et à la seconde, il tue, »"),
     (1201.90, 1208.80, "R5 faux départ « T'as montré, t'as montré une… Oh ! »"),
     (2111.30, 2114.08, "R10 faux départ « Mais erreur, c'est là que tout se… »"),
     (2191.70, 2194.58, "R10 reprise « et c'est ça qui prend les revendeurs » ×2"),
