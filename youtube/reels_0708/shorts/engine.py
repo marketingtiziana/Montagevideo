@@ -219,7 +219,9 @@ def run(sid, stages, preview):
     if 'panel' in stages: stage_panel(sh, o, total + CTA_F)
     if 'audio' in stages: stage_audio(sh, segs, o, total)
     if 'subs' in stages: stage_subs(sh, segs, o, total)
-    if 'compose' in stages: print('OK', stage_compose(sh, psegs, total, preview))
+    if 'compose' in stages:
+        print('OK', stage_compose(sh, psegs, total, preview))
+        import shutil; shutil.rmtree(os.path.join(BUILD, sid, 'panel'), ignore_errors=True)   # images du panneau : place disque libérée après assemblage
 
 if __name__ == '__main__':
     a = sys.argv[1:]; sid = a[0]; preview = '--preview' in a
