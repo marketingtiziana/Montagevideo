@@ -9,6 +9,7 @@ DROPS = [
     (1066.40, 1067.94, "faux départ « Vous, vous voyez, »"),
     (1322.56, 1324.70, "« Troisièmement » (la numérotation n'a plus lieu d'être, la signature étant coupée)"),
     (1508.14, 1508.62, "« peut » en double"),
+    (1499.16, 1501.44, "« admet qu’un contribuable » ×2 : on garde la seconde prise"),
     (1556.80, 1558.15, "« la signature, » (point coupé car non sourcé)"),
     (669.36, 672.60, "reprise « le volet administratif »"),
     (785.05, 790.40, "reprise « Parce qu'en quelques minutes, Marc a compris trois choses »"),
