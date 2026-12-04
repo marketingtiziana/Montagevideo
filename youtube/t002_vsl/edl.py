@@ -20,6 +20,7 @@ DROPS = [
     (1810.15, 1813.90, "1re prise « nous vous donnons aussi la marche à suivre côté, »"),
     (1829.70, 1831.04, "« la façon, » avant « deux façons »"),
     (2133.15, 2134.00, "« de ce que… » ×2 : on garde « de ce qui vous protège »"),
+    (975.92, 976.30, "« ben, » (tic de langage)"),
     # --- propres à la VSL (partie commerciale) ---
     (1739.75, 1741.00, "inexact : « agréé par l'IRS » (un CPA est agréé par un État ; l'IRS délivre le PTIN)"),
     (1785.30, 1792.30, "reprise « et une signature derrière, lui » (on garde la 2e prise)"),
