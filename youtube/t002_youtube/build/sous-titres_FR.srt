@@ -1139,299 +1139,299 @@ l'IRS reconnaît que certaines situations
 ne relèvent pas de la mauvaise foi
 
 241
-00:13:47,484 --> 00:13:54,514
+00:13:47,484 --> 00:13:52,154
 mais de l'erreur commise de bonne
-Et sa propre jurisprudence admet qu'un
+Et sa propre jurisprudence'un
 
 242
-00:13:55,516 --> 00:14:00,071
+00:13:53,756 --> 00:13:58,311
 contribuable qui s'est fié de bonne
 foi à ce qu'il pensait être la bonne
 
 243
-00:14:00,111 --> 00:14:04,793
+00:13:58,351 --> 00:14:03,033
 démarche à suivre dans les bons cas
 peut demander que les pénalités de
 
 244
-00:14:04,833 --> 00:14:06,077
+00:14:03,073 --> 00:14:04,317
 retard soient levées.
 
 245
-00:14:06,117 --> 00:14:12,176
+00:14:04,357 --> 00:14:10,416
 Je pèse mes mots, demander, ce n'est jamais
 automatique et l'IRS reste seul décisionnaire.
 
 246
-00:14:12,216 --> 00:14:16,691
+00:14:10,456 --> 00:14:14,931
 Mais la voie existe et elle est faite
 précisément pour les gens comme Marc.
 
 247
-00:14:16,731 --> 00:14:22,134
+00:14:14,971 --> 00:14:20,374
 Le principe de la solution donc n'est
 pas de rattraper un retard au petit bonheur.
 
 248
-00:14:22,174 --> 00:14:27,935
+00:14:20,414 --> 00:14:26,175
 C'est de reconstruire proprement toute
 l'histoire de conformité de l'entité
 
 249
-00:14:27,975 --> 00:14:34,589
+00:14:26,215 --> 00:14:32,829
 depuis sa naissance et d'adosser ce redressement
 à un dossier de cause raisonnable solide.
 
 250
-00:14:34,629 --> 00:14:36,904
+00:14:32,869 --> 00:14:35,144
 Sur le papier, c'est limpide.
 
 251
-00:14:36,944 --> 00:14:41,074
+00:14:35,184 --> 00:14:39,314
 En pratique, chaque détail technique
 que je viens de vous décrire,
 
 252
-00:14:41,114 --> 00:14:43,052
+00:14:39,354 --> 00:14:41,292
 l'adresse, la complétude,
 
 253
-00:14:43,092 --> 00:14:47,701
+00:14:41,332 --> 00:14:45,941
 doit être irréprochable sans quoi
 le redressement reproduit l'erreur qu'il
 
 254
-00:14:47,741 --> 00:14:49,348
+00:14:45,981 --> 00:14:47,588
 était censé corriger.
 
 255
-00:14:49,388 --> 00:14:49,621
+00:14:47,628 --> 00:14:47,861
 Vous voyez ?
 
 256
-00:14:49,661 --> 00:14:53,737
+00:14:47,901 --> 00:14:51,977
 Avant de vous laisser, je veux répondre
 à trois questions qui reviennent toujours.
 
 257
-00:14:53,777 --> 00:14:56,287
+00:14:52,017 --> 00:14:54,527
 Parce que je sais qu'elles
 peuvent vous retenir.
 
 258
-00:14:56,327 --> 00:15:00,772
+00:14:54,567 --> 00:14:59,012
 La première, j'ai vu des prestataires
 qui font ça pour beaucoup moins cher.
 
 259
-00:15:00,812 --> 00:15:01,484
+00:14:59,052 --> 00:14:59,724
 Pourquoi eux ?
 
 260
-00:15:01,524 --> 00:15:05,044
+00:14:59,764 --> 00:15:03,284
 Vous pouvez,
 mais sachez précisément ce que vous achetez.
 
 261
-00:15:05,110 --> 00:15:09,704
+00:15:03,350 --> 00:15:07,944
 Beaucoup de ces offres low cost sont ce qu'on
 appelle des préparateurs fantômes, en fait.
 
 262
-00:15:09,744 --> 00:15:13,331
+00:15:07,984 --> 00:15:11,571
 Ils remplissent votre formulaire,
 encaissent leurs honoraires,
 
 263
-00:15:13,371 --> 00:15:18,404
+00:15:11,611 --> 00:15:16,644
 et refusent d'y apposer leur signature
 et leur numéro de préparateur officiel.
 
 264
-00:15:18,639 --> 00:15:19,754
+00:15:16,879 --> 00:15:17,994
 Aux yeux de l'IRS,
 
 265
-00:15:19,794 --> 00:15:25,009
+00:15:18,034 --> 00:15:23,249
 votre déclaration'a aucun responsable
 identifiable et le jour où le dossier
 
 266
-00:15:25,049 --> 00:15:30,306
+00:15:23,289 --> 00:15:28,546
 est rejeté, égaré ou jugé incomplet,
 vous découvrez la vérité de la pire façon.
 
 267
-00:15:30,346 --> 00:15:33,941
+00:15:28,586 --> 00:15:32,181
 Vous êtes seul, seul face aux 25 000 $.
 
 268
-00:15:33,981 --> 00:15:36,384
+00:15:32,221 --> 00:15:34,624
 Le prix bas de
 
 269
-00:15:38,125 --> 00:15:40,084
+00:15:36,365 --> 00:15:38,324
 départ ne vous a rien fait économiser.
 
 270
-00:15:40,281 --> 00:15:42,362
+00:15:38,521 --> 00:15:40,602
 Il vous a juste laissé sans filet.
 
 271
-00:15:42,402 --> 00:15:47,224
+00:15:40,642 --> 00:15:45,464
 Une liasse signée par un CPA agréé dont
 le numéro engage sa responsabilité.
 
 272
-00:15:47,294 --> 00:15:50,996
+00:15:45,534 --> 00:15:49,236
 C'est exactement l'inverse,
 un dossier qui a un nom derrière lui.
 
 273
-00:15:51,036 --> 00:15:54,299
+00:15:49,276 --> 00:15:52,539
 Deuxième question,
 et c'est la plus dangereuse de toutes,
 
 274
-00:15:54,339 --> 00:15:56,664
+00:15:52,579 --> 00:15:54,904
 les États-Unis n'ont pas signé le CRS.
 
 275
-00:15:56,704 --> 00:16:00,861
+00:15:54,944 --> 00:15:59,101
 Donc, mon pays ne saura jamais
 que j'ai une LLC et ce compte.
 
 276
-00:16:00,901 --> 00:16:01,807
+00:15:59,141 --> 00:16:00,047
 Pourquoi déclarer ?
 
 277
-00:16:01,847 --> 00:16:02,621
+00:16:00,087 --> 00:16:00,861
 Je vais être directe.
 
 278
-00:16:02,661 --> 00:16:06,524
+00:16:00,901 --> 00:16:04,764
 Parce que cette croyance a déjà
 coûté très cher à beaucoup de monde.
 
 279
-00:16:07,134 --> 00:16:10,004
+00:16:05,374 --> 00:16:08,244
 L'absence de CRS ne vous
 rend pas invisible.
 
 280
-00:16:10,186 --> 00:16:12,281
+00:16:08,426 --> 00:16:10,521
 Elle vous donne juste
 l'illusion de l'être.
 
 281
-00:16:12,321 --> 00:16:17,717
+00:16:10,561 --> 00:16:15,957
 Et un compte étranger non déclaré
 ressort lors des contrôles croisés de
 
 282
-00:16:17,757 --> 00:16:19,064
+00:16:15,997 --> 00:16:17,304
 votre propre administration.
 
 283
-00:16:19,246 --> 00:16:23,232
+00:16:17,486 --> 00:16:21,472
 Vous croyez vous cacher d'une caméra
 en restant pile devant la seconde ?
 
 284
-00:16:23,272 --> 00:16:27,724
+00:16:21,512 --> 00:16:25,964
 Et le résultat n'est pas une simple
 régularisation à l'amiable,
 
 285
-00:16:27,784 --> 00:16:31,630
+00:16:26,024 --> 00:16:29,870
 c'est une requalification
 possible en activité occulte.
 
 286
-00:16:31,670 --> 00:16:35,124
+00:16:29,910 --> 00:16:33,364
 Avec une majoration
 qui peut atteindre 80 %,
 
 287
-00:16:36,114 --> 00:16:39,974
+00:16:34,354 --> 00:16:38,214
 vous aurez optimisé une seule frontière
 en laissant l'autre grande ouverte.
 
 288
-00:16:40,014 --> 00:16:44,401
+00:16:38,254 --> 00:16:42,641
 La vraie sécurité, la seule,
 c'est de fermer les deux fronts en même temps.
 
 289
-00:16:44,441 --> 00:16:48,111
+00:16:42,681 --> 00:16:46,351
 La dernière,
 est-ce que c'est seulement légal tout ça ?
 
 290
-00:16:48,151 --> 00:16:50,704
+00:16:46,391 --> 00:16:48,944
 Gérer une LLC depuis l'Europe,
 oui, totalement,
 
 291
-00:16:50,944 --> 00:16:54,867
+00:16:49,184 --> 00:16:53,107
 c'est encadré par la convention fiscale entre
 la France et les États-Unis, par exemple.
 
 292
-00:16:54,907 --> 00:16:57,664
+00:16:53,147 --> 00:16:55,904
 Si vous n'avez ni bureaux
 ni salariés aux États-Unis,
 
 293
-00:16:57,704 --> 00:17:02,284
+00:16:55,944 --> 00:17:00,524
 vos bénéfices n'y sont pas imposables,
 mais'est tout le sujet de cette vidéo.
 
 294
-00:17:02,354 --> 00:17:05,584
+00:17:00,594 --> 00:17:03,824
 Cette convention n'est
 pas une dispense de déclaration.
 
 295
-00:17:05,766 --> 00:17:11,104
+00:17:04,006 --> 00:17:09,344
 Être en règle et ne pas payer d'impôt
 américain ne s'opposent pas, ça va ensemble.
 
 296
-00:17:11,447 --> 00:17:15,834
+00:17:09,687 --> 00:17:14,074
 La seule condition,
 c'est de déclarer correctement des deux côtés.
 
 297
-00:17:15,874 --> 00:17:20,427
+00:17:14,114 --> 00:17:18,667
 Alors si une seule chose que j'ai
 dite aujourd'hui a résonné,
 
 298
-00:17:20,467 --> 00:17:21,974
+00:17:18,707 --> 00:17:20,214
 si vous vous êtes reconnu,
 
 299
-00:17:22,014 --> 00:17:24,544
+00:17:20,254 --> 00:17:22,784
 ne serait-ce qu'un instant
 dans l'histoire de Marc,
 
 300
-00:17:24,721 --> 00:17:29,401
+00:17:22,961 --> 00:17:27,641
 ne refermez pas cette vidéo en vous
 disant que bon je verrai ça plus tard.
 
 301
-00:17:29,441 --> 00:17:31,124
+00:17:27,681 --> 00:17:29,364
 La seule mauvaise décision,
 
 302
-00:17:31,164 --> 00:17:35,974
+00:17:29,404 --> 00:17:34,214
 c'est de continuer à attendre un signal
 que l'IRS ne vous enverra jamais.
 
 303
-00:17:36,014 --> 00:17:37,044
+00:17:34,254 --> 00:17:35,284
 C'est ça le problème.
 
