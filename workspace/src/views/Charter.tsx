@@ -6,7 +6,6 @@ import { ImageTile } from '../components/Cards'
 import { EmptyState, PageHeader, Section } from '../components/ui'
 import { getImage } from '../lib/hooks'
 import { charters } from '../lib/seed/da'
-import TzTextureStudio from './TzTextures'
 import type { BrandId, ImageAsset } from '../lib/types'
 
 function contrastText(hex: string) {
@@ -136,7 +135,6 @@ export default function Charter() {
           ))}
         </div>
       </Section>
-      {isTZ && <TzTextureStudio />}
     </Page>
   )
 }

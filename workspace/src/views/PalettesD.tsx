@@ -3,6 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { Page } from '../components/AppShell'
 import { PageHeader, Section } from '../components/ui'
 import palettes from '../lib/seed/palettesD.json'
+import TzTextureStudio from './TzTextures'
 
 /* DA D « bleu satin & or » : la même DA déclinée dans toutes les propositions de code couleur vues depuis le début.
    Visuels générés depuis brand-explorations/tiziana-da-propositions/document-source (render-allpal.cjs). */
@@ -145,6 +146,7 @@ function Gallery({ c }: { c: Cfg }) {
           {list.map((p) => <Card key={p.id} p={p} c={c} onOpen={() => setOpen(p)} />)}
         </div>
       </Section>
+      {c.dir === 'da-palettes' && <TzTextureStudio />}
       {open && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 md:p-10" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
           <div className="w-full max-w-[1100px] rounded-2xl bg-surface p-5" onClick={(e) => e.stopPropagation()}>
