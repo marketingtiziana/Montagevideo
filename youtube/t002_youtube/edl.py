@@ -50,6 +50,8 @@ DROPS = [
     (861.00, 866.30, "reprise « et dans ce fossé, des milliers de marques »"),
     (945.30, 947.10, "« et c'est exactement » ×2"),
     (955.40, 959.05, "reprise « Parce qu'en fait l'IRS, lui, ne mesure pas »"),
+    (928.74, 929.92, "bégaiement « Vous, vous, vous mesurez » : on garde un « vous »"),
+    (1130.40, 1133.70, "bégaiement « le registre d'agent, donc le le le le registre d'agent » : on garde le 2e"),
     (1289.90, 1307.70, "non sourcé : « signature électronique standard rejetée… traité comme non déposé » + « Deuxièmement »"),
     (1323.70, 1324.90, "« Troisièmement » (la liste passe à deux points)"),
     (1412.20, 1414.10, "non sourcé : « il avait signé électroniquement »"),
