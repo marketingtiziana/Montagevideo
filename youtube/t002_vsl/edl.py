@@ -5,6 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RANGES = [(44.80, 2401.00)]
 START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
+    (224.28, 226.60, "reprise « À la fin, je vais vous… » (on garde « à la fin, je vous indiquerai »)"),
     (1321.42, 1321.80, "« eh ben, en fait, » (tic de langage)"),
     (1337.70, 1338.06, "« ben, » (tic de langage)"),
     (1066.40, 1067.94, "faux départ « Vous, vous voyez, »"),
