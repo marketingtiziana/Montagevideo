@@ -19,7 +19,7 @@ DROPS = [
     (1680.15, 1681.80, "faux départ « Voici ce que… »"),
     (1810.15, 1813.90, "1re prise « nous vous donnons aussi la marche à suivre côté, »"),
     (1829.70, 1831.04, "« la façon, » avant « deux façons »"),
-    (2133.15, 2134.00, "« de ce que… » ×2 : on garde « de ce qui vous protège »"),
+    (2130.95, 2135.92, "faux départs « construit déjà une partie de ce que… de ce qui… enclenche des… » : on garde la dernière prise"),
     (975.92, 976.30, "« ben, » (tic de langage)"),
     # --- propres à la VSL (partie commerciale) ---
     (1739.75, 1741.00, "inexact : « agréé par l'IRS » (un CPA est agréé par un État ; l'IRS délivre le PTIN)"),
