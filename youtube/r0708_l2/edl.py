@@ -5,6 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RANGES = [(835.4, 1613.6)]
 START, END = RANGES[0][0], RANGES[-1][1]
 DROPS = [
+    (1159.50, 1160.12, "reprise « Sauf que, sauf que » : on garde la 2e"),
     (1524.90, 1525.70, "raclement de gorge (bouche fermée) avant « La croissance sans structure »"),
     (1220.86, 1222.56, "reprise « 50 messages » ×2"),
     (1288.32, 1290.26, "reprise « jour 45 à 60 » ×2"),
