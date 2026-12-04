@@ -906,7 +906,7 @@ def t_profile(g):
 .tagline{margin:18px 18px 0;padding:16px;border-radius:16px;background:#0D082E;color:#fff;font:600 19px/1.3 var(--serif);text-align:center}
 .cards{left:640px;top:420px;width:600px}"""
     body = (f'<div class="hd"><div class="kicker">{esc(g["kicker"])}</div><div class="t">{esc(g["title"])}</div></div>'
-            + phone_shell(inner, 1360, 140, .15) + cards_html(g, g.get('cards', [])))
+            + phone_shell(inner, 1380, 90, .15) + cards_html(g, g.get('cards', [])))
     return pip_frame(g, body, css)
 
 def t_double(g):
