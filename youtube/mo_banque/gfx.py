@@ -906,7 +906,7 @@ def t_profile(g):
 .tagline{margin:18px 18px 0;padding:16px;border-radius:16px;background:#0D082E;color:#fff;font:600 19px/1.3 var(--serif);text-align:center}
 .cards{left:640px;top:420px;width:600px}"""
     body = (f'<div class="hd"><div class="kicker">{esc(g["kicker"])}</div><div class="t">{esc(g["title"])}</div></div>'
-            + phone_shell(inner, 150, 225, .15) + cards_html(g, g.get('cards', [])))
+            + phone_shell(inner, 150, 110, .15) + cards_html(g, g.get('cards', [])))
     return pip_frame(g, body, css)
 
 def t_double(g):
@@ -1172,12 +1172,12 @@ def t_costs(g):
 .items{position:absolute;left:96px;top:280px;width:700px}
 .ci2{display:flex;gap:18px;align-items:center;background:#fff;border-radius:12px;padding:16px 22px;margin:0 0 14px;font:600 28px/1.2 var(--serif);color:var(--ink);box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
 .ci2 span{font:700 20px var(--serif);color:var(--gold)}
-.yrs{position:absolute;left:900px;top:330px;width:940px;height:560px;display:flex;gap:34px;align-items:flex-end}
+.yrs{position:absolute;left:900px;top:200px;width:940px;height:560px;display:flex;gap:34px;align-items:flex-end}
 .yr{flex:1;display:flex;flex-direction:column;align-items:center}
 .stk{width:100%;display:flex;flex-direction:column-reverse;gap:6px}
 .bk{height:62px;border-radius:8px}
 .yl{font:600 18px/1 var(--wide);letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-top:14px}
-.tot{position:absolute;left:900px;top:930px;width:940px;text-align:center;font:700 38px/1.1 var(--serif);color:#fff}"""
+.tot{position:absolute;left:900px;top:812px;width:940px;text-align:center;font:700 38px/1.1 var(--serif);color:#fff}"""
     body = (f'<div class="hd"><div class="kicker">{esc(g["kicker"])}</div><div class="t">{esc(g["title"])}</div></div><div class="items">{items}</div>'
             f'<div class="yrs">{stacks}</div><div class="tot" style="{A("fadeUp", ty + yrs * .45 + .2, .6, "var(--spring)")}">{esc(g["total"])}</div>')
     return pip_frame(g, body, css)
@@ -1191,12 +1191,12 @@ def t_vs(g):
                 f'<div class="v">{esc(c["v"])}</div><div class="s">{esc(c["s"])}</div></div>')
     css = PAPER_CSS + f"""
 .all{{position:absolute;inset:0;{A("fade", 0, .3)}}} .o{{{out_anim(dur, .35)}}}
-.pn{{position:absolute;top:250px;width:700px;height:560px;border-radius:22px;background:rgba(255,255,255,.05);border:2px solid rgba(169,159,255,.35);padding:50px 48px}}
+.pn{{position:absolute;top:170px;width:700px;height:560px;border-radius:22px;background:rgba(255,255,255,.05);border:2px solid rgba(169,159,255,.35);padding:50px 48px}}
 .pn .kicker{{color:var(--gold2);margin-top:26px}} .pn .v{{font:700 56px/1.05 var(--serif);color:#fff;margin-top:16px}} .pn .s{{font:500 26px/1.4 var(--sans);color:rgba(255,255,255,.72);margin-top:20px}}
 .ic{{width:96px;height:96px;border-radius:24px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#fff}}
 .ic svg{{width:52px;height:52px}}
-.eq{{position:absolute;left:885px;top:440px;width:150px;text-align:center;font:300 140px/1 var(--serif);color:#FF8A8E;{A("popIn", d(g['t_neq']), .5, "var(--spring)")}}}
-.ft{{position:absolute;left:0;right:0;top:845px;text-align:center;font:600 36px/1.2 var(--serif);color:#fff;{A("fadeUp", d(g['foot'][1]) if g.get('foot') else 0, .6, "var(--spring)")}}}"""
+.eq{{position:absolute;left:885px;top:360px;width:150px;text-align:center;font:300 140px/1 var(--serif);color:#FF8A8E;{A("popIn", d(g['t_neq']), .5, "var(--spring)")}}}
+.ft{{position:absolute;left:0;right:0;top:770px;text-align:center;font:600 36px/1.2 var(--serif);color:#fff;{A("fadeUp", d(g['foot'][1]) if g.get('foot') else 0, .6, "var(--spring)")}}}"""
     body = (f'<div class="all o"><div class="all"><div class="ink"></div>' + pane(150, g['left'], g['left']['t']) + pane(1070, g['right'], g['right']['t'])
             + f'<div class="eq">≠</div>' + (f'<div class="ft">{esc(g["foot"][0])}</div>' if g.get('foot') else '') + '</div></div>')
     return page(body, css, dur)
