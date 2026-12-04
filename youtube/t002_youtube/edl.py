@@ -68,7 +68,7 @@ DROPS = [
     (2379.20, 2380.85, "faux départ « Réservez… »"),
 ]
 # mots prononcés très bas (sous le seuil de silence) : plages toujours gardées
-KEEPS = [(109.25, 109.62), (1321.78, 1322.45), (2400.02, 2401.00)]   # « temps », « elle se perd », « C'est ça le problème »
+KEEPS = [(109.25, 109.62), (549.18, 549.50), (1321.78, 1322.45), (2400.02, 2401.00)]   # « temps », « elle se perd », « C'est ça le problème »
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
 GAP_SENT, KEEP_SENT = 0.50, 0.38   # V5 : rythme naturel      # entre deux phrases : pause > 0,30 s ramenée à 0,24 s
 GAP_MID, KEEP_MID = 0.38, 0.26        # au milieu d'une phrase : pause > 0,24 s ramenée à 0,18 s
