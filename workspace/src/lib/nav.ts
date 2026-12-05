@@ -40,6 +40,8 @@ export const NAV: NavGroup[] = [
     items: [
       { path: '/brand/FN', label: 'Fynovates' },
       { path: '/brand/TZ', label: 'Tiziana / Madame Caci' },
+      { path: '/brand-book/fn', label: 'ADN Fynovates' },
+      { path: '/brand-book/tz', label: 'Brand book Tiziana' },
       { path: '/insights', label: 'Problématiques prospects' },
       { path: '/journeys', label: 'Parcours & CTA' },
       { path: '/rhythm', label: 'Rythme de publication' },

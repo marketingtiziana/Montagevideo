@@ -15,6 +15,7 @@ import Overview from './views/Overview'
 import PalettesD from './views/PalettesD'
 import FynTextures from './views/FynTextures'
 import VideoQuestions from './views/VideoQuestions'
+import BrandBook from './views/BrandBook'
 import RhythmView from './views/Rhythm'
 import Templates from './views/Templates'
 import BrandDoc from './views/brand/BrandDoc'
@@ -69,6 +70,7 @@ export default function App() {
                 <Route path="/" element={<Overview />} />
                 <Route path="/map" element={<MindMap />} />
                 <Route path="/brand/:id" element={<Brand />} />
+                <Route path="/brand-book/:id" element={<BrandBook />} />
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/journeys" element={<Journeys />} />
                 <Route path="/rhythm" element={<RhythmView />} />
