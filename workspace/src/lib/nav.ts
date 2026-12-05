@@ -9,13 +9,6 @@ export interface NavGroup {
 
 export const NAV: NavGroup[] = [
   {
-    label: 'Accueil',
-    items: [
-      { path: '/', label: 'Vue d’ensemble' },
-      { path: '/map', label: 'Carte stratégique' },
-    ],
-  },
-  {
     label: 'Mindmap Studio',
     items: [
       { path: '/mindmaps', label: 'Cartes mentales iPad' },

@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, type ReactNode } from 'react'
-import { HashRouter, Route, Routes } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell, Page } from './components/AppShell'
 import { Button, EmptyState, Loading, ToastProvider } from './components/ui'
 import Brand from './views/Brand'
@@ -11,7 +11,6 @@ import Insights from './views/Insights'
 import Journeys from './views/Journeys'
 import LongForms from './views/LongForms'
 import Matrix from './views/Matrix'
-import Overview from './views/Overview'
 import PalettesD from './views/PalettesD'
 import FynTextures from './views/FynTextures'
 import VideoQuestions from './views/VideoQuestions'
@@ -22,7 +21,6 @@ import BrandDoc from './views/brand/BrandDoc'
 import { ContextPack, PrintDoc, Register } from './views/brand/BrandExtras'
 import BrandHome from './views/brand/BrandHome'
 
-const MindMap = lazy(() => import('./views/MindMap'))
 const MindmapStudio = lazy(() => import('./views/mindmap/Studio'))
 const MindmapEditor = lazy(() => import('./views/mindmap/Editor'))
 const MindmapPresent = lazy(() => import('./views/mindmap/Present'))
@@ -67,8 +65,7 @@ export default function App() {
           <ErrorBoundary>
             <Suspense fallback={<Loading />}>
               <Routes>
-                <Route path="/" element={<Overview />} />
-                <Route path="/map" element={<MindMap />} />
+                <Route path="/" element={<Navigate to="/brand-strategy" replace />} />
                 <Route path="/brand/:id" element={<Brand />} />
                 <Route path="/brand-book/:id" element={<BrandBook />} />
                 <Route path="/insights" element={<Insights />} />
