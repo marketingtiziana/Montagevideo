@@ -39,7 +39,7 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: 'Vidéos',
+    label: 'À réagir',
     items: [{ path: '/videos-inspiration', label: 'Vidéos d’inspiration' }],
   },
   {

@@ -62,7 +62,7 @@ export default function InspirationVideos() {
 
   return (
     <Page wide>
-      <PageHeader eyebrow="Vidéos" title="Vidéos d’inspiration" description="Vidéos repérées sur les réseaux sociaux et ailleurs. Pour chacune : « Pas pertinent » ou « À tourner ». Les coches sont partagées avec toute l’équipe." />
+      <PageHeader eyebrow="À réagir" title="Vidéos d’inspiration" description="Vidéos repérées sur les réseaux sociaux et ailleurs. Pour chacune : « Pas pertinent » ou « À tourner ». Les coches sont partagées avec toute l’équipe." />
 
       <div className="mb-6 flex flex-wrap items-center gap-1.5">
         {FILTERS.map(([k, l]) => (
