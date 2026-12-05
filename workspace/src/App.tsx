@@ -17,9 +17,6 @@ import VideoQuestions from './views/VideoQuestions'
 import BrandBook from './views/BrandBook'
 import RhythmView from './views/Rhythm'
 import Templates from './views/Templates'
-import BrandDoc from './views/brand/BrandDoc'
-import { ContextPack, PrintDoc, Register } from './views/brand/BrandExtras'
-import BrandHome from './views/brand/BrandHome'
 
 const LinkedinFn = lazy(() => import('./views/plaquette/LinkedinFn'))
 const YoutubeFn = lazy(() => import('./views/plaquette/YoutubeFn'))
@@ -50,7 +47,6 @@ export default function App() {
     <ToastProvider>
       <HashRouter>
         <Routes>
-          <Route path="/brand-strategy/:doc/print" element={<PrintDoc />} />
           <Route path="/plaquettes/assets" element={<Suspense fallback={null}><PlaquetteAssets /></Suspense>} />
           <Route
             path="*"
@@ -59,7 +55,7 @@ export default function App() {
           <ErrorBoundary>
             <Suspense fallback={<Loading />}>
               <Routes>
-                <Route path="/" element={<Navigate to="/brand-strategy" replace />} />
+                <Route path="/" element={<Navigate to="/brand/FN" replace />} />
                 <Route path="/brand/:id" element={<Brand />} />
                 <Route path="/brand-book/:id" element={<BrandBook />} />
                 <Route path="/insights" element={<Insights />} />
@@ -77,11 +73,6 @@ export default function App() {
                 <Route path="/matrix" element={<Matrix />} />
                 <Route path="/plaquettes/linkedin-fynovates" element={<LinkedinFn />} />
                 <Route path="/plaquettes/youtube-fynovates" element={<YoutubeFn />} />
-                <Route path="/brand-strategy" element={<BrandHome />} />
-                <Route path="/brand-strategy/register" element={<Register />} />
-                <Route path="/brand-strategy/context" element={<ContextPack />} />
-                <Route path="/brand-strategy/assets" element={<BrandDoc docOverride="assets" />} />
-                <Route path="/brand-strategy/:doc" element={<BrandDoc />} />
                 <Route path="*" element={<Page><EmptyState title="Page introuvable" /></Page>} />
               </Routes>
             </Suspense>
