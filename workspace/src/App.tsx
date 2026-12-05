@@ -5,8 +5,6 @@ import { AppShell, Page } from './components/AppShell'
 import { Locked } from './components/Locked'
 import { Button, EmptyState, Loading, ToastProvider } from './components/ui'
 import Channel from './views/Channel'
-import Charter from './views/Charter'
-import Gallery from './views/Gallery'
 import Ideas from './views/Ideas'
 import Insights from './views/Insights'
 import Journeys from './views/Journeys'
@@ -17,7 +15,6 @@ import FynTextures from './views/FynTextures'
 import VideoQuestions from './views/VideoQuestions'
 import BrandBook from './views/BrandBook'
 import RhythmView from './views/Rhythm'
-import Templates from './views/Templates'
 
 const LinkedinFn = lazy(() => import('./views/plaquette/LinkedinFn'))
 const YoutubeFn = lazy(() => import('./views/plaquette/YoutubeFn'))
@@ -75,9 +72,6 @@ export default function App() {
                 <Route path="/channel/:id" element={<LockedChannel />} />
                 <Route path="/da/tz-palettes" element={<PalettesD />} />
                 <Route path="/da/fn-textures" element={<FynTextures />} />
-                <Route path="/da/:id" element={<Charter />} />
-                <Route path="/templates" element={<Templates />} />
-                <Route path="/gallery" element={<Gallery />} />
                 <Route path="/longform" element={<LongForms />} />
                 <Route path="/questions-videos" element={<VideoQuestions />} />
                 <Route path="/ideas" element={<Ideas />} />

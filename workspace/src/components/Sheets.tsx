@@ -1,5 +1,4 @@
 import { AlertTriangle, ExternalLink, X } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { BRANDS, CREATIVE_FIELDS, FORMATS, IMAGE_TYPES, OBJECTIVES, PILLARS, PLATFORMS } from '../lib/constants'
 import { useDetail } from '../lib/detail'
 import { getContent, getImage, getProblem, useContents, useContent, useImage, useProblem } from '../lib/hooks'
@@ -376,9 +375,6 @@ export function ImageSheet() {
                   </div>
                 </Block>
               )}
-              <Link to="/gallery" onClick={close} className="inline-block text-[12px] text-ink-3 hover:text-ink">
-                ← Galerie visuelle
-              </Link>
             </div>
           </div>
         </>
