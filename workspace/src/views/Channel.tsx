@@ -19,8 +19,9 @@ import { AlertTriangle } from 'lucide-react'
 import { ValidationBadge } from '../components/ui'
 import { inspirationFor } from '../lib/seed/postStructures'
 
-export default function Channel() {
-  const { id } = useParams<{ id: PlatformId }>()
+export default function Channel({ forceId }: { forceId?: PlatformId } = {}) {
+  const params = useParams<{ id: PlatformId }>()
+  const id = forceId ?? params.id
   const ch = useChannels().find((c) => c.id === id)
   const contents = useContents()
   const images = useImages()
@@ -42,15 +43,15 @@ export default function Channel() {
             </Link>
           ))}
       </div>
-      {(id === 'yt-fn' || id === 'li-fn') && (
+      {id === 'li-fn' && (
         <Link
-          to={id === 'yt-fn' ? '/plaquettes/youtube-fynovates' : '/plaquettes/linkedin-fynovates'}
+          to="/plaquettes/linkedin-fynovates"
           className="mb-8 flex items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 hover:border-line-strong"
           data-plaquette-link
         >
           <span>
-            <span className="block text-[14px] font-semibold">{id === 'yt-fn' ? 'Chaîne YouTube Fynovates' : 'Identité LinkedIn Fynovates'}</span>
-            <span className="text-[12.5px] text-ink-3">La maquette complète de la {id === 'yt-fn' ? 'chaîne' : 'page'} : identité, sections, visuels, textes.</span>
+            <span className="block text-[14px] font-semibold">Identité LinkedIn Fynovates</span>
+            <span className="text-[12.5px] text-ink-3">La maquette complète de la page : identité, sections, visuels, textes.</span>
           </span>
           <span className="text-[13px]">Ouvrir →</span>
         </Link>

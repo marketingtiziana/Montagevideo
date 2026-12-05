@@ -1,6 +1,7 @@
 export interface NavItem {
   path: string
   label: string
+  locked?: boolean
 }
 export interface NavGroup {
   label: string
@@ -21,14 +22,13 @@ export const NAV: NavGroup[] = [
   {
     label: 'Plateformes',
     items: [
-      { path: '/plaquettes/youtube-fynovates', label: 'Chaîne YouTube Fynovates' },
-      { path: '/plaquettes/linkedin-fynovates', label: 'Identité LinkedIn Fynovates' },
-      { path: '/channel/yt-fn', label: 'YouTube Fynovates' },
-      { path: '/channel/ig-fn', label: 'Instagram Fynovates' },
-      { path: '/channel/tt-fn', label: 'TikTok Fynovates' },
-      { path: '/channel/li-fn', label: 'LinkedIn Fynovates' },
-      { path: '/channel/ig-tz', label: 'Instagram Tiziana' },
-      { path: '/channel/li-tz', label: 'LinkedIn Tiziana' },
+      { path: '/channel/yt-fn', label: 'YouTube Fynovates', locked: true },
+      { path: '/plaquettes/linkedin-fynovates', label: 'Identité LinkedIn Fynovates', locked: true },
+      { path: '/channel/ig-fn', label: 'Instagram Fynovates', locked: true },
+      { path: '/channel/tt-fn', label: 'TikTok Fynovates', locked: true },
+      { path: '/channel/li-fn', label: 'LinkedIn Fynovates', locked: true },
+      { path: '/channel/ig-tz', label: 'Instagram Tiziana', locked: true },
+      { path: '/channel/li-tz', label: 'LinkedIn Tiziana', locked: true },
     ],
   },
   {

@@ -1,6 +1,8 @@
 import { Component, lazy, Suspense, type ReactNode } from 'react'
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
+import { NAV } from './lib/nav'
 import { AppShell, Page } from './components/AppShell'
+import { Locked } from './components/Locked'
 import { Button, EmptyState, Loading, ToastProvider } from './components/ui'
 import Channel from './views/Channel'
 import Charter from './views/Charter'
@@ -41,12 +43,22 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
   }
 }
 
+function LockedChannel() {
+  const { id = '' } = useParams()
+  const label = NAV.flatMap((g) => g.items).find((i) => i.path === `/channel/${id}`)?.label ?? 'Plateforme'
+  return (
+    <Locked title={label}>
+      <Channel />
+    </Locked>
+  )
+}
+
 export default function App() {
   return (
     <ToastProvider>
       <HashRouter>
         <Routes>
-          <Route path="/plaquettes/assets" element={<Suspense fallback={null}><PlaquetteAssets /></Suspense>} />
+          <Route path="/plaquettes/assets" element={<Locked title="Assets des plaquettes"><Suspense fallback={null}><PlaquetteAssets /></Suspense></Locked>} />
           <Route
             path="*"
             element={
@@ -59,7 +71,8 @@ export default function App() {
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/journeys" element={<Journeys />} />
                 <Route path="/rhythm" element={<RhythmView />} />
-                <Route path="/channel/:id" element={<Channel />} />
+                <Route path="/channel/yt-fn" element={<Locked title="YouTube Fynovates"><YoutubeFn /><Channel forceId="yt-fn" /></Locked>} />
+                <Route path="/channel/:id" element={<LockedChannel />} />
                 <Route path="/da/tz-palettes" element={<PalettesD />} />
                 <Route path="/da/fn-textures" element={<FynTextures />} />
                 <Route path="/da/:id" element={<Charter />} />
@@ -69,8 +82,8 @@ export default function App() {
                 <Route path="/questions-videos" element={<VideoQuestions />} />
                 <Route path="/ideas" element={<Ideas />} />
                 <Route path="/matrix" element={<Matrix />} />
-                <Route path="/plaquettes/linkedin-fynovates" element={<LinkedinFn />} />
-                <Route path="/plaquettes/youtube-fynovates" element={<YoutubeFn />} />
+                <Route path="/plaquettes/linkedin-fynovates" element={<Locked title="Identité LinkedIn Fynovates"><LinkedinFn /></Locked>} />
+                <Route path="/plaquettes/youtube-fynovates" element={<Navigate to="/channel/yt-fn" replace />} />
                 <Route path="*" element={<Page><EmptyState title="Page introuvable" /></Page>} />
               </Routes>
             </Suspense>

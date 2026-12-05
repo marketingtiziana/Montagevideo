@@ -95,7 +95,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                     )
                   }
                 >
-                  {it.label}
+                  <span className={clsx('truncate', it.locked && 'opacity-55')}>{it.label}</span>
+                  {it.locked && <span className="ml-auto shrink-0 rounded border border-line px-1 text-[9.5px] uppercase tracking-[0.08em] text-ink-3">Indispo</span>}
                 </NavLink>
               ))}
             </div>
