@@ -2,7 +2,6 @@ import { Component, lazy, Suspense, type ReactNode } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell, Page } from './components/AppShell'
 import { Button, EmptyState, Loading, ToastProvider } from './components/ui'
-import Brand from './views/Brand'
 import Channel from './views/Channel'
 import Charter from './views/Charter'
 import Gallery from './views/Gallery'
@@ -55,8 +54,7 @@ export default function App() {
           <ErrorBoundary>
             <Suspense fallback={<Loading />}>
               <Routes>
-                <Route path="/" element={<Navigate to="/brand/FN" replace />} />
-                <Route path="/brand/:id" element={<Brand />} />
+                <Route path="/" element={<Navigate to="/brand-book/fn" replace />} />
                 <Route path="/brand-book/:id" element={<BrandBook />} />
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/journeys" element={<Journeys />} />

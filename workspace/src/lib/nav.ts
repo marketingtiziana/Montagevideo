@@ -11,8 +11,6 @@ export const NAV: NavGroup[] = [
   {
     label: 'Stratégie',
     items: [
-      { path: '/brand/FN', label: 'Fynovates' },
-      { path: '/brand/TZ', label: 'Tiziana / Madame Caci' },
       { path: '/brand-book/fn', label: 'ADN Fynovates' },
       { path: '/brand-book/tz', label: 'Brand book Tiziana' },
       { path: '/insights', label: 'Problématiques prospects' },
