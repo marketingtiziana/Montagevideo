@@ -4,6 +4,8 @@ import { Page } from '../components/AppShell'
 import { PageHeader, Section } from '../components/ui'
 import palettes from '../lib/seed/palettesD.json'
 import TzTextureStudio from './TzTextures'
+import TextureVote from '../components/TextureVote'
+import { TEX } from './FynTextures'
 
 /* DA D « bleu satin & or » : la même DA déclinée dans toutes les propositions de code couleur vues depuis le début.
    Visuels générés depuis brand-explorations/tiziana-da-propositions/document-source (render-allpal.cjs). */
@@ -133,6 +135,15 @@ function Gallery({ c }: { c: Cfg }) {
   return (
     <Page wide>
       <PageHeader eyebrow={c.eyebrow} title={c.title} description={c.description} />
+      {c.dir === 'da-palettes' && (
+        <>
+          <TextureVote board="tz" title="Vote — le meilleur branding Tiziana (textures DA D satin)" labels={TEX.map((t) => t.name)} />
+          <p className="-mt-5 mb-6 text-[12px] text-ink-3">
+            Le vote porte sur les 40 propositions de textures (charte, signature et feed DA D satin), présentées plus bas.{' '}
+            <a href="#textures-tz" onClick={(e) => { e.preventDefault(); document.getElementById('textures-tz')?.scrollIntoView({ behavior: 'smooth' }) }} className="underline">Voir les 40 textures ↓</a>
+          </p>
+        </>
+      )}
       <div className="mb-6 flex flex-wrap gap-1.5">
         {FAMILIES.map((f) => (
           <button key={f} type="button" onClick={() => setFam(f)} className={`rounded-full border px-3 py-1 text-[12px] ${fam === f ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2 hover:text-ink'}`}>
