@@ -212,7 +212,7 @@ export default function FynTextures() {
     <Page wide>
       <PageHeader
         eyebrow="Direction artistique · Fynovates"
-        title="Fynovates — le feed et la charte en textures"
+        title="Branding"
         description={
           <>
             Le feed est celui de l’espace <Link to="/channel/ig-fn" className="underline">Instagram Fynovates</Link> (maquette IMG-003, 12 publications). Les couleurs ne changent pas : bleu nuit #0D082E et blanc (officiels), quasi-noir #0F0A13, gris perle #F1F1F3 et beige #E7E4DD (relevés, à valider). Seule la texture change : {TEX.length} textures, numérotées de 1 à {TEX.length}. Chaque numéro a sa charte (couleurs + logo) et son rendu en feed : la proposition 12 de la charte correspond à la proposition 12 du logo et du feed. La texture s’applique en clair sur les fonds bleu nuit et en foncé sur les fonds blancs ; les photos et les textes restent ceux de la maquette.

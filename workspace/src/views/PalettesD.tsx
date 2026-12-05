@@ -248,7 +248,7 @@ const TZ: Cfg = {
   family: (p) => tzFamily(p.src),
   profile: { handle: 'tiziana.caci', name: 'Tiziana Caci', bio: ['Fondatrice & directrice de @fynovates', 'The reality behind business.'], avatar: 'tiziana', hl: ['À propos', 'Méthode', 'Cabinet', 'Actus'] },
   eyebrow: 'Direction artistique · Tiziana',
-  title: 'Charte Tiziana',
+  title: 'Branding',
   description: (
     <>
       La mise en page de la DA D « bleu satin & or » (fond satin, mots géants, liseré du cadre) reste la même ; seules les couleurs changent. Les {(palettes as Pal[]).length} propositions reprennent tous les codes couleur vus depuis le début, plus ceux relevés sur les images partagées le 1er décembre (bannières satin or rose, bannières rayées, site Fynovates, portrait studio). Chaque proposition est montrée comme un vrai profil Instagram sur téléphone. Clique sur une couleur pour copier son code, sur un feed pour l’agrandir. Chaque feed s’affiche d’abord sans texture ; le sélecteur de chaque carte applique l’une des 40 textures au même feed, dans le même code couleur, et « Comparer les 40 textures » les montre toutes côte à côte.

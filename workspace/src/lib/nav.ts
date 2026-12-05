@@ -12,15 +12,15 @@ export const NAV: NavGroup[] = [
   {
     label: 'Fynovates',
     items: [
-      { path: '/brand-book/fn', label: 'ADN Fynovates' },
-      { path: '/da/fn-textures', label: 'Fynovates — feed & charte en textures' },
+      { path: '/brand-book/fn', label: 'ADN' },
+      { path: '/da/fn-textures', label: 'Branding' },
     ],
   },
   {
     label: 'Tiziana Caci',
     items: [
-      { path: '/brand-book/tz', label: 'Brand book Tiziana' },
-      { path: '/da/tz-palettes', label: 'Charte Tiziana' },
+      { path: '/brand-book/tz', label: 'ADN' },
+      { path: '/da/tz-palettes', label: 'Branding' },
     ],
   },
   {
