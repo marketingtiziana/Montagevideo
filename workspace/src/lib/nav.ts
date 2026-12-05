@@ -43,8 +43,6 @@ export const NAV: NavGroup[] = [
     items: [
       { path: '/longform', label: 'Long formats YouTube' },
       { path: '/questions-videos', label: 'Questions pour vidéos académiques' },
-      { path: '/ideas', label: 'Idées par plateforme' },
-      { path: '/matrix', label: 'Déclinaisons' },
     ],
   },
 ]

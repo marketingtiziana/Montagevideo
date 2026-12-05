@@ -5,11 +5,9 @@ import { AppShell, Page } from './components/AppShell'
 import { Locked } from './components/Locked'
 import { Button, EmptyState, Loading, ToastProvider } from './components/ui'
 import Channel from './views/Channel'
-import Ideas from './views/Ideas'
 import Insights from './views/Insights'
 import Journeys from './views/Journeys'
 import LongForms from './views/LongForms'
-import Matrix from './views/Matrix'
 import PalettesD from './views/PalettesD'
 import FynTextures from './views/FynTextures'
 import VideoQuestions from './views/VideoQuestions'
@@ -74,8 +72,6 @@ export default function App() {
                 <Route path="/da/fn-textures" element={<FynTextures />} />
                 <Route path="/longform" element={<LongForms />} />
                 <Route path="/questions-videos" element={<VideoQuestions />} />
-                <Route path="/ideas" element={<Ideas />} />
-                <Route path="/matrix" element={<Matrix />} />
                 <Route path="/plaquettes/linkedin-fynovates" element={<Locked title="Identité LinkedIn Fynovates"><LinkedinFn /></Locked>} />
                 <Route path="/plaquettes/youtube-fynovates" element={<Navigate to="/channel/yt-fn" replace />} />
                 <Route path="*" element={<Page><EmptyState title="Page introuvable" /></Page>} />
