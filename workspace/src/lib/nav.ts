@@ -39,6 +39,10 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
+    label: 'Vidéos',
+    items: [{ path: '/videos-inspiration', label: 'Vidéos d’inspiration' }],
+  },
+  {
     label: 'Plateformes',
     items: [
       { path: '/channel/yt-fn', label: 'YouTube Fynovates', locked: true },
