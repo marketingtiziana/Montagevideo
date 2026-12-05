@@ -18,3 +18,4 @@ youtube/*/build/gfx/**/*.png
 youtube/*/build/media/
 youtube/shorts_llc/build/
 youtube/shorts_banque/build/
+*.zip
