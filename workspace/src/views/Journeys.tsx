@@ -2,10 +2,8 @@ import { ArrowRight, Ban } from 'lucide-react'
 import { Fragment, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Page } from '../components/AppShell'
-import { CtaBadge } from '../components/CtaBits'
 import { PageHeader, Section } from '../components/ui'
-import { PLATFORM_IDS, PLATFORMS } from '../lib/constants'
-import { ctaByPlatform, ctaById, ctaStop, type CtaId } from '../lib/seed/cta'
+import { ctaById, ctaStop, type CtaId } from '../lib/seed/cta'
 
 /* Page simplifiée : un contenu = un objectif = une phrase de CTA. */
 
@@ -72,31 +70,6 @@ export default function Journeys() {
           <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">
             Le contenu apporte de la valeur et renvoie au mieux vers un autre contenu, par exemple « {soft.wordings[0]} ». Concerne : {soft.where.join(' · ')}.
           </p>
-        </div>
-      </Section>
-
-      <Section title="Aide-mémoire par plateforme">
-        <div className="overflow-x-auto rounded-xl border border-line">
-          <table className="w-full min-w-[560px] text-left text-[13px]">
-            <tbody>
-              {PLATFORM_IDS.flatMap((p) =>
-                ctaByPlatform[p].map((r, i) => (
-                  <tr key={p + r.content} className="border-t border-line first:border-t-0">
-                    <td className="w-[200px] px-3 py-2 align-top">
-                      {i === 0 && (
-                        <span className="inline-flex items-center gap-1.5 font-semibold">
-                          <span className="h-2 w-2 rounded-full" style={{ background: PLATFORMS[p].color }} />
-                          {PLATFORMS[p].label}
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-3 py-2 text-ink-2">{r.content}</td>
-                    <td className="px-3 py-2 text-right"><CtaBadge id={r.cta} link={false} /></td>
-                  </tr>
-                )),
-              )}
-            </tbody>
-          </table>
         </div>
       </Section>
 
