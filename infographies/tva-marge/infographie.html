@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Même prix, pas la même marge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1535;
+    --indigo: #4F6BFF;
+    --white: #FFFFFF;
+    --muted: #9AA6CC;
+    --track: #232B57;
+    --line: rgba(154, 166, 204, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; background: var(--navy); }
+  body {
+    font-family: "Inter", sans-serif;
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1350px;
+    padding: 76px 80px 72px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+      radial-gradient(900px 600px at 100% 0%, rgba(79, 107, 255, 0.16), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(79, 107, 255, 0.08), transparent 60%),
+      var(--navy);
+  }
+  h1 {
+    font-size: 88px;
+    line-height: 1.02;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+  }
+  h1 .accent { color: var(--indigo); }
+  .subtitle {
+    margin-top: 22px;
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .items {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .card {
+    border-radius: 20px;
+    padding: 20px 30px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(154, 166, 204, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .country { font-size: 34px; line-height: 1.15; font-weight: 700; }
+  .rate { margin-top: 4px; font-size: 28px; line-height: 1.2; font-weight: 500; color: var(--muted); }
+  .amount {
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .amount .cur { font-size: 40px; font-weight: 800; color: var(--muted); margin-left: 6px; }
+  .track {
+    margin-top: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--track);
+    overflow: hidden;
+  }
+  .fill { height: 100%; border-radius: 999px; background: var(--indigo); }
+  .tag-row { margin-top: 18px; display: flex; justify-content: flex-end; }
+  .tag {
+    border: 2px solid var(--indigo);
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-size: 28px;
+    font-weight: 500;
+    background: rgba(79, 107, 255, 0.10);
+  }
+  .tag b { font-weight: 800; }
+  .banner {
+    margin-top: 30px;
+    border-radius: 24px;
+    background: var(--indigo);
+    padding: 28px 40px;
+    text-align: center;
+    font-size: 34px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .note {
+    margin-top: 16px;
+    font-size: 23px;
+    line-height: 1.35;
+    color: var(--muted);
+    text-align: center;
+  }
+  .footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .footer .name { font-size: 26px; font-weight: 600; }
+  .footer .brand { font-size: 24px; font-weight: 500; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <h1>Même prix.<br><span class="accent">Pas la même marge.</span></h1>
+    <p class="subtitle">Ce qu’il te reste sur une vente à 100&nbsp;€&nbsp;TTC, selon le&nbsp;pays de&nbsp;ton&nbsp;client</p>
+
+    <div class="items">
+      <div class="item">
+        <div class="card">
+          <div><div class="country">France</div><div class="rate">TVA 20&nbsp;%</div></div>
+          <div class="amount">83,33<span class="cur">€</span></div>
+        </div>
+        <div class="track"><div class="fill" style="width: 83.33%"></div></div>
+      </div>
+      <div class="item">
+        <div class="card">
+          <div><div class="country">Danemark</div><div class="rate">TVA 25&nbsp;%</div></div>
+          <div class="amount">80,00<span class="cur">€</span></div>
+        </div>
+        <div class="track"><div class="fill" style="width: 80%"></div></div>
+      </div>
+      <div class="item">
+        <div class="card">
+          <div><div class="country">Hongrie</div><div class="rate">TVA 27&nbsp;%</div></div>
+          <div class="amount">78,74<span class="cur">€</span></div>
+        </div>
+        <div class="track"><div class="fill" style="width: 78.74%"></div></div>
+      </div>
+    </div>
+
+    <div class="tag-row"><div class="tag"><b>4,59&nbsp;€</b> de moins par vente</div></div>
+
+    <div class="banner">La TVA n’est pas une formalité.<br>C’est une ligne de marge.</div>
+    <p class="note">Ventes à des particuliers dans l’UE, au-delà du seuil annuel de 10&nbsp;000&nbsp;€.</p>
+
+    <div class="footer">
+      <span class="name">Tiziana Caci</span>
+      <span class="brand">Fynovates</span>
+    </div>
+  </div>
+</body>
+</html>
