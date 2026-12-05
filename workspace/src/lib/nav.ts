@@ -10,11 +10,30 @@ export interface NavGroup {
 
 export const NAV: NavGroup[] = [
   {
-    label: 'Stratégie',
+    label: 'Fynovates',
     items: [
       { path: '/brand-book/fn', label: 'ADN Fynovates' },
+      { path: '/da/fn-textures', label: 'Fynovates — feed & charte en textures' },
+    ],
+  },
+  {
+    label: 'Tiziana Caci',
+    items: [
       { path: '/brand-book/tz', label: 'Brand book Tiziana' },
+      { path: '/da/tz-palettes', label: 'Charte Tiziana' },
+    ],
+  },
+  {
+    label: 'Problèmes prospects',
+    items: [
       { path: '/insights', label: 'Problématiques prospects' },
+      { path: '/longform', label: 'Long formats YouTube' },
+      { path: '/questions-videos', label: 'Questions pour vidéos académiques' },
+    ],
+  },
+  {
+    label: 'Organisation',
+    items: [
       { path: '/journeys', label: 'Parcours & CTA' },
       { path: '/rhythm', label: 'Rythme de publication' },
     ],
@@ -29,20 +48,6 @@ export const NAV: NavGroup[] = [
       { path: '/channel/li-fn', label: 'LinkedIn Fynovates', locked: true },
       { path: '/channel/ig-tz', label: 'Instagram Tiziana', locked: true },
       { path: '/channel/li-tz', label: 'LinkedIn Tiziana', locked: true },
-    ],
-  },
-  {
-    label: 'Direction artistique',
-    items: [
-      { path: '/da/fn-textures', label: 'Fynovates — feed & charte en textures' },
-      { path: '/da/tz-palettes', label: 'Charte Tiziana' },
-    ],
-  },
-  {
-    label: 'Idées de contenus',
-    items: [
-      { path: '/longform', label: 'Long formats YouTube' },
-      { path: '/questions-videos', label: 'Questions pour vidéos académiques' },
     ],
   },
 ]
