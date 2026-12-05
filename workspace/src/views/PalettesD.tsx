@@ -1,11 +1,10 @@
 import { Check, Copy } from 'lucide-react'
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { Page } from '../components/AppShell'
 import { PageHeader, Section } from '../components/ui'
 import palettes from '../lib/seed/palettesD.json'
-import TzTextureStudio from './TzTextures'
 import TextureVote from '../components/TextureVote'
-import { TEX } from './FynTextures'
+import { TEX, type Ink, type Tex } from './FynTextures'
 
 /* DA D « bleu satin & or » : la même DA déclinée dans toutes les propositions de code couleur vues depuis le début.
    Visuels générés depuis brand-explorations/tiziana-da-propositions/document-source (render-allpal.cjs). */
@@ -68,12 +67,30 @@ function Chip({ n, h }: { n: string; h: string }) {
 }
 
 
+/* encres de texture tirées du code couleur : la teinte la plus claire (sur les zones sombres) et la plus foncée (sur les zones claires) */
+const rgb = (h: string): Ink => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255] }
+const L = (c: Ink) => (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255
+function inks(p: Pal): [Ink, Ink] {
+  const cs = p.swatches.map((s) => rgb(s.h)).sort((a, b) => L(a) - L(b))
+  return [cs[cs.length - 1], cs[0]]
+}
+function TexOverlay({ t, p, k = 1.25 }: { t: Tex; p: Pal; k?: number }) {
+  const [light, dark] = inks(p)
+  const base: CSSProperties = { position: 'absolute', inset: 0, pointerEvents: 'none' }
+  return (
+    <>
+      <span style={{ ...base, background: t.layers(light, k), mixBlendMode: 'screen' }} />
+      <span style={{ ...base, background: t.layers(dark, k * 0.8), mixBlendMode: 'multiply' }} />
+    </>
+  )
+}
+
 /* Aperçu « profil Instagram » sur téléphone : en-tête, bio, stories à la une, grille des 12 posts. */
-function Phone({ p, big = false, c }: { p: Pal; big?: boolean; c: Cfg }) {
+function Phone({ p, big = false, c, tex, small = false }: { p: Pal; big?: boolean; c: Cfg; tex?: Tex; small?: boolean }) {
   const img = (id: string, f: string) => `${BASE}${c.dir}/${id}/${f}`
   const hl = p.swatches.slice(0, 4)
   return (
-    <div className={`mx-auto overflow-hidden rounded-[28px] border-[6px] border-[#111] bg-white text-[#111] shadow-lg ${big ? 'max-w-[420px]' : 'max-w-[300px]'}`}>
+    <div className={`mx-auto overflow-hidden rounded-[28px] border-[6px] border-[#111] bg-white text-[#111] shadow-lg ${big ? 'max-w-[420px]' : small ? 'max-w-[240px]' : 'max-w-[300px]'}`}>
       <div className="flex items-center justify-between px-3 pb-1 pt-2 text-[10px] font-semibold"><span>9:41</span><span>{c.profile.handle}</span><span>•••</span></div>
       <div className="flex items-center gap-3 px-3 py-2">
         {c.profile.avatar === 'tiziana' ? (
@@ -83,7 +100,7 @@ function Phone({ p, big = false, c }: { p: Pal; big?: boolean; c: Cfg }) {
             <img src={`${BASE}brand/fynovates-logo-white.svg`} alt="FYNOVATES" className="w-full" />
           </span>
         )}
-        <div className="grid flex-1 grid-cols-3 text-center text-[10px] leading-tight">
+        <div className={`grid flex-1 grid-cols-3 text-center leading-tight ${small ? 'text-[7.5px]' : 'text-[10px]'}`}>
           <div><b className="block text-[12px]">12</b>publications</div>
           <div><b className="block text-[12px]">—</b>followers</div>
           <div><b className="block text-[12px]">—</b>suivi(e)s</div>
@@ -102,12 +119,15 @@ function Phone({ p, big = false, c }: { p: Pal; big?: boolean; c: Cfg }) {
         ))}
       </div>
       <div className="grid grid-cols-3 border-t border-[#eee] text-center text-[9px] text-[#777]"><span className="border-b-2 border-[#111] py-1 text-[#111]">▦</span><span className="py-1">▷</span><span className="py-1">◎</span></div>
-      <img src={img(p.id, 'board.jpg')} alt={`Feed Instagram — proposition ${p.n}`} loading="lazy" className="block w-full" />
+      <div className="relative" style={{ isolation: 'isolate' }}>
+        <img src={img(p.id, 'board.jpg')} alt={`Feed Instagram — proposition ${p.n}`} loading="lazy" className="block w-full" />
+        {tex && <TexOverlay t={tex} p={p} />}
+      </div>
     </div>
   )
 }
 
-function Card({ p, onOpen, c }: { p: Pal; onOpen: () => void; c: Cfg }) {
+function Card({ p, onOpen, c, onTex }: { p: Pal; onOpen: () => void; c: Cfg; onTex?: () => void }) {
   return (
     <article id={p.id} className="overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="flex items-baseline justify-between gap-3 px-4 pt-4">
@@ -120,6 +140,11 @@ function Card({ p, onOpen, c }: { p: Pal; onOpen: () => void; c: Cfg }) {
       <button type="button" onClick={onOpen} className="mt-3 block w-full bg-surface-2 p-3" aria-label={`Voir la proposition ${p.n} en grand`}>
         <Phone p={p} c={c} />
       </button>
+      {onTex && (
+        <div className="px-4 pt-3">
+          <button type="button" onClick={onTex} className="w-full rounded-lg bg-ink px-3 py-2 text-[12.5px] font-semibold text-surface">Voir ce code couleur avec les {TEX.length} textures</button>
+        </div>
+      )}
       <div className="px-4 py-2 text-[10.5px] text-ink-3">{c.note(p)}</div>
     </article>
   )
@@ -131,18 +156,14 @@ function Gallery({ c }: { c: Cfg }) {
   const img = (id: string, f: string) => `${BASE}${c.dir}/${id}/${f}`
   const [fam, setFam] = useState('Tout')
   const [open, setOpen] = useState<Pal | null>(null)
+  const [texOf, setTexOf] = useState<Pal | null>(null)
+  const isTZ = c.dir === 'da-palettes'
   const list = useMemo(() => ALL.filter((p) => fam === 'Tout' || c.family(p) === fam), [fam, ALL, c])
   return (
     <Page wide>
       <PageHeader eyebrow={c.eyebrow} title={c.title} description={c.description} />
-      {c.dir === 'da-palettes' && (
-        <>
-          <TextureVote board="tz" title="Vote — le meilleur branding Tiziana (textures DA D satin)" labels={TEX.map((t) => t.name)} />
-          <p className="-mt-5 mb-6 text-[12px] text-ink-3">
-            Le vote porte sur les 40 propositions de textures (charte, signature et feed DA D satin), présentées plus bas.{' '}
-            <a href="#textures-tz" onClick={(e) => { e.preventDefault(); document.getElementById('textures-tz')?.scrollIntoView({ behavior: 'smooth' }) }} className="underline">Voir les 40 textures ↓</a>
-          </p>
-        </>
+      {isTZ && (
+        <TextureVote board="tz" title="Vote — le meilleur branding Tiziana (code couleur + texture)" labels={TEX.map((t) => t.name)} combo={{ colors: ALL.map((p) => p.name) }} />
       )}
       <div className="mb-6 flex flex-wrap gap-1.5">
         {FAMILIES.map((f) => (
@@ -154,10 +175,37 @@ function Gallery({ c }: { c: Cfg }) {
       </div>
       <Section title={`${list.length} proposition${list.length > 1 ? 's' : ''}`} aside={<span className="text-[11.5px] text-ink-3">Proposition 1 → {ALL.length}</span>}>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {list.map((p) => <Card key={p.id} p={p} c={c} onOpen={() => setOpen(p)} />)}
+          {list.map((p) => <Card key={p.id} p={p} c={c} onOpen={() => setOpen(p)} onTex={isTZ ? () => setTexOf(p) : undefined} />)}
         </div>
       </Section>
-      {c.dir === 'da-palettes' && <TzTextureStudio />}
+      {texOf && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 p-4 md:p-8" onClick={() => setTexOf(null)} role="dialog" aria-modal="true">
+          <div className="mx-auto w-full max-w-[1400px] rounded-2xl bg-surface p-5" onClick={(e) => e.stopPropagation()}>
+            <div className="sticky top-0 z-10 -mx-5 -mt-5 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-line bg-surface px-5 py-3">
+              <div>
+                <div className="display text-[28px] leading-none">Couleur {texOf.n} — {texOf.name} : les {TEX.length} textures</div>
+                <p className="mt-1 text-[12px] text-ink-3">Même code couleur, même feed : seule la texture change. Pour voter, choisis « Couleur {texOf.n} » puis le numéro de texture dans le vote en haut de page.</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="flex gap-1">{texOf.swatches.map((s) => <span key={s.n + s.h} title={`${s.n} ${s.h}`} className="h-6 w-6 rounded border border-line" style={{ background: s.h }} />)}</div>
+                <button type="button" onClick={() => setTexOf(null)} className="rounded-md border border-line px-3 py-1 text-[12px]">Fermer</button>
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              <div className="rounded-xl border-2 border-ink bg-surface-2 p-2">
+                <div className="px-1 pb-2 text-[12.5px] font-semibold">Sans texture <span className="font-normal text-ink-3">(référence)</span></div>
+                <Phone p={texOf} c={c} small />
+              </div>
+              {TEX.map((t, i) => (
+                <div key={t.id} className="rounded-xl border border-line bg-surface-2 p-2">
+                  <div className="px-1 pb-2 text-[12.5px] font-semibold">Texture {i + 1} · {t.name}</div>
+                  <Phone p={texOf} c={c} tex={t} small />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
       {open && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 md:p-10" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
           <div className="w-full max-w-[1100px] rounded-2xl bg-surface p-5" onClick={(e) => e.stopPropagation()}>
@@ -191,7 +239,7 @@ const TZ: Cfg = {
   title: 'DA D bleu satin & or — toutes les propositions de couleurs',
   description: (
     <>
-      La mise en page de la DA D « bleu satin & or » (fond satin, mots géants, liseré du cadre) reste la même ; seules les couleurs changent. Les {(palettes as Pal[]).length} propositions reprennent tous les codes couleur vus depuis le début, plus ceux relevés sur les images partagées le 1er décembre (bannières satin or rose, bannières rayées, site Fynovates, portrait studio). Chaque proposition est montrée comme un vrai profil Instagram sur téléphone. Clique sur une couleur pour copier son code, sur un feed pour l’agrandir avec les posts en grand.
+      La mise en page de la DA D « bleu satin & or » (fond satin, mots géants, liseré du cadre) reste la même ; seules les couleurs changent. Les {(palettes as Pal[]).length} propositions reprennent tous les codes couleur vus depuis le début, plus ceux relevés sur les images partagées le 1er décembre (bannières satin or rose, bannières rayées, site Fynovates, portrait studio). Chaque proposition est montrée comme un vrai profil Instagram sur téléphone. Clique sur une couleur pour copier son code, sur un feed pour l’agrandir. Le bouton « Voir ce code couleur avec les 40 textures » montre le même feed, dans le même code couleur, avec chacune des 40 textures.
     </>
   ),
   note: (p) => `Source : ${p.src}${p.texture !== 'satin' ? ` · fond ${p.texture === 'pinstripe' ? 'rayé' : 'filets diagonaux'}` : ' · fond satin'}`,
