@@ -289,7 +289,7 @@ function Formats() {
           name: 'Format A — Vidéos incarnées par Tiziana',
           role: 'La perspective : poser les enjeux, introduire les sujets complexes, partager une vision et l’expérience du terrain.',
           rules: ['Face caméra, cadre professionnel (bureau, studio), son et lumière maîtrisés', 'Dispositifs prévus : iPad + facecam, télévision + facecam', 'Ton naturel et dynamique, sans effet de créateur de contenu', 'Tiziana introduit, l’expert précise quand le sujet devient technique'],
-          link: { to: '/mindmaps', label: 'Cartes mentales iPad pour les vidéos face caméra' },
+          link: { to: '/questions-videos', label: 'Questions pour les grandes vidéos académiques' },
         },
         {
           v: b,
