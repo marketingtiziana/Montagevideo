@@ -3,6 +3,7 @@ import { useMemo, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { Page } from '../components/AppShell'
 import { PageHeader, Section } from '../components/ui'
+import TextureVote from '../components/TextureVote'
 
 /* Fynovates : le feed Instagram existant (maquette IMG-003, espace Instagram Fynovates) décliné en textures,
    et la charte (mêmes couleurs) proposée en plusieurs textures. Textures générées en CSS (bruit SVG en data URI). */
@@ -219,6 +220,7 @@ export default function FynTextures() {
         }
       />
 
+      <TextureVote board="fn" title="Vote — le meilleur branding Fynovates" labels={TEX.map((t) => t.name)} />
       <div className="sticky top-0 z-10 -mx-1 mb-4 flex flex-wrap gap-1.5 bg-[var(--bg)] px-1 py-2">
           {FAMS.map((f) => (
             <button key={f} type="button" onClick={() => setFam(f)} className={`rounded-full border px-3 py-1 text-[12px] ${fam === f ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2 hover:text-ink'}`}>{f}</button>

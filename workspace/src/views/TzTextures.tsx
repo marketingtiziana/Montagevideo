@@ -1,6 +1,7 @@
 import { Check, Copy } from 'lucide-react'
 import { useMemo, useState, type CSSProperties } from 'react'
 import { Section } from '../components/ui'
+import TextureVote from '../components/TextureVote'
 import { TEX, type Ink, type Tex } from './FynTextures'
 
 /* DA D bleu satin & or (Tiziana) : le même travail de textures que pour Fynovates, appliqué à la palette de la DA D satin
@@ -156,6 +157,7 @@ export default function TzTextureStudio() {
         <p className="mb-3 max-w-[900px] text-[12.5px] leading-relaxed text-ink-2">
           Exactement le même travail que la page Fynovates — feed &amp; charte en textures : {TEX.length} textures, numérotées de 1 à {TEX.length}. Chaque numéro a sa charte (les 7 couleurs de la DA D bleu satin &amp; or), sa signature et son rendu sur le feed DA D (les 12 posts de la variante satin nuit) : la proposition 12 correspond partout à la même texture. Tiziana n’a pas de logo : la signature « Tiziana Caci » / « TC » est une proposition typographique. Les textures sont des propositions à valider.
         </p>
+        <TextureVote board="tz" title="Vote — le meilleur branding Tiziana (DA D satin)" labels={TEX.map((t) => t.name)} />
         <div className="sticky top-0 z-10 -mx-1 mb-4 flex flex-wrap gap-1.5 bg-[var(--bg)] px-1 py-2">
           {FAMS.map((f) => (
             <button key={f} type="button" onClick={() => setFam(f)} className={chip(fam === f)}>{f}</button>
