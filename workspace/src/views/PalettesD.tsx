@@ -128,6 +128,8 @@ function Phone({ p, big = false, c, tex, small = false }: { p: Pal; big?: boolea
 }
 
 function Card({ p, onOpen, c, onTex }: { p: Pal; onOpen: () => void; c: Cfg; onTex?: () => void }) {
+  const [ti, setTi] = useState(0)
+  const t = ti ? TEX[ti - 1] : undefined
   return (
     <article id={p.id} className="overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="flex items-baseline justify-between gap-3 px-4 pt-4">
@@ -137,12 +139,22 @@ function Card({ p, onOpen, c, onTex }: { p: Pal; onOpen: () => void; c: Cfg; onT
       <div className="px-4 pt-1.5 text-[14px] font-semibold">{p.name}</div>
       <p className="px-4 pt-1 text-[12px] leading-relaxed text-ink-3">{p.desc}</p>
       <div className="flex gap-1.5 px-4 pt-3">{p.swatches.map((s) => <Chip key={s.n + s.h} {...s} />)}</div>
+      {onTex && (
+        <div className="flex items-center gap-1.5 px-4 pt-3">
+          <button type="button" onClick={() => setTi((v) => (v + TEX.length) % (TEX.length + 1))} aria-label="Texture précédente" className="rounded-lg border border-line px-2.5 py-1.5 text-[13px]">‹</button>
+          <select value={ti} onChange={(e) => setTi(Number(e.target.value))} className="min-w-0 flex-1 rounded-lg border border-line bg-surface-2 px-2 py-1.5 text-[12.5px]">
+            <option value={0}>Sans texture</option>
+            {TEX.map((x, i) => <option key={x.id} value={i + 1}>Texture {i + 1} · {x.name}</option>)}
+          </select>
+          <button type="button" onClick={() => setTi((v) => (v + 1) % (TEX.length + 1))} aria-label="Texture suivante" className="rounded-lg border border-line px-2.5 py-1.5 text-[13px]">›</button>
+        </div>
+      )}
       <button type="button" onClick={onOpen} className="mt-3 block w-full bg-surface-2 p-3" aria-label={`Voir la proposition ${p.n} en grand`}>
-        <Phone p={p} c={c} />
+        <Phone p={p} c={c} tex={t} />
       </button>
       {onTex && (
         <div className="px-4 pt-3">
-          <button type="button" onClick={onTex} className="w-full rounded-lg bg-ink px-3 py-2 text-[12.5px] font-semibold text-surface">Voir ce code couleur avec les {TEX.length} textures</button>
+          <button type="button" onClick={onTex} className="w-full rounded-lg bg-ink px-3 py-2 text-[12.5px] font-semibold text-surface">Comparer les {TEX.length} textures côte à côte</button>
         </div>
       )}
       <div className="px-4 py-2 text-[10.5px] text-ink-3">{c.note(p)}</div>
@@ -239,7 +251,7 @@ const TZ: Cfg = {
   title: 'DA D bleu satin & or — toutes les propositions de couleurs',
   description: (
     <>
-      La mise en page de la DA D « bleu satin & or » (fond satin, mots géants, liseré du cadre) reste la même ; seules les couleurs changent. Les {(palettes as Pal[]).length} propositions reprennent tous les codes couleur vus depuis le début, plus ceux relevés sur les images partagées le 1er décembre (bannières satin or rose, bannières rayées, site Fynovates, portrait studio). Chaque proposition est montrée comme un vrai profil Instagram sur téléphone. Clique sur une couleur pour copier son code, sur un feed pour l’agrandir. Le bouton « Voir ce code couleur avec les 40 textures » montre le même feed, dans le même code couleur, avec chacune des 40 textures.
+      La mise en page de la DA D « bleu satin & or » (fond satin, mots géants, liseré du cadre) reste la même ; seules les couleurs changent. Les {(palettes as Pal[]).length} propositions reprennent tous les codes couleur vus depuis le début, plus ceux relevés sur les images partagées le 1er décembre (bannières satin or rose, bannières rayées, site Fynovates, portrait studio). Chaque proposition est montrée comme un vrai profil Instagram sur téléphone. Clique sur une couleur pour copier son code, sur un feed pour l’agrandir. Chaque feed s’affiche d’abord sans texture ; le sélecteur de chaque carte applique l’une des 40 textures au même feed, dans le même code couleur, et « Comparer les 40 textures » les montre toutes côte à côte.
     </>
   ),
   note: (p) => `Source : ${p.src}${p.texture !== 'satin' ? ` · fond ${p.texture === 'pinstripe' ? 'rayé' : 'filets diagonaux'}` : ' · fond satin'}`,
