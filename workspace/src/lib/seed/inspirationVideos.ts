@@ -1,0 +1,15 @@
+/* Vidéos d’inspiration (réseaux sociaux et autres) : fichiers dans public/inspirations/.
+   Pour en ajouter une : déposer le .mp4 (et une vignette .jpg) dans public/inspirations/ puis ajouter une ligne ici. */
+
+export interface InspirationVideo {
+  id: string
+  file: string
+  poster?: string
+  source: string
+  added: string
+  format: string
+}
+
+export const inspirationVideos: InspirationVideo[] = [
+  { id: 'video-001', file: 'inspirations/video-001.mp4', poster: 'inspirations/video-001.jpg', source: 'Instagram', added: '2026-12-05', format: 'Vertical 9:16 · 42 s' },
+]
