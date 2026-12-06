@@ -263,390 +263,390 @@ un seul canal d'acquisition poussé à saturation.
 L'erreur : être partout.
 
 56
-00:03:50,198 --> 00:03:54,310
+00:03:50,198 --> 00:03:54,220
 LinkedIn, Instagram, TikTok,
 YouTube, newsletter, pub.
 
 57
-00:03:54,900 --> 00:04:00,046
+00:03:54,260 --> 00:03:59,406
 Sauf que chaque canal a sa courbe
 d'apprentissage et être médiocre sur dix
 
 58
-00:04:00,086 --> 00:04:03,750
+00:03:59,446 --> 00:04:03,110
 canaux rapporte moins qu'être
 excellent sur un seul.
 
 59
-00:04:03,840 --> 00:04:09,467
+00:04:03,200 --> 00:04:08,827
 Le choix du canal n'est pas une question de goût,
 c'est une question de mathématiques.
 
 60
-00:04:09,507 --> 00:04:11,140
+00:04:08,867 --> 00:04:10,500
 Où est ton client gagnant ?
 
 61
-00:04:11,180 --> 00:04:13,267
+00:04:10,540 --> 00:04:12,627
 Et celui de l'étape 1 ?
 
 62
-00:04:13,307 --> 00:04:17,927
+00:04:12,667 --> 00:04:17,287
 Et quel canal te donne accès
 à lui au coût le plus bas ?
 
 63
-00:04:17,967 --> 00:04:20,147
+00:04:17,327 --> 00:04:19,507
 Tu vends du B2B à des dirigeants ?
 
 64
-00:04:20,187 --> 00:04:22,880
+00:04:19,547 --> 00:04:22,240
 LinkedIn et la prospection directe ?
 
 65
-00:04:22,920 --> 00:04:25,760
+00:04:22,280 --> 00:04:25,120
 Tu vends à des particuliers
 en e-commerce ?
 
 66
-00:04:25,800 --> 00:04:26,800
+00:04:25,160 --> 00:04:26,160
 La pub Meta ?
 
 67
-00:04:26,840 --> 00:04:28,225
+00:04:26,200 --> 00:04:27,585
 Tu vends de l'expertise ?
 
 68
-00:04:28,265 --> 00:04:32,519
+00:04:27,625 --> 00:04:31,879
 Le contenu long,
 un format comme cette vidéo, par exemple.
 
 69
-00:04:32,559 --> 00:04:35,592
+00:04:31,919 --> 00:04:34,952
 Et ensuite, le mot important :
 saturation.
 
 70
-00:04:35,632 --> 00:04:39,510
+00:04:34,992 --> 00:04:38,870
 Pas « je poste deux fois par
 semaine et je verrai bien ».
 
 71
-00:04:39,775 --> 00:04:45,330
+00:04:39,135 --> 00:04:44,690
 Saturation veut dire 30 jours
 d'efforts déraisonnables sur un canal,
 
 72
-00:04:45,960 --> 00:04:48,890
+00:04:45,320 --> 00:04:48,250
 de prospection par jour,
 un contenu par jour.
 
 73
-00:04:49,187 --> 00:04:55,170
+00:04:48,547 --> 00:04:54,530
 Le volume crée la donnée, la donnée crée l'optimisation,
 l'optimisation crée le résultat.
 
 74
-00:04:55,220 --> 00:04:59,896
+00:04:54,580 --> 00:04:59,256
 Abonne-toi maintenant,
 chaque semaine je décortique les mécaniques,
 
 75
-00:04:59,936 --> 00:05:03,113
+00:04:59,296 --> 00:05:02,473
 business et fiscales qu'on
 n'apprend nulle part.
 
 76
-00:05:03,153 --> 00:05:04,607
+00:05:02,513 --> 00:05:03,967
 La suite est la plus rentable.
 
 77
-00:05:04,647 --> 00:05:06,340
+00:05:04,007 --> 00:05:05,700
 4. Vends aux clients que tu as déjà.
 
 78
-00:05:06,380 --> 00:05:07,380
+00:05:05,740 --> 00:05:06,740
 À
 
 79
-00:05:08,790 --> 00:05:12,632
+00:05:08,150 --> 00:05:11,992
 60, la mine d'or que tu ignores :
 tes clients existants.
 
 80
-00:05:12,672 --> 00:05:18,910
+00:05:12,032 --> 00:05:18,270
 Tous les entrepreneurs sont obsédés par
 l'acquisition et ignorent leur propre base.
 
 81
-00:05:19,060 --> 00:05:24,993
+00:05:18,420 --> 00:05:24,353
 C'est comme chercher de l'eau dans le désert
 avec une bouteille pleine dans le sac.
 
 82
-00:05:25,033 --> 00:05:26,607
+00:05:24,393 --> 00:05:25,967
 Tu vois ? Un peu l'idée ?
 
 83
-00:05:26,647 --> 00:05:28,750
+00:05:26,007 --> 00:05:28,110
 Trois mécaniques simples à installer.
 
 84
-00:05:29,085 --> 00:05:30,430
+00:05:28,445 --> 00:05:29,790
 Un, la relance.
 
 85
-00:05:30,549 --> 00:05:33,590
+00:05:29,909 --> 00:05:32,950
 Liste tous tes anciens
 clients des 24 derniers mois.
 
 86
-00:05:33,653 --> 00:05:39,108
+00:05:33,013 --> 00:05:38,468
 Un message personnel à chacun,
 où ils en sont, ce qui a changé pour eux.
 
 87
-00:05:39,148 --> 00:05:41,487
+00:05:38,508 --> 00:05:40,847
 Pas le marketing, un message humain.
 
 88
-00:05:41,527 --> 00:05:43,660
+00:05:40,887 --> 00:05:43,020
 2. La montée en gamme.
 
 89
-00:05:43,700 --> 00:05:45,534
+00:05:43,060 --> 00:05:44,894
 Ton client a acheté
 ton offre principale.
 
 90
-00:05:45,574 --> 00:05:47,793
+00:05:44,934 --> 00:05:47,153
 Quelle est l'étape logique
 suivante pour lui ?
 
 91
-00:05:47,833 --> 00:05:49,330
+00:05:47,193 --> 00:05:48,690
 Crée-la. 3.
 
 92
-00:05:49,713 --> 00:05:54,820
+00:05:49,073 --> 00:05:54,180
 Le parrainage activé, parler de nous
 autour de vous, une demande directe,
 
 93
-00:05:54,860 --> 00:05:56,890
+00:05:54,220 --> 00:05:56,250
 tu connais une personne qui a
 
 94
-00:05:57,789 --> 00:06:00,844
+00:05:57,149 --> 00:06:00,204
 exactement le même problème
 que toi il y a six mois ?
 
 95
-00:06:00,884 --> 00:06:01,801
+00:06:00,244 --> 00:06:01,161
 Présente-le-nous.
 
 96
-00:06:01,841 --> 00:06:05,100
+00:06:01,201 --> 00:06:04,460
 Mes meilleurs clients viennent
 du bouche-à-oreille mais le bouche-à-oreille
 
 97
-00:06:05,140 --> 00:06:08,390
+00:06:04,500 --> 00:06:07,750
 ça se déclenche, ça ne s'attend pas.
 
 98
-00:06:08,430 --> 00:06:09,635
+00:06:07,790 --> 00:06:08,995
 Sur 90 jours,
 
 99
-00:06:09,675 --> 00:06:13,970
+00:06:09,035 --> 00:06:13,330
 c'est le levier aux meilleurs
 ratios et forts résultats zéro coût
 
 100
-00:06:14,010 --> 00:06:18,330
+00:06:13,370 --> 00:06:17,690
 d'acquisition cycle devant court,
 taux de closing énorme.
 
 101
-00:06:18,627 --> 00:06:21,872
+00:06:17,987 --> 00:06:21,232
 5. Vérifie tes chiffres et ta structure.
 
 102
-00:06:21,912 --> 00:06:23,977
+00:06:21,272 --> 00:06:23,337
 Jours 60 à 90.
 
 103
-00:06:24,017 --> 00:06:28,133
+00:06:23,377 --> 00:06:27,493
 Passe du pilotage à l'aveugle
 au pilotage aux instruments.
 
 104
-00:06:28,173 --> 00:06:32,730
+00:06:27,533 --> 00:06:32,090
 Est-ce que tu connais, là, sans réfléchir,
 ton coût d'acquisition client,
 
 105
-00:06:32,853 --> 00:06:36,087
+00:06:32,213 --> 00:06:35,447
 ta marge nette réelle
 et ta trésorerie disponible.
 
 106
-00:06:36,127 --> 00:06:39,920
+00:06:35,487 --> 00:06:39,280
 Si tu hésites, tu pilotes un avion
 dans le brouillard sans instrument.
 
 107
-00:06:39,960 --> 00:06:43,600
+00:06:39,320 --> 00:06:42,960
 Tu peux voler longtemps comme ça,
 jusqu'à la montagne d'ailleurs.
 
 108
-00:06:43,640 --> 00:06:48,490
+00:06:43,000 --> 00:06:47,850
 Le tableau de bord minimum 5 chiffres,
 mis à jour chaque semaine.
 
 109
-00:06:48,676 --> 00:06:53,934
+00:06:48,036 --> 00:06:53,294
 Leads entrants, taux de conversion,
 panier moyen, marge nette, trésorerie.
 
 110
-00:06:53,974 --> 00:06:56,052
+00:06:53,334 --> 00:06:55,412
 Trente minutes par semaine, c'est tout.
 
 111
-00:06:56,092 --> 00:06:59,990
+00:06:55,452 --> 00:06:59,350
 Mais ces trente minutes changent
 la nature de tes décisions.
 
 112
-00:07:00,107 --> 00:07:04,250
+00:06:59,467 --> 00:07:03,610
 Tu arrêtes de décider au feeling,
 tu décides à la donnée.
 
 113
-00:07:04,400 --> 00:07:07,230
+00:07:03,760 --> 00:07:06,590
 Et le deuxième étage,
 c'est la structure.
 
 114
-00:07:07,293 --> 00:07:10,220
+00:07:06,653 --> 00:07:09,580
 Parce qu'un business qui grandit
 dans une mauvaise structure,
 
 115
-00:07:10,260 --> 00:07:14,430
+00:07:09,620 --> 00:07:13,790
 c'est un muscle qui grossit
 dans un costume trop petit, ça craque.
 
 116
-00:07:14,593 --> 00:07:18,150
+00:07:13,953 --> 00:07:17,510
 Forme juridique inadaptée,
 fiscalité non anticipée,
 
 117
-00:07:18,455 --> 00:07:20,830
+00:07:17,815 --> 00:07:20,190
 revenus qui augmentent
 et imposition qui explose.
 
 118
-00:07:20,910 --> 00:07:25,573
+00:07:20,270 --> 00:07:24,933
 J'ai vu des entrepreneurs gagner 30 %
 de plus et finir avec moins dans leur
 
 119
-00:07:25,613 --> 00:07:30,675
+00:07:24,973 --> 00:07:30,035
 poche parce que personne ne leur avait
 dit qu'à partir d'un certain seuil,
 
 120
-00:07:30,715 --> 00:07:31,993
+00:07:30,075 --> 00:07:31,353
 les règles changent.
 
 121
-00:07:32,033 --> 00:07:38,430
+00:07:31,393 --> 00:07:37,790
 La croissance sans structure,
 c'est remplir une baignoire avec la bonde ouverte.
 
 122
-00:07:38,490 --> 00:07:43,350
+00:07:37,850 --> 00:07:42,710
 L'action avant la fin de tes 90 jours :
 fais un point complet,
 
 123
-00:07:43,893 --> 00:07:45,930
+00:07:43,253 --> 00:07:45,290
 juridique, fiscal, structurel,
 
 124
-00:07:46,970 --> 00:07:48,610
+00:07:46,330 --> 00:07:47,970
 une fois par an minimum.
 
 125
-00:07:48,803 --> 00:07:52,047
+00:07:48,163 --> 00:07:51,408
 Maintenant, voici ton plan d'action
 pour les 90 prochains jours.
 
 126
-00:07:52,088 --> 00:07:54,930
+00:07:51,448 --> 00:07:54,290
 Semaine 1, tu coupes tout
 sauf ton offre gagnante.
 
 127
-00:07:55,008 --> 00:07:58,500
+00:07:54,367 --> 00:07:57,860
 Semaine 2,
 tu montes tes prix de 20 à 30 %.
 
 128
-00:07:58,540 --> 00:08:02,910
+00:07:57,900 --> 00:08:02,270
 Jours 15 à 45,
 tu satures un canal d'acquisition.
 
 129
-00:08:02,980 --> 00:08:08,173
+00:08:02,340 --> 00:08:07,533
 Jours 45 à 60,
 tu réactives ta base client et jours 60 à 90,
 
 130
-00:08:08,213 --> 00:08:11,610
+00:08:07,573 --> 00:08:10,970
 tu installes ton tableau de bord
 et tu vérifies ta structure.
 
 131
-00:08:11,948 --> 00:08:16,310
+00:08:11,308 --> 00:08:15,670
 Rien de ce que je viens de te
 donner ne demande un budget.
 
 132
-00:08:16,573 --> 00:08:19,550
+00:08:15,933 --> 00:08:18,910
 Ça demande de l'exécution
 et de la discipline.
 
 133
-00:08:19,633 --> 00:08:23,250
+00:08:18,993 --> 00:08:22,610
 Et c'est exactement pour ça
 que si peu de gens le font,
 
 134
-00:08:23,313 --> 00:08:26,283
+00:08:22,673 --> 00:08:25,643
 et c'est exactement
 pour ça que ça marche.
 
 135
-00:08:26,323 --> 00:08:27,863
+00:08:25,683 --> 00:08:27,223
 Abonne-toi si tu veux la suite.
 
 136
-00:08:27,903 --> 00:08:33,425
+00:08:27,263 --> 00:08:32,785
 Chaque semaine, une vidéo qui te
 fait gagner ou garder de l'argent.
 
 137
-00:08:33,465 --> 00:08:36,247
+00:08:32,825 --> 00:08:35,607
 Pas les deux à la fois,
 ce serait trop beau !
 
 138
-00:08:36,287 --> 00:08:38,510
+00:08:35,647 --> 00:08:37,870
 Quoique, à la semaine prochaine !
 
