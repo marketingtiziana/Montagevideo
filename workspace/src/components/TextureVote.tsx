@@ -13,7 +13,7 @@ const NAME_KEY = 'fyn-texture-voter'
 interface Vote { voter: string; choice1: number; choice2: number | null; choice3: number | null; updated_at: string }
 
 /* combo : un choix = un code couleur (1…n) + une texture (0 = sans texture), encodé couleur*100 + texture */
-export default function TextureVote({ board, labels, title, combo }: { board: 'fn' | 'tz' | 'yt' | 'ytb'; labels: string[]; title: string; combo?: { colors: string[] } }) {
+export default function TextureVote({ board, labels, title, combo }: { board: 'fn' | 'tz' | 'yt' | 'ytb' | 'igtz'; labels: string[]; title: string; combo?: { colors: string[] } }) {
   const lab = (v: number) => (combo ? `Couleur ${Math.floor(v / 100)} · ${combo.colors[Math.floor(v / 100) - 1] ?? ''} — ${v % 100 ? `texture ${v % 100} · ${labels[(v % 100) - 1]}` : 'sans texture'}` : `Proposition ${v} · ${labels[v - 1]}`)
   const [votes, setVotes] = useState<Vote[]>([])
   const [err, setErr] = useState('')

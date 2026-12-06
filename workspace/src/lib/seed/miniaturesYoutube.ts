@@ -25,3 +25,19 @@ export const BANNIERES_YT: { file: string; title: string }[] = [
   { file: 'bannieres-youtube/03.webp', title: 'Fond bleu nuit, grand monogramme, « Fiscalité internationale · Expatriation »' },
   { file: 'bannieres-youtube/04.webp', title: 'Fond bleu nuit dégradé, logo + « Structurer. S’expatrier. En règle. »' },
 ]
+
+/* Propositions de feed Instagram Tiziana (fichiers fournis). */
+export const FEEDS_IG_TZ: { file: string; title: string }[] = [
+  { file: 'feed-instagram-tiziana/01.webp', title: 'Titres condensés, bandeau « Madame Caci » numéroté' },
+  { file: 'feed-instagram-tiziana/02.webp', title: 'Grands mots coupés, photos sépia en cartes' },
+  { file: 'feed-instagram-tiziana/03.webp', title: 'Titres centrés, cartes en verre sur photos' },
+  { file: 'feed-instagram-tiziana/04.webp', title: 'Majuscules + script élégant' },
+  { file: 'feed-instagram-tiziana/05.webp', title: 'Majuscules + étiquettes manuscrites' },
+  { file: 'feed-instagram-tiziana/06.webp', title: 'Petites capitales + gros pinceau' },
+  { file: 'feed-instagram-tiziana/07.webp', title: 'Majuscules surlignées + manuscrit fin' },
+  { file: 'feed-instagram-tiziana/08.webp', title: 'Majuscules + script calligraphié' },
+  { file: 'feed-instagram-tiziana/09.webp', title: 'Majuscules + « p.-s. » manuscrit en haut à gauche' },
+  { file: 'feed-instagram-tiziana/10.webp', title: 'Majuscules + « p.-s. » manuscrit à placement varié' },
+  { file: 'feed-instagram-tiziana/11.webp', title: 'Majuscules + notes pinceau avec flèches bouclées' },
+  { file: 'feed-instagram-tiziana/12.webp', title: 'Majuscules + notes pinceau avec flèches simples' },
+]
