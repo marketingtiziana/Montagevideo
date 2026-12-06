@@ -17,7 +17,7 @@ import InspirationVideos from './views/InspirationVideos'
 import FormatsTournage from './views/FormatsTournage'
 
 const LinkedinFn = lazy(() => import('./views/plaquette/LinkedinFn'))
-const YoutubeFn = lazy(() => import('./views/plaquette/YoutubeFn'))
+const YoutubeBranding = lazy(() => import('./views/plaquette/YoutubeBranding'))
 const PlaquetteAssets = lazy(() => import('./views/plaquette/Assets'))
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
@@ -68,7 +68,7 @@ export default function App() {
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/journeys" element={<Journeys />} />
                 <Route path="/rhythm" element={<RhythmView />} />
-                <Route path="/channel/yt-fn" element={<><YoutubeFn /><Channel forceId="yt-fn" /></>} />
+                <Route path="/channel/yt-fn" element={<YoutubeBranding />} />
                 <Route path="/channel/:id" element={<LockedChannel />} />
                 <Route path="/da/tz-palettes" element={<PalettesD />} />
                 <Route path="/da/fn-textures" element={<FynTextures />} />
