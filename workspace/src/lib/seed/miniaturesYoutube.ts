@@ -79,4 +79,8 @@ export const BANNIERES_LI_TZ: { file: string; title: string }[] = [
   ['Halo cuivré, bleu nuit'], ['Dégradé cuivre, signature italique'], ['Dégradé ivoire et cuivre'], ['Carte verre, halo cuivre'],
   ['Rayon de lumière'], ['Ondes, signature italique'], ['Nappe cuivrée'], ['Diagonale'],
   ['Cadre fin'], ['Bandeau lumineux en haut'],
+  ['Faisceau diagonal'], ['Ligne d’horizon sombre'], ['Ivoire, grande signature'], ['Arches nuit, cuivre et ivoire'],
+  ['Globe et trajectoire'], ['Horizon cuivré'], ['Halo cuivré à droite'], ['Halo bleu et cuivre'],
+  ['Voile sombre, lueur basse'], ['Soleil levant flou'], ['Projecteur et sol'], ['Vague cuivrée'],
+  ['Brume cuivrée'],
 ].map(([title], i) => ({ file: `banniere-linkedin-tiziana/${String(i + 1).padStart(2, '0')}.webp`, title }))
