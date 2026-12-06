@@ -34,7 +34,17 @@ function Item({ i }: { i: SetItem }) {
       )
       break
     case 'tablet':
-      g = <rect x={-13} y={-9} width={26} height={18} rx={2.5} fill="var(--surface)" stroke="currentColor" strokeWidth={1.6} />
+      g = (
+        <>
+          {i.r !== undefined && (
+            <g transform={`rotate(${i.r})`}>
+              <path d="M8 0 L40 -18 L40 18 Z" fill={ACC} opacity={0.12} />
+            </g>
+          )}
+          <rect x={-13} y={-9} width={26} height={18} rx={2.5} fill="var(--surface)" stroke="currentColor" strokeWidth={1.6} />
+          {i.r !== undefined && <circle cx={0} cy={-6} r={1.6} fill="currentColor" />}
+        </>
+      )
       break
     case 'tv':
       g = <rect x={-5} y={-26} width={10} height={52} rx={2} fill="var(--surface)" stroke="currentColor" strokeWidth={1.6} />
@@ -149,7 +159,7 @@ function Screen({ kind }: { kind: ScreenKind }) {
         <Frame>
           <rect x={10} y={8} width={172} height={92} rx={3} fill={FILL} />
           <Scribbles x={22} y={22} w={120} />
-          <text x={16} y={18} fontSize={6.5} fill="currentColor" opacity={0.7}>Écran de la tablette</text>
+          <text x={16} y={18} fontSize={6.5} fill="currentColor" opacity={0.7}>Écran de l’iPad</text>
           <rect x={128} y={58} width={56} height={42} rx={3} fill="var(--surface)" stroke={ACC} strokeWidth={1.3} />
           <Bust x={156} y={88} s={0.85} />
         </Frame>
