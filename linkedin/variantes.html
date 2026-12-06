@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Bannières Fynovates — variantes</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1584px;height:396px;overflow:hidden}
+.b{position:relative;width:1584px;height:396px;font-family:"Inter Display","Inter",sans-serif;overflow:hidden}
+.b::before{content:"";position:absolute;inset:-40%;pointer-events:none}
+.z{position:absolute;inset:0;z-index:2}
+/* palettes laque */
+.dark{background:#0D082E;color:#FFF}
+.dark::before{background:linear-gradient(160deg,transparent 38%,rgba(241,241,243,.05) 42%,rgba(241,241,243,.2) 45%,rgba(241,241,243,.05) 48%,transparent 51%,transparent 52.5%,rgba(231,228,221,.04) 54%,rgba(231,228,221,.12) 56%,rgba(231,228,221,.04) 58%,transparent 61%)}
+.noir{background:#0F0A13;color:#FFF}
+.noir::before{background:linear-gradient(160deg,transparent 36%,rgba(241,241,243,.04) 41%,rgba(241,241,243,.16) 44%,rgba(241,241,243,.04) 47%,transparent 50%,transparent 52%,rgba(231,228,221,.03) 54%,rgba(231,228,221,.10) 56%,rgba(231,228,221,.03) 58%,transparent 61%)}
+.perle{background:#F1F1F3;color:#0D082E}
+.perle::before{background:linear-gradient(160deg,transparent 38%,rgba(255,255,255,.7) 43%,rgba(255,255,255,1) 45%,rgba(255,255,255,.7) 47%,transparent 50%,transparent 52%,rgba(13,8,46,.06) 55%,transparent 59%)}
+.beige{background:#E7E4DD;color:#0D082E}
+.beige::before{background:linear-gradient(160deg,transparent 38%,rgba(255,255,255,.45) 43%,rgba(255,255,255,.8) 45%,rgba(255,255,255,.45) 47%,transparent 50%,transparent 52%,rgba(15,10,19,.06) 55%,transparent 59%)}
+.dark::after,.noir::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 140% at 50% 50%,transparent 55%,rgba(15,10,19,.55) 100%)}
+.v{display:none}
+body.v1 .v1,body.v2 .v2,body.v3 .v3,body.v4 .v4{display:block}
+.stars{letter-spacing:.12em}
+/* V1 split : logo gauche-centre, expertises en colonne à droite */
+.v1 .l{position:absolute;left:470px;top:50%;transform:translateY(-50%)}
+.v1 .l img{width:520px;display:block}
+.v1 .l .t{margin-top:22px;font-size:22px;color:#F1F1F3;max-width:520px}
+.v1 .l .f{margin-top:26px;font-size:15px;color:#E7E4DD;letter-spacing:.04em}
+.v1 .sep{position:absolute;left:1080px;top:78px;bottom:78px;width:1px;background:linear-gradient(transparent,rgba(231,228,221,.6),transparent)}
+.v1 .r{position:absolute;left:1130px;top:50%;transform:translateY(-50%);font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#E7E4DD;line-height:2.4}
+.v1 .r b{font-weight:500;color:#FFF;margin-right:14px;letter-spacing:0;opacity:.5}
+.v1 .url{position:absolute;right:56px;bottom:30px;font-size:15px;font-weight:600;letter-spacing:.1em;color:#F1F1F3}
+/* V2 clair perle */
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-left:120px}
+.v2 img{width:560px}
+.v2 .t{margin-top:24px;font-size:24px;color:#0D082E}
+.chips{display:flex;gap:12px;margin-top:24px}
+.chip{font-size:14px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:9px 18px;border-radius:999px}
+.v2 .chip{border:1px solid rgba(13,8,46,.25);color:#0D082E;background:rgba(255,255,255,.5)}
+.v2 .f{margin-top:22px;font-size:15px;color:#0F0A13;opacity:.75}
+/* V3 beige + bandeau nuit */
+.v3 .top{position:absolute;left:0;right:0;top:0;height:270px}
+.v3 .top .c{padding-bottom:0}
+.v3 img{width:540px}
+.v3 .t{margin-top:22px;font-size:23px}
+.v3 .band{position:absolute;left:0;right:0;bottom:0;height:126px;background:#0D082E;color:#F1F1F3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-left:120px}
+.v3 .band .p{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#E7E4DD}
+.v3 .band .p span{opacity:.45;margin:0 .6em}
+.v3 .band .f{font-size:15px}
+/* V4 quasi-noir, typo XXL accroche */
+.v4 .l{position:absolute;left:470px;top:62px}
+.v4 .l img{width:300px;display:block}
+.v4 h1{position:absolute;left:470px;top:118px;font-size:46px;font-weight:500;line-height:1.12;letter-spacing:-.01em;max-width:900px}
+.v4 h1 em{font-style:normal;color:#E7E4DD}
+.v4 .chips{position:absolute;left:470px;bottom:62px;margin:0}
+.v4 .chip{border:1px solid rgba(231,228,221,.35);color:#E7E4DD}
+.v4 .f{position:absolute;right:56px;bottom:68px;font-size:15px;color:#F1F1F3;text-align:right;line-height:1.7}
+.v4 .f .u{font-weight:600;letter-spacing:.08em}
+</style></head><body>
+<div class="v v1"><div class="b dark"><div class="z">
+ <div class="l"><img src="logo-fynovates-blanc.svg"><div class="t">Le cabinet de conseil des entrepreneurs du digital.</div>
+ <div class="f"><span class="stars">★★★★★</span>&nbsp; +55 avis Trustpilot &nbsp;·&nbsp; 8 ans d'activité</div></div>
+ <div class="sep"></div>
+ <div class="r"><div><b>01</b>Fiscalité internationale</div><div><b>02</b>Expatriation</div><div><b>03</b>Structuration</div><div><b>04</b>Banque</div></div>
+ <div class="url">fynovates.com</div>
+</div></div></div>
+<div class="v v2"><div class="b perle"><div class="z"><div class="c">
+ <img src="logo-fynovates-nuit.svg"><div class="t">Le cabinet de conseil des entrepreneurs du digital.</div>
+ <div class="chips"><span class="chip">Fiscalité internationale</span><span class="chip">Expatriation</span><span class="chip">Structuration</span><span class="chip">Banque</span></div>
+ <div class="f"><span class="stars">★★★★★</span>&nbsp; +55 avis Trustpilot &nbsp;·&nbsp; 8 ans d'activité &nbsp;·&nbsp; <b>fynovates.com</b></div>
+</div></div></div></div>
+<div class="v v3"><div class="b beige"><div class="z">
+ <div class="top"><div class="c"><img src="logo-fynovates-nuit.svg"><div class="t">Le cabinet de conseil des entrepreneurs du digital.</div></div></div>
+ <div class="band"><div class="p">Fiscalité internationale<span>·</span>Expatriation<span>·</span>Structuration<span>·</span>Banque</div>
+ <div class="f"><span class="stars" style="color:#E7E4DD">★★★★★</span>&nbsp; +55 avis Trustpilot &nbsp;·&nbsp; 8 ans d'activité &nbsp;·&nbsp; <b>fynovates.com</b></div></div>
+</div></div></div>
+<div class="v v4"><div class="b noir"><div class="z">
+ <div class="l"><img src="logo-fynovates-blanc.svg"></div>
+ <h1>Le cabinet de conseil des<br><em>entrepreneurs du digital.</em></h1>
+ <div class="chips"><span class="chip">Fiscalité internationale</span><span class="chip">Expatriation</span><span class="chip">Structuration</span><span class="chip">Banque</span></div>
+ <div class="f"><span class="stars" style="color:#E7E4DD">★★★★★</span>&nbsp; +55 avis Trustpilot<br>8 ans d'activité<br><span class="u">fynovates.com</span></div>
+</div></div></div>
+</body></html>
