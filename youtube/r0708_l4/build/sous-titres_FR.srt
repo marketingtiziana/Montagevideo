@@ -81,8 +81,9 @@ qui te met en danger.
 Nous, on est vigilants dès le départ.
 
 18
-00:01:08,935 --> 00:01:12,132
-Ton business et ta structure est légal,
+00:01:08,693 --> 00:01:12,132
+Ce que ça change pour toi,
+ton business et ta structure est légal,
 
 19
 00:01:12,172 --> 00:01:15,930
@@ -447,231 +448,234 @@ Il y a juste des règles de TVA
 et de facturation à respecter.
 
 97
-00:05:13,412 --> 00:05:16,007
+00:05:13,412 --> 00:05:15,927
 Rien d'insurmontable quand c'est cadré.
 
 98
-00:05:16,047 --> 00:05:19,293
-Me paye ? salaires,
-dividendes, mix des deux,
+00:05:15,968 --> 00:05:17,152
+Comment je me paye ?
 
 99
+00:05:17,192 --> 00:05:19,293
+Salaires, dividendes, mix des deux,
+
+100
 00:05:19,333 --> 00:05:21,290
 ça dépend de ta structure
 et de ton pays,
 
-100
+101
 00:05:21,520 --> 00:05:25,297
 on optimise ta rémunération en même
 temps que le reste c'est un ensemble à
 
-101
+102
 00:05:25,338 --> 00:05:26,167
 prendre en compte.
 
-102
+103
 00:05:26,207 --> 00:05:29,287
 Le compte bancaire c'est compliqué à ouvrir,
 ça peut l'être seul,
 
-103
+104
 00:05:29,327 --> 00:05:33,727
 on te débloque l'accès aux bons établissements
 pour que tout soit opérationnel.
 
-104
+105
 00:05:33,768 --> 00:05:35,207
 Combien de temps ça prend ?
 
-105
+106
 00:05:35,247 --> 00:05:37,290
 Ça dépend du pays et de ta situation,
 
-106
+107
 00:05:37,424 --> 00:05:41,412
 mais on te donne un calendrier
 clair dès le départ évidemment.
 
-107
+108
 00:05:41,452 --> 00:05:45,570
 Vous faites tout et je dois
 gérer des trucs moi-même.
 
-108
+109
 00:05:45,727 --> 00:05:49,155
 On prend en charge le lourd création,
 démarche, déclaration.
 
-109
+110
 00:05:49,195 --> 00:05:52,537
 Toi tu fournis tes infos,
 tu valides et c'est tout.
 
-110
+111
 00:05:52,577 --> 00:05:55,380
 Après la création,
 je me débrouille surtout pas.
 
-111
+112
 00:05:55,420 --> 00:05:57,919
 C'est notre différence numéro 1.
 
-112
+113
 00:05:57,959 --> 00:06:01,270
 Comptabilité, conformité,
 suivi dans la durée,
 
-113
+114
 00:06:01,310 --> 00:06:04,387
 les problèmes naissent toujours la création,
 pas pendant.
 
-114
+115
 00:06:04,427 --> 00:06:05,647
 Combien ça coûte ?
 
-115
+116
 00:06:05,687 --> 00:06:06,900
 Ça dépend de la situation,
 
-116
+117
 00:06:06,940 --> 00:06:11,850
 c'est précisément pour ça qu'on commence toujours
 par un diagnostic avant tout engagement.
 
-117
+118
 00:06:12,060 --> 00:06:13,104
 Il y a des frais cachés ?
 
-118
+119
 00:06:13,144 --> 00:06:14,144
 Non, jamais.
 
-119
+120
 00:06:14,193 --> 00:06:17,690
 Tu sais ce que tu payes
 et pourquoi dès le départ.
 
-120
+121
 00:06:17,730 --> 00:06:20,478
 Les mauvaises surprises c'est
 exactement ce qu'on combat.
 
-121
+122
 00:06:20,518 --> 00:06:23,553
 Pourquoi je ne ferais pas tout
 seule avec les vidéos YouTube ?
 
-122
+123
 00:06:23,593 --> 00:06:26,530
 Et YouTube ne signe
 pas tes déclarations à ta place.
 
-123
+124
 00:06:26,947 --> 00:06:30,453
 Et si finalement ce n'est pas fait pour moi,
 on te le dira,
 
-124
+125
 00:06:30,493 --> 00:06:34,490
 un diagnostic peut très bien te
 conclure par « reste en France pour
 
-125
+126
 00:06:34,530 --> 00:06:38,184
 l'instant, notre crédibilité vaut
 plus qu'une vente forcée C'est quoi
 
-126
+127
 00:06:38,224 --> 00:06:42,705
 exactement ce diagnostic Un échange
 où on analyse ta situation réelle,
 
-127
+128
 00:06:42,745 --> 00:06:48,560
 ton activité, ton chiffre d'affaires,
 ta vie et où on te dit ce qui est possible pour toi.
 
-128
+129
 00:06:48,600 --> 00:06:52,002
 Tu repars avec une vision claire qu'on
 travaille ensemble ou pas en fait.
 
-129
+130
 00:06:52,042 --> 00:06:53,233
 Comment je vous contacte ?
 
-130
+131
 00:06:53,273 --> 00:06:57,327
 Le plus simple, tu m'écris « diagnostic »
 en message privé je te réponds personnellement.
 
-131
+132
 00:06:57,367 --> 00:06:58,872
 Je dois préparer quoi avant ?
 
-132
+133
 00:06:58,912 --> 00:07:02,060
 Rien de compliqué,
 juste avoir en tête ton activité,
 
-133
+134
 00:07:02,100 --> 00:07:05,680
 ton chiffre d'affaires approximatif
 et où tu en es dans ta réflexion.
 
-134
+135
 00:07:05,720 --> 00:07:06,707
 On s'occupe du reste.
 
-135
+136
 00:07:06,747 --> 00:07:08,310
 Le diagnostic est payant.
 
-136
+137
 00:07:08,407 --> 00:07:13,793
 Le premier échange sert à voir si ça matche
 et à te donner une première lecture claire.
 
-137
+138
 00:07:13,833 --> 00:07:17,010
 On te dit exactement ce qui est gratuit,
 ce qui ne l'est pas.
 
-138
+139
 00:07:17,087 --> 00:07:18,290
 Il n'y a pas de zone d'ombre.
 
-139
+140
 00:07:18,500 --> 00:07:20,430
 Et si je ne suis pas sûre
 de vouloir expatrié.
 
-140
+141
 00:07:20,470 --> 00:07:22,240
 C'est justement le bon
 moment pour en parler.
 
-141
+142
 00:07:22,280 --> 00:07:23,880
 Le diagnostic sert aussi à ça,
 
-142
+143
 00:07:23,920 --> 00:07:28,392
 à clarifier si c'est pertinent
 pour toi avant toute décision.
 
-143
+144
 00:07:28,432 --> 00:07:33,090
 Vous prenez tout le monde, ben non,
 si ce n'est pas le bon moment pour toi, on te le dira.
 
-144
+145
 00:07:33,280 --> 00:07:37,310
 On accompagne ceux pour qui c'est
 réellement pertinent.
 
-145
+146
 00:07:37,540 --> 00:07:40,290
 C'est ce qui garantit
 la qualité du suivi.
