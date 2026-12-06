@@ -84,3 +84,10 @@ export const BANNIERES_LI_TZ: { file: string; title: string }[] = [
   ['Voile sombre, lueur basse'], ['Soleil levant flou'], ['Projecteur et sol'], ['Vague cuivrée'],
   ['Brume cuivrée'],
 ].map(([title], i) => ({ file: `banniere-linkedin-tiziana/${String(i + 1).padStart(2, '0')}.webp`, title }))
+
+/* Propositions de bannière LinkedIn Fynovates (fichiers fournis, titres descriptifs). */
+export const BANNIERES_LI_FN: { file: string; title: string }[] = [
+  ['Centrée, preuves en haut, domaines en pied'], ['Diagonale nuit et gris clair'], ['Wordmark géant en filigrane'],
+  ['Blanc, panneau nuit à droite'], ['Centrée sur nuit, filet'], ['Ivoire, bandeau nuit en pied'],
+  ['Blanc, domaines en pastilles'], ['Nuit, domaines numérotés'],
+].map(([title], i) => ({ file: `banniere-linkedin-fynovates/${String(i + 1).padStart(2, '0')}.webp`, title }))

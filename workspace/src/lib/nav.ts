@@ -50,7 +50,7 @@ export const NAV: NavGroup[] = [
       { path: '/plaquettes/linkedin-fynovates', label: 'Identité LinkedIn Fynovates', locked: true },
       { path: '/channel/ig-fn', label: 'Instagram Fynovates' },
       { path: '/channel/tt-fn', label: 'TikTok Fynovates' },
-      { path: '/channel/li-fn', label: 'LinkedIn Fynovates', locked: true },
+      { path: '/channel/li-fn', label: 'LinkedIn Fynovates' },
       { path: '/channel/ig-tz', label: 'Instagram Tiziana' },
       { path: '/channel/li-tz', label: 'LinkedIn Tiziana' },
     ],
