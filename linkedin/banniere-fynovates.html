@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Bannière LinkedIn Fynovates</title>
+<style>
+@font-face{font-family:"ID";src:local("Inter Display")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1584px;height:396px;overflow:hidden;background:#0D082E}
+.b{position:relative;width:1584px;height:396px;background:#0D082E;font-family:"Inter Display","Inter",sans-serif;color:#FFFFFF;overflow:hidden}
+/* laque : double reflet diagonal */
+.b::before{content:"";position:absolute;inset:-40%;background:
+ linear-gradient(160deg,
+  transparent 38%,
+  rgba(241,241,243,.05) 42%,
+  rgba(241,241,243,.20) 45%,
+  rgba(241,241,243,.05) 48%,
+  transparent 51%,
+  transparent 52.5%,
+  rgba(231,228,221,.04) 54%,
+  rgba(231,228,221,.12) 56%,
+  rgba(231,228,221,.04) 58%,
+  transparent 61%);}
+.b::after{content:"";position:absolute;inset:0;background:
+ radial-gradient(120% 140% at 50% 50%,transparent 55%,rgba(15,10,19,.55) 100%);}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;text-align:center;padding-left:120px}
+.logo{font-weight:500;font-size:64px;letter-spacing:.42em;margin-right:-.42em;line-height:1}
+.tag{margin-top:26px;font-size:25px;font-weight:400;color:#F1F1F3;letter-spacing:.01em}
+.line{width:64px;height:1px;background:#E7E4DD;opacity:.6;margin:22px auto}
+.pil{font-size:17px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#E7E4DD}
+.pil span{opacity:.55;margin:0 .5em}
+.foot{margin-top:20px;font-size:17px;color:#F1F1F3;display:flex;gap:26px;align-items:center}
+.stars{color:#E7E4DD;letter-spacing:.12em;font-size:18px}
+.dot{opacity:.4}
+.url{font-weight:600;letter-spacing:.06em}
+</style></head><body>
+<div class="b"><div class="c">
+ <div class="logo">FYNOVATES</div>
+ <div class="tag">Le cabinet de conseil des entrepreneurs du digital.</div>
+ <div class="line"></div>
+ <div class="pil">Fiscalité internationale<span>·</span>Expatriation<span>·</span>Structuration<span>·</span>Banque</div>
+ <div class="foot"><span><span class="stars">★★★★★</span>&nbsp; +55 avis Trustpilot</span><span class="dot">·</span><span>8 ans d'activité</span><span class="dot">·</span><span class="url">fynovates.com</span></div>
+</div></div>
+</body></html>
