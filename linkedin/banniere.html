@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IS;src:url(InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(InstrumentSerif-Italic.ttf)}
+:root{--anth:#1A1919;--gris:#3C404C;--ivoire:#F3EDE4;--peau:#E0A88C}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1584px;height:396px;overflow:hidden;font-family:Inter,sans-serif;color:var(--ivoire);position:relative;
+ background:radial-gradient(900px 500px at 78% 40%,#262628 0%,var(--anth) 70%)}
+/* forme d'accent beige peau derrière la carte */
+.accent{position:absolute;right:96px;top:44px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#EDBCA2,var(--peau) 60%);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.card{position:absolute;right:130px;top:50%;transform:translateY(-50%);width:900px;padding:38px 52px 36px;border-radius:28px;
+ background:linear-gradient(145deg,#42465300 0%,#424653 0%,var(--gris) 55%,#353844 100%);
+ box-shadow:0 2px 0 rgba(255,255,255,.06) inset,0 50px 90px -20px rgba(0,0,0,.75),0 18px 36px rgba(0,0,0,.45)}
+.pre{font-family:IS;font-size:40px;line-height:1;color:rgba(243,237,228,.9);margin-bottom:10px}
+.pre:after{content:"";display:inline-block}
+.logo{font-family:'Inter Display',Inter,sans-serif;font-weight:500;font-size:50px;letter-spacing:.42em;margin-right:-.42em;line-height:1.1;color:var(--ivoire);text-shadow:0 8px 22px rgba(0,0,0,.4)}
+.card{overflow:hidden}
+.card:before,.card:after{content:"";position:absolute;inset:-40%;pointer-events:none;transform:rotate(-18deg)}
+.card:before{background:linear-gradient(180deg,transparent 38%,rgba(243,237,228,.07) 44%,rgba(243,237,228,.14) 46%,rgba(243,237,228,.05) 49%,transparent 54%)}
+.card:after{background:linear-gradient(180deg,transparent 58%,rgba(243,237,228,.05) 62%,rgba(243,237,228,.10) 63.5%,transparent 67%)}
+.card>*{position:relative;z-index:1}
+h1{font-family:IS;font-weight:400;font-size:58px;line-height:1;letter-spacing:-.01em;text-shadow:0 6px 18px rgba(0,0,0,.35)}
+h1 em{color:var(--peau)}
+.rule{width:48px;height:2px;background:var(--peau);margin:20px 0 16px;border-radius:2px}
+.sub{font-size:21px;color:rgba(243,237,228,.85);letter-spacing:.01em}
+.sub i{font-style:normal;color:var(--peau);margin:0 10px}
+.row{margin-top:18px;display:flex;align-items:center;gap:14px;font-size:16px;color:rgba(243,237,228,.9)}
+.stars{color:var(--peau);letter-spacing:3px;font-size:17px}
+.dot{width:4px;height:4px;border-radius:50%;background:rgba(243,237,228,.45)}
+.row b{font-weight:600;color:var(--ivoire)}
+</style></head><body>
+<div class="accent"></div>
+<div class="card">
+  <div class="pre">Fondatrice &amp; directrice de</div>
+  <div class="logo">FYNOVATES</div>
+  <div class="rule"></div>
+  <div class="sub">Fiscalité internationale<i>·</i>Expatriation<i>·</i>Structuration</div>
+  <div class="row"><span class="stars">★★★★★</span><span><b>+55 avis</b> Trustpilot</span><span class="dot"></span><span><b>8 ans</b> d'activité</span></div>
+</div>
+</body></html>
