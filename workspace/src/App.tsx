@@ -21,6 +21,7 @@ const YoutubeBranding = lazy(() => import('./views/plaquette/YoutubeBranding'))
 const InstagramTzBranding = lazy(() => import('./views/plaquette/InstagramTzBranding'))
 const InstagramFnBranding = lazy(() => import('./views/plaquette/InstagramFnBranding'))
 const TiktokFnBranding = lazy(() => import('./views/plaquette/TiktokFnBranding'))
+const LinkedinTzBranding = lazy(() => import('./views/plaquette/LinkedinTzBranding'))
 const PlaquetteAssets = lazy(() => import('./views/plaquette/Assets'))
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
@@ -75,6 +76,7 @@ export default function App() {
                 <Route path="/channel/ig-tz" element={<InstagramTzBranding />} />
                 <Route path="/channel/ig-fn" element={<InstagramFnBranding />} />
                 <Route path="/channel/tt-fn" element={<TiktokFnBranding />} />
+                <Route path="/channel/li-tz" element={<LinkedinTzBranding />} />
                 <Route path="/channel/:id" element={<LockedChannel />} />
                 <Route path="/da/tz-palettes" element={<PalettesD />} />
                 <Route path="/da/fn-textures" element={<FynTextures />} />

@@ -52,7 +52,7 @@ export const NAV: NavGroup[] = [
       { path: '/channel/tt-fn', label: 'TikTok Fynovates' },
       { path: '/channel/li-fn', label: 'LinkedIn Fynovates', locked: true },
       { path: '/channel/ig-tz', label: 'Instagram Tiziana' },
-      { path: '/channel/li-tz', label: 'LinkedIn Tiziana', locked: true },
+      { path: '/channel/li-tz', label: 'LinkedIn Tiziana' },
     ],
   },
 ]

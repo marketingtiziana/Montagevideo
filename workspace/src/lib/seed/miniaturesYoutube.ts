@@ -66,3 +66,12 @@ export const FEEDS_TT_FN: { file: string; title: string }[] = [
   { file: 'feed-tiktok-fynovates/08.webp', title: 'Proposition 08 · Paroles de clients' },
   { file: 'feed-tiktok-fynovates/09.webp', title: 'Proposition 01 · Laque Nuit' },
 ]
+
+/* Propositions de bannière LinkedIn Tiziana (fichiers fournis, titres descriptifs). */
+export const BANNIERES_LI_TZ: { file: string; title: string }[] = [
+  ['Carte ardoise, pastille cuivre'], ['Noir uni'], ['Carte verre, halo cuivré'], ['Vague de lumière'],
+  ['Particules et halo'], ['Dune cuivrée'], ['Vague et particules'], ['Rideau flou'],
+  ['Ondes concentriques'], ['Arc d’éclipse'], ['Colonnes floues'], ['Ligne d’horizon cuivre'],
+  ['Halo diffus'], ['Trait de lumière au sol'], ['Trame de points'], ['Carte verre, fond cuivré'],
+  ['Carte verre, lueur centrale'], ['Lueur en haut à droite'],
+].map(([title], i) => ({ file: `banniere-linkedin-tiziana/${String(i + 1).padStart(2, '0')}.webp`, title }))
