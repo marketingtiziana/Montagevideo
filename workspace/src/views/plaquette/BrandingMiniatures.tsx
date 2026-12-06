@@ -1,10 +1,10 @@
 import TextureVote from '../../components/TextureVote'
-import { BANNIERES_YT, FEEDS_IG_TZ, MINIATURES_YT } from '../../lib/seed/miniaturesYoutube'
+import { BANNIERES_YT, FEEDS_IG_FN, FEEDS_IG_TZ, MINIATURES_YT } from '../../lib/seed/miniaturesYoutube'
 
 type Item = { file: string; title: string }
 
 /* Grille de propositions + vote top 3 partagé. */
-function VoteGallery({ id, title, intro, items, board, voteTitle, cols, aspect = 'aspect-video' }: { id: string; title: string; intro: string; items: Item[]; board: 'yt' | 'ytb' | 'igtz'; voteTitle: string; cols: string; aspect?: string }) {
+function VoteGallery({ id, title, intro, items, board, voteTitle, cols, aspect = 'aspect-video', fit = 'object-cover' }: { id: string; title: string; intro: string; items: Item[]; board: 'yt' | 'ytb' | 'igtz' | 'igfn'; voteTitle: string; cols: string; aspect?: string; fit?: string }) {
   const base = import.meta.env.BASE_URL
   return (
     <div id={id} className="space-y-6">
@@ -16,7 +16,7 @@ function VoteGallery({ id, title, intro, items, board, voteTitle, cols, aspect =
         {items.map((m, i) => (
           <figure key={m.file} className="card overflow-hidden" data-thumb={`${board}-${i + 1}`}>
             <a href={`${base}${m.file}`} target="_blank" rel="noreferrer">
-              <img src={`${base}${m.file}`} alt={m.title} loading="lazy" className={`${aspect} w-full object-cover`} />
+              <img src={`${base}${m.file}`} alt={m.title} loading="lazy" className={`${aspect} w-full ${fit}`} />
             </a>
             <figcaption className="flex items-baseline gap-2 p-2.5 text-[12.5px]">
               <span className="display text-[18px] leading-none text-ink-3">{i + 1}</span>
@@ -45,5 +45,11 @@ export function BrandingBannieres() {
 export function BrandingFeedTz() {
   return (
     <VoteGallery id="branding-feed" title="Branding feed" intro="12 propositions de feed. Chacun vote pour ses 3 préférées en bas de page." items={FEEDS_IG_TZ} board="igtz" voteTitle="Vote : tes 3 feeds préférés" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[4/5]" />
+  )
+}
+
+export function BrandingFeedFn() {
+  return (
+    <VoteGallery id="branding-feed" title="Branding feed" intro="8 propositions de feed. Chacun vote pour ses 3 préférées en bas de page." items={FEEDS_IG_FN} board="igfn" voteTitle="Vote : tes 3 feeds préférés" cols="sm:grid-cols-2 lg:grid-cols-4" aspect="aspect-[2/3]" fit="object-contain bg-white" />
   )
 }

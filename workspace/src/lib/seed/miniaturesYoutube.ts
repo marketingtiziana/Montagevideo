@@ -41,3 +41,15 @@ export const FEEDS_IG_TZ: { file: string; title: string }[] = [
   { file: 'feed-instagram-tiziana/11.webp', title: 'Majuscules + notes pinceau avec flèches bouclées' },
   { file: 'feed-instagram-tiziana/12.webp', title: 'Majuscules + notes pinceau avec flèches simples' },
 ]
+
+/* Propositions de feed Instagram Fynovates (fichiers fournis, noms repris des planches). */
+export const FEEDS_IG_FN: { file: string; title: string }[] = [
+  { file: 'feed-instagram-fynovates/01.webp', title: 'Proposition P · Color-block' },
+  { file: 'feed-instagram-fynovates/02.webp', title: 'Proposition M · Couvertures magazine' },
+  { file: 'feed-instagram-fynovates/03.webp', title: 'Proposition H · Typo XXL' },
+  { file: 'feed-instagram-fynovates/04.webp', title: 'Proposition F · Colonne laquée' },
+  { file: 'feed-instagram-fynovates/05.webp', title: 'Proposition D · Panorama' },
+  { file: 'feed-instagram-fynovates/06.webp', title: 'Proposition A · Nuit laquée' },
+  { file: 'feed-instagram-fynovates/07.webp', title: 'Proposition C · Damier laqué' },
+  { file: 'feed-instagram-fynovates/08.webp', title: 'Piste 4 · Monolithe' },
+]
