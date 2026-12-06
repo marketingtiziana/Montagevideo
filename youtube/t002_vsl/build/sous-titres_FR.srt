@@ -841,8 +841,9 @@ La voici. Rappelez-vous,
 quand vous avez créé votre LLC,
 
 177
-00:10:35,680 --> 00:10:37,894
+00:10:35,680 --> 00:10:38,610
 vous avez payé les frais de création,
+le Registered Agent,
 
 178
 00:10:38,680 --> 00:10:43,297
