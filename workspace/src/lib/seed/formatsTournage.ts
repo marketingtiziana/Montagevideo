@@ -1,5 +1,5 @@
 /* Formats vidéo à tourner par Tiziana. `def` = définition validée (texte donné, non modifié).
-   Tout le reste (étapes, matériel marqué p: true) est une proposition à valider. */
+   Les éléments de plateau marqués p: true sont des propositions à valider. */
 
 export type SetKind = 'tz' | 'cam' | 'tablet' | 'tv' | 'light' | 'mic' | 'phone' | 'screen' | 'desk'
 
@@ -16,11 +16,6 @@ export interface SetItem {
 
 export type ScreenKind = 'pip-ipad' | 'tv-side' | 'reaction' | 'vlog' | 'facecam' | 'broll'
 
-export interface Line {
-  x: string
-  p?: boolean
-}
-
 export interface FormatTournage {
   id: string
   n: string
@@ -34,8 +29,6 @@ export interface FormatTournage {
   screen: ScreenKind
   screenNote: string
   ratio: string
-  steps: Line[]
-  gear: Line[]
 }
 
 const MIC: SetItem = { k: 'mic', x: 0, y: 0, label: 'Micro', p: true }
@@ -58,13 +51,6 @@ export const formatsTournage: FormatTournage[] = [
     screen: 'pip-ipad',
     screenNote: 'L’écran de la tablette en plein cadre, Tiziana en incrustation.',
     ratio: 'À définir',
-    steps: [
-      { x: 'Préparer le sujet et une page vierge sur la tablette', p: true },
-      { x: 'Lancer l’enregistrement de l’écran de la tablette' },
-      { x: 'Filmer Tiziana face caméra pendant qu’elle explique, dessine et note' },
-      { x: 'Envoyer au montage la vidéo caméra et l’enregistrement d’écran', p: true },
-    ],
-    gear: [{ x: 'Caméra (face)' }, { x: 'Tablette + stylet' }, { x: 'Enregistrement de l’écran de la tablette' }, { x: 'Micro', p: true }, { x: 'Lumière', p: true }],
   },
   {
     id: 'tablette-tele',
@@ -83,13 +69,6 @@ export const formatsTournage: FormatTournage[] = [
     screen: 'tv-side',
     screenNote: 'Tiziana et la télé dans le même cadre : ce qu’elle écrit apparaît en grand.',
     ratio: 'À définir',
-    steps: [
-      { x: 'Relier la tablette à la télé et vérifier l’affichage', p: true },
-      { x: 'Cadrer Tiziana et la télé ensemble', p: true },
-      { x: 'Elle écrit sur la tablette, la télé affiche tout en grand' },
-      { x: 'Envoyer au montage la vidéo caméra', p: true },
-    ],
-    gear: [{ x: 'Caméra' }, { x: 'Tablette + stylet' }, { x: 'Télé' }, { x: 'Liaison tablette → télé' }, { x: 'Micro', p: true }, { x: 'Lumière', p: true }],
   },
   {
     id: 'reaction',
@@ -106,13 +85,6 @@ export const formatsTournage: FormatTournage[] = [
     screen: 'reaction',
     screenNote: '1. La vidéo de quelqu’un · 2. Tiziana réagit.',
     ratio: 'À définir',
-    steps: [
-      { x: 'Choisir la vidéo à commenter (page « Les vidéos », statut « À tourner »)', p: true },
-      { x: 'La regarder avant de tourner', p: true },
-      { x: 'Filmer la réaction de Tiziana' },
-      { x: 'Envoyer au montage la vidéo d’origine et la réaction : la vidéo passe au début' },
-    ],
-    gear: [{ x: 'Caméra' }, { x: 'La vidéo de la personne' }, { x: 'Micro', p: true }, { x: 'Lumière', p: true }],
   },
   {
     id: 'vlog',
@@ -128,12 +100,6 @@ export const formatsTournage: FormatTournage[] = [
     screen: 'vlog',
     screenNote: 'Filmé par elle, au fil de sa journée.',
     ratio: 'À définir',
-    steps: [
-      { x: 'Garder la caméra ou le téléphone sur soi', p: true },
-      { x: 'Elle filme les moments de sa vie de dirigeante' },
-      { x: 'Envoyer tous les rushs au montage', p: true },
-    ],
-    gear: [{ x: 'Caméra ou téléphone tenu à la main' }, { x: 'Micro', p: true }],
   },
   {
     id: 'freestyle',
@@ -149,12 +115,6 @@ export const formatsTournage: FormatTournage[] = [
     screen: 'facecam',
     screenNote: 'Tiziana seule, face caméra.',
     ratio: 'À définir',
-    steps: [
-      { x: 'Choisir le sujet', p: true },
-      { x: 'Filmer Tiziana face caméra, sans support' },
-      { x: 'Envoyer la vidéo au montage', p: true },
-    ],
-    gear: [{ x: 'Caméra (face)' }, { x: 'Micro', p: true }, { x: 'Lumière', p: true }],
   },
   {
     id: 'broll-texte',
@@ -170,11 +130,5 @@ export const formatsTournage: FormatTournage[] = [
     screen: 'broll',
     screenNote: 'Des plans de Tiziana, le message écrit par-dessus.',
     ratio: 'À définir',
-    steps: [
-      { x: 'Écrire le texte qui portera le message', p: true },
-      { x: 'Tourner plusieurs plans d’illustration de Tiziana (angles différents)' },
-      { x: 'Envoyer au montage les plans et le texte à incruster' },
-    ],
-    gear: [{ x: 'Caméra' }, { x: 'Texte à incruster (au montage)' }],
   },
 ]

@@ -1,30 +1,9 @@
 import { Page } from '../components/AppShell'
 import { ScreenSchema, SetSchema } from '../components/FormatSchemas'
 import { PageHeader } from '../components/ui'
-import { formatsTournage, type Line } from '../lib/seed/formatsTournage'
+import { formatsTournage } from '../lib/seed/formatsTournage'
 
-/* Notice visuelle des formats à tourner : définition validée + schémas. Le reste est marqué « Proposition à valider ». */
-
-function Prop() {
-  const c = 'var(--v-proposal)'
-  return (
-    <span
-      className="ml-1.5 inline-flex whitespace-nowrap rounded px-1.5 py-[1px] align-middle text-[9.5px] font-semibold tracking-[0.04em]"
-      style={{ color: c, background: `color-mix(in srgb, ${c} 10%, transparent)`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${c} 22%, transparent)` }}
-    >
-      Proposition à valider
-    </span>
-  )
-}
-
-function Txt({ l }: { l: Line }) {
-  return (
-    <>
-      <span className={l.p ? 'text-ink-3' : ''}>{l.x}</span>
-      {l.p && <Prop />}
-    </>
-  )
-}
+/* Notice visuelle des formats à tourner : définition validée + schémas. */
 
 export default function FormatsTournage() {
   return (
@@ -32,7 +11,7 @@ export default function FormatsTournage() {
       <PageHeader
         eyebrow="Tiziana Caci"
         title="Formats à tourner"
-        description="Les 6 formats vidéo de Tiziana, en schémas : le plateau vu de dessus, ce que voit le spectateur, les étapes et le matériel."
+        description="Les 6 formats vidéo de Tiziana, en schémas : le plateau vu de dessus et ce que voit le spectateur."
       />
 
       <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-[12px] text-ink-2">
@@ -68,30 +47,6 @@ export default function FormatsTournage() {
               </figure>
             </div>
 
-            <div className="grid gap-4 p-4 sm:grid-cols-[1.3fr_1fr]">
-              <div>
-                <h3 className="eyebrow mb-2">Déroulé</h3>
-                <ol className="space-y-1.5">
-                  {f.steps.map((s, i) => (
-                    <li key={i} className="flex gap-2 text-[12.5px] leading-snug">
-                      <span className="tabular w-4 shrink-0 font-semibold text-ink-3">{i + 1}</span>
-                      <span><Txt l={s} /></span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <div>
-                <h3 className="eyebrow mb-2">Matériel</h3>
-                <ul className="space-y-1.5">
-                  {f.gear.map((g, i) => (
-                    <li key={i} className="flex gap-2 text-[12.5px] leading-snug">
-                      <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ink-3" />
-                      <span><Txt l={g} /></span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
           </article>
         ))}
       </div>
