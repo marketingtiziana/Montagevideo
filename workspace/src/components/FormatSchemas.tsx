@@ -147,7 +147,7 @@ function TextBar({ w, y }: { w: number; y: number }) {
   return (
     <g>
       <rect x={w * 0.12} y={y} width={w * 0.76} height={12} rx={2} fill="var(--ink)" />
-      <text x={w / 2} y={y + 8.6} textAnchor="middle" fontSize={7} fontWeight={700} letterSpacing="0.08em" fill="var(--surface)">TEXTE</text>
+      <text x={w / 2} y={y + 8.6} textAnchor="middle" fontSize={7} fontWeight={700} letterSpacing="0.06em" fill="var(--surface)">TEXTE ↓</text>
     </g>
   )
 }
@@ -217,7 +217,7 @@ function Screen({ kind }: { kind: ScreenKind }) {
                 {n === 2 && <Bust x={40} y={80} s={1.6} />}
                 <TextBar w={60} y={12} />
               </Frame>
-              <text x={n * 66 + 30} y={102} textAnchor="middle" fontSize={7.5} fill="currentColor">Plan {n + 1}</text>
+              <text x={n * 66 + 30} y={102} textAnchor="middle" fontSize={7.5} fill="currentColor">Plan lifestyle {n + 1}</text>
             </g>
           ))}
         </g>
