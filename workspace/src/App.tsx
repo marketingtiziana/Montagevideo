@@ -68,7 +68,7 @@ export default function App() {
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/journeys" element={<Journeys />} />
                 <Route path="/rhythm" element={<RhythmView />} />
-                <Route path="/channel/yt-fn" element={<Locked title="YouTube Fynovates"><YoutubeFn /><Channel forceId="yt-fn" /></Locked>} />
+                <Route path="/channel/yt-fn" element={<><YoutubeFn /><Channel forceId="yt-fn" /></>} />
                 <Route path="/channel/:id" element={<LockedChannel />} />
                 <Route path="/da/tz-palettes" element={<PalettesD />} />
                 <Route path="/da/fn-textures" element={<FynTextures />} />
