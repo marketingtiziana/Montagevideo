@@ -53,3 +53,16 @@ export const FEEDS_IG_FN: { file: string; title: string }[] = [
   { file: 'feed-instagram-fynovates/07.webp', title: 'Proposition C · Damier laqué' },
   { file: 'feed-instagram-fynovates/08.webp', title: 'Piste 4 · Monolithe' },
 ]
+
+/* Propositions de feed TikTok Fynovates (fichiers fournis, noms repris des planches). */
+export const FEEDS_TT_FN: { file: string; title: string }[] = [
+  { file: 'feed-tiktok-fynovates/01.webp', title: 'Proposition 20 · Demi-page' },
+  { file: 'feed-tiktok-fynovates/02.webp', title: 'Proposition 10 · Puzzle 3×3' },
+  { file: 'feed-tiktok-fynovates/03.webp', title: 'Proposition 13 · Ruban laqué' },
+  { file: 'feed-tiktok-fynovates/04.webp', title: 'Proposition 09 · Ligne d’horizon' },
+  { file: 'feed-tiktok-fynovates/05.webp', title: 'Proposition 03 · Damier Laque' },
+  { file: 'feed-tiktok-fynovates/06.webp', title: 'Proposition 05 · Split Beige' },
+  { file: 'feed-tiktok-fynovates/07.webp', title: 'Proposition 07 · Ticket Laque' },
+  { file: 'feed-tiktok-fynovates/08.webp', title: 'Proposition 08 · Paroles de clients' },
+  { file: 'feed-tiktok-fynovates/09.webp', title: 'Proposition 01 · Laque Nuit' },
+]

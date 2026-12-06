@@ -1,10 +1,10 @@
 import TextureVote from '../../components/TextureVote'
-import { BANNIERES_YT, FEEDS_IG_FN, FEEDS_IG_TZ, MINIATURES_YT } from '../../lib/seed/miniaturesYoutube'
+import { BANNIERES_YT, FEEDS_IG_FN, FEEDS_TT_FN, FEEDS_IG_TZ, MINIATURES_YT } from '../../lib/seed/miniaturesYoutube'
 
 type Item = { file: string; title: string }
 
 /* Grille de propositions + vote top 3 partagé. */
-function VoteGallery({ id, title, intro, items, board, voteTitle, cols, aspect = 'aspect-video', fit = 'object-cover' }: { id: string; title: string; intro: string; items: Item[]; board: 'yt' | 'ytb' | 'igtz' | 'igfn'; voteTitle: string; cols: string; aspect?: string; fit?: string }) {
+function VoteGallery({ id, title, intro, items, board, voteTitle, cols, aspect = 'aspect-video', fit = 'object-cover' }: { id: string; title: string; intro: string; items: Item[]; board: 'yt' | 'ytb' | 'igtz' | 'igfn' | 'ttfn'; voteTitle: string; cols: string; aspect?: string; fit?: string }) {
   const base = import.meta.env.BASE_URL
   return (
     <div id={id} className="space-y-6">
@@ -51,5 +51,11 @@ export function BrandingFeedTz() {
 export function BrandingFeedFn() {
   return (
     <VoteGallery id="branding-feed" title="Branding feed" intro="8 propositions de feed. Chacun vote pour ses 3 préférées en bas de page." items={FEEDS_IG_FN} board="igfn" voteTitle="Vote : tes 3 feeds préférés" cols="sm:grid-cols-2 lg:grid-cols-4" aspect="aspect-[2/3]" fit="object-contain bg-white" />
+  )
+}
+
+export function BrandingFeedTt() {
+  return (
+    <VoteGallery id="branding-feed" title="Branding feed" intro="9 propositions de feed. Chacun vote pour ses 3 préférées en bas de page." items={FEEDS_TT_FN} board="ttfn" voteTitle="Vote : tes 3 feeds préférés" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[4/5]" fit="object-contain bg-[#f1f1f3]" />
   )
 }
