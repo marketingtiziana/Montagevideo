@@ -21,6 +21,7 @@ export const NAV: NavGroup[] = [
     items: [
       { path: '/brand-book/tz', label: 'ADN' },
       { path: '/da/tz-palettes', label: 'Branding' },
+      { path: '/formats-tournage', label: 'Formats à tourner' },
     ],
   },
   {

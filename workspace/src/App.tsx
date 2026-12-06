@@ -14,6 +14,7 @@ import VideoQuestions from './views/VideoQuestions'
 import BrandBook from './views/BrandBook'
 import RhythmView from './views/Rhythm'
 import InspirationVideos from './views/InspirationVideos'
+import FormatsTournage from './views/FormatsTournage'
 
 const LinkedinFn = lazy(() => import('./views/plaquette/LinkedinFn'))
 const YoutubeFn = lazy(() => import('./views/plaquette/YoutubeFn'))
@@ -74,6 +75,7 @@ export default function App() {
                 <Route path="/longform" element={<LongForms />} />
                 <Route path="/questions-videos" element={<VideoQuestions />} />
                 <Route path="/videos-inspiration" element={<InspirationVideos />} />
+                <Route path="/formats-tournage" element={<FormatsTournage />} />
                 <Route path="/plaquettes/linkedin-fynovates" element={<Locked title="Identité LinkedIn Fynovates"><LinkedinFn /></Locked>} />
                 <Route path="/plaquettes/youtube-fynovates" element={<Navigate to="/channel/yt-fn" replace />} />
                 <Route path="*" element={<Page><EmptyState title="Page introuvable" /></Page>} />
