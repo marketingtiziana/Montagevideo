@@ -4,7 +4,7 @@ import { Page } from '../../components/AppShell'
 import { useIdentity } from '../../components/brand/BrandParts'
 import { PageHeader, Section, Tabs } from '../../components/ui'
 import { YT_DEFAULTS, YT_SECTIONS, YT_SHORTS, YT_TO_VALIDATE, YT_VIDEOS, YT_WELCOME, type YtTexts, type YtVideo } from '../../lib/seed/youtubeFn'
-import BrandingMiniatures from './BrandingMiniatures'
+import BrandingMiniatures, { BrandingBannieres } from './BrandingMiniatures'
 import { AssetCard, DeviceSwitch, FitWidth, NAVY, Scaled, TextsEditor, ToValidate, useDevice, useEditableTexts, type Device, type TextGroup } from './kit'
 import { YT_AVATAR, YT_BANNER, YT_SHORT, YT_THUMB, YtAvatar, YtBanner, YtEndScreen, YtShortThumb, YtThumb } from './youtubeVisuals'
 
@@ -44,7 +44,7 @@ export default function YoutubeFn() {
   const { texts: t, set, reset, edited } = useEditableTexts<YtTexts>('plaquette-youtube-fn', YT_DEFAULTS)
   const ident = useIdentity()
   const [device, setDevice] = useDevice()
-  const [tab, setTab] = useState<'branding' | 'mock' | 'thumbs' | 'formats' | 'strategy' | 'texts' | 'visuals' | 'validate'>('branding')
+  const [tab, setTab] = useState<'branding' | 'banners' | 'mock' | 'thumbs' | 'formats' | 'strategy' | 'texts' | 'visuals' | 'validate'>('branding')
   return (
     <Page wide>
       <PageHeader
@@ -63,6 +63,7 @@ export default function YoutubeFn() {
           onChange={setTab}
           items={[
             { value: 'branding', label: 'Branding miniatures' },
+            { value: 'banners', label: 'Branding bannières' },
             { value: 'mock', label: 'Maquette' },
             { value: 'thumbs', label: 'Miniatures' },
             { value: 'formats', label: 'Formats éditoriaux' },
@@ -84,6 +85,7 @@ export default function YoutubeFn() {
         </div>
       )}
       {tab === 'branding' && <BrandingMiniatures />}
+      {tab === 'banners' && <BrandingBannieres />}
       {tab === 'thumbs' && <Thumbs />}
       {tab === 'formats' && <Formats />}
       {tab === 'strategy' && <Strategy t={t} />}

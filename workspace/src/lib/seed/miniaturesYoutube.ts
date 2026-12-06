@@ -17,3 +17,11 @@ export const MINIATURES_YT: { file: string; title: string }[] = [
   { file: 'miniatures-youtube/15.webp', title: 'Impôts – en payer moins, légalement' },
   { file: 'miniatures-youtube/16.webp', title: 'SASU ou LLC – Laquelle choisir ?' },
 ]
+
+/* Bannières de chaîne YouTube Fynovates proposées (fichiers fournis). */
+export const BANNIERES_YT: { file: string; title: string }[] = [
+  { file: 'bannieres-youtube/01.webp', title: 'Fond bleu nuit dégradé, logo centré entre deux filets' },
+  { file: 'bannieres-youtube/02.webp', title: 'Fond clair, logo + « Structurer. S’expatrier. En règle. »' },
+  { file: 'bannieres-youtube/03.webp', title: 'Fond bleu nuit, grand monogramme, « Fiscalité internationale · Expatriation »' },
+  { file: 'bannieres-youtube/04.webp', title: 'Fond bleu nuit dégradé, logo + « Structurer. S’expatrier. En règle. »' },
+]

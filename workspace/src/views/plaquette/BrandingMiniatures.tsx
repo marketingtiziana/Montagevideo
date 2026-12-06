@@ -1,18 +1,20 @@
 import TextureVote from '../../components/TextureVote'
-import { MINIATURES_YT } from '../../lib/seed/miniaturesYoutube'
+import { BANNIERES_YT, MINIATURES_YT } from '../../lib/seed/miniaturesYoutube'
 
-/* Branding miniatures : les 16 miniatures proposées + vote top 3 partagé. */
-export default function BrandingMiniatures() {
+type Item = { file: string; title: string }
+
+/* Grille de propositions + vote top 3 partagé. */
+function VoteGallery({ id, title, intro, items, board, voteTitle, cols }: { id: string; title: string; intro: string; items: Item[]; board: 'yt' | 'ytb'; voteTitle: string; cols: string }) {
   const base = import.meta.env.BASE_URL
   return (
-    <div id="branding-miniatures" className="space-y-6">
+    <div id={id} className="space-y-6">
       <div>
-        <h2 className="text-[18px] font-semibold">Branding miniatures</h2>
-        <p className="mt-1 text-[13px] text-ink-2">16 propositions de miniatures. Chacun vote pour ses 3 préférées en bas de page.</p>
+        <h2 className="text-[18px] font-semibold">{title}</h2>
+        <p className="mt-1 text-[13px] text-ink-2">{intro}</p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {MINIATURES_YT.map((m, i) => (
-          <figure key={m.file} className="card overflow-hidden" data-thumb={i + 1}>
+      <div className={`grid gap-4 ${cols}`}>
+        {items.map((m, i) => (
+          <figure key={m.file} className="card overflow-hidden" data-thumb={`${board}-${i + 1}`}>
             <a href={`${base}${m.file}`} target="_blank" rel="noreferrer">
               <img src={`${base}${m.file}`} alt={m.title} loading="lazy" className="aspect-video w-full object-cover" />
             </a>
@@ -23,7 +25,19 @@ export default function BrandingMiniatures() {
           </figure>
         ))}
       </div>
-      <TextureVote board="yt" labels={MINIATURES_YT.map((m) => m.title)} title="Vote : tes 3 miniatures préférées" />
+      <TextureVote board={board} labels={items.map((m) => m.title)} title={voteTitle} />
     </div>
+  )
+}
+
+export default function BrandingMiniatures() {
+  return (
+    <VoteGallery id="branding-miniatures" title="Branding miniatures" intro="16 propositions de miniatures. Chacun vote pour ses 3 préférées en bas de page." items={MINIATURES_YT} board="yt" voteTitle="Vote : tes 3 miniatures préférées" cols="sm:grid-cols-2 lg:grid-cols-4" />
+  )
+}
+
+export function BrandingBannieres() {
+  return (
+    <VoteGallery id="branding-bannieres" title="Branding bannières" intro="4 propositions de bannières de chaîne. Chacun vote pour ses 3 préférées en bas de page." items={BANNIERES_YT} board="ytb" voteTitle="Vote : tes 3 bannières préférées" cols="sm:grid-cols-2" />
   )
 }
