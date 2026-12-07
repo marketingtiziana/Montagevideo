@@ -6,7 +6,7 @@ import { problems } from '../lib/seed/problems'
 import { SETTER_VIDEOS } from '../lib/seed/setterVideos'
 
 /* Espace setter : par catégorie de problématique, la vidéo YouTube à envoyer au prospect,
-   et un journal partagé des retours (problèmes, besoins, objections) remontés en messagerie.
+   et un journal partagé des retours de messagerie : problématiques des prospects et dynamiques de l’audience.
    Stockage : tables public.setter_videos et public.setter_feedback (Supabase, projet marketing). */
 
 const BASE = 'https://rscnqkmeczicigxvgtxf.supabase.co/rest/v1'
@@ -31,7 +31,7 @@ const KINDS = [
 const KIND_LABEL: Record<string, string> = Object.fromEntries(KINDS.map((k) => [k.id, k.label]))
 
 interface Vid { id: string; category: string; title: string; url: string; added_by: string; created_at: string }
-interface Fb { id: string; created_at: string; author: string; category: string; kind: string; body: string }
+interface Fb { id: string; created_at: string; author: string | null; category: string; kind: string; body: string }
 
 const isYt = (u: string) => /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u.trim())
 const ytId = (u: string) => u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)?.[1] ?? ''
@@ -187,16 +187,88 @@ function CategoryCard({ cat, extra, onChange, name }: { cat: (typeof CATS)[numbe
   )
 }
 
+function NoteBox({ id, title, hint, placeholder, withCategory, items, onAdd, onDelete }: { id: string; title: string; hint: string; placeholder: string; withCategory?: boolean; items: Fb[]; onAdd: (body: string, category: string) => Promise<boolean>; onDelete: (id: string) => void }) {
+  const [body, setBody] = useState('')
+  const [cat, setCat] = useState('X')
+  const [msg, setMsg] = useState('')
+  const [filter, setFilter] = useState('all')
+  const send = async () => {
+    setMsg('')
+    if (body.trim().length < 3) return setMsg('Écris ta note.')
+    if (!(await onAdd(body.trim(), cat))) return setMsg('Envoi impossible, réessaie.')
+    setBody('')
+    setMsg('Ajouté.')
+  }
+  const counts = useMemo(() => {
+    const m: Record<string, number> = {}
+    for (const f of items) m[f.category] = (m[f.category] ?? 0) + 1
+    return m
+  }, [items])
+  const shown = filter === 'all' ? items : items.filter((f) => f.category === filter)
+  return (
+    <div id={id} className="space-y-3">
+      <div className="card space-y-3 p-4">
+        <div>
+          <div className="flex items-center gap-2 text-[15px] font-semibold">
+            <MessageSquarePlus size={15} /> {title} <span className="font-normal text-ink-3">({items.length})</span>
+          </div>
+          <p className="mt-0.5 text-[12px] text-ink-3">{hint}</p>
+        </div>
+        <textarea className="min-h-[96px] w-full rounded-md border border-line bg-surface p-3 text-[13px]" placeholder={placeholder} value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} />
+        <div className="flex gap-2">
+          {withCategory && (
+            <select className="h-9 min-w-0 flex-1 rounded-md border border-line bg-surface px-2 text-[12.5px] text-ink-2" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Catégorie (facultatif)">
+              <option value="X">Catégorie (facultatif)</option>
+              {CATS.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          )}
+          <button type="button" onClick={send} className={`h-9 rounded-md bg-ink px-4 text-[13px] font-medium text-surface ${withCategory ? '' : 'w-full'}`}>
+            Ajouter
+          </button>
+        </div>
+        {msg && <p className="text-[12px] text-ink-2">{msg}</p>}
+      </div>
+      {withCategory && items.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {['all', ...CATS.map((c) => c.id), 'X'].map((c) => (
+            <button key={c} type="button" onClick={() => setFilter(c)} className={`rounded-full border px-2.5 py-1 text-[12px] ${filter === c ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2'}`}>
+              {c === 'all' ? `Tous (${items.length})` : `${c === 'X' ? 'Sans catégorie' : CAT_LABEL[c].split(',')[0]} (${counts[c] ?? 0})`}
+            </button>
+          ))}
+        </div>
+      )}
+      {shown.length === 0 ? (
+        <p className="card p-4 text-[13px] text-ink-3">Rien pour l’instant.</p>
+      ) : (
+        <ul className="space-y-2">
+          {shown.map((f) => (
+            <li key={f.id} className="card p-3" data-feedback>
+              <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-ink-3">
+                {withCategory && f.category !== 'X' && <span className="rounded bg-surface-3 px-1.5 py-0.5 font-medium text-ink-2">{CAT_LABEL[f.category]}</span>}
+                {KIND_LABEL[f.kind] && <span className="rounded bg-surface-3 px-1.5 py-0.5 font-medium text-ink-2">{KIND_LABEL[f.kind]}</span>}
+                <span>{f.author ? `${f.author} · ` : ''}{fmt(f.created_at)}</span>
+                <button type="button" onClick={() => onDelete(f.id)} className="ml-auto text-ink-3 hover:text-red-600" aria-label="Supprimer">
+                  <Trash2 size={13} />
+                </button>
+              </div>
+              <p className="mt-1.5 whitespace-pre-wrap text-[13.5px]">{f.body}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 export default function Setter() {
   const [vids, setVids] = useState<Vid[]>([])
   const [fbs, setFbs] = useState<Fb[]>([])
   const [loadErr, setLoadErr] = useState('')
-  const [name, setName] = useName()
-  const [cat, setCat] = useState('A')
-  const [kind, setKind] = useState('probleme')
-  const [body, setBody] = useState('')
-  const [msg, setMsg] = useState('')
-  const [filter, setFilter] = useState('all')
+  const [name] = useName()
 
   const load = useCallback(async () => {
     try {
@@ -216,28 +288,17 @@ export default function Setter() {
     load()
   }, [load])
 
-  const send = async () => {
-    setMsg('')
-    if (!name.trim()) return setMsg('Indique ton prénom.')
-    if (body.trim().length < 3) return setMsg('Écris le retour du prospect.')
-    const r = await fetch(`${BASE}/setter_feedback`, { method: 'POST', headers: H, body: JSON.stringify({ author: name.trim(), category: cat, kind, body: body.trim() }) })
-    if (!r.ok) return setMsg('Envoi impossible, réessaie.')
-    setBody('')
-    setMsg('Retour ajouté.')
+  const add = async (row: { kind: string; category: string; body: string }) => {
+    const r = await fetch(`${BASE}/setter_feedback`, { method: 'POST', headers: H, body: JSON.stringify(row) })
+    if (!r.ok) return false
     load()
+    return true
   }
   const del = async (id: string) => {
     if (!confirm('Supprimer ce retour ?')) return
     await fetch(`${BASE}/setter_feedback?id=eq.${id}`, { method: 'DELETE', headers: H })
     load()
   }
-
-  const counts = useMemo(() => {
-    const m: Record<string, number> = {}
-    for (const f of fbs) m[f.category] = (m[f.category] ?? 0) + 1
-    return m
-  }, [fbs])
-  const shown = filter === 'all' ? fbs : fbs.filter((f) => f.category === filter)
 
   return (
     <Page wide>
@@ -247,7 +308,7 @@ export default function Setter() {
         <p className="mt-2 max-w-2xl text-[14px] text-white/75">La bonne vidéo à envoyer selon la problématique du prospect, et le journal partagé de ce que les prospects disent en messagerie.</p>
         <div className="mt-5 flex flex-wrap gap-2 text-[12.5px]">
           <a href="#videos" className="rounded-full bg-white px-3 py-1.5 font-medium text-[#0d082e]">1 · Vidéos à envoyer</a>
-          <a href="#retours" className="rounded-full border border-white/30 px-3 py-1.5 font-medium">2 · Retours prospects ({fbs.length})</a>
+          <a href="#retours" className="rounded-full border border-white/30 px-3 py-1.5 font-medium">2 · Retours de messagerie ({fbs.length})</a>
         </div>
       </div>
 
@@ -271,65 +332,36 @@ export default function Setter() {
       </section>
 
       <section id="retours" className="mt-12 space-y-4">
-        <div>
-          <h2 className="text-[20px] font-semibold">Retours prospects</h2>
-          <p className="mt-1 text-[13px] text-ink-2">Note ici ce que les prospects te disent par message : leurs problèmes, leurs besoins, leurs freins. Tout le monde voit les retours.</p>
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2 className="text-[20px] font-semibold">Retours de messagerie</h2>
+            <p className="mt-1 text-[13px] text-ink-2">À gauche, ce que les prospects disent. À droite, ce que tu observes sur leur comportement en message. Tout le monde voit les notes.</p>
+          </div>
+          <button type="button" onClick={load} className="inline-flex items-center gap-1 text-[12px] text-ink-3 hover:text-ink">
+            <RefreshCw size={12} /> Actualiser
+          </button>
         </div>
-        <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
-          <div className="card h-fit space-y-3 p-4">
-            <div className="flex items-center gap-2 text-[14px] font-semibold">
-              <MessageSquarePlus size={15} /> Ajouter un retour
-            </div>
-            <input className="h-9 w-full rounded-md border border-line bg-surface px-3 text-[13px]" placeholder="Ton prénom" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
-            <select className="h-9 w-full rounded-md border border-line bg-surface px-2 text-[13px]" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Catégorie">
-              {[...CATS.map((c) => c.id), 'X'].map((c) => (
-                <option key={c} value={c}>
-                  {CAT_LABEL[c]}
-                </option>
-              ))}
-            </select>
-            <div className="flex gap-1.5">
-              {KINDS.map((k) => (
-                <button key={k.id} type="button" onClick={() => setKind(k.id)} className={`h-8 flex-1 rounded-md border text-[12px] ${kind === k.id ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2'}`}>
-                  {k.label}
-                </button>
-              ))}
-            </div>
-            <textarea className="min-h-[110px] w-full rounded-md border border-line bg-surface p-3 text-[13px]" placeholder="Ex. : « J'ai une LLC aux US mais mes clients sont en France, je ne sais pas si je dois de la TVA. »" value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} />
-            <p className="text-[11px] text-ink-3">Pas de nom, de numéro ni de coordonnées du prospect : seulement ce qu’il dit.</p>
-            <button type="button" onClick={send} className="h-9 w-full rounded-md bg-ink text-[13px] font-medium text-surface">
-              Ajouter
-            </button>
-            {msg && <p className="text-[12px] text-ink-2">{msg}</p>}
-          </div>
-          <div className="space-y-3">
-            <div className="flex flex-wrap gap-1.5">
-              {['all', ...CATS.map((c) => c.id), 'X'].map((c) => (
-                <button key={c} type="button" onClick={() => setFilter(c)} className={`rounded-full border px-2.5 py-1 text-[12px] ${filter === c ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2'}`}>
-                  {c === 'all' ? `Tous (${fbs.length})` : `${c === 'X' ? 'Autre' : CAT_LABEL[c].split(',')[0]} (${counts[c] ?? 0})`}
-                </button>
-              ))}
-            </div>
-            {shown.length === 0 ? (
-              <p className="card p-4 text-[13px] text-ink-3">Aucun retour pour l’instant.</p>
-            ) : (
-              <ul className="space-y-2">
-                {shown.map((f) => (
-                  <li key={f.id} className="card p-3" data-feedback>
-                    <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-ink-3">
-                      <span className="rounded bg-surface-3 px-1.5 py-0.5 font-medium text-ink-2">{KIND_LABEL[f.kind]}</span>
-                      <span>{CAT_LABEL[f.category]}</span>
-                      <span>· {f.author} · {fmt(f.created_at)}</span>
-                      <button type="button" onClick={() => del(f.id)} className="ml-auto text-ink-3 hover:text-red-600" aria-label="Supprimer">
-                        <Trash2 size={13} />
-                      </button>
-                    </div>
-                    <p className="mt-1.5 whitespace-pre-wrap text-[13.5px]">{f.body}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+        <p className="text-[11.5px] text-ink-3">Pas de nom, de numéro ni de coordonnées du prospect.</p>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <NoteBox
+            id="retours-prospects"
+            title="Problématiques prospects"
+            hint="Ce que le prospect te dit : son problème, son besoin, son frein."
+            placeholder="Ex. : « J'ai une LLC aux US mais mes clients sont en France, je ne sais pas si je dois de la TVA. »"
+            withCategory
+            items={fbs.filter((f) => f.kind !== 'dynamique')}
+            onAdd={(body, category) => add({ kind: 'retour', category, body })}
+            onDelete={del}
+          />
+          <NoteBox
+            id="dynamiques"
+            title="Dynamiques de l’audience"
+            hint="Ce que tu observes dans les échanges : relances, silences, moments où ça décroche."
+            placeholder="Ex. : « Ils ne répondent plus au bout de 2 messages. » « Ils lâchent des vues sans répondre. »"
+            items={fbs.filter((f) => f.kind === 'dynamique')}
+            onAdd={(body) => add({ kind: 'dynamique', category: 'X', body })}
+            onDelete={del}
+          />
         </div>
       </section>
     </Page>
