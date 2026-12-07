@@ -375,3 +375,13 @@ textarea.input {
     font-size: 11pt;
   }
 }
+
+/* Groupe « À réagir » du menu : bande de pellicule (perforations en haut et en bas) */
+.cinema-strip {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 5px, rgba(255, 255, 255, 0.55) 5px 11px, transparent 11px 16px),
+    repeating-linear-gradient(90deg, transparent 0 5px, rgba(255, 255, 255, 0.55) 5px 11px, transparent 11px 16px);
+  background-size: 100% 5px, 100% 5px;
+  background-position: 0 4px, 0 calc(100% - 4px);
+  background-repeat: no-repeat;
+}

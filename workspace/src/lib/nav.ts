@@ -6,6 +6,7 @@ export interface NavItem {
 export interface NavGroup {
   label: string
   highlight?: boolean
+  cinema?: boolean
   items: NavItem[]
 }
 
@@ -14,6 +15,11 @@ export const NAV: NavGroup[] = [
     label: 'Prioritaire',
     highlight: true,
     items: [{ path: '/setter', label: 'Espace setter' }],
+  },
+  {
+    label: 'À réagir',
+    cinema: true,
+    items: [{ path: '/videos-inspiration', label: 'Les vidéos' }],
   },
   {
     label: 'Fynovates',
@@ -44,10 +50,6 @@ export const NAV: NavGroup[] = [
       { path: '/journeys', label: 'Parcours & CTA' },
       { path: '/rhythm', label: 'Rythme de publication' },
     ],
-  },
-  {
-    label: 'À réagir',
-    items: [{ path: '/videos-inspiration', label: 'Les vidéos' }],
   },
   {
     label: 'Plateformes',
