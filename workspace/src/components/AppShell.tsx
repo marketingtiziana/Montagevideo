@@ -81,10 +81,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         <nav className="flex-1 overflow-y-auto px-3 py-3 scroll-thin" aria-label="Navigation principale">
           {NAV.map((g) => (
-            <div key={g.label} className={clsx('mb-4', g.highlight && 'rounded-lg bg-[#0d082e] p-1.5', g.cinema && 'cinema-strip rounded-md bg-[#0b0b0c] px-1.5 py-[14px]')}>
+            <div key={g.label} className={clsx('mb-4', g.highlight && 'rounded-lg bg-[#0d082e] p-1.5', g.cinema && 'rounded-lg border border-line bg-surface p-1.5')}>
               {g.cinema ? (
-                <div className="flex items-center gap-1.5 px-2 pb-1.5 font-serif text-[15px] italic tracking-[0.02em] text-[#e9c46a]">
-                  <Clapperboard size={13} className="not-italic" />
+                <div className="eyebrow flex items-center gap-1.5 px-2 pb-1.5 pt-1">
+                  <Clapperboard size={11} strokeWidth={2} />
                   {g.label}
                 </div>
               ) : (
@@ -100,8 +100,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                       'flex h-[30px] items-center rounded-md px-2 text-[13px] transition-colors',
                       g.cinema
                         ? isActive
-                          ? 'bg-[#e9c46a] font-semibold uppercase tracking-[0.18em] text-[#0b0b0c] text-[11.5px]'
-                          : 'font-medium uppercase tracking-[0.18em] text-[11.5px] text-white/90 hover:bg-white/10'
+                          ? 'bg-ink font-medium text-surface'
+                          : 'font-medium text-ink hover:bg-surface-3'
                         : g.highlight
                         ? isActive
                           ? 'bg-white font-semibold text-[#0d082e]'
