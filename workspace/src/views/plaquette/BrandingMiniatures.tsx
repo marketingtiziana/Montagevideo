@@ -35,42 +35,42 @@ function VoteGallery({ id, title, intro, items, board, voteTitle, cols, aspect =
 
 export default function BrandingMiniatures() {
   return (
-    <VoteGallery id="branding-miniatures" title="Branding miniatures" intro="16 propositions de miniatures. Clique sur « Voter » sous ta préférée." items={MINIATURES_YT} board="yt" voteTitle="Vote : ta miniature préférée" cols="sm:grid-cols-2 lg:grid-cols-4" />
+    <VoteGallery id="branding-miniatures" title="Branding miniatures" intro="16 propositions de miniatures. Clique « Voter » sous tes 3 préférées, dans l’ordre de préférence." items={MINIATURES_YT} board="yt" voteTitle="Vote : tes 3 miniatures préférées" cols="sm:grid-cols-2 lg:grid-cols-4" />
   )
 }
 
 export function BrandingBannieres() {
   return (
-    <VoteGallery id="branding-bannieres" title="Branding bannières" intro="4 propositions de bannières de chaîne. Clique sur « Voter » sous ta préférée." items={BANNIERES_YT} board="ytb" voteTitle="Vote : ta bannière préférée" cols="sm:grid-cols-2" />
+    <VoteGallery id="branding-bannieres" title="Branding bannières" intro="4 propositions de bannières de chaîne. Clique « Voter » sous tes 3 préférées, dans l’ordre de préférence." items={BANNIERES_YT} board="ytb" voteTitle="Vote : tes 3 bannières préférées" cols="sm:grid-cols-2" />
   )
 }
 
 export function BrandingFeedTz() {
   return (
-    <VoteGallery id="branding-feed" title="Branding feed" intro="12 propositions de feed. Clique sur « Voter » sous ta préférée." items={FEEDS_IG_TZ} board="igtz" voteTitle="Vote : ton feed préféré" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[4/5]" />
+    <VoteGallery id="branding-feed" title="Branding feed" intro="12 propositions de feed. Clique « Voter » sous tes 3 préférées, dans l’ordre de préférence." items={FEEDS_IG_TZ} board="igtz" voteTitle="Vote : tes 3 feeds préférés" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[4/5]" />
   )
 }
 
 export function BrandingFeedFn() {
   return (
-    <VoteGallery id="branding-feed" title="Branding feed" intro="8 propositions de feed. Clique sur « Voter » sous ta préférée." items={FEEDS_IG_FN} board="igfn" voteTitle="Vote : ton feed préféré" cols="sm:grid-cols-2 lg:grid-cols-4" aspect="aspect-[2/3]" fit="object-contain bg-white" />
+    <VoteGallery id="branding-feed" title="Branding feed" intro="8 propositions de feed. Clique « Voter » sous tes 3 préférées, dans l’ordre de préférence." items={FEEDS_IG_FN} board="igfn" voteTitle="Vote : tes 3 feeds préférés" cols="sm:grid-cols-2 lg:grid-cols-4" aspect="aspect-[2/3]" fit="object-contain bg-white" />
   )
 }
 
 export function BrandingFeedTt() {
   return (
-    <VoteGallery id="branding-feed" title="Branding feed" intro="9 propositions de feed. Clique sur « Voter » sous ta préférée." items={FEEDS_TT_FN} board="ttfn" voteTitle="Vote : ton feed préféré" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[4/5]" fit="object-contain bg-[#f1f1f3]" />
+    <VoteGallery id="branding-feed" title="Branding feed" intro="9 propositions de feed. Clique « Voter » sous tes 3 préférées, dans l’ordre de préférence." items={FEEDS_TT_FN} board="ttfn" voteTitle="Vote : tes 3 feeds préférés" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[4/5]" fit="object-contain bg-[#f1f1f3]" />
   )
 }
 
 export function BrandingBanniereLiTz() {
   return (
-    <VoteGallery id="branding-banniere" title="Branding bannière" intro={`${BANNIERES_LI_TZ.length} propositions de bannière. Clique sur « Voter » sous ta préférée.`} items={BANNIERES_LI_TZ} board="litz" voteTitle="Vote : ta bannière préférée" cols="lg:grid-cols-2" aspect="aspect-[4/1]" />
+    <VoteGallery id="branding-banniere" title="Branding bannière" intro={`${BANNIERES_LI_TZ.length} propositions de bannière. Clique « Voter » sous tes 3 préférées, dans l’ordre de préférence.`} items={BANNIERES_LI_TZ} board="litz" voteTitle="Vote : tes 3 bannières préférées" cols="lg:grid-cols-2" aspect="aspect-[4/1]" />
   )
 }
 
 export function BrandingBanniereLiFn() {
   return (
-    <VoteGallery id="branding-banniere" title="Branding bannière" intro={`${BANNIERES_LI_FN.length} propositions de bannière. Clique sur « Voter » sous ta préférée.`} items={BANNIERES_LI_FN} board="lifn" voteTitle="Vote : ta bannière préférée" cols="lg:grid-cols-2" aspect="aspect-[4/1]" />
+    <VoteGallery id="branding-banniere" title="Branding bannière" intro={`${BANNIERES_LI_FN.length} propositions de bannière. Clique « Voter » sous tes 3 préférées, dans l’ordre de préférence.`} items={BANNIERES_LI_FN} board="lifn" voteTitle="Vote : tes 3 bannières préférées" cols="lg:grid-cols-2" aspect="aspect-[4/1]" />
   )
 }
