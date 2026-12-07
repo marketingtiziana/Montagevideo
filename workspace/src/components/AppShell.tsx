@@ -81,8 +81,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         <nav className="flex-1 overflow-y-auto px-3 py-3 scroll-thin" aria-label="Navigation principale">
           {NAV.map((g) => (
-            <div key={g.label} className="mb-4">
-              <div className="eyebrow px-2 pb-1.5">{g.label}</div>
+            <div key={g.label} className={clsx('mb-4', g.highlight && 'rounded-lg bg-[#0d082e] p-1.5')}>
+              <div className={clsx('eyebrow px-2 pb-1.5', g.highlight && 'pt-1 !text-white/60')}>{g.label}</div>
               {g.items.map((it) => (
                 <NavLink
                   key={it.path}
@@ -91,7 +91,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                   className={({ isActive }) =>
                     clsx(
                       'flex h-[30px] items-center rounded-md px-2 text-[13px] transition-colors',
-                      isActive ? 'bg-surface font-medium text-ink shadow-[var(--shadow)] ring-1 ring-line' : 'text-ink-2 hover:bg-surface-3 hover:text-ink',
+                      g.highlight
+                        ? isActive
+                          ? 'bg-white font-semibold text-[#0d082e]'
+                          : 'font-medium text-white hover:bg-white/10'
+                        : isActive
+                          ? 'bg-surface font-medium text-ink shadow-[var(--shadow)] ring-1 ring-line'
+                          : 'text-ink-2 hover:bg-surface-3 hover:text-ink',
                     )
                   }
                 >

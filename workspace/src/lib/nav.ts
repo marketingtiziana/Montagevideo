@@ -5,10 +5,16 @@ export interface NavItem {
 }
 export interface NavGroup {
   label: string
+  highlight?: boolean
   items: NavItem[]
 }
 
 export const NAV: NavGroup[] = [
+  {
+    label: 'Prioritaire',
+    highlight: true,
+    items: [{ path: '/setter', label: 'Espace setter' }],
+  },
   {
     label: 'Fynovates',
     items: [
