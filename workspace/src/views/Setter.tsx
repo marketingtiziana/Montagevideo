@@ -1,8 +1,9 @@
-import { Check, Copy, ExternalLink, MessageSquarePlus, Pencil, RefreshCw, Trash2, Video } from 'lucide-react'
+import { Check, Copy, ExternalLink, MessageSquarePlus, Plus, RefreshCw, Trash2, Video } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Page } from '../components/AppShell'
 import { PILLARS } from '../lib/constants'
 import { problems } from '../lib/seed/problems'
+import { SETTER_VIDEOS } from '../lib/seed/setterVideos'
 
 /* Espace setter : par catégorie de problématique, la vidéo YouTube à envoyer au prospect,
    et un journal partagé des retours (problèmes, besoins, objections) remontés en messagerie.
@@ -29,7 +30,7 @@ const KINDS = [
 ] as const
 const KIND_LABEL: Record<string, string> = Object.fromEntries(KINDS.map((k) => [k.id, k.label]))
 
-interface Vid { category: string; title: string; url: string; updated_by: string; updated_at: string }
+interface Vid { id: string; category: string; title: string; url: string; added_by: string; created_at: string }
 interface Fb { id: string; created_at: string; author: string; category: string; kind: string; body: string }
 
 const isYt = (u: string) => /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u.trim())
@@ -78,87 +79,109 @@ function CopyBtn({ text, label }: { text: string; label: string }) {
   )
 }
 
-function VideoCard({ cat, vid, onSaved, name }: { cat: (typeof CATS)[number]; vid?: Vid; onSaved: () => void; name: string }) {
-  const [edit, setEdit] = useState(false)
-  const [title, setTitle] = useState(vid?.title ?? '')
-  const [url, setUrl] = useState(vid?.url ?? '')
-  const [err, setErr] = useState('')
-  useEffect(() => {
-    setTitle(vid?.title ?? '')
-    setUrl(vid?.url ?? '')
-  }, [vid])
-  const said = useMemo(() => (cat.id === 'S' ? [] : problems.filter((p) => p.pillar === cat.id).slice(0, 4)), [cat.id])
-  const id = vid?.url ? ytId(vid.url) : ''
+function VideoRow({ title, url, meta, onDelete }: { title: string; url: string; meta?: string; onDelete?: () => void }) {
+  const id = ytId(url)
+  return (
+    <li className="flex items-center gap-3 rounded-md border border-line bg-surface p-2" data-video>
+      <a href={url} target="_blank" rel="noreferrer" className="block w-[120px] shrink-0 overflow-hidden rounded bg-surface-3">
+        {id ? <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} alt="" className="aspect-video w-full object-cover" loading="lazy" /> : <div className="aspect-video" />}
+      </a>
+      <div className="min-w-0 flex-1">
+        <p className="line-clamp-2 text-[13px] font-medium leading-snug">{title}</p>
+        {meta && <p className="mt-0.5 text-[11px] text-ink-3">{meta}</p>}
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+          <CopyBtn text={url} label="Copier le lien" />
+          <a href={url} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[12.5px] text-ink-2 hover:bg-surface-3">
+            <ExternalLink size={13} /> Ouvrir
+          </a>
+          {onDelete && (
+            <button type="button" onClick={onDelete} className="ml-auto text-ink-3 hover:text-red-600" aria-label="Retirer la vidéo">
+              <Trash2 size={13} />
+            </button>
+          )}
+        </div>
+      </div>
+    </li>
+  )
+}
 
-  const save = async () => {
+function CategoryCard({ cat, extra, onChange, name }: { cat: (typeof CATS)[number]; extra: Vid[]; onChange: () => void; name: string }) {
+  const [open, setOpen] = useState(false)
+  const [title, setTitle] = useState('')
+  const [url, setUrl] = useState('')
+  const [err, setErr] = useState('')
+  const said = useMemo(() => (cat.id === 'S' ? [] : problems.filter((p) => p.pillar === cat.id).slice(0, 4)), [cat.id])
+  const seed = SETTER_VIDEOS.filter((v) => v.category === cat.id)
+  const total = seed.length + extra.length
+
+  const add = async () => {
     setErr('')
-    if (url && !isYt(url)) return setErr('Colle un lien YouTube (https://youtube.com/… ou https://youtu.be/…).')
-    const r = await fetch(`${BASE}/setter_videos?on_conflict=category`, {
-      method: 'POST',
-      headers: { ...H, Prefer: 'resolution=merge-duplicates' },
-      body: JSON.stringify({ category: cat.id, title: title.trim(), url: url.trim(), updated_by: name.trim(), updated_at: new Date().toISOString() }),
-    })
+    if (!title.trim()) return setErr('Indique le titre de la vidéo.')
+    if (!isYt(url)) return setErr('Colle un lien YouTube (https://youtube.com/… ou https://youtu.be/…).')
+    const r = await fetch(`${BASE}/setter_videos`, { method: 'POST', headers: H, body: JSON.stringify({ category: cat.id, title: title.trim(), url: url.trim(), added_by: name.trim() }) })
     if (!r.ok) return setErr('Enregistrement impossible, réessaie.')
-    setEdit(false)
-    onSaved()
+    setTitle('')
+    setUrl('')
+    setOpen(false)
+    onChange()
+  }
+  const del = async (id: string) => {
+    if (!confirm('Retirer cette vidéo ?')) return
+    await fetch(`${BASE}/setter_videos?id=eq.${id}`, { method: 'DELETE', headers: H })
+    onChange()
   }
 
   return (
     <article className="card overflow-hidden" data-cat={cat.id}>
       <div className="h-1" style={{ background: cat.color }} />
-      <div className="grid gap-4 p-4 md:grid-cols-[260px_1fr]">
-        <div className="aspect-video overflow-hidden rounded-md bg-surface-3">
-          {id ? (
-            <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" className="h-full w-full object-cover" loading="lazy" />
-          ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-1 text-[12px] text-ink-3">
-              <Video size={18} />
-              Vidéo à renseigner
-            </div>
-          )}
+      <div className="space-y-3 p-4">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="text-[15px] font-semibold leading-snug" style={{ color: cat.color }}>
+            {cat.label}
+          </h3>
+          <span className="shrink-0 rounded-full bg-surface-3 px-2 py-0.5 text-[11px] text-ink-2">
+            {total} vidéo{total > 1 ? 's' : ''}
+          </span>
         </div>
-        <div className="min-w-0 space-y-3">
-          <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.08em]" style={{ color: cat.color }}>
-              {cat.label}
-            </div>
-            <h3 className="mt-1 text-[16px] font-semibold leading-snug">{vid?.title || (vid?.url ? 'Vidéo YouTube' : 'Aucune vidéo pour l’instant')}</h3>
+        {said.length > 0 && (
+          <p className="text-[12.5px] text-ink-2">
+            <span className="text-ink-3">Quand le prospect parle de : </span>
+            {said.map((p) => p.title).join(' · ')}
+          </p>
+        )}
+        {total === 0 ? (
+          <div className="flex items-center gap-2 rounded-md border border-dashed border-line p-3 text-[12.5px] text-ink-3">
+            <Video size={15} /> Pas encore de vidéo sur la chaîne pour ce sujet.
           </div>
-          {said.length > 0 && (
-            <div className="text-[12.5px] text-ink-2">
-              <span className="text-ink-3">À envoyer quand le prospect parle de : </span>
-              {said.map((p) => p.title).join(' · ')}
-            </div>
-          )}
-          {!edit ? (
-            <div className="flex flex-wrap gap-2">
-              <CopyBtn text={vid?.url ?? ''} label="Copier le lien" />
-              {vid?.url && (
-                <a href={vid.url} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[12.5px] font-medium hover:border-line-strong">
-                  <ExternalLink size={13} /> Ouvrir
-                </a>
-              )}
-              <button type="button" onClick={() => setEdit(true)} className="inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[12.5px] text-ink-2 hover:bg-surface-3">
-                <Pencil size={13} /> {vid?.url ? 'Changer la vidéo' : 'Ajouter la vidéo'}
+        ) : (
+          <ul className="space-y-2">
+            {seed.map((v) => (
+              <VideoRow key={v.id} title={v.title} url={`https://youtu.be/${v.id}`} />
+            ))}
+            {extra.map((v) => (
+              <VideoRow key={v.id} title={v.title} url={v.url} meta={v.added_by ? `Ajoutée par ${v.added_by}` : undefined} onDelete={() => del(v.id)} />
+            ))}
+          </ul>
+        )}
+        {!open ? (
+          <button type="button" onClick={() => setOpen(true)} className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[12.5px] text-ink-2 hover:bg-surface-3">
+            <Plus size={13} /> Ajouter une vidéo
+          </button>
+        ) : (
+          <div className="space-y-2 rounded-md bg-surface-3 p-3">
+            <input className="h-9 w-full rounded-md border border-line bg-surface px-3 text-[13px]" placeholder="Titre de la vidéo" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} />
+            <input className="h-9 w-full rounded-md border border-line bg-surface px-3 text-[13px]" placeholder="https://youtu.be/…" value={url} onChange={(e) => setUrl(e.target.value)} maxLength={300} />
+            {err && <p className="text-[12px] text-red-600">{err}</p>}
+            <div className="flex gap-2">
+              <button type="button" onClick={add} className="h-8 rounded-md bg-ink px-3 text-[12.5px] font-medium text-surface">
+                Ajouter
+              </button>
+              <button type="button" onClick={() => setOpen(false)} className="h-8 rounded-md px-3 text-[12.5px] text-ink-2 hover:bg-surface-3">
+                Annuler
               </button>
             </div>
-          ) : (
-            <div className="space-y-2">
-              <input className="h-9 w-full rounded-md border border-line bg-surface px-3 text-[13px]" placeholder="Titre de la vidéo" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} />
-              <input className="h-9 w-full rounded-md border border-line bg-surface px-3 text-[13px]" placeholder="https://youtu.be/…" value={url} onChange={(e) => setUrl(e.target.value)} maxLength={300} />
-              {err && <p className="text-[12px] text-red-600">{err}</p>}
-              <div className="flex gap-2">
-                <button type="button" onClick={save} className="h-8 rounded-md bg-ink px-3 text-[12.5px] font-medium text-surface">
-                  Enregistrer
-                </button>
-                <button type="button" onClick={() => setEdit(false)} className="h-8 rounded-md px-3 text-[12.5px] text-ink-2 hover:bg-surface-3">
-                  Annuler
-                </button>
-              </div>
-            </div>
-          )}
-          {vid?.updated_by && <p className="text-[11px] text-ink-3">Mis à jour par {vid.updated_by} · {fmt(vid.updated_at)}</p>}
-        </div>
+          </div>
+        )}
       </div>
     </article>
   )
@@ -178,7 +201,7 @@ export default function Setter() {
   const load = useCallback(async () => {
     try {
       const [v, f] = await Promise.all([
-        fetch(`${BASE}/setter_videos?select=*`, { headers: H }),
+        fetch(`${BASE}/setter_videos?select=*&order=created_at.asc`, { headers: H }),
         fetch(`${BASE}/setter_feedback?select=*&order=created_at.desc&limit=500`, { headers: H }),
       ])
       if (!v.ok || !f.ok) throw new Error()
@@ -234,7 +257,7 @@ export default function Setter() {
         <div className="flex items-end justify-between gap-3">
           <div>
             <h2 className="text-[20px] font-semibold">Vidéos à envoyer par problématique</h2>
-            <p className="mt-1 text-[13px] text-ink-2">Repère la catégorie du prospect, copie le lien, envoie-le.</p>
+            <p className="mt-1 text-[13px] text-ink-2">Vidéos de la chaîne YouTube Fynovates. Repère la catégorie du prospect, copie le lien, envoie-le.</p>
           </div>
           <button type="button" onClick={load} className="inline-flex items-center gap-1 text-[12px] text-ink-3 hover:text-ink">
             <RefreshCw size={12} /> Actualiser
@@ -242,7 +265,7 @@ export default function Setter() {
         </div>
         <div className="grid gap-4 xl:grid-cols-2">
           {CATS.map((c) => (
-            <VideoCard key={c.id} cat={c} vid={vids.find((v) => v.category === c.id)} onSaved={load} name={name} />
+            <CategoryCard key={c.id} cat={c} extra={vids.filter((v) => v.category === c.id)} onChange={load} name={name} />
           ))}
         </div>
       </section>
