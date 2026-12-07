@@ -1,4 +1,4 @@
-import TextureVote from '../../components/TextureVote'
+import { VoteBar, VoteButton, VoteProvider } from '../../components/TextureVote'
 import { BANNIERES_YT, FEEDS_IG_FN, FEEDS_TT_FN, FEEDS_IG_TZ, MINIATURES_YT, BANNIERES_LI_TZ, BANNIERES_LI_FN } from '../../lib/seed/miniaturesYoutube'
 
 type Item = { file: string; title: string }
@@ -7,11 +7,13 @@ type Item = { file: string; title: string }
 function VoteGallery({ id, title, intro, items, board, voteTitle, cols, aspect = 'aspect-video', fit = 'object-cover' }: { id: string; title: string; intro: string; items: Item[]; board: 'yt' | 'ytb' | 'igtz' | 'igfn' | 'ttfn' | 'litz' | 'lifn'; voteTitle: string; cols: string; aspect?: string; fit?: string }) {
   const base = import.meta.env.BASE_URL
   return (
+    <VoteProvider board={board} label={(v) => `Proposition ${v} · ${items[v - 1]?.title ?? ''}`}>
     <div id={id} className="space-y-6">
       <div>
         <h2 className="text-[18px] font-semibold">{title}</h2>
         <p className="mt-1 text-[13px] text-ink-2">{intro}</p>
       </div>
+      <VoteBar title={voteTitle} />
       <div className={`grid gap-4 ${cols}`}>
         {items.map((m, i) => (
           <figure key={m.file} className="card overflow-hidden" data-thumb={`${board}-${i + 1}`}>
@@ -22,52 +24,53 @@ function VoteGallery({ id, title, intro, items, board, voteTitle, cols, aspect =
               <span className="display text-[18px] leading-none text-ink-3">{i + 1}</span>
               <span className="leading-snug">{m.title}</span>
             </figcaption>
+            <div className="px-2.5 pb-2.5"><VoteButton value={i + 1} /></div>
           </figure>
         ))}
       </div>
-      <TextureVote board={board} labels={items.map((m) => m.title)} title={voteTitle} />
     </div>
+    </VoteProvider>
   )
 }
 
 export default function BrandingMiniatures() {
   return (
-    <VoteGallery id="branding-miniatures" title="Branding miniatures" intro="16 propositions de miniatures. Chacun vote pour ses 3 préférées en bas de page." items={MINIATURES_YT} board="yt" voteTitle="Vote : tes 3 miniatures préférées" cols="sm:grid-cols-2 lg:grid-cols-4" />
+    <VoteGallery id="branding-miniatures" title="Branding miniatures" intro="16 propositions de miniatures. Clique sur « Voter » sous ta préférée." items={MINIATURES_YT} board="yt" voteTitle="Vote : ta miniature préférée" cols="sm:grid-cols-2 lg:grid-cols-4" />
   )
 }
 
 export function BrandingBannieres() {
   return (
-    <VoteGallery id="branding-bannieres" title="Branding bannières" intro="4 propositions de bannières de chaîne. Chacun vote pour ses 3 préférées en bas de page." items={BANNIERES_YT} board="ytb" voteTitle="Vote : tes 3 bannières préférées" cols="sm:grid-cols-2" />
+    <VoteGallery id="branding-bannieres" title="Branding bannières" intro="4 propositions de bannières de chaîne. Clique sur « Voter » sous ta préférée." items={BANNIERES_YT} board="ytb" voteTitle="Vote : ta bannière préférée" cols="sm:grid-cols-2" />
   )
 }
 
 export function BrandingFeedTz() {
   return (
-    <VoteGallery id="branding-feed" title="Branding feed" intro="12 propositions de feed. Chacun vote pour ses 3 préférées en bas de page." items={FEEDS_IG_TZ} board="igtz" voteTitle="Vote : tes 3 feeds préférés" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[4/5]" />
+    <VoteGallery id="branding-feed" title="Branding feed" intro="12 propositions de feed. Clique sur « Voter » sous ta préférée." items={FEEDS_IG_TZ} board="igtz" voteTitle="Vote : ton feed préféré" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[4/5]" />
   )
 }
 
 export function BrandingFeedFn() {
   return (
-    <VoteGallery id="branding-feed" title="Branding feed" intro="8 propositions de feed. Chacun vote pour ses 3 préférées en bas de page." items={FEEDS_IG_FN} board="igfn" voteTitle="Vote : tes 3 feeds préférés" cols="sm:grid-cols-2 lg:grid-cols-4" aspect="aspect-[2/3]" fit="object-contain bg-white" />
+    <VoteGallery id="branding-feed" title="Branding feed" intro="8 propositions de feed. Clique sur « Voter » sous ta préférée." items={FEEDS_IG_FN} board="igfn" voteTitle="Vote : ton feed préféré" cols="sm:grid-cols-2 lg:grid-cols-4" aspect="aspect-[2/3]" fit="object-contain bg-white" />
   )
 }
 
 export function BrandingFeedTt() {
   return (
-    <VoteGallery id="branding-feed" title="Branding feed" intro="9 propositions de feed. Chacun vote pour ses 3 préférées en bas de page." items={FEEDS_TT_FN} board="ttfn" voteTitle="Vote : tes 3 feeds préférés" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[4/5]" fit="object-contain bg-[#f1f1f3]" />
+    <VoteGallery id="branding-feed" title="Branding feed" intro="9 propositions de feed. Clique sur « Voter » sous ta préférée." items={FEEDS_TT_FN} board="ttfn" voteTitle="Vote : ton feed préféré" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[4/5]" fit="object-contain bg-[#f1f1f3]" />
   )
 }
 
 export function BrandingBanniereLiTz() {
   return (
-    <VoteGallery id="branding-banniere" title="Branding bannière" intro={`${BANNIERES_LI_TZ.length} propositions de bannière. Chacun vote pour ses 3 préférées en bas de page.`} items={BANNIERES_LI_TZ} board="litz" voteTitle="Vote : tes 3 bannières préférées" cols="lg:grid-cols-2" aspect="aspect-[4/1]" />
+    <VoteGallery id="branding-banniere" title="Branding bannière" intro={`${BANNIERES_LI_TZ.length} propositions de bannière. Clique sur « Voter » sous ta préférée.`} items={BANNIERES_LI_TZ} board="litz" voteTitle="Vote : ta bannière préférée" cols="lg:grid-cols-2" aspect="aspect-[4/1]" />
   )
 }
 
 export function BrandingBanniereLiFn() {
   return (
-    <VoteGallery id="branding-banniere" title="Branding bannière" intro={`${BANNIERES_LI_FN.length} propositions de bannière. Chacun vote pour ses 3 préférées en bas de page.`} items={BANNIERES_LI_FN} board="lifn" voteTitle="Vote : tes 3 bannières préférées" cols="lg:grid-cols-2" aspect="aspect-[4/1]" />
+    <VoteGallery id="branding-banniere" title="Branding bannière" intro={`${BANNIERES_LI_FN.length} propositions de bannière. Clique sur « Voter » sous ta préférée.`} items={BANNIERES_LI_FN} board="lifn" voteTitle="Vote : ta bannière préférée" cols="lg:grid-cols-2" aspect="aspect-[4/1]" />
   )
 }

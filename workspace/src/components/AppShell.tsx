@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { ChevronRight, Clapperboard, Menu, Moon, Search, X } from 'lucide-react'
+import { ChevronRight, Clapperboard, Mail, Menu, Moon, Search, X } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { findNav, NAV } from '../lib/nav'
@@ -113,6 +113,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   }
                 >
                   <span className={clsx('truncate', it.locked && 'opacity-55')}>{it.label}</span>
+                  {it.vote && <Mail size={12} strokeWidth={1.75} className="ml-auto shrink-0 opacity-60" aria-label="Vote en cours" />}
                   {it.locked && <span className="ml-auto shrink-0 rounded border border-line px-1 text-[9.5px] uppercase tracking-[0.08em] text-ink-3">Indispo</span>}
                 </NavLink>
               ))}

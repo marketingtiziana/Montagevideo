@@ -3,7 +3,7 @@ import { useMemo, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { Page } from '../components/AppShell'
 import { PageHeader, Section } from '../components/ui'
-import TextureVote from '../components/TextureVote'
+import { VoteBar, VoteButton, VoteProvider } from '../components/TextureVote'
 
 /* Fynovates : le feed Instagram existant (maquette IMG-003, espace Instagram Fynovates) décliné en textures,
    et la charte (mêmes couleurs) proposée en plusieurs textures. Textures générées en CSS (bruit SVG en data URI). */
@@ -197,6 +197,7 @@ function LogoCard({ p }: { p: Prop }) {
       <div className="mt-2 flex aspect-[16/7] items-center justify-center rounded-lg border border-line" style={light('#E7E4DD')}>
         <img src={`${BASE}brand/fynovates-logo-navy.svg`} alt="" className="w-[50%]" />
       </div>
+      <VoteButton value={p.n} className="mt-2" text={`Voter pour la ${p.n}`} />
     </article>
   )
 }
@@ -209,6 +210,7 @@ export default function FynTextures() {
   const [open, setOpen] = useState<Prop | null>(null)
   const list = useMemo(() => PROPS.filter((p) => fam === 'Tout' || p.t.fam === fam), [fam])
   return (
+    <VoteProvider board="fn" label={(v) => `Proposition ${v} · ${TEX[v - 1]?.name ?? ''}`}>
     <Page wide>
       <PageHeader
         eyebrow="Direction artistique · Fynovates"
@@ -220,7 +222,7 @@ export default function FynTextures() {
         }
       />
 
-      <TextureVote board="fn" title="Vote — le meilleur branding Fynovates" labels={TEX.map((t) => t.name)} />
+      <VoteBar title="Vote — le meilleur branding Fynovates" sticky={false} />
       <div className="sticky top-0 z-10 -mx-1 mb-4 flex flex-wrap gap-1.5 bg-[var(--bg)] px-1 py-2">
           {FAMS.map((f) => (
             <button key={f} type="button" onClick={() => setFam(f)} className={`rounded-full border px-3 py-1 text-[12px] ${fam === f ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2 hover:text-ink'}`}>{f}</button>
@@ -239,6 +241,7 @@ export default function FynTextures() {
               <div className="relative mt-2 flex h-16 items-center justify-center overflow-hidden rounded-lg" style={{ background: `${t.layers(WHITE, 1.2)},#0D082E` }}>
                 <img src={`${BASE}brand/fynovates-logo-white.svg`} alt="FYNOVATES" className="w-[46%]" />
               </div>
+              <VoteButton value={n} className="mt-2" text={`Voter pour la ${n}`} />
             </div>
           ))}
         </div>
@@ -264,6 +267,7 @@ export default function FynTextures() {
               <button type="button" onClick={() => setOpen(p)} className="mt-3 block w-full bg-surface-2 p-3" aria-label={`Agrandir la proposition ${p.n}`}>
                 <Phone t={p.t} k={p.k} />
               </button>
+              <div className="p-3"><VoteButton value={p.n} text={`Voter pour la ${p.n}`} /></div>
             </article>
           ))}
         </div>
@@ -292,5 +296,6 @@ export default function FynTextures() {
         </div>
       )}
     </Page>
+    </VoteProvider>
   )
 }

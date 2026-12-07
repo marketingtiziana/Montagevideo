@@ -3,7 +3,7 @@ import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { Page } from '../components/AppShell'
 import { PageHeader, Section } from '../components/ui'
 import palettes from '../lib/seed/palettesD.json'
-import TextureVote from '../components/TextureVote'
+import { VoteBar, VoteButton, VoteProvider } from '../components/TextureVote'
 import { TEX, type Ink, type Tex } from './FynTextures'
 
 /* DA D « bleu satin & or » : la même DA déclinée dans toutes les propositions de code couleur vues depuis le début.
@@ -157,6 +157,11 @@ function Card({ p, onOpen, c, onTex }: { p: Pal; onOpen: () => void; c: Cfg; onT
           <button type="button" onClick={onTex} className="w-full rounded-lg bg-ink px-3 py-2 text-[12.5px] font-semibold text-surface">Comparer les {TEX.length} textures côte à côte</button>
         </div>
       )}
+      {onTex && (
+        <div className="px-4 pt-3">
+          <VoteButton value={p.n * 100 + ti} text={ti ? `Voter : couleur ${p.n} + texture ${ti}` : `Voter : couleur ${p.n} sans texture`} />
+        </div>
+      )}
       <div className="px-4 py-2 text-[10.5px] text-ink-3">{c.note(p)}</div>
     </article>
   )
@@ -171,11 +176,17 @@ function Gallery({ c }: { c: Cfg }) {
   const [texOf, setTexOf] = useState<Pal | null>(null)
   const isTZ = c.dir === 'da-palettes'
   const list = useMemo(() => ALL.filter((p) => fam === 'Tout' || c.family(p) === fam), [fam, ALL, c])
+  const label = (v: number) => {
+    const col = Math.floor(v / 100)
+    const t = v % 100
+    return `Couleur ${col} · ${ALL[col - 1]?.name ?? ''} — ${t ? `texture ${t} · ${TEX[t - 1]?.name ?? ''}` : 'sans texture'}`
+  }
   return (
+    <VoteProvider board="tz" label={label}>
     <Page wide>
       <PageHeader eyebrow={c.eyebrow} title={c.title} description={c.description} />
       {isTZ && (
-        <TextureVote board="tz" title="Vote — le meilleur branding Tiziana (code couleur + texture)" labels={TEX.map((t) => t.name)} combo={{ colors: ALL.map((p) => p.name) }} />
+        <VoteBar title="Vote — le meilleur branding Tiziana (code couleur + texture)" />
       )}
       <div className="mb-6 flex flex-wrap gap-1.5">
         {FAMILIES.map((f) => (
@@ -239,6 +250,7 @@ function Gallery({ c }: { c: Cfg }) {
         </div>
       )}
     </Page>
+    </VoteProvider>
   )
 }
 

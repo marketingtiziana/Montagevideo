@@ -2,6 +2,7 @@ export interface NavItem {
   path: string
   label: string
   locked?: boolean
+  vote?: boolean
 }
 export interface NavGroup {
   label: string
@@ -25,14 +26,14 @@ export const NAV: NavGroup[] = [
     label: 'Fynovates',
     items: [
       { path: '/brand-book/fn', label: 'ADN' },
-      { path: '/da/fn-textures', label: 'Branding' },
+      { path: '/da/fn-textures', label: 'Branding', vote: true },
     ],
   },
   {
     label: 'Tiziana Caci',
     items: [
       { path: '/brand-book/tz', label: 'ADN' },
-      { path: '/da/tz-palettes', label: 'Branding' },
+      { path: '/da/tz-palettes', label: 'Branding', vote: true },
       { path: '/formats-tournage', label: 'Formats à tourner' },
     ],
   },
@@ -54,13 +55,13 @@ export const NAV: NavGroup[] = [
   {
     label: 'Plateformes',
     items: [
-      { path: '/channel/yt-fn', label: 'YouTube Fynovates' },
+      { path: '/channel/yt-fn', label: 'YouTube Fynovates', vote: true },
       { path: '/plaquettes/linkedin-fynovates', label: 'Identité LinkedIn Fynovates', locked: true },
-      { path: '/channel/ig-fn', label: 'Instagram Fynovates' },
-      { path: '/channel/tt-fn', label: 'TikTok Fynovates' },
-      { path: '/channel/li-fn', label: 'LinkedIn Fynovates' },
-      { path: '/channel/ig-tz', label: 'Instagram Tiziana' },
-      { path: '/channel/li-tz', label: 'LinkedIn Tiziana' },
+      { path: '/channel/ig-fn', label: 'Instagram Fynovates', vote: true },
+      { path: '/channel/tt-fn', label: 'TikTok Fynovates', vote: true },
+      { path: '/channel/li-fn', label: 'LinkedIn Fynovates', vote: true },
+      { path: '/channel/ig-tz', label: 'Instagram Tiziana', vote: true },
+      { path: '/channel/li-tz', label: 'LinkedIn Tiziana', vote: true },
     ],
   },
 ]
