@@ -50,6 +50,7 @@ export const NAV: NavGroup[] = [
     items: [
       { path: '/journeys', label: 'Parcours & CTA' },
       { path: '/rhythm', label: 'Rythme de publication' },
+      { path: '/funnels', label: 'Liens des funnels' },
     ],
   },
   {
