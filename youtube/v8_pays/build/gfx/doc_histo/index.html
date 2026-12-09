@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/home/user/Montagevideo/youtube/v8_pays/assets/base.css">
+<style>
+.paper{position:absolute;inset:0;background:var(--ivory)}
+.paper:after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 .09 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.ink{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 35%,#1B1550 0%,#0D082E 55%,#07041A 100%)}
+@keyframes fadeAll{to{opacity:0}}
+@keyframes flash{0%{background-color:rgba(91,75,255,.16)}100%{background-color:rgba(91,75,255,0)}}
+.bug{position:absolute;right:70px;top:70px;width:44px;height:44px}
+
+:root{--fr:"Fraunces",Georgia,serif;--lav:#A99FFF;--vio:#5B4BFF;--nv:#0D082E;--iv:#F4F3F8}
+.navy{position:absolute;inset:0;background:radial-gradient(110% 95% at 45% 38%,#18124D 0%,#0D082E 56%,#060316 100%)}
+.navy:after{display:none;content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:screen;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.6  0 0 0 0 0.58  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>")}
+.cap{font:600 18px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--lav)}
+.capd{font:600 17px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--vio)}
+.hair{height:1.5px;background:rgba(169,159,255,.5);transform-origin:left}
+.haird{height:2px;background:var(--vio);transform-origin:left}
+.src{font:400 16px/1.35 var(--sans);color:rgba(244,243,248,.55);letter-spacing:.01em}
+.srcd{font:500 19px/1.35 var(--sans);color:#2E2A48}
+.nt{display:inline-block;font:600 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:6px 8px;border:1px solid currentColor;border-radius:3px;margin-right:10px;vertical-align:2px}
+.wordmark{position:absolute;right:80px;bottom:62px;height:24px;opacity:.75}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes blurIn{from{opacity:0;filter:blur(14px);transform:scale(1.12)}to{opacity:1;filter:none;transform:none}}
+@keyframes kpop{0%{opacity:0;transform:scale(.86)}55%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+@keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes dim{to{opacity:.38}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes stamp{0%{opacity:0;transform:rotate(-9deg) scale(1.9)}70%{opacity:1;transform:rotate(-9deg) scale(.96)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cutIn{from{opacity:0}to{opacity:1}}
+@keyframes cutOut{to{opacity:0}}
+
+.all{position:absolute;inset:0;animation:cutIn 0.14s linear 0.00s both, cutOut 0.16s linear 11.04s both;}
+.k{position:absolute;left:1120px;top:300px;animation:slideL 0.45s var(--ease) 0.10s both;}
+.tt{position:absolute;left:1116px;top:342px;width:640px;font:500 62px/1.05 var(--fr);color:var(--iv);letter-spacing:-.006em;animation:rise 0.55s var(--ease) 0.18s both;}
+.sb{position:absolute;left:1120px;top:560px;width:620px;font:400 32px/1.3 var(--fr);color:rgba(244,243,248,.72);animation:rise 0.55s var(--ease) 0.35s both;}
+.doc{position:absolute;left:230px;top:150px;width:720px;height:800px;background:#FBFAFD;transform:rotate(-2.2deg);padding:64px 66px;animation:rise 0.7s var(--ease) 0.10s both;}
+.doc .dh{font:600 34px/1.1 var(--fr);color:var(--nv)}
+.doc .ds{font:600 15px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#6B6880;margin:14px 0 30px}
+.doc .ln{height:12px;background:rgba(13,8,46,.10);margin:0 0 16px;border-radius:2px}
+.doc .r{display:flex;gap:18px;align-items:center;font:500 30px/1.2 var(--fr);color:var(--nv);padding:20px 0;border-top:1px solid rgba(13,8,46,.13)}
+.doc .r .bx{width:34px;height:34px;border:2.5px solid var(--nv);flex:none;position:relative}
+.doc .r .bx i{position:absolute;inset:4px;background:var(--vio)}
+.stp{position:absolute;left:470px;top:760px;padding:16px 30px;border:5px solid #E5484D;color:#E5484D;font:700 52px/1 var(--fr);letter-spacing:.06em;text-transform:uppercase}
+.lens{position:absolute;width:230px;height:230px;left:0;top:0}@keyframes lensmv{0%{transform:translate(560px,255px);opacity:0}36.96%{transform:translate(640px,285px);opacity:1}57.50%{transform:translate(660px,362px);opacity:1}100%{transform:translate(660px,362px);opacity:1}}.lens{animation:lensmv 11.20s cubic-bezier(.5,0,.3,1) 0s both}</style></head><body><div class="all"><div class="navy"></div><div class="doc"><div class="dh">Historique législatif</div><div class="ds">5 dernières années</div><div class="ln" style="width:96%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:64%"></div><div class="r" style="animation:cutIn 0.2s var(--ease) 4.14s both;"><div class="bx"><i style="animation:kpop 0.35s var(--spring) 4.54s both;"></i></div><span>Des changements rétroactifs ?</span></div><div class="r" style="animation:cutIn 0.2s var(--ease) 6.44s both;"><div class="bx"><i style="animation:kpop 0.35s var(--spring) 6.84s both;"></i></div><span>Des annonces contradictoires ?</span></div><div class="ln" style="width:90%;margin-top:22px"></div><div class="ln" style="width:70%;margin-top:22px"></div></div><svg class="lens" viewBox="0 0 230 230"><circle cx="95" cy="95" r="70" fill="rgba(169,159,255,.14)" stroke="#5B4BFF" stroke-width="9"/><line x1="146" y1="146" x2="214" y2="214" stroke="#5B4BFF" stroke-width="18" stroke-linecap="round"/></svg><div class="cap k">Mon conseil pratique</div><div class="tt">Avant le taux d’imposition…</div><div class="sb">Regarde l’historique législatif du pays sur <b class="em">5 ans</b>.</div><div class="stp" style="animation:stamp 0.45s cubic-bezier(.3,1.4,.6,1) 8.92s both;">Méfiance</div></div>
+<script>window.DUR=11.199999999999989;</script></body></html>

@@ -1,0 +1,1147 @@
+[
+ {
+  "id": "k_q",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 0.0,
+  "end": 6.08,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_mauvaise",
+  "kind": "CARD",
+  "tpl": "kstack",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 6.2,
+  "end": 11.56,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.7,
+   3.2
+  ]
+ },
+ {
+  "id": "anecdote",
+  "kind": "FULL",
+  "tpl": "rcompare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 11.68,
+  "end": 26.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.88,
+   9.42,
+   11.62
+  ]
+ },
+ {
+  "id": "title",
+  "kind": "FULL",
+  "tpl": "title",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 26.84,
+  "end": 30.24,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_classement",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 30.32,
+  "end": 34.64,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "methode",
+  "kind": "CARD",
+  "tpl": "rlist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 34.68,
+  "end": 58.28,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   8.26,
+   11.46,
+   16.82
+  ]
+ },
+ {
+  "id": "ch1",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 58.48,
+  "end": 61.64,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_socle",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 64.32,
+  "end": 68.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_piege",
+  "kind": "CARD",
+  "tpl": "kstack",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 68.92,
+  "end": 74.04,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.68,
+   3.88
+  ]
+ },
+ {
+  "id": "k_deux",
+  "kind": "CARD",
+  "tpl": "rlist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 74.28,
+  "end": 78.88,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.6,
+   3.04
+  ]
+ },
+ {
+  "id": "lt_name",
+  "kind": "LT",
+  "tpl": "lowerthird",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 78.96,
+  "end": 83.88,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_depart",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 85.44,
+  "end": 93.76,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_vends",
+  "kind": "CARD",
+  "tpl": "kstack",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 94.0,
+  "end": 99.08,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.92,
+   2.7,
+   3.68
+  ]
+ },
+ {
+  "id": "k_malaisie",
+  "kind": "CARD",
+  "tpl": "kstack",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 99.2,
+  "end": 107.56,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.78,
+   5.76
+  ]
+ },
+ {
+  "id": "k_juridique",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 107.6,
+  "end": 111.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "thai",
+  "kind": "FULL",
+  "tpl": "rtimeline",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 112.0,
+  "end": 123.16,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.28,
+   6.48,
+   8.28,
+   9.34
+  ]
+ },
+ {
+  "id": "k_cout",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 123.2,
+  "end": 130.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "doc_histo",
+  "kind": "FULL",
+  "tpl": "rdoc",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 135.28,
+  "end": 146.48,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   4.54,
+   6.84
+  ]
+ },
+ {
+  "id": "ch2",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 149.2,
+  "end": 151.96,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_contre",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 152.08,
+  "end": 157.76,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_taux",
+  "kind": "CARD",
+  "tpl": "kstack",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 157.88,
+  "end": 163.6,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.56
+  ]
+ },
+ {
+  "id": "ch_taux",
+  "kind": "FULL",
+  "tpl": "rchart",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 163.6,
+  "end": 182.24,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.18,
+   8.28
+  ]
+ },
+ {
+  "id": "k_sable",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 182.68,
+  "end": 187.24,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.28,
+   3.33
+  ]
+ },
+ {
+  "id": "k_budget",
+  "kind": "CARD",
+  "tpl": "kstack",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 187.32,
+  "end": 199.0,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.1,
+   7.42,
+   9.06
+  ]
+ },
+ {
+  "id": "k_volatil",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 199.12,
+  "end": 206.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "q_fisc",
+  "kind": "CARD",
+  "tpl": "rlist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 206.24,
+  "end": 230.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   5.08,
+   14.7
+  ]
+ },
+ {
+  "id": "q_fisc3",
+  "kind": "CARD",
+  "tpl": "rlist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 230.12,
+  "end": 243.72,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.74
+  ]
+ },
+ {
+  "id": "cmp_fisc",
+  "kind": "FULL",
+  "tpl": "rcompare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 243.76,
+  "end": 251.88,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.28,
+   7.3
+  ]
+ },
+ {
+  "id": "ch3",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 252.0,
+  "end": 258.16,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_effondre",
+  "kind": "CARD",
+  "tpl": "kstack",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 258.48,
+  "end": 273.0,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.98,
+   6.12,
+   9.6,
+   12.96
+  ]
+ },
+ {
+  "id": "v_banques",
+  "kind": "CARD",
+  "tpl": "rlist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 273.16,
+  "end": 285.44,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.86,
+   6.2
+  ]
+ },
+ {
+  "id": "k_capitaux",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 285.56,
+  "end": 299.16,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "prison",
+  "kind": "FULL",
+  "tpl": "rquote",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 299.24,
+  "end": 304.32,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "ch_fx",
+  "kind": "FULL",
+  "tpl": "rchart",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 304.36,
+  "end": 316.92,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   6.56,
+   8.44
+  ]
+ },
+ {
+  "id": "k_regle",
+  "kind": "CARD",
+  "tpl": "kstack",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 317.04,
+  "end": 326.72,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.24,
+   4.6,
+   5.9
+  ]
+ },
+ {
+  "id": "k_transp",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 326.88,
+  "end": 342.04,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "ch4",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 342.16,
+  "end": 345.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_distinct",
+  "kind": "CARD",
+  "tpl": "kstack",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 345.2,
+  "end": 353.96,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.6,
+   4.32
+  ]
+ },
+ {
+  "id": "visa1",
+  "kind": "CARD",
+  "tpl": "rlist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 354.16,
+  "end": 371.56,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.14,
+   8.5
+  ]
+ },
+ {
+  "id": "visa2",
+  "kind": "CARD",
+  "tpl": "rlist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 371.68,
+  "end": 386.04,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.82
+  ]
+ },
+ {
+  "id": "visa3",
+  "kind": "CARD",
+  "tpl": "rlist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 386.04,
+  "end": 396.16,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_long",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 396.32,
+  "end": 404.72,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "cmp_pass",
+  "kind": "FULL",
+  "tpl": "rcompare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 404.8,
+  "end": 418.68,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.98,
+   11.6
+  ]
+ },
+ {
+  "id": "k_pass2",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 418.84,
+  "end": 422.88,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "doc_titre",
+  "kind": "FULL",
+  "tpl": "rdoc",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 422.96,
+  "end": 433.76,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.48,
+   5.48
+  ]
+ },
+ {
+  "id": "ch5",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 433.84,
+  "end": 437.68,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_ratio",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 437.8,
+  "end": 447.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "cmp_dxb",
+  "kind": "FULL",
+  "tpl": "rcompare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 447.44,
+  "end": 466.68,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   6.08,
+   7.78,
+   11.28,
+   17.8,
+   18.4
+  ]
+ },
+ {
+  "id": "k_excedent",
+  "kind": "CARD",
+  "tpl": "kstack",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 466.76,
+  "end": 472.64,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.9,
+   2.8,
+   3.88
+  ]
+ },
+ {
+  "id": "sec_terrain",
+  "kind": "FULL",
+  "tpl": "section",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 472.72,
+  "end": 476.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "ticket",
+  "kind": "CARD",
+  "tpl": "receipt",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 476.48,
+  "end": 499.08,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "balade",
+  "kind": "CARD",
+  "tpl": "rlist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 499.52,
+  "end": 522.08,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.34,
+   9.0,
+   16.62
+  ]
+ },
+ {
+  "id": "k_sante",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 522.36,
+  "end": 533.04,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "cmp_sante",
+  "kind": "FULL",
+  "tpl": "rcompare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 533.12,
+  "end": 546.6,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.76,
+   7.72
+  ]
+ },
+ {
+  "id": "recap",
+  "kind": "FULL",
+  "tpl": "recap",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 546.8,
+  "end": 556.28,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_toi",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 556.28,
+  "end": 563.32,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   5.2,
+   5.25
+  ]
+ },
+ {
+  "id": "cmp_cr",
+  "kind": "FULL",
+  "tpl": "rcompare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 563.4,
+  "end": 580.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.82,
+   7.16
+  ]
+ },
+ {
+  "id": "q_best",
+  "kind": "FULL",
+  "tpl": "rquote",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 580.48,
+  "end": 588.56,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_sortie",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 588.64,
+  "end": 601.4,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_vacances",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 601.4,
+  "end": 608.48,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.9,
+   3.95
+  ]
+ },
+ {
+  "id": "q_archi",
+  "kind": "FULL",
+  "tpl": "rquote",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 608.6,
+  "end": 617.8,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "cta",
+  "kind": "CARD",
+  "tpl": "rcta",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 617.92,
+  "end": 649.32,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   6.72,
+   12.6,
+   20.5,
+   24.1,
+   25.64
+  ]
+ },
+ {
+  "id": "k_fin",
+  "kind": "CARD",
+  "tpl": "kw",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 649.4,
+  "end": 653.0,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.58,
+   2.63
+  ]
+ },
+ {
+  "id": "endcard",
+  "kind": "FULL",
+  "tpl": "outro",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 654.0799999999999,
+  "end": 663.28,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.45,
+   3.4,
+   3.7,
+   4.0
+  ]
+ }
+]
