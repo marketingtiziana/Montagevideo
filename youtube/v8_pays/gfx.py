@@ -21,8 +21,20 @@ def esc(t):  # échappe + insécables typographiques françaises
 # ----------------------------------------------------------------------------- timing
 CLIPS, TOTAL_F = build_clips()
 
+SNAP_FULL = 1.2   # deux plein écran à moins de 1,2 s : on les colle (pas de flash caméra muet entre les deux)
+
 def span(g):
-    """Fenêtre de sortie [début, fin] (s) d'un graphisme."""
+    """Fenêtre de sortie [début, fin] (s) d'un graphisme, plein écran voisins collés."""
+    a, b = span_raw(g)
+    if g['kind'] == 'FULL':
+        for h in G:
+            if h is g or h['kind'] != 'FULL': continue
+            ha, _ = span_raw(h)
+            if b - 0.05 < ha <= b + SNAP_FULL: b = ha
+    return a, b
+
+def span_raw(g):
+    """Fenêtre de sortie brute [début, fin] (s) d'un graphisme."""
     if g['id'] == 'title':
         c = [c for c in CLIPS if c['kind'] == 'title'][0]; return c['o_f'] / FPS, (c['o_f'] + c['n_f']) / FPS
     if g['id'] == 'endcard':
@@ -46,7 +58,7 @@ def adjacent_split(g):
     """(précédent collé, suivant collé) : pas d'animation d'entrée/sortie entre deux SPLIT contigus."""
     a, b = span(g); prev = nxt = False
     for h in G:
-        if h is g or h['kind'] != 'SPLIT': continue
+        if h is g or h['kind'] not in ('SPLIT', 'FULL') or (h['kind'] == 'FULL') != (g['kind'] == 'FULL'): continue
         ha, hb = span(h)
         if abs(hb - a) < 0.12: prev = True
         if abs(ha - b) < 0.12: nxt = True

@@ -32,11 +32,19 @@ def D(g, t):
     """Délai d'animation (s) d'un repère source t, relatif au début du graphisme."""
     return max(0.06, rel(g, t))
 
+def _full_anim(g, dur):
+    """Plein écran collé à un autre plein écran : pas de fondu de ce côté (cut franc carte à carte, la caméra ne flashe pas)."""
+    pv, nx = adjacent_split(g); an = []
+    if not pv: an.append(("cutIn", 0, .14, "linear"))
+    if not nx: an.append(("cutOut", max(0, dur - .16), .16, "linear"))
+    if len(an) == 2: return A2(*an)
+    return A(*an[0]) if an else ""
+
 def full_page(g, body, css, js=""):
     """Plein écran navy : entrée et sortie franches (cut + fondu très court), comme dans la référence."""
     a, b = span(g); dur = b - a
     css = PAPER_CSS + REF_CSS + f"""
-.all{{position:absolute;inset:0;{A2(("cutIn", 0, .14, "linear"), ("cutOut", max(0, dur - .16), .16, "linear"))}}}""" + css
+.all{{position:absolute;inset:0;{_full_anim(g, dur)}}}""" + css
     return page(f'<div class="all"><div class="navy"></div>{body}</div>', css, dur, js)
 
 def side_geom(g):

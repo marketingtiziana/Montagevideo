@@ -166,7 +166,7 @@ G = [
       items=[("Des vidéos de marche filmées", "Sur YouTube, dans les quartiers où tu vivrais", 1648.3),
              ("Sans filtre, sans marketing", "Rues, trottoirs, propreté, ambiance, sécurité", 1657.3),
              ("30 min de visionnage", "t'en apprennent plus que 10 comptes Instagram d'expatriés", 1667.5)]),
- dict(id="k_sante", kind="CARD", tpl="kw", side=R, src=(1676.2, 1690.5), kicker="Ce qu'on oublie à 30 ans et qu'on regrette à 50", big="La *santé*", size=130),
+ dict(id="k_sante", kind="CARD", tpl="kw", side=R, src=(1684.0, 1690.5), kicker="Ce qu'on oublie à 30 ans et qu'on regrette à 50", big="La *santé*", size=130),
  dict(id="cmp_sante", kind="FULL", tpl="rcompare", src=(1690.6, 1706.0), title="Voir un spécialiste",
       left=dict(k="Bangkok · Kuala Lumpur", h="En quelques *jours*", t=1690.7, rows=[("Dans le privé, avec des spécialistes de classe mondiale", 1694.8, "ok")]),
       right=dict(k="En Europe", h="Parfois *plusieurs mois*", t=1698.8, rows=[("D'attente, selon la spécialité", 1699.8, "no")]),
