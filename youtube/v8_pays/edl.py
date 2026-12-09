@@ -18,6 +18,9 @@ DROPS = [
     (1722.65, 1727.10, "« Et tu remarques que le classement final dépend d'une véritable… » (reprise)"),
     (1740.98, 1741.52, "« sécurité, » Costa Rica (16,7 homicides / 100 000 hab. en 2025)"),
     (1760.55, 1764.60, "« il existe un meilleur pays pour ton activité » ×2"),
+    (1267.18, 1269.30, "« dans le modèle d’éco… » reprise"),
+    (1338.40, 1339.20, "« ensuite » ×2"),
+    (1390.25, 1391.20, "« et la monnaie » ×2"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
 GAP_SENT, KEEP_SENT = 0.30, 0.24      # entre deux phrases : pause > 0,30 s ramenée à 0,24 s
