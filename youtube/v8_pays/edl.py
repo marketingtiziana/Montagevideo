@@ -23,6 +23,8 @@ DROPS = [
     (1390.25, 1391.20, "« et la monnaie » ×2"),
     (1337.62, 1338.55, "silence après « combattant ? »"),
     (1675.90, 1683.90, "reprise « Dernier point, qu’on oublie toujours, à 30 ans… »"),
+    (1061.90, 1065.40, "reprise « où est-ce qu’il est, »"),
+    (1067.65, 1069.68, "reprise « Un pays proche d… »"),
 ]
 # V2 : on ne raccourcit que les vrais silences, et différemment selon qu'on est entre deux phrases ou au milieu
 GAP_SENT, KEEP_SENT = 0.30, 0.24      # entre deux phrases : pause > 0,30 s ramenée à 0,24 s
