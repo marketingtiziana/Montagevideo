@@ -177,7 +177,9 @@ def main():
     man = json.load(open(os.path.join(HERE, 'build', 'gfx_manifest.json')))
     sfx = np.zeros(n + SR, np.float32)
     def put(x, t, g=1.0):
-        i = int(t * SR); sfx[i:i + len(x)] += x[:max(0, len(sfx) - i)] * g
+        i = int(t * SR)
+        if i < 0: x = x[-i:]; i = 0
+        x = x[:max(0, len(sfx) - i)]; sfx[i:i + len(x)] += x * g
     for k, g in enumerate(man):
         if g['id'] == 'title': put(swell(), g['start'] - 0.2, 1.0); put(whoosh(.5, seed=k), g['start'] - .25, .5); continue
         if g['tpl'] == 'chapter':
