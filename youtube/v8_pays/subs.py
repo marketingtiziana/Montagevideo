@@ -19,6 +19,8 @@ FIX = [
     (r"0 ?% dans le régime et dans le viseur", "0 % dans le viseur"), (r"organisations internationale ", "organisations internationales "),
     (r"10 ?% de flat tax", "10 % de flat tax"), (r"durciront et toi", "durciront, et toi"),
     (r"difficultés budgétaires", "difficulté budgétaire"), (r"votalité", "volatilité"),
+    (r"\bavec avec\b", "avec"),
+    (r"\bEst Est-ce", "Est-ce"),
     (r"1\. Quel", "Un : quel"), (r"2\. Est-ce", "Deux : est-ce"), (r"3\. Est-ce", "Trois : est-ce"),
     (r"Dividende, plus-value, crypto, situation en A évidemment", "Dividendes, plus-values, crypto, salaires évidemment"),
     (r"convention de non double imposition", "convention de non-double imposition"),
