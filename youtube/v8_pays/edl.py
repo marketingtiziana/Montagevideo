@@ -22,7 +22,7 @@ DROPS = [
     (1338.40, 1339.20, "« ensuite » ×2"),
     (1390.25, 1391.20, "« et la monnaie » ×2"),
     (1337.62, 1338.55, "silence après « combattant ? »"),
-    (1675.90, 1683.90, "reprise « Dernier point, qu’on oublie toujours, à 30 ans… »"),
+    (1674.85, 1683.90, "reprise « Dernier point, qu’on oublie toujours, à 30 ans… »"),
     (1061.90, 1065.40, "reprise « où est-ce qu’il est, »"),
     (1067.65, 1069.68, "reprise « Un pays proche d… »"),
 ]
