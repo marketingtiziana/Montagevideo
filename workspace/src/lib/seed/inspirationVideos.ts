@@ -13,4 +13,5 @@ export interface InspirationVideo {
 export const inspirationVideos: InspirationVideo[] = [
   { id: 'video-001', file: 'inspirations/video-001.mp4', poster: 'inspirations/video-001.jpg', source: 'Instagram', added: '2026-12-05', format: 'Vertical 9:16 · 42 s' },
   { id: 'video-002', file: 'inspirations/video-002.mp4', poster: 'inspirations/video-002.jpg', source: 'Instagram', added: '2026-12-07', format: 'Vertical 9:16 · 34 s' },
+  { id: 'video-003', file: 'inspirations/video-003.mp4', poster: 'inspirations/video-003.jpg', source: 'Instagram', added: '2026-12-09', format: 'Vertical 9:16 · 31 s' },
 ]
