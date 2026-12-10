@@ -53,7 +53,6 @@ export const NAV: NavGroup[] = [
     label: 'Plateformes',
     items: [
       { path: '/channel/yt-fn', label: 'YouTube Fynovates', vote: true },
-      { path: '/plaquettes/linkedin-fynovates', label: 'Identité LinkedIn Fynovates', locked: true },
       { path: '/channel/ig-fn', label: 'Instagram Fynovates', vote: true },
       { path: '/channel/tt-fn', label: 'TikTok Fynovates', vote: true },
       { path: '/channel/li-fn', label: 'LinkedIn Fynovates', vote: true },
