@@ -328,7 +328,8 @@ EXTRA_POST = [(r"disruption minimal\b(?!e)", "disruption minimale"),
               (r"banques locales Est-ce", "banques locales sont saines ? Est-ce"),
               (r"parcours du combattant le contrôle", "parcours du combattant ? Ensuite, le contrôle"),
               (r"tous les deux ans Regarde", "tous les deux ans ? Regarde"), (r"en cours de le refera", "en cours de partie le refera"),
-              (r"personne ne Être", "personne ne fait : être"), (r"moins\. la Malaisie", "moins. La Malaisie")]
+              (r"personne ne Être", "personne ne fait : être"), (r"moins\. la Malaisie", "moins. La Malaisie"),
+              (r"nature, quatre vies", "nature, cadre de vie"), (r"n'existe pas, Il existe", "n'existe pas. Il existe")]
 def norm(w): return re.sub(r"[«»,.?!:;…\"]", '', w).lower().replace('’', "'")
 
 def chunks(ws, kws):

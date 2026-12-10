@@ -221,8 +221,8 @@ SHORTS += [
  dict(id='s12_le_meilleur_pays_toi', src=(1728.5, 1772.1),
       kw=['toi', 'costa rica', 'exceptionnelle', 'erreur stratégique', 'deux verdicts opposés', "n'existe pas"],
       cards=[
-        sk((1729.8, 1735.7), [('text', 'le classement dépend…', 540, 880, 66, 1729.9), ('text', "d'une variable inconnue", 540, 990, 62, 1732.2),
-            ('icon', 'passport', 540, 1260, 240, 1733.6), ('circle', 540, 1260, 190, 250, 1734.9), ('text', 'TOI', 540, 1560, 130, 1734.7, M)]),
+        sk((1729.8, 1735.7), [('text', 'le classement dépend…', 540, 880, 66, 1729.9), ('text', "d'une variable inconnue", 540, 970, 62, 1732.2),
+            ('icon', 'passport', 540, 1260, 200, 1733.6), ('circle', 540, 1260, 150, 195, 1734.9), ('text', 'TOI', 540, 1590, 130, 1734.7, M)]),
         sk((1738.4, 1754.4), [('text', 'Costa Rica', 540, 860, 92, 1738.5, M), ('icon', 'family', 290, 1080, 200, 1738.7),
             ('text', 'famille', 290, 1240, 62, 1739.0), ('icon', 'plant', 290, 1390, 140, 1741.6), ('check', 290, 1530, 80, 1740.3),
             ('icon', 'brief', 790, 1090, 190, 1743.1), ('text', 'entrepreneur solo', 790, 1240, 54, 1743.5), ('text', 'networking ?', 790, 1370, 56, 1745.2),
