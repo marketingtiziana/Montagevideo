@@ -138,8 +138,8 @@ SHORTS = [
             ('text', 'la balade *vidéo*', 540, 1340, 96, 1649.0, M), ('text', 'dans ton futur quartier', 540, 1460, 62, 1652.2)]),
         sk((1657.2, 1666.0), [('text', 'Sans *filtre*', 540, 980, 110, 1657.4, M), ('text', 'rues · propreté', 540, 1150, 66, 1660.9),
             ('text', 'ambiance · sécurité', 540, 1250, 66, 1663.5)]),
-        sk((1667.4, 1674.8), [('text', '30 min', 290, 1100, 110, 1668.5, M), ('text', '>', 540, 1100, 110, 1670.0, M),
-            ('text', '10 comptes', 790, 1060, 66, 1670.8), ('text', 'Instagram', 790, 1145, 66, 1671.0)]),
+        sk((1667.4, 1674.8), [('text', '30 min', 540, 940, 120, 1668.5, M), ('text', 'de balade vidéo', 540, 1060, 66, 1669.0),
+            ('text', '>', 540, 1190, 90, 1670.0), ('text', '10 comptes Instagram', 540, 1320, 80, 1670.8)]),
       ]),
  dict(id='s12_le_meilleur_pays_toi', src=(1728.5, 1772.1),
       kw=['toi', "n'existe pas"],
@@ -176,7 +176,7 @@ ACCENTS = {
  's08_statut_resident': {0: [('arrow', 420, 1080, 660, 1080, 1434.5)]},
  's09_passeport': {0: [('circle', 790, 1110, 262, 60, 1517.6)], 2: [('check', 540, 1500, 90, 1534.0)]},
  's10_ratio_cout': {1: [('check', 790, 1230, 80, 1595.0)], 2: [('underline', 300, 780, 1400, 1602.2)]},
- 's11_techniques_terrain': {4: [('circle', 290, 1100, 170, 85, 1669.2)]},
+ 's11_techniques_terrain': {4: [('circle', 540, 940, 190, 90, 1669.2)]},
  's12_le_meilleur_pays_toi': {2: [('cross', 540, 1060, 280, 1760.0)], 3: [('underline', 310, 770, 1045, 1765.4)]},
 }
 for _s in SHORTS:
