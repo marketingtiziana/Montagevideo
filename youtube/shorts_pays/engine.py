@@ -109,7 +109,7 @@ def stage_cards(sh, o, total):
         if loc.get('els'):                    # rien n'apparaît pendant la transition de sortie (0,5 s) : avance les derniers éléments
             lim = max(.3, loc['dur'] - 1.0); els = []
             for e in loc['els']:
-                e = list(e); ti = 5 if e[0] in ('icon', 'text', 'arrow', 'circle', 'box', 'bubble') else 4
+                e = list(e); ti = 5 if e[0] in ('icon', 'text', 'arrow', 'circle', 'box', 'bubble', 'graph') else 4
                 if isinstance(e[ti], (int, float)) and e[ti] > lim: e[ti] = round(lim - (e[ti] - lim) * .0, 3)
                 els.append(tuple(e))
             loc['els'] = els
@@ -370,6 +370,31 @@ def FONT_I(sz):
 def ass_col(hexc, a='00'):
     h = hexc.lstrip('#'); return f'&H{a}{h[4:6]}{h[2:4]}{h[0:2]}'.upper()
 
+from PIL import ImageFont
+_PF = {}
+def scrap_lines(SB, a_, b_, y, txt, first, seed):
+    """Mot clé sur un bout de papier déchiré (dessin ASS) : ombre nette, papier ivoire, italique anthracite.
+    Entrée : le papier se plaque d'un coup sec (zoom 135 % -> 100 %, rotation qui se pose), puis les lettres montent."""
+    fs = 92
+    if fs not in _PF: _PF[fs] = ImageFont.truetype('/root/.fonts/PlayfairI.ttf', fs)
+    tw = _PF[fs].getlength(txt) * .74          # largeur rendue par libass ≈ 0,74 × mesure PIL
+    if tw > 880: fs = int(fs * 880 / tw); tw = 880
+    w, h = tw + 70, fs * 1.2
+    rng = np.random.default_rng(seed * 7 + len(txt))
+    top = [(x_, rng.uniform(0, 7)) for x_ in np.arange(0, w + 1, 24)]
+    bot = [(x_, h - rng.uniform(0, 7)) for x_ in np.arange(w, -1, -24)]
+    pts = top + [(w, h * .5)] + bot + [(0, h * .5)]
+    path = 'm ' + ' l '.join(f'{x_:.0f} {y_:.0f}' for x_, y_ in pts)
+    rt = float(rng.uniform(-3, 1.5))
+    an = (r'\fscx135\fscy135\frz%.1f\alpha&HFF&\t(0,50,\alpha&H00&)\t(0,230,0.5,\fscx100\fscy100\frz%.1f)' % (rt - 7, rt)) if first else r'\frz%.1f' % rt
+    T0, T1 = SB.ts_ass(a_), SB.ts_ass(b_)
+    out = [f"Dialogue: 2,{T0},{T1},C,,0,0,0,,{{\\an5\\pos({540 + 7},{y + 11}){an}\\bord0\\shad0\\1c&H000000&\\1a&HA0&\\blur4\\p1}}{path}",
+           f"Dialogue: 3,{T0},{T1},C,,0,0,0,,{{\\an5\\pos(540,{y}){an}\\bord0\\shad0\\1c&HF3F9FD&\\p1}}{path}"]
+    body = ''.join((ch if ch == ' ' else (r'{\alpha&HFF&\t(%d,%d,\alpha&H00&)}' % (90 + i * 14, 210 + i * 14) if first else '') + ch)
+                   for i, ch in enumerate(txt))
+    out.append(f"Dialogue: 4,{T0},{T1},KP,,0,0,0,,{{\\an5\\pos(540,{y + 4}){an}\\fs{fs}}}{body}")
+    return out
+
 def stage_subs(sh, o, kept, total, spans, cards):
     import subs as SB
     SB.FIX[:0] = EXTRA_FIX; SB.FIX += EXTRA_POST
@@ -389,6 +414,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: C,Playfair Italic,84,&H00E4EDF3,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,0,0,1,0,3,5,70,70,0,1
 Style: K,Playfair Italic,100,&H008CA8E0,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,1,0,1,0,3,5,60,60,0,1
 Style: P,Playfair Italic,80,&H0019191A,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,70,70,0,1
+Style: KP,Playfair Italic,92,&H0019191A,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,1,0,1,0,0,5,60,60,0,1
 Style: Q,Playfair Italic,96,&H0019191A,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,1,0,1,0,0,5,60,60,0,1
 
 [Events]
@@ -417,13 +443,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             st = ('Q' if c['kw'] else 'P') if on_paper else ('K' if c['kw'] else 'C')
             y = SUB_Y_CARD if cd is not None else SUB_Y_CAM
             if c['kw']:
-                # mot clé : italique, révélé lettre par lettre (fondu + flou qui se dissipe), espacement qui se resserre,
-                # légère montée — sans gras ni surlignage
-                body = ''.join((ch if ch == ' ' else
-                                (r'{\alpha&HFF&\blur6\t(%d,%d,\alpha&H00&\blur0)}' % (i * 32, i * 32 + 320) if k == 0 else '') + ch)
-                               for i, ch in enumerate(c['txt']))
-                head_ = (r'\an5\move(540,%d,540,%d,0,420)\fsp9\t(0,650,0.6,\fsp1)' % (y + 16, y)) if k == 0 else r'\an5\pos(540,%d)\fsp1' % y
-                lines.append(f"Dialogue: 1,{SB.ts_ass(a_)},{SB.ts_ass(b_)},{st},,0,0,0,,{{{head_}}}{body}")
+                lines.extend(scrap_lines(SB, a_, b_, y, c['txt'], k == 0, len(lines)))
                 continue
             pop = r'\fscx92\fscy92\t(0,100,\fscx100\fscy100)' if k == 0 else ''
             lines.append(f"Dialogue: 1,{SB.ts_ass(a_)},{SB.ts_ass(b_)},{st},,0,0,0,,{{\\an5\\pos(540,{y}){pop}}}{c['txt']}")
@@ -513,14 +533,17 @@ class Broll:
             if not (a <= f < b): continue
             img = self.frame(it, f)
             n = f - a; t_in = ease5((n + 1) / self.TB); t_out = 1.0 if hold else ease5((b - f) / self.TB); t = min(t_in, t_out)
-            z = 1.0 + .06 * (n / max(1, b - a)) + .05 * (1 - t)            # poussée lente + dézoom d'entrée
+            z = 1.0 + .06 * (n / max(1, b - a))            # poussée lente
             M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 960 * (1 - z)]])
             img = cv2.warpAffine(img, M, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
             if mode == 'full':
-                if t < 1:
-                    sg = 14 * (1 - t)
-                    img = cv2.GaussianBlur(img, (0, 0), sg) if sg > .5 else img
-                    frame = (img.astype(np.float32) * t + frame.astype(np.float32) * (1 - t)).astype(np.uint8)
+                if t < 1:                                   # poussée latérale nette : le plan entre par la droite et pousse l'image
+                    entering = t_in < t_out or hold
+                    off = int(round((1 - t) * W))
+                    out = np.empty_like(frame)
+                    if entering: out[:, :W - off] = frame[:, off:]; out[:, W - off:] = img[:, :off]
+                    else: out[:, :W - off] = img[:, off:]; out[:, W - off:] = frame[:, :off]   # sortie : le plan part à gauche
+                    frame = out
                 else: frame = img
             else:
                 x, y, w, h = self.pip; bw = 12
@@ -562,17 +585,10 @@ def stage_compose(sh, o, psegs, total, spans, preview=False):
         seg_len = (starts[k + 1] if k + 1 < len(starts) else total) - starts[k]
         u = (min(f, total - 1) - starts[k]) / max(12, seg_len)
         z = 1.0 + 0.035 * (u if k % 2 == 0 else 1 - u)
-        pk = (min(f, total - 1) - starts[k]) / 6.0
-        if k > 0 and pk < 1: z += .025 * (1 - pk) ** 3          # « punch » d'impact à chaque coupe caméra
+        pk = (min(f, total - 1) - starts[k]) / 5.0
+        if k > 0 and pk < 1: z += .05 * (1 - pk) ** 2          # petit « punch » net à chaque coupe          # « punch » d'impact à chaque coupe caméra
         M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 700 * (1 - z)]])
         frame = cv2.warpAffine(cam, M, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-        if k > 0 and pk < .67:                                   # coupe : flou de zoom radial + halo lumineux qui s'efface
-            acc = frame.astype(np.float32); nS = 3
-            for j in range(1, nS):
-                zz = z * (1 + .01 * j * (1 - pk * 1.5))
-                Mj = np.float32([[zz, 0, 540 * (1 - zz)], [0, zz, 700 * (1 - zz)]])
-                acc += cv2.warpAffine(cam, Mj, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-            frame = (acc / nS).astype(np.uint8)
         frame = broll.apply(f, frame)
         ci = next((i for i, (a, b) in enumerate(spans) if a <= f < b), None)
         if ci is not None:
@@ -582,16 +598,15 @@ def stage_compose(sh, o, psegs, total, spans, preview=False):
             # --- transitions « caméra → incrustation » : à l'entrée, l'image plein cadre se rétracte en fenêtre arrondie
             # vers sa place en haut à droite pendant que la carte se révèle (léger dézoom) ; à la sortie, la fenêtre
             # se redéploie en plein cadre (la carte recule derrière). Courbe ease-in-out quintique.
-            TI = TO = 13
+            TI = TO = 9
             k_in, k_out = f - a, b - 1 - f
             if k_in < TI and a > 0: t_ = ease5((k_in + 1) / TI); mode = 'in'
             elif k_out < TO and b < total: t_ = ease5(k_out / TO); mode = 'out'
             else: t_ = 1.0; mode = None
             if mode:
-                zc = 1.0 + .10 * (1 - t_) if mode == 'in' else 1.0 + .06 * (1 - t_)
+                zc = 1.0 + .05 * (1 - t_) if mode == 'in' else 1.0 + .04 * (1 - t_)
                 Mz = np.float32([[zc, 0, 540 * (1 - zc)], [0, zc, 960 * (1 - zc)]])
                 card = cv2.warpAffine(card, Mz, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-                if mode == 'out': card = (card.astype(np.float32) * (1 - .35 * (1 - t_))).astype(np.uint8)
             rx, ry = lerp(0, px, t_), lerp(0, py, t_); rw, rh = lerp(W, pw, t_), lerp(Hh, ph, t_)
             cf = card.astype(np.float32)
             if t_ > .8:                                     # ombre portée qui apparaît en fin de rétraction
@@ -599,16 +614,7 @@ def stage_compose(sh, o, psegs, total, spans, preview=False):
                 sh_ = shadow; y0, x0 = py - 3 - 40 + 8, px - 3 - 40
                 hh_, ww_ = sh_.shape[:2]
                 cf[max(0, y0):y0 + hh_, max(0, x0):x0 + ww_] *= (1 - al_ * sh_[max(0, -y0):, max(0, -x0):][:Hh - max(0, y0), :W - max(0, x0)])
-            if mode:                                        # flou de mouvement : 3 sous-images entre l'image précédente et celle-ci
-                tp = ease5(k_in / TI) if mode == 'in' else ease5((k_out + 1) / TO)
-                acc = np.zeros_like(cf)
-                for tt in np.linspace(tp, t_, 3):
-                    acc += place_cam(cf.copy(), frame, lerp(0, px, tt), lerp(0, py, tt), lerp(W, pw, tt), lerp(Hh, ph, tt),
-                                     lerp(0, 22, tt), lerp(0, 3, tt), lerp(Hh, 1440, tt))
-                pr = (k_in + 1) / TI if mode == 'in' else 1 - k_out / TO
-                frame = (acc / 3).astype(np.uint8)
-            else:
-                frame = place_cam(cf, frame, rx, ry, rw, rh, lerp(0, 22, t_), lerp(0, 3, t_), lerp(Hh, 1440, t_)).astype(np.uint8)
+            frame = place_cam(cf, frame, rx, ry, rw, rh, lerp(0, 22, t_), lerp(0, 3, t_), lerp(Hh, 1440, t_)).astype(np.uint8)
         if sh.get('hook') and f < round(HK.HOOK * FPS):
             hp = os.path.join(d, 'hook', f'f{f:04d}.png')
             ov = cv2.imread(hp, cv2.IMREAD_UNCHANGED) if os.path.exists(hp) else None

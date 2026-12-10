@@ -75,7 +75,7 @@ SHORTS += [
             ('text', 'août 2026', 250, 1360, 60, 1117.4, ML), ('text', 'visa DTV : *durci*', 250, 1425, 56, 1117.5, L),
             ('text', 'sept. 2026', 250, 1530, 60, 1118.7, ML), ('text', 'exemption : retour à 30 j', 250, 1595, 56, 1118.8, L)],
            note=('Sources', 'thailawonline.com · nationthailand.com · thailand.prd.go.th (2024-2026)', 1110.0)),
-        sk((1127.4, 1131.3), [('text', 'sur 5 ou 10 ans', 540, 900, 70, 1127.5), ('icon', 'chart', 540, 1110, 260, 1127.8),
+        sk((1127.4, 1131.3), [('text', 'sur 5 ou 10 ans', 540, 900, 70, 1127.5), ('graph', 540, 1110, 440, 250, 1127.8, 'zig'),
             ('text', 'Un coût *réel*', 540, 1360, 110, 1128.6, M)]),
         sk((1136.2, 1151.0), [('icon', 'doc', 540, 990, 230, 1136.4), ('text', 'Historique législatif', 540, 1180, 74, 1136.8),
             ('text', '5 dernières années', 540, 1270, 60, 1139.3), ('underline', 340, 740, 1310, 1139.8),
@@ -136,7 +136,7 @@ SHORTS += [
       kw=['taxe cachée', '20 %', 'devises fortes', 'transparence', 'réelle et incontestable'],
       cards=[
         sk((1374.4, 1383.9), [('icon', 'euro', 290, 1040, 220, 1374.6), ('text', 'monnaie instable', 290, 1230, 58, 1374.8),
-            ('arrow', 520, 960, 860, 1230, 1377.7, -.1), ('text', '−20 %', 830, 960, 100, 1379.3, RED),
+            ('graph', 760, 1080, 380, 230, 1377.7, 'down'), ('text', '−20 %', 830, 900, 100, 1379.3, RED),
             ('text', 'une taxe *cachée*', 540, 1440, 104, 1375.4, M)]),
         sk((1384.0, 1395.3), [('text', 'La règle simple', 540, 870, 80, 1384.2, M), ('icon', 'bag', 280, 1100, 200, 1385.8),
             ('text', 'revenus + épargne', 280, 1270, 54, 1385.9), ('arrow', 400, 1100, 650, 1100, 1387.4),

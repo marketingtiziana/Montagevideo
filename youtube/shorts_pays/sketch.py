@@ -78,13 +78,17 @@ CSS = """
 @keyframes float{from{transform:translateY(0) rotate(0)}to{transform:translateY(-9px) rotate(1deg)}}
 @keyframes popt{0%{opacity:0;filter:blur(10px);transform:translate(-50%,-50%) scale(.9)}60%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1.05)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
 @keyframes poptl{0%{opacity:0;filter:blur(10px);transform:translate(-30px,-50%)}100%{opacity:1;filter:blur(0);transform:translate(0,-50%)}}
-/* mots-clés : italique plus grand, lettres qui se révèlent une à une (flou -> net, légère montée), d'abord teintées beige
-   puis qui se posent en encre : une lueur passe sur le mot. Ni gras, ni surlignage. */
-.tx .lab{display:inline-block;font-family:PFI;font-style:italic;font-size:1.14em;margin:0 .03em;white-space:nowrap}
-.tx .lab .lt{display:inline-block;animation:ltin .62s cubic-bezier(.16,1,.3,1) both, ltcol .9s ease both}
-@keyframes ltin{from{opacity:0;filter:blur(7px);transform:translateY(.28em) scale(.96)}to{opacity:1;filter:blur(0);transform:none}}
-@keyframes ltcol{0%,35%{color:#E0A88C}100%{color:var(--ink)}}
-.tx{--ink:#1A1919} .dark .tx{--ink:#F3EDE4}
+/* mots-clés : posés sur un bout de papier déchiré (ombre nette, légère inclinaison), qui se plaque d'un coup sec,
+   puis lettres en italique qui se révèlent. Ni gras, ni surlignage. */
+.tx .lab{display:inline-block;position:relative;margin:0 .08em;filter:drop-shadow(0 .06em .05em rgba(0,0,0,.28));
+  animation:slap .38s cubic-bezier(.2,1.4,.4,1) both;transform-origin:50% 60%}
+.tx .lab .pp{position:absolute;inset:-.1em -.28em -.14em -.28em;background:linear-gradient(176deg,#FFFFFD,#F7F2EA);
+  clip-path:polygon(0% 6%,6% 0%,14% 5%,23% 1%,31% 6%,40% 2%,49% 6%,58% 1%,67% 5%,76% 0%,85% 5%,93% 1%,100% 7%,99% 50%,100% 94%,92% 100%,84% 95%,75% 99%,66% 94%,57% 100%,48% 95%,39% 99%,30% 94%,21% 100%,12% 95%,4% 99%,0% 93%,1% 50%)}
+.dark .tx .lab .pp{background:linear-gradient(176deg,#F7F2EA,#E9E1D5)}
+.tx .lab .tw{position:relative;font-family:PFI;font-style:italic;font-size:1.08em;color:#1A1919;white-space:nowrap}
+.tx .lab .lt{display:inline-block;animation:ltin .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes slap{0%{opacity:0;transform:rotate(-9deg) scale(1.35)}100%{opacity:1;transform:rotate(var(--rt,-2deg)) scale(1)}}
+@keyframes ltin{from{opacity:0;transform:translateY(.22em)}to{opacity:1;transform:none}}
 """
 DARK = [False]
 # ajuste chaque texte : ne déborde jamais du cadre, ne chevauche pas un texte voisin (réduction de taille puis décalage vertical)
@@ -166,9 +170,10 @@ def text(txt, x, y, size, t, opts=None):
     for i, (k, w) in enumerate(units):
         d = t + i * .07
         if k == 'lab':
-            lts = ''.join(f'<span class="lt" style="animation-delay:{d + j * .045:.3f}s,{d + j * .045:.3f}s">{H.escape(ch)}</span>'
+            lts = ''.join(f'<span class="lt" style="animation-delay:{d + .14 + j * .03:.3f}s">{H.escape(ch)}</span>'
                           if ch != ' ' else ' ' for j, ch in enumerate(w))
-            out.append(f'<span class="lab">{lts}</span>')
+            rt = ((len(w) * 7) % 5 - 2) * .8 - 1.2
+            out.append(f'<span class="lab" style="--rt:{rt:.1f}deg;animation-delay:{d:.3f}s"><span class="pp"></span><span class="tw">{lts}</span></span>')
         else:
             out.append(f'<span class="wd" style="animation-delay:{d:.3f}s">{H.escape(w)}</span>')
     s = ' '.join(out)
@@ -186,7 +191,7 @@ def arrow(x1, y1, x2, y2, t, bend=.18):
     cx, cy = mx - dy * bend, my + dx * bend
     a = math.atan2(y2 - cy, x2 - cx); L = 26
     h1 = (x2 - L * math.cos(a - .5), y2 - L * math.sin(a - .5)); h2 = (x2 - L * math.cos(a + .5), y2 - L * math.sin(a + .5))
-    return _line([f'M{x1} {y1} Q{cx:.0f} {cy:.0f} {x2} {y2}', f'M{h1[0]:.0f} {h1[1]:.0f} L{x2} {y2} L{h2[0]:.0f} {h2[1]:.0f}'], t, .4)
+    return _line([f'M{x1} {y1} Q{cx:.0f} {cy:.0f} {x2} {y2}', f'M{h1[0]:.0f} {h1[1]:.0f} L{x2} {y2} L{h2[0]:.0f} {h2[1]:.0f}'], t, .4, 5)
 
 def badge(x, y, s, t, ch):
     return f'<div {_pop(t, 0, "bdg", f"left:{x - s / 2:.0f}px;top:{y - s / 2:.0f}px;width:{s}px;height:{s}px;font-size:{s * .5:.0f}px;transform:none")}>{ch}</div>'.replace('class="bdg" style="--r:0deg;animation:popr', 'class="bdg" style="--r:0deg;animation:popb')
@@ -205,6 +210,22 @@ def bubble(x, y, w, h, t):
     return (f'<div style="position:absolute;left:{l:.0f}px;top:{tp:.0f}px;width:{w}px;height:{h}px;animation:popb .4s cubic-bezier(.3,1.5,.5,1) {t:.3f}s both;transform-origin:15% 100%">'
             f'<div class="card" style="inset:0"></div><svg style="position:absolute;left:{w * .12:.0f}px;top:{h - 2}px" width="70" height="60"><path d="M0 0h60L8 56z" fill="{"#3C404C" if DARK[0] else "#FBF8F3"}"/></svg></div>')
 
+def graph(x, y, w, h, t, kind='up'):
+    """Petit graphe schématique tracé à la main (axes puis courbe, point final) — sans valeurs chiffrées."""
+    l, b = x - w / 2, y + h / 2; r, tp = x + w / 2, y - h / 2
+    axes = [f'M{l} {tp} L{l} {b} L{r} {b}']
+    n = 7; pts = []
+    for i in range(n):
+        u = i / (n - 1); X = l + 20 + u * (w - 40)
+        if kind == 'up': v = .12 + .76 * u ** 1.4 + (.06 if i % 2 else -.03)
+        elif kind == 'down': v = .9 - .78 * u ** 1.2 + (.05 if i % 2 else -.02)
+        else: v = .5 + (.32 if i % 2 else -.28) * (1 - .1 * i)
+        pts.append((X, b - 14 - v * (h - 28)))
+    d = f'M{pts[0][0]:.0f} {pts[0][1]:.0f} ' + ' '.join(f'L{px:.0f} {py:.0f}' for px, py in pts[1:])
+    ex, ey = pts[-1]
+    return (_line(axes, t, .35, 4) + _line([d], t + .3, .8, 6)
+            + f'<div class="bdg" style="left:{ex - 13:.0f}px;top:{ey - 13:.0f}px;width:26px;height:26px;border-width:3px;animation:popb .3s cubic-bezier(.3,1.5,.5,1) {t + 1.05:.3f}s both"></div>')
+
 def scene(c):
     DARK[0] = bool(c.get('dark')); out = []
     for e in c['els']:
@@ -220,6 +241,7 @@ def scene(c):
         elif k == 'strike': out.append(hr(e[1], e[2], e[3], e[4]))
         elif k == 'box': out.append(card(*e[1:]))
         elif k == 'bubble': out.append(bubble(*e[1:]))
+        elif k == 'graph': out.append(graph(*e[1:]))
     # cartes / bulles derrière les objets et textes
     out.sort(key=lambda h: 0 if ('class="card"' in h[:60] or h.startswith('<div style="position:absolute;left') ) else 1)
     note = ''
