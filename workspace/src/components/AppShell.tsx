@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { ChevronRight, Clapperboard, Mail, Menu, Moon, Search, X } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { findNav, NAV } from '../lib/nav'
 import { CommandPalette } from './CommandPalette'
@@ -81,7 +81,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         <nav className="flex-1 overflow-y-auto px-3 py-3 scroll-thin" aria-label="Navigation principale">
           {NAV.map((g) => (
-            <div key={g.label} className={clsx('mb-4', g.highlight && 'rounded-lg bg-[#0d082e] p-1.5', g.cinema && 'rounded-lg border border-line bg-surface p-1.5')}>
+            <div key={g.label} className={clsx('mb-4', g.highlight && 'rounded-lg p-1.5', g.cinema && 'rounded-lg border border-line bg-surface p-1.5')} style={g.highlight ? { background: g.bg ?? '#0d082e' } : undefined}>
               {g.cinema ? (
                 <div className="eyebrow flex items-center gap-1.5 px-2 pb-1.5 pt-1">
                   <Clapperboard size={11} strokeWidth={2} />
@@ -95,6 +95,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   key={it.path}
                   to={it.path}
                   end
+                  style={g.highlight ? ({ '--hl': g.bg ?? '#0d082e' } as CSSProperties) : undefined}
                   className={({ isActive }) =>
                     clsx(
                       'flex h-[30px] items-center rounded-md px-2 text-[13px] transition-colors',
@@ -104,7 +105,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                           : 'font-medium text-ink hover:bg-surface-3'
                         : g.highlight
                         ? isActive
-                          ? 'bg-white font-semibold text-[#0d082e]'
+                          ? 'bg-white font-semibold text-[var(--hl)]'
                           : 'font-medium text-white hover:bg-white/10'
                         : isActive
                           ? 'bg-surface font-medium text-ink shadow-[var(--shadow)] ring-1 ring-line'

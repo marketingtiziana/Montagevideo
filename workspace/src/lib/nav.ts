@@ -9,6 +9,8 @@ export interface NavGroup {
   highlight?: boolean
   /** titre de partie en blanc plein (bulle bleu foncé) */
   whiteLabel?: boolean
+  /** couleur de la bulle (défaut : bleu foncé) */
+  bg?: string
   cinema?: boolean
   items: NavItem[]
 }
@@ -45,6 +47,9 @@ export const NAV: NavGroup[] = [
   },
   {
     label: 'Organisation',
+    highlight: true,
+    whiteLabel: true,
+    bg: '#123d2a',
     items: [
       { path: '/journeys', label: 'Parcours & CTA' },
       { path: '/rhythm', label: 'Rythme de publication' },
