@@ -326,5 +326,7 @@ def page(c):
     dark, mark, deco = bool(c.get('dark')), '', '<style>' + REF_CSS + '</style>'
     if c['tpl'] == 'sketch':
         import sketch; deco += '<style>' + sketch.CSS + '</style>'
+    if c.get('bg'):                       # carte posée sur un B-roll : fond transparent, le plan vidéo est composé dessous
+        deco += '<style>body{background:transparent!important}.paper,.grain,.deco .blob,.deco .dots{display:none!important}</style>'
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}@keyframes cardOff{{to{{opacity:0;height:0;padding:0;margin:0}}}}</style></head>'
             f'<body class="{"dark" if dark else ""}"><div class="paper"></div>{deco}<div class="grain"></div>{mark}{TPL[c["tpl"]](c)}</body></html>')

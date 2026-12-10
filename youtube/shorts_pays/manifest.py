@@ -201,18 +201,37 @@ for _s in SHORTS: _s['hook'] = HOOKS[_s['id']]
 
 # ---- B-roll (Pexels, licence libre ; crédits dans assets/broll/CREDITS.txt) : (début, fin, fichier, 'full' | 'pip'), temps SOURCE,
 # uniquement sur des passages caméra (jamais sur une carte).
-BROLL = {
- 's01_meilleur_pays': [(960.2, 962.9, 'beach_turquoise', 'full')],
- 's02_stabilite_politique': [(1079.4, 1082.6, 'airport_luggage', 'full')],
- 's03_stabilite_juridique': [(1121.6, 1126.9, 'laptop_office', 'full'), (1131.8, 1136.1, 'writing_paper', 'full')],
- 's04_perennite_fiscale': [(1196.0, 1201.0, 'beach_coast', 'full')],
- 's05_trois_questions': [(1272.6, 1277.6, 'dubai_highway', 'full')],
- 's06_prison_doree': [(1331.0, 1338.4, 'sign_woman', 'full'), (1351.2, 1358.2, 'cash_count', 'full')],
- 's07_taxe_cachee': [(1395.5, 1398.8, 'laptop_woman', 'full')],
- 's08_statut_resident': [(1447.3, 1452.7, 'walk_sidewalk', 'full'), (1471.4, 1476.5, 'sign_docs', 'full')],
- 's09_passeport': [(1490.7, 1495.6, 'airport_wait', 'full'), (1499.3, 1503.7, 'kl_bridge', 'full')],
- 's10_ratio_cout': [(1560.4, 1567.4, 'grocery_timelapse', 'full'), (1576.1, 1580.3, 'dubai_sunset', 'full')],
- 's11_techniques_terrain': [(1630.6, 1637.4, 'grocery_mask', 'full'), (1644.3, 1648.2, 'walk_scooter', 'full')],
+BROLL = {      # temps en secondes de SORTIE (< 500) : fenêtres caméra libres, ≥ 2,5 s, 0,5 s d'écart avec les cartes
+ 's01_meilleur_pays': [(3.4, 7.1, 'beach_turquoise', 'full'), (27.3, 31.2, 'laptop_typing', 'pip')],
+ 's02_stabilite_politique': [(7.4, 11.3, 'sign_docs', 'pip'), (16.8, 20.6, 'laptop_office', 'full'), (22.0, 26.0, 'writing_paper', 'pip'),
+                             (34.9, 39.3, 'airport_luggage', 'full')],
+ 's03_stabilite_juridique': [(14.1, 17.5, 'laptop_office', 'full'), (22.1, 25.2, 'writing_paper', 'pip')],
+ 's04_perennite_fiscale': [(25.8, 30.2, 'beach_coast', 'full')],
+ 's05_trois_questions': [(31.1, 34.4, 'dubai_highway', 'full')],
+ 's06_prison_doree': [(21.3, 27.2, 'sign_woman', 'full'), (36.9, 39.6, 'cash_count', 'full')],
+ 's07_taxe_cachee': [],
+ 's08_statut_resident': [(18.0, 20.5, 'walk_sidewalk', 'full'), (37.2, 40.5, 'sign_docs', 'full')],
+ 's09_passeport': [(3.4, 8.1, 'airport_wait', 'full')],
+ 's10_ratio_cout': [(3.4, 6.5, 'grocery_timelapse', 'full'), (14.0, 16.9, 'dubai_sunset', 'full')],
+ 's11_techniques_terrain': [(13.1, 16.8, 'grocery_mask', 'full')],
  's12_le_meilleur_pays_toi': [],
 }
+# cartes posées sur un B-roll assombri (le plan défile derrière les mots et les dessins)
+CARD_BG = {
+ 's01_meilleur_pays': {1: 'airport_bridge'},
+ 's02_stabilite_politique': {2: 'airport_wait', 3: 'kl_tower'},
+ 's03_stabilite_juridique': {0: 'beach_waves'},
+ 's04_perennite_fiscale': {2: 'beach_waves'},
+ 's05_trois_questions': {0: 'cash_plan', 2: 'sign_closeup'},
+ 's06_prison_doree': {1: 'cash_desk', 3: 'dubai_street'},
+ 's07_taxe_cachee': {1: 'cash_count', 2: 'laptop_typing'},
+ 's08_statut_resident': {1: 'laptop_woman', 4: 'laptop_office'},
+ 's09_passeport': {1: 'airport_luggage', 2: 'sign_docs'},
+ 's10_ratio_cout': {1: 'dubai_street', 2: 'cash_plan'},
+ 's11_techniques_terrain': {1: 'grocery_aisle', 3: 'walk_sidewalk'},
+ 's12_le_meilleur_pays_toi': {1: 'beach_coast', 3: 'beach_turquoise'},
+}
 for _s in SHORTS: _s['broll'] = BROLL.get(_s['id'], [])
+
+for _s in SHORTS:
+    for _k, _bg in CARD_BG.get(_s['id'], {}).items(): _s['cards'][_k]['bg'] = _bg; _s['cards'][_k]['dark'] = True

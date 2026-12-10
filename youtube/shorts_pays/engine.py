@@ -517,15 +517,15 @@ class Broll:
     def __init__(self, sh, o, spans):
         self.items = []
         for t0, t1, name, mode in sh.get('broll', ()):
-            a, b = round(o(t0) * FPS), round(o(t1) * FPS)
+            a, b = (round(t0 * FPS), round(t1 * FPS)) if t0 < 500 else (round(o(t0) * FPS), round(o(t1) * FPS))   # < 500 : secondes de sortie
             for ca, cb in spans:                      # jamais sur une carte : on garde 5 images d'écart
                 if a < ca <= b + 12: b = min(b, ca - 12)
                 if ca <= a < cb + 12: a = max(a, cb + 12)
             if sh.get('hook'): a = max(a, round(HK.HOOK * FPS))     # l'accroche s'affiche sur le visage
-            if b - a >= 62: self.items.append([a, b, name, 'full', None, False])
+            if b - a >= 62: self.items.append([a, b, name, mode, None, False])
         for p_, n_ in zip(self.items, self.items[1:]):              # plans qui se suivent : fondu direct de l'un à l'autre
             if n_[0] - p_[1] <= 8 and p_[3] == n_[3] == 'full': p_[1] = n_[0] + self.TB; p_[5] = True
-        y0 = 170; self.pip = (44, y0, 330, 440)
+        self.pip = (30, 150, 270, 360)
     def frame(self, it, f):
         if it[4] is None: it[4] = cv2.VideoCapture(os.path.join(BROLL_DIR, it[2] + '.mp4'))
         ok, img = it[4].read()
@@ -541,8 +541,20 @@ class Broll:
             z = 1.0 + .06 * (n / max(1, b - a))            # poussée lente
             M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 960 * (1 - z)]])
             img = cv2.warpAffine(img, M, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-            if t < 1: frame = (img.astype(np.float32) * t + frame.astype(np.float32) * (1 - t)).astype(np.uint8)
-            else: frame = img
+            if mode == 'full':
+                if t < 1: frame = (img.astype(np.float32) * t + frame.astype(np.float32) * (1 - t)).astype(np.uint8)
+                else: frame = img
+            else:                                           # incrustation polaroïd fixe, en fondu (pas de rotation animée)
+                x, y, w, h = self.pip; bw = 12
+                pic = cv2.resize(img[160:1760], (w, h), interpolation=cv2.INTER_AREA)
+                card = np.empty((h + 2 * bw, w + 2 * bw, 3), np.uint8); card[:] = (228, 237, 243); card[bw:bw + h, bw:bw + w] = pic
+                R = cv2.getRotationMatrix2D(((w + 2 * bw) / 2, (h + 2 * bw) / 2), -3.0, 1.0)
+                R[0, 2] += x + w / 2 - (w + 2 * bw) / 2; R[1, 2] += y + h / 2 - (h + 2 * bw) / 2
+                warped = cv2.warpAffine(card, R, (W, Hh), flags=cv2.INTER_LINEAR)
+                m = cv2.warpAffine(np.ones(card.shape[:2], np.float32), R, (W, Hh), flags=cv2.INTER_LINEAR)[:, :, None]
+                shd = cv2.GaussianBlur(np.roll(m[:, :, 0], (14, 8), (0, 1)), (0, 0), 14)[:, :, None] * .35 * t
+                fr = frame.astype(np.float32) * (1 - shd)
+                frame = (warped.astype(np.float32) * m * t + fr * (1 - m * t)).astype(np.uint8)
         return frame
 
 def stage_compose(sh, o, psegs, total, spans, preview=False):
@@ -559,7 +571,7 @@ def stage_compose(sh, o, psegs, total, spans, preview=False):
     px, py, pw, ph = PIP; mask = rounded_mask(pw, ph, 22); bmask = rounded_mask(pw + 6, ph + 6, 24)
     shadow = cv2.GaussianBlur(np.pad(bmask[:, :, 0], 40), (0, 0), 12)[:, :, None] * .2
     n_total = total + round(CTA_DUR * FPS); last = None; fsz = W * Hh * 3
-    broll = Broll(sh, o, spans); last_card = None
+    broll = Broll(sh, o, spans); last_card = None; bgcap = {}
     for f in range(n_total):
         if f < total:
             buf = dec.stdout.read(fsz)
@@ -577,7 +589,20 @@ def stage_compose(sh, o, psegs, total, spans, preview=False):
         if ci is not None:
             a, b = spans[ci]
             png = os.path.join(d, f'card{ci:02d}', f'f{min(f - a, b - a - 1):04d}.png')
-            card = cv2.imread(png, cv2.IMREAD_COLOR)
+            card = cv2.imread(png, cv2.IMREAD_UNCHANGED)
+            cdef = sh['cards'][ci] if ci < len(sh['cards']) else {}
+            if card.shape[2] == 4:
+                if cdef.get('bg'):
+                    if ci not in bgcap: bgcap[ci] = cv2.VideoCapture(os.path.join(BROLL_DIR, cdef['bg'] + '.mp4'))
+                    ok, bimg = bgcap[ci].read()
+                    if not ok: bgcap[ci].set(cv2.CAP_PROP_POS_FRAMES, 0); ok, bimg = bgcap[ci].read()
+                    bimg = cv2.resize(bimg, (W, Hh)) if bimg.shape[:2] != (Hh, W) else bimg
+                    zb = 1.0 + .05 * (f - a) / max(1, b - a)
+                    bimg = cv2.warpAffine(bimg, np.float32([[zb, 0, 540 * (1 - zb)], [0, zb, 960 * (1 - zb)]]), (W, Hh), borderMode=cv2.BORDER_REFLECT)
+                    base = grade(bimg).astype(np.float32) * .5 + np.float32([26, 25, 25]) * .5 * 0
+                    al = card[:, :, 3:4].astype(np.float32) / 255
+                    card = (card[:, :, :3] * al + base * (1 - al)).astype(np.uint8)
+                else: card = card[:, :, :3]
             # fondu enchaîné court (6 images) ; la caméra est déjà dans sa fenêtre en haut à droite
             cf = card.astype(np.float32)
             sh_ = shadow; y0, x0 = py - 3 - 40 + 8, px - 3 - 40; hh_, ww_ = sh_.shape[:2]
