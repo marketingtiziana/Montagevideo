@@ -1,6 +1,8 @@
 import { Check, ChevronDown, ChevronUp, Plus, RefreshCw, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Page } from '../components/AppShell'
+import { formatsTournage } from '../lib/seed/formatsTournage'
 import { PageHeader } from '../components/ui'
 
 /* À tourner : to-do partagée des contenus à tourner, triée par priorité. Cocher un contenu le barre (tourné).
@@ -17,7 +19,9 @@ const PRIO = [
 ] as const
 const BRAND: Record<string, string> = { fn: 'Fynovates', tz: 'Tiziana' }
 
-interface Todo { id: string; created_at: string; title: string; brand: string; priority: number; note: string | null; done: boolean; done_at: string | null }
+interface TodoItem { q: string; format: string | null; subs: string[]; done?: boolean }
+interface Todo { id: string; created_at: string; title: string; brand: string; priority: number; note: string | null; done: boolean; done_at: string | null; source?: string | null; items?: TodoItem[] | null }
+const FMT = new Map(formatsTournage.map((f) => [f.id, f]))
 
 const fmt = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })
 
@@ -30,6 +34,8 @@ export default function ShootTodo() {
   const [note, setNote] = useState('')
   const [filter, setFilter] = useState<'all' | 'fn' | 'tz'>('all')
   const [showDone, setShowDone] = useState(true)
+  const [open, setOpen] = useState<Set<string>>(new Set())
+  const flip = (id: string) => setOpen((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n })
 
   const load = useCallback(async () => {
     try {
@@ -87,7 +93,49 @@ export default function ShootTodo() {
             <span>{BRAND[t.brand]}</span>
             {t.note && <span>· {t.note}</span>}
             {t.done && t.done_at && <span>· tourné le {fmt(t.done_at)}</span>}
+            {!!t.items?.length && (
+              <button type="button" onClick={() => flip(t.id)} className="inline-flex items-center gap-0.5 font-medium text-ink-2 hover:text-ink" data-expand>
+                · {open.has(t.id) ? 'Masquer' : 'Voir'} les questions ({t.items.filter((x) => x.done).length}/{t.items.length})
+                {open.has(t.id) ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+              </button>
+            )}
           </div>
+          {!!t.items?.length && open.has(t.id) && (
+            <ol className="mt-2 space-y-2.5 border-l border-line pl-3">
+              {t.items.map((it, i) => {
+                const f = it.format ? FMT.get(it.format) : undefined
+                return (
+                  <li key={i} className="flex items-start gap-2.5" data-item>
+                    <button
+                      type="button"
+                      onClick={() => patch(t.id, { items: t.items!.map((x, j) => (j === i ? { ...x, done: !x.done } : x)) })}
+                      aria-label={it.done ? 'Marquer comme à tourner' : 'Marquer comme tourné'}
+                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border ${it.done ? 'border-ink bg-ink text-surface' : 'border-line-strong bg-surface hover:border-ink'}`}
+                    >
+                      {it.done && <Check size={10} strokeWidth={3} />}
+                    </button>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
+                        <span className={`flex-1 text-[13px] leading-snug ${it.done ? 'text-ink-3 line-through' : 'text-ink'}`}>{it.q}</span>
+                        {f && (
+                          <Link to={`/formats-tournage#${f.id}`} className="shrink-0 rounded border border-line px-1.5 py-0.5 text-[10.5px] text-ink-2 hover:text-ink">
+                            {f.n} {f.name}
+                          </Link>
+                        )}
+                      </div>
+                      {!it.done && it.subs.length > 0 && (
+                        <ul className="mt-1 space-y-0.5 text-[12px] text-ink-3">
+                          {it.subs.map((s, k) => (
+                            <li key={k}>– {s}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                )
+              })}
+            </ol>
+          )}
         </div>
         {!t.done && (
           <div className="flex items-center gap-0.5 opacity-60 group-hover:opacity-100">

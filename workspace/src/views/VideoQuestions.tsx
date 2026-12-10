@@ -1,5 +1,5 @@
-import { Check, ChevronDown, Copy, Search, Trash2 } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { Check, ChevronDown, Clapperboard, Copy, Search, Trash2 } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page } from '../components/AppShell'
 import { PageHeader } from '../components/ui'
@@ -15,6 +15,8 @@ import type { PillarId } from '../lib/types'
    La sélection de Tiziana reste dans ce navigateur (confort de lecture). */
 
 const KEY = 'fyn-video-questions-selection'
+const TODO_API = 'https://rscnqkmeczicigxvgtxf.supabase.co/rest/v1/shoot_todo'
+const SB = { apikey: 'sb_publishable_ZRFyPyUJEUMWpaxnESChaA_j3EZGLV2', 'Content-Type': 'application/json' }
 const ANGLES: QAngle[] = ['Fondamentaux', 'Méthode', 'Cas pratique', 'Erreurs fréquentes', 'Comparatif']
 const byProblem = new Map(problems.map((p) => [p.id, p]))
 const FMT = new Map(formatsTournage.map((f) => [f.id, f]))
@@ -66,6 +68,47 @@ export default function VideoQuestions() {
   const [q, setQ] = useState('')
   const [copied, setCopied] = useState(false)
   const [planOpen, setPlanOpen] = useState(false)
+  /* thématiques déjà envoyées dans « À tourner » : source → tourné ou non */
+  const [sent, setSent] = useState<Map<string, boolean>>(new Map())
+  const [sending, setSending] = useState('')
+  const [sendErr, setSendErr] = useState('')
+  const loadSent = useCallback(async () => {
+    try {
+      const r = await fetch(`${TODO_API}?select=source,done&source=not.is.null`, { headers: SB })
+      if (r.ok) setSent(new Map((await r.json()).map((x: { source: string; done: boolean }) => [x.source, x.done])))
+    } catch {
+      /* hors ligne */
+    }
+  }, [])
+  useEffect(() => {
+    loadSent()
+  }, [loadSent])
+  const sendToShoot = async (problemId: string) => {
+    const p = byProblem.get(problemId)
+    if (!p || sending) return
+    const qs = videoQuestions.filter((v) => v.problem === problemId)
+    setSending(problemId)
+    setSendErr('')
+    try {
+      const r = await fetch(TODO_API, {
+        method: 'POST',
+        headers: SB,
+        body: JSON.stringify({
+          title: `Vidéo académique : ${p.title}`,
+          brand: 'fn',
+          priority: 2,
+          note: `${PILLARS[p.pillar].short} · ${qs.length} question${qs.length > 1 ? 's' : ''}`,
+          source: problemId,
+          items: qs.map((v) => ({ q: v.q, format: questionPlan[v.id]?.format ?? null, subs: questionPlan[v.id]?.subs ?? [], done: false })),
+        }),
+      })
+      if (!r.ok) throw new Error()
+      await loadSent()
+    } catch {
+      setSendErr('Envoi impossible pour le moment, réessaie.')
+    }
+    setSending('')
+  }
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify(sel))
@@ -255,7 +298,8 @@ export default function VideoQuestions() {
             <div className="text-[12px] text-ink-3">{list.length} question{list.length > 1 ? 's' : ''}</div>
           </div>
 
-          {list.length === 0 && <p className="rounded-xl border border-line bg-surface p-6 text-center text-[13px] text-ink-3">Aucune question ne correspond à ces filtres.</p>}
+          {sendErr && <p className="mb-3 text-[13px] text-red-600">{sendErr}</p>}
+                    {list.length === 0 && <p className="rounded-xl border border-line bg-surface p-6 text-center text-[13px] text-ink-3">Aucune question ne correspond à ces filtres.</p>}
 
           {view === 'theme' ? (
             <div className="space-y-8">
@@ -278,7 +322,18 @@ export default function VideoQuestions() {
                               <span className="mr-2 text-[11px] font-normal tabular-nums text-ink-3">{p.id.replace('PB-', '')}</span>
                               {p.title}
                             </h3>
-                            <span className="text-[11.5px] text-ink-3">{qs.length} question{qs.length > 1 ? 's' : ''}</span>
+                            <div className="flex items-center gap-2">
+                              <span className="text-[11.5px] text-ink-3">{qs.length} question{qs.length > 1 ? 's' : ''}</span>
+                              {sent.has(problemId) ? (
+                                <Link to="/a-tourner" className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-2 px-2 py-1 text-[11.5px] text-ink-2 hover:text-ink" data-sent={problemId}>
+                                  <Check size={12} /> {sent.get(problemId) ? 'Tourné' : 'Dans « À tourner »'}
+                                </Link>
+                              ) : (
+                                <button type="button" onClick={() => sendToShoot(problemId)} disabled={!!sending} data-send={problemId} className="inline-flex items-center gap-1 rounded-md bg-ink px-2 py-1 text-[11.5px] font-medium text-surface hover:opacity-90 disabled:opacity-50">
+                                  <Clapperboard size={12} /> {sending === problemId ? 'Envoi…' : 'Ajouter à « À tourner »'}
+                                </button>
+                              )}
+                            </div>
                           </div>
                           <p className="mt-1 text-[12px] leading-relaxed text-ink-3">{p.situation}</p>
                           <ul className="mt-1 divide-y divide-line">
