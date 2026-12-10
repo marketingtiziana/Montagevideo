@@ -219,8 +219,8 @@ def stage_audio(sh, segs, psegs, o, total, spans, events):
         if not in_card(t): put(M.whoosh(.28, seed=50 + i), t - .14, .22)          # whoosh discret sur chaque coupe caméra
     for i, (a, b) in enumerate(spans):
         if b <= a: continue
-        put(M.whoosh(.42, seed=i), a / FPS - .2, .4)                                # entrée de carte
-        if i < len(spans) - 1: put(M.whoosh(.32, seed=90 + i), b / FPS - .16, .22)
+        put(M.whoosh(.5, seed=i), a / FPS - .08, .45)                                # entrée de carte
+        if i < len(spans) - 1: put(M.whoosh(.5, seed=90 + i), (b - 13) / FPS - .05, .4)
     if sh.get('hook'): put(M.whoosh(.5, seed=7), 0.0, .35)   # sortie
     for ev in events:
         t, kind = ev[0], ev[1]
@@ -326,20 +326,20 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: C,Playfair Italic,84,&H00E4EDF3,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,0,0,1,0,3,5,70,70,0,1
-Style: K,Inter Black,86,&H008CA8E0,&H00FFFFFF,&H3019191A,&H80000000,0,0,0,0,100,100,2,0,1,3,3,5,60,60,0,1
+Style: K,Inter Black,84,&H0019191A,&H00FFFFFF,&H008CA8E0,&H008CA8E0,0,0,0,0,100,100,2,0,3,14,0,5,60,60,0,1
 Style: P,Playfair Italic,80,&H0019191A,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,70,70,0,1
-Style: Q,Inter Black,82,&H0019191A,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,2,0,1,0,0,5,60,60,0,1
+Style: Q,Inter Black,80,&H0019191A,&H00FFFFFF,&H008CA8E0,&H008CA8E0,0,0,0,0,100,100,2,0,3,14,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     def card_at(t):
-        for c, (a, b) in zip(cards, spans):
-            if a / FPS - .02 <= t < b / FPS: return c
+        for c, (a, b) in zip(cards, spans):          # mi-transition : le style bascule quand la carte domine l'écran
+            if (a + (6 if a > 0 else 0)) / FPS - .02 <= t < (b - (6 if b < total else 0)) / FPS: return c
         return None
     lines, srt = [], []
     h0 = HK.HOOK if sh.get('hook') else 0.0
-    bounds = sorted({a / FPS for a, b in spans if b > a} | {b / FPS for a, b in spans if b > a})
+    bounds = sorted({(a + (6 if a > 0 else 0)) / FPS for a, b in spans if b > a} | {(b - (6 if b < total else 0)) / FPS for a, b in spans if b > a})
     for i, c in enumerate(cs):
         e = min(c['e'], total / FPS - .02)
         if e <= c['s']: continue
@@ -355,7 +355,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             on_paper = cd is not None and not cd.get('dark')
             st = ('Q' if c['kw'] else 'P') if on_paper else ('K' if c['kw'] else 'C')
             y = SUB_Y_CARD if cd is not None else SUB_Y_CAM
-            pop = ((r'\fscx80\fscy80\t(0,110,\fscx115\fscy115)\t(110,220,\fscx100\fscy100)' if c['kw']
+            pop = ((r'\frz-2\fscx60\fscy60\t(0,120,\fscx114\fscy114)\t(120,240,\fscx100\fscy100)' if c['kw']
                    else r'\fscx92\fscy92\t(0,100,\fscx100\fscy100)') if k == 0 else '')
             lines.append(f"Dialogue: 1,{SB.ts_ass(a_)},{SB.ts_ass(b_)},{st},,0,0,0,,{{\\an5\\pos(540,{y}){pop}}}{c['txt']}")
     d = os.path.join(BUILD, sh['id'])
@@ -369,6 +369,27 @@ def rounded_mask(w, h, r):
     m = np.zeros((h, w), np.uint8); cv2.rectangle(m, (r, 0), (w - r, h), 255, -1); cv2.rectangle(m, (0, r), (w, h - r), 255, -1)
     for cx, cy in ((r, r), (w - r - 1, r), (r, h - r - 1), (w - r - 1, h - r - 1)): cv2.circle(m, (cx, cy), r, 255, -1, cv2.LINE_AA)
     return m.astype(np.float32)[:, :, None] / 255
+
+def ease5(x):
+    x = min(1.0, max(0.0, x)); return 16 * x ** 5 if x < .5 else 1 - (-2 * x + 2) ** 5 / 2
+def lerp(a, b, t): return a + (b - a) * t
+IVORY = np.array([228, 237, 243], np.float32)        # #F3EDE4 en BGR
+def place_cam(base, cam, x, y, w, h, r, bw, ch):
+    """Colle l'image caméra (haut de cadre recadré à ch px) dans un rectangle arrondi bordé d'ivoire."""
+    x, y, w, h = int(round(x)), int(round(y)), max(4, int(round(w))), max(4, int(round(h)))
+    if w >= W and h >= Hh and x <= 0 and y <= 0: return cam.astype(np.float32)
+    pic = cv2.resize(cam[0:int(round(ch))], (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)
+    def paste(img, m, X, Y):
+        x0, y0 = max(0, X), max(0, Y); x1, y1 = min(W, X + img.shape[1]), min(Hh, Y + img.shape[0])
+        if x1 <= x0 or y1 <= y0: return
+        sl = (slice(y0 - Y, y1 - Y), slice(x0 - X, x1 - X))
+        base[y0:y1, x0:x1] = img[sl] * m[sl] + base[y0:y1, x0:x1] * (1 - m[sl])
+    bwi = int(round(bw))
+    if bwi > 0:
+        ow, oh = w + 2 * bwi, h + 2 * bwi
+        paste(np.broadcast_to(IVORY, (oh, ow, 3)), rounded_mask(ow, oh, max(1, int(r + bwi))), x - bwi, y - bwi)
+    paste(pic, rounded_mask(w, h, max(1, int(r))) if r >= 1 else np.ones((h, w, 1), np.float32), x, y)
+    return base
 
 def stage_compose(sh, psegs, total, spans, preview=False):
     d = os.path.join(BUILD, sh['id'])
@@ -394,6 +415,8 @@ def stage_compose(sh, psegs, total, spans, preview=False):
         seg_len = (starts[k + 1] if k + 1 < len(starts) else total) - starts[k]
         u = (min(f, total - 1) - starts[k]) / max(12, seg_len)
         z = 1.0 + 0.035 * (u if k % 2 == 0 else 1 - u)
+        pk = (min(f, total - 1) - starts[k]) / 6.0
+        if k > 0 and pk < 1: z += .07 * (1 - pk) ** 3          # « punch » d'impact à chaque coupe caméra
         M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 700 * (1 - z)]])
         frame = cv2.warpAffine(cam, M, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         ci = next((i for i, (a, b) in enumerate(spans) if a <= f < b), None)
@@ -401,45 +424,27 @@ def stage_compose(sh, psegs, total, spans, preview=False):
             a, b = spans[ci]
             png = os.path.join(d, f'card{ci:02d}', f'f{min(f - a, b - a - 1):04d}.png')
             card = cv2.imread(png, cv2.IMREAD_COLOR)
-            if ci < len(spans) - 1:                       # incrustation caméra (sauf sur le carton final)
-                sc = 1.0
-                pip = cv2.resize(frame[0:1440, :], (pw, ph), interpolation=cv2.INTER_AREA).astype(np.float32)
-                bw, bh = pw + 6, ph + 6
-                IV = np.array([228, 237, 243], np.float32)   # bord soie ivoire #F3EDE4 (BGR)
-                full = np.empty((bh, bw, 3), np.float32); full[:] = IV; full[3:3 + ph, 3:3 + pw] = pip * mask + IV * (1 - mask)
-                if sc != 1.0:
-                    nw, nh = max(2, int(bw * sc)), max(2, int(bh * sc))
-                    full = cv2.resize(full, (nw, nh)); bm = cv2.resize(bmask, (nw, nh))[:, :, None]
-                else: nw, nh, bm = bw, bh, bmask
-                cx, cy = px - 3 + (bw - nw) // 2, py - 3 + (bh - nh) // 2
-                cf = card.astype(np.float32)
-                sh_ = cv2.resize(shadow, (nw + 80, nh + 80))[:, :, None]
-                y0, x0 = cy - 40 + 8, cx - 40
-                ys, xs = slice(max(0, y0), min(Hh, y0 + nh + 80)), slice(max(0, x0), min(W, x0 + nw + 80))
-                cf[ys, xs] *= (1 - sh_[ys.start - y0:ys.stop - y0, xs.start - x0:xs.stop - x0])
-                cf[cy:cy + nh, cx:cx + nw] = full * bm + cf[cy:cy + nh, cx:cx + nw] * (1 - bm)
-                comp = cf.astype(np.uint8)
-            else: comp = card
-            # transitions fluides : la carte glisse depuis le bas (entrée) et repart vers le haut (sortie), ease-out cubique
-            TI, TO = 8, 7
-            if f - a < TI and a > 0:
-                e_ = 1 - (1 - (f - a + 1) / TI) ** 3; off = int(round(Hh * (1 - e_)))
-                out_ = frame.copy()
-                if off < Hh:
-                    out_[off:] = comp[:Hh - off]
-                    sh0 = max(0, off - 40); g = np.linspace(1, .55, off - sh0, dtype=np.float32)[:, None, None]
-                    if off > sh0: out_[sh0:off] = (out_[sh0:off] * g).astype(np.uint8)
-                frame = out_
-            elif b - f <= TO and b < total:
-                e_ = 1 - (1 - (b - f) / (TO + 1)) ** 3
-                e_ = (b - f) / (TO + 1); e_ = e_ * e_ * (3 - 2 * e_); off = int(round(Hh * (1 - e_)))
-                out_ = frame.copy()
-                if off < Hh:
-                    out_[:Hh - off] = comp[off:]
-                    st_ = Hh - off; en_ = min(Hh, st_ + 40); g = np.linspace(.55, 1, en_ - st_, dtype=np.float32)[:, None, None]
-                    if en_ > st_: out_[st_:en_] = (out_[st_:en_] * g).astype(np.uint8)
-                frame = out_
-            else: frame = comp
+            # --- transitions « caméra → incrustation » : à l'entrée, l'image plein cadre se rétracte en fenêtre arrondie
+            # vers sa place en haut à droite pendant que la carte se révèle (léger dézoom) ; à la sortie, la fenêtre
+            # se redéploie en plein cadre (la carte recule derrière). Courbe ease-in-out quintique.
+            TI = TO = 13
+            k_in, k_out = f - a, b - 1 - f
+            if k_in < TI and a > 0: t_ = ease5((k_in + 1) / TI); mode = 'in'
+            elif k_out < TO and b < total: t_ = ease5(k_out / TO); mode = 'out'
+            else: t_ = 1.0; mode = None
+            if mode:
+                zc = 1.0 + .10 * (1 - t_) if mode == 'in' else 1.0 + .06 * (1 - t_)
+                Mz = np.float32([[zc, 0, 540 * (1 - zc)], [0, zc, 960 * (1 - zc)]])
+                card = cv2.warpAffine(card, Mz, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+                if mode == 'out': card = (card.astype(np.float32) * (1 - .35 * (1 - t_))).astype(np.uint8)
+            rx, ry = lerp(0, px, t_), lerp(0, py, t_); rw, rh = lerp(W, pw, t_), lerp(Hh, ph, t_)
+            cf = card.astype(np.float32)
+            if t_ > .8:                                     # ombre portée qui apparaît en fin de rétraction
+                al_ = (t_ - .8) / .2
+                sh_ = shadow; y0, x0 = py - 3 - 40 + 8, px - 3 - 40
+                hh_, ww_ = sh_.shape[:2]
+                cf[max(0, y0):y0 + hh_, max(0, x0):x0 + ww_] *= (1 - al_ * sh_[max(0, -y0):, max(0, -x0):][:Hh - max(0, y0), :W - max(0, x0)])
+            frame = place_cam(cf, frame, rx, ry, rw, rh, lerp(0, 22, t_), lerp(0, 3, t_), lerp(Hh, 1440, t_)).astype(np.uint8)
         if sh.get('hook') and f < round(HK.HOOK * FPS):
             hp = os.path.join(d, 'hook', f'f{f:04d}.png')
             ov = cv2.imread(hp, cv2.IMREAD_UNCHANGED) if os.path.exists(hp) else None

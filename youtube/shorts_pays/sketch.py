@@ -48,8 +48,9 @@ CSS = """
 .dark .b1{background:#3C404C;opacity:.9}.dark .b2{background:#E0A88C;opacity:.16}
 @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,-60px) scale(1.12)}}
 @keyframes drift2{from{transform:translate(0,0)}to{transform:translate(-80px,-90px) scale(1.1)}}
-.frm{position:absolute;left:38px;right:38px;top:38px;bottom:38px;border:2px solid rgba(60,64,76,.22);border-radius:44px;
-  animation:fin .6s ease .05s both}
+.frm{position:absolute;left:38px;right:38px;top:38px;bottom:38px;transform-origin:50% 50%;border:2px solid rgba(60,64,76,.22);border-radius:44px;
+  animation:frmin .8s cubic-bezier(.16,1,.3,1) .05s both}
+@keyframes frmin{from{opacity:0;transform:scale(1.08)}}
 .dark .frm{border-color:rgba(243,237,228,.14)}
 .cm{position:absolute;width:26px;height:26px;border-color:#E0A88C;border-style:solid;border-width:0;animation:fin .5s ease .2s both}
 .cm.a{left:70px;bottom:70px;border-left-width:4px;border-bottom-width:4px}.cm.b{right:70px;bottom:70px;border-right-width:4px;border-bottom-width:4px}
@@ -60,6 +61,8 @@ CSS = """
 .cloud{position:absolute;left:50%;top:8%;width:78%;margin-left:-39%;height:26%}
 /* scène remontée et resserrée (zone utile 600-1450, marges latérales) + lente poussée caméra */
 .stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 860px;transform:translateY(-250px) scale(.9)}
+.intro{position:absolute;inset:0;transform-origin:540px 1000px;animation:intro .9s cubic-bezier(.16,1,.3,1) 0s both}
+@keyframes intro{from{transform:scale(1.18) rotate(-3deg) translateY(60px);filter:blur(6px)}to{transform:none;filter:blur(0)}}
 .zoom{position:absolute;inset:0;transform-origin:540px 1000px;animation:zoomin var(--dur) linear 0s both}
 @keyframes zoomin{from{transform:scale(1)}to{transform:scale(1.035)}}
 /* pastille autocollant : disque blanc + ruban adhésif + flottement */
@@ -199,7 +202,7 @@ def scene(c):
     return ('<style>@keyframes popb{0%{opacity:0;transform:scale(.9)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}</style>'
             f'<div class="deco" style="--dur:{c.get("dur", 5):.2f}s"><div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>'
             '<div class="frm"></div><div class="cm a"></div><div class="cm b"></div></div>'
-            f'<div class="sk"><div class="stage"><div class="zoom" style="--dur:{c.get("dur", 5):.2f}s">' + ''.join(out) + note + '</div></div></div>'
+            f'<div class="sk"><div class="stage"><div class="zoom" style="--dur:{c.get("dur", 5):.2f}s"><div class="intro">' + ''.join(out) + note + '</div></div></div></div>'
             + '<i id="m"></i><script>' + FIT + '</script>')
 
 def events(c, t0):
