@@ -120,9 +120,9 @@ SHORTS += [
       kw=["s'effondre", 'solidité des banques', 'parcours du combattant', 'contrôle des capitaux', 'point critique', 'prison dorée', 'captif'],
       cards=[
         sk((1305.0, 1318.7), [('text', 'La meilleure fiscalité du monde…', 540, 880, 64, 1305.3),
-            ('icon', 'bank', 250, 1070, 150, 1306.9), ('text', 'banque fragile', 380, 1070, 64, 1307.6, L),
-            ('icon', 'lock', 250, 1250, 150, 1309.8), ('text', 'transferts bloqués', 380, 1250, 64, 1310.6, L),
-            ('icon', 'euro', 250, 1430, 150, 1314.4), ('text', 'monnaie −20 %', 380, 1430, 64, 1315.3, L)]),
+            ('icon', 'bank', 250, 1070, 125, 1306.9), ('text', 'banque fragile', 380, 1070, 64, 1307.6, L),
+            ('icon', 'lock', 250, 1250, 125, 1309.8), ('text', 'transferts bloqués', 380, 1250, 64, 1310.6, L),
+            ('icon', 'euro', 250, 1430, 125, 1314.4), ('text', 'monnaie −20 %', 380, 1430, 64, 1315.3, L)]),
         sk((1323.4, 1330.9), [('icon', 'bank', 540, 1060, 280, 1323.6), ('text', 'Solidité des *banques*', 540, 1310, 92, 1324.6, M),
             ('text', 'saines ?', 540, 1440, 72, 1327.6)]),
         sk((1342.3, 1352.0), [('text', 'Contrôle des capitaux', 540, 880, 86, 1342.5, M), ('icon', 'bag', 300, 1140, 220, 1346.3),

@@ -402,6 +402,8 @@ def stage_subs(sh, o, kept, total, spans, cards):
     W_ = [w for w in SB.load_words() if not any(x <= (w['s'] + w['e']) / 2 < y for x, y in sh.get('skip', ()))]
     ws = SB.words_of(SB.apply_fixes(SB.stream(W_, sh['src'][0], sh['src'][1], kept)))
     if ws: ws[0]['t'] = ws[0]['t'][:1].upper() + ws[0]['t'][1:]
+    for p_, w_ in zip(ws, ws[1:]):          # temps toujours croissants (les mots insérés par correction peuvent hériter d'un temps décalé)
+        if w_['s'] < p_['e']: w_['s'] = p_['e']; w_['e'] = max(w_['e'], w_['s'] + .05)
     cs = chunks(ws, sh.get('kw', []))
     head = f"""[Script Info]
 ScriptType: v4.00+
