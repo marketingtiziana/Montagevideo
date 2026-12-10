@@ -321,7 +321,12 @@ EXTRA_FIX = [(r"aujourd on", "aujourd'hui, on"), (r"s'expatrier C'est", "s'expat
              (r"parce que meilleur pays", "parce que le meilleur pays"), (r"vraie vie\?", "vraie vie."),
              (r"internationale'il est au milieu de tensions? proche", "internationale ou est-ce qu'il est au milieu de tension ? Un pays proche"),
 ]
-EXTRA_POST = [(r"disruption minimal\b(?!e)", "disruption minimale")]
+EXTRA_POST = [(r"disruption minimal\b(?!e)", "disruption minimale"),
+              (r"crypto, salaires évidemment", "crypto, si tu en as, évidemment"),          # audio : « si tu en as »
+              (r"tes actifs Trois :", "tes actifs ? Trois :"), (r"intégré le modèle", "intégré dans le modèle"),
+              (r"pays \? est-ce que c'est une promotion", "pays ? Ou est-ce que c'est une promotion"),
+              (r"banques locales Est-ce", "banques locales sont saines ? Est-ce"),
+              (r"parcours du combattant le contrôle", "parcours du combattant ? Ensuite, le contrôle")]
 def norm(w): return re.sub(r"[«»,.?!:;…\"]", '', w).lower().replace('’', "'")
 
 def chunks(ws, kws):
