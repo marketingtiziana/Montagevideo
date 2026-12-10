@@ -326,7 +326,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: C,Playfair Italic,84,&H00E4EDF3,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,0,0,1,0,3,5,70,70,0,1
-Style: K,Inter Black,86,&H008CA8E0,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,2,0,1,0,3,5,60,60,0,1
+Style: K,Inter Black,86,&H008CA8E0,&H00FFFFFF,&H3019191A,&H80000000,0,0,0,0,100,100,2,0,1,3,3,5,60,60,0,1
 Style: P,Playfair Italic,80,&H0019191A,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,70,70,0,1
 Style: Q,Inter Black,82,&H0019191A,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,2,0,1,0,0,5,60,60,0,1
 
@@ -418,8 +418,28 @@ def stage_compose(sh, psegs, total, spans, preview=False):
                 ys, xs = slice(max(0, y0), min(Hh, y0 + nh + 80)), slice(max(0, x0), min(W, x0 + nw + 80))
                 cf[ys, xs] *= (1 - sh_[ys.start - y0:ys.stop - y0, xs.start - x0:xs.stop - x0])
                 cf[cy:cy + nh, cx:cx + nw] = full * bm + cf[cy:cy + nh, cx:cx + nw] * (1 - bm)
-                frame = cf.astype(np.uint8)
-            else: frame = card
+                comp = cf.astype(np.uint8)
+            else: comp = card
+            # transitions fluides : la carte glisse depuis le bas (entrée) et repart vers le haut (sortie), ease-out cubique
+            TI, TO = 8, 7
+            if f - a < TI and a > 0:
+                e_ = 1 - (1 - (f - a + 1) / TI) ** 3; off = int(round(Hh * (1 - e_)))
+                out_ = frame.copy()
+                if off < Hh:
+                    out_[off:] = comp[:Hh - off]
+                    sh0 = max(0, off - 40); g = np.linspace(1, .55, off - sh0, dtype=np.float32)[:, None, None]
+                    if off > sh0: out_[sh0:off] = (out_[sh0:off] * g).astype(np.uint8)
+                frame = out_
+            elif b - f <= TO and b < total:
+                e_ = 1 - (1 - (b - f) / (TO + 1)) ** 3
+                e_ = (b - f) / (TO + 1); e_ = e_ * e_ * (3 - 2 * e_); off = int(round(Hh * (1 - e_)))
+                out_ = frame.copy()
+                if off < Hh:
+                    out_[:Hh - off] = comp[off:]
+                    st_ = Hh - off; en_ = min(Hh, st_ + 40); g = np.linspace(.55, 1, en_ - st_, dtype=np.float32)[:, None, None]
+                    if en_ > st_: out_[st_:en_] = (out_[st_:en_] * g).astype(np.uint8)
+                frame = out_
+            else: frame = comp
         if sh.get('hook') and f < round(HK.HOOK * FPS):
             hp = os.path.join(d, 'hook', f'f{f:04d}.png')
             ov = cv2.imread(hp, cv2.IMREAD_UNCHANGED) if os.path.exists(hp) else None

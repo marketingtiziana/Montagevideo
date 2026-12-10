@@ -35,6 +35,28 @@ CSS = """
 .dark .card{background:#3C404C}
 .hr{position:absolute;height:5px;background:#E0A88C;border-radius:3px;transform-origin:left center}
 .dark .hr{background:#E0A88C}
+.wd{display:inline-block;animation:wup .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes wup{from{opacity:0;filter:blur(8px);transform:translateY(.45em)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes wipe{from{background-size:0% 100%}to{background-size:100% 100%}}
+/* dessin progressif des pictos */
+.stk svg *{stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw .7s cubic-bezier(.65,0,.35,1) var(--dd) both}
+/* décor : halos beige qui dérivent + cadre fin + repères d'angle */
+.deco{position:absolute;inset:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.b1{width:620px;height:620px;left:-160px;top:420px;background:#E0A88C;animation:drift1 var(--dur) ease-in-out both}
+.b2{width:520px;height:520px;right:-170px;top:1180px;background:#E0A88C;opacity:.35;animation:drift2 var(--dur) ease-in-out both}
+.dark .b1{background:#3C404C;opacity:.9}.dark .b2{background:#E0A88C;opacity:.16}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,-60px) scale(1.12)}}
+@keyframes drift2{from{transform:translate(0,0)}to{transform:translate(-80px,-90px) scale(1.1)}}
+.frm{position:absolute;left:38px;right:38px;top:38px;bottom:38px;border:2px solid rgba(60,64,76,.22);border-radius:44px;
+  animation:fin .6s ease .05s both}
+.dark .frm{border-color:rgba(243,237,228,.14)}
+.cm{position:absolute;width:26px;height:26px;border-color:#E0A88C;border-style:solid;border-width:0;animation:fin .5s ease .2s both}
+.cm.a{left:70px;bottom:70px;border-left-width:4px;border-bottom-width:4px}.cm.b{right:70px;bottom:70px;border-right-width:4px;border-bottom-width:4px}
+.dots{position:absolute;left:0;right:0;top:0;bottom:0;background-image:radial-gradient(rgba(60,64,76,.16) 1.6px,transparent 1.8px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 42% at 50% 52%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 42% at 50% 52%,#000,transparent 75%);animation:fin 1s ease both}
+.dark .dots{background-image:radial-gradient(rgba(243,237,228,.1) 1.6px,transparent 1.8px)}
+@keyframes fin{from{opacity:0}}
 .cloud{position:absolute;left:50%;top:8%;width:78%;margin-left:-39%;height:26%}
 /* scène remontée et resserrée (zone utile 600-1450, marges latérales) + lente poussée caméra */
 .stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 860px;transform:translateY(-250px) scale(.9)}
@@ -52,8 +74,8 @@ CSS = """
 @keyframes popt{0%{opacity:0;filter:blur(10px);transform:translate(-50%,-50%) scale(.9)}60%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1.05)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
 @keyframes poptl{0%{opacity:0;filter:blur(10px);transform:translate(-30px,-50%)}100%{opacity:1;filter:blur(0);transform:translate(0,-50%)}}
 /* mots-clés : étiquette inversée (façon étiqueteuse) */
-.tx .lab{display:inline-block;background:#E0A88C!important;color:#1A1919;font-family:Inter;font-weight:900;text-transform:uppercase;font-style:normal;padding:.04em .24em .08em;margin:0 .04em;border-radius:.14em;transform:rotate(-1.5deg);line-height:1}
-.dark .tx .lab{background:#E0A88C!important;color:#1A1919}
+.tx .lab{display:inline-block;background:linear-gradient(#E0A88C,#E0A88C) no-repeat left center/100% 100%;color:#1A1919;font-family:Inter;font-weight:900;text-transform:uppercase;font-style:normal;padding:.04em .24em .08em;margin:0 .04em;border-radius:.14em;transform:rotate(-1.5deg);line-height:1}
+
 .tx.mk .lab{transform:rotate(-2deg)}
 """
 DARK = [False]
@@ -86,8 +108,9 @@ def _rot(x, y): return ((int(x) * 7 + int(y) * 3) % 9 - 4) * .8          # lég�
 
 def icon(name, x, y, s, t, color=None):
     c = '#1A1919'; d = int(s * 1.08); ic = int(s * .62)
+    body = re.sub(r'<(path|rect|circle|line|polyline|polygon|ellipse)\b', r'<\1 pathLength="1"', ICONS[name])
     svg = (f'<svg width="{ic}" height="{ic}" viewBox="0 0 120 120" fill="none" stroke="{c}" stroke-width="7.5" stroke-linecap="round" '
-           f'stroke-linejoin="round">{ICONS[name]}</svg>')
+           f'stroke-linejoin="round" style="--dd:{t + .12:.3f}s">{body}</svg>')
     tape = '<div class="tape"></div>' if (int(x) + int(y)) % 3 else ''
     return (f'<div {_pop(t, _rot(x, y), "ob", f"left:{x}px;top:{y}px;width:{d}px;height:{d}px")}>'
             f'<div class="fl" style="position:absolute;inset:0;animation-delay:{-(int(x) % 7) * .3:.1f}s"><div class="stk" style="position:absolute;inset:0">{svg}</div>{tape}</div></div>')
@@ -104,13 +127,24 @@ def person(x, y, s, t, mood='neutral'):
     return f'<div {_pop(t, _rot(x, y), "ob st", f"left:{x}px;top:{y}px;width:{w}px;height:{h:.0f}px")}>{body}{cloud}</div>'
 
 def text(txt, x, y, size, t, opts=None):
-    o = opts or {}; s = H.escape(txt)
-    s = re.sub(r'\*(.+?)\*', r'<span class="lab">\1</span>', s)
+    """Texte révélé mot par mot (montée + flou -> net) ; *mot* = étiquette beige qui se déploie puis texte."""
+    o = opts or {}
+    parts = re.split(r'(\*.+?\*)', txt); units = []
+    for p_ in parts:
+        if p_.startswith('*') and p_.endswith('*'): units.append(('lab', p_[1:-1]))
+        else: units += [('w', w) for w in p_.split()]
+    out = []
+    for i, (k, w) in enumerate(units):
+        d = t + i * .07
+        if k == 'lab':
+            out.append(f'<span class="lab" style="animation:wipe .42s cubic-bezier(.7,0,.2,1) {d:.3f}s both"><span class="wd" style="animation-delay:{d + .16:.3f}s">{H.escape(w)}</span></span>')
+        else:
+            out.append(f'<span class="wd" style="animation-delay:{d:.3f}s">{H.escape(w)}</span>')
+    s = ' '.join(out)
     cls = 'tx mk' if o.get('font') == 'marker' else 'tx'
+    tr = 'translate(0,-50%)' if o.get('align') == 'left' else 'translate(-50%,-50%)'
     if o.get('align') == 'left': cls += ' al'
-    if o.get('align') == 'left':
-        return f'<div class="{cls}" style="left:{x}px;top:{y}px;font-size:{size}px;transform:translate(0,-50%);animation:poptl .38s cubic-bezier(.2,.9,.3,1) {t:.3f}s both">{s}</div>', .4
-    return f'<div class="{cls}" style="left:{x}px;top:{y}px;font-size:{size}px;animation:popt .42s cubic-bezier(.3,1.4,.5,1) {t:.3f}s both">{s}</div>', .4
+    return f'<div class="{cls}" style="left:{x}px;top:{y}px;font-size:{size}px;transform:{tr}">{s}</div>', .4
 
 def _line(d, t, dur=.45, sw=4):
     return (f'<svg class="ln" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="{ink()}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">'
@@ -163,6 +197,8 @@ def scene(c):
         note = (f'<div style="position:absolute;left:70px;right:70px;top:{c.get("note_y", 1740)}px;text-align:center;font:400 25px/1.35 Inter;color:{col};'
                 f'animation:ch .01s linear {t:.3f}s both"><b style="font-weight:800;color:{ink()};letter-spacing:.12em;text-transform:uppercase;font-size:20px;margin-right:10px">{H.escape(tag)}</b>{H.escape(txt)}</div>')
     return ('<style>@keyframes popb{0%{opacity:0;transform:scale(.9)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}</style>'
+            f'<div class="deco" style="--dur:{c.get("dur", 5):.2f}s"><div class="blob b1"></div><div class="blob b2"></div><div class="dots"></div>'
+            '<div class="frm"></div><div class="cm a"></div><div class="cm b"></div></div>'
             f'<div class="sk"><div class="stage"><div class="zoom" style="--dur:{c.get("dur", 5):.2f}s">' + ''.join(out) + note + '</div></div></div>'
             + '<i id="m"></i><script>' + FIT + '</script>')
 
