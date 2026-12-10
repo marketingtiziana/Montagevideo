@@ -1,4 +1,5 @@
-import { Check, RefreshCw, X } from 'lucide-react'
+import { Check, Clapperboard, RefreshCw, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Page } from '../components/AppShell'
 import { PageHeader } from '../components/ui'
@@ -9,6 +10,7 @@ import { inspirationVideos } from '../lib/seed/inspirationVideos'
 const URL = 'https://rscnqkmeczicigxvgtxf.supabase.co/rest/v1/inspiration_video_status'
 const KEY = 'sb_publishable_ZRFyPyUJEUMWpaxnESChaA_j3EZGLV2'
 const H = { apikey: KEY, 'Content-Type': 'application/json' }
+const TODO = 'https://rscnqkmeczicigxvgtxf.supabase.co/rest/v1/shoot_todo'
 
 type Status = 'pas_pertinent' | 'a_tourner'
 type Filter = 'all' | 'todo' | Status
@@ -20,6 +22,8 @@ export default function InspirationVideos() {
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
+  /* vidéos présentes dans « À tourner » : id → tournée ou non */
+  const [shoot, setShoot] = useState<Map<string, boolean>>(new Map())
 
   const load = useCallback(async () => {
     try {
@@ -27,6 +31,8 @@ export default function InspirationVideos() {
       if (!r.ok) throw new Error(String(r.status))
       const rows: { video_id: string; status: Status }[] = await r.json()
       setSt(Object.fromEntries(rows.map((x) => [x.video_id, x.status])))
+      const t = await fetch(`${TODO}?select=source,done&source=like.video-*`, { headers: H })
+      if (t.ok) setShoot(new Map((await t.json()).map((x: { source: string; done: boolean }) => [x.source, x.done])))
       setErr('')
     } catch {
       setErr('Impossible de charger les statuts.')
@@ -43,6 +49,20 @@ export default function InspirationVideos() {
         ? await fetch(URL, { method: 'POST', headers: { ...H, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ video_id: id, status: next, updated_at: new Date().toISOString() }) })
         : await fetch(`${URL}?video_id=eq.${encodeURIComponent(id)}`, { method: 'DELETE', headers: H })
       if (!r.ok) throw new Error(String(r.status))
+      /* « À tourner » : la vidéo est ajoutée à la to-do partagée ; on la retire (si pas encore tournée) quand on décoche */
+      const v = inspirationVideos.find((x) => x.id === id)
+      if (next === 'a_tourner' && v && !shoot.has(id)) {
+        const t = await fetch(TODO, {
+          method: 'POST',
+          headers: H,
+          body: JSON.stringify({ title: `Réaction à la vidéo ${v.source} du ${new Date(v.added).toLocaleDateString('fr-FR')}`, brand: 'fn', priority: 2, note: `Format Réaction · ${v.format}`, source: id }),
+        })
+        if (!t.ok) throw new Error(String(t.status))
+        setShoot((m) => new Map(m).set(id, false))
+      } else if (next !== 'a_tourner' && shoot.get(id) === false) {
+        await fetch(`${TODO}?source=eq.${encodeURIComponent(id)}&done=is.false`, { method: 'DELETE', headers: H })
+        setShoot((m) => { const n = new Map(m); n.delete(id); return n })
+      }
       setSt((o) => { const c = { ...o }; if (next) c[id] = next; else delete c[id]; return c })
       setErr('')
     } catch {
@@ -62,7 +82,7 @@ export default function InspirationVideos() {
 
   return (
     <Page wide>
-      <PageHeader eyebrow="À réagir" title="Les vidéos" description="Vidéos repérées sur les réseaux sociaux et ailleurs. Pour chacune : « Pas pertinent » ou « À tourner ». Les coches sont partagées avec toute l’équipe." />
+      <PageHeader eyebrow="À réagir" title="Les vidéos" description="Vidéos repérées sur les réseaux sociaux et ailleurs. Pour chacune : « Pas pertinent » ou « Ajouter à À tourner » (elle s’ajoute alors à la liste « À tourner »). Les coches sont partagées avec toute l’équipe." />
 
       <div className="mb-6 flex flex-wrap items-center gap-1.5">
         {FILTERS.map(([k, l]) => (
@@ -78,7 +98,7 @@ export default function InspirationVideos() {
         {list.map((v) => {
           const s = st[v.id]
           return (
-            <article key={v.id} className="card overflow-hidden" data-video={v.id}>
+            <article key={v.id} id={v.id} className="card scroll-mt-6 overflow-hidden" data-video={v.id}>
               <video src={BASE + v.file} poster={v.poster ? BASE + v.poster : undefined} controls playsInline preload="metadata" className="aspect-[9/16] w-full bg-black object-contain" />
               <div className="p-3">
                 <div className="flex items-baseline justify-between gap-2 text-[11.5px] text-ink-3">
@@ -90,9 +110,14 @@ export default function InspirationVideos() {
                     <X size={13} /> Pas pertinent
                   </button>
                   <button type="button" disabled={busy === v.id} onClick={() => set(v.id, 'a_tourner')} aria-pressed={s === 'a_tourner'} className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-1.5 text-[12px] ${s === 'a_tourner' ? 'border-ink bg-ink text-surface' : 'border-line hover:border-line-strong'}`}>
-                    <Check size={13} /> À tourner
+                    {s === 'a_tourner' ? <Check size={13} /> : <Clapperboard size={13} />} {s === 'a_tourner' ? 'Dans À tourner' : 'Ajouter à À tourner'}
                   </button>
                 </div>
+                {shoot.has(v.id) && (
+                  <Link to="/a-tourner" className="mt-2 flex items-center gap-1 text-[11.5px] text-ink-2 underline-offset-2 hover:underline" data-inshoot={v.id}>
+                    <Check size={12} /> {shoot.get(v.id) ? 'Tournée' : 'Voir dans « À tourner »'}
+                  </Link>
+                )}
                 <div className="mt-2 text-[11px] text-ink-3">Ajoutée le {new Date(v.added).toLocaleDateString('fr-FR')}</div>
               </div>
             </article>

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page } from '../components/AppShell'
 import { formatsTournage } from '../lib/seed/formatsTournage'
+import { inspirationVideos } from '../lib/seed/inspirationVideos'
 import { PageHeader } from '../components/ui'
 
 /* À tourner : to-do partagée des contenus à tourner, triée par priorité. Cocher un contenu le barre (tourné).
@@ -22,6 +23,8 @@ const BRAND: Record<string, string> = { fn: 'Fynovates', tz: 'Tiziana' }
 interface TodoItem { q: string; format: string | null; subs: string[]; done?: boolean }
 interface Todo { id: string; created_at: string; title: string; brand: string; priority: number; note: string | null; done: boolean; done_at: string | null; source?: string | null; items?: TodoItem[] | null }
 const FMT = new Map(formatsTournage.map((f) => [f.id, f]))
+const VID = new Map(inspirationVideos.map((v) => [v.id, v]))
+const BASE = import.meta.env.BASE_URL
 
 const fmt = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })
 
@@ -87,6 +90,11 @@ export default function ShootTodo() {
         >
           {t.done && <Check size={12} strokeWidth={3} />}
         </button>
+        {t.source && VID.get(t.source)?.poster && (
+          <Link to="/videos-inspiration" title="Voir la vidéo" className="shrink-0">
+            <img src={BASE + VID.get(t.source)!.poster} alt="" className={`h-14 w-8 rounded object-cover ${t.done ? 'opacity-50' : ''}`} />
+          </Link>
+        )}
         <div className="min-w-0 flex-1">
           <div className={`text-[14px] leading-snug ${t.done ? 'text-ink-3 line-through decoration-ink-3' : 'text-ink'}`}>{t.title}</div>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11.5px] text-ink-3">
