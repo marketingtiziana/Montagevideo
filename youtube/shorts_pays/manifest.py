@@ -261,3 +261,21 @@ HOOKS = {
  's12_le_meilleur_pays_toi': ("Le meilleur pays", "dépend de *toi*"),
 }
 for _s in SHORTS: _s['hook'] = HOOKS[_s['id']]
+
+# ---- B-roll (Pexels, licence libre ; crédits dans assets/broll/CREDITS.txt) : (début, fin, fichier, 'full' | 'pip'), temps SOURCE,
+# uniquement sur des passages caméra (jamais sur une carte).
+BROLL = {
+ 's01_meilleur_pays': [(960.2, 962.9, 'beach_turquoise', 'full'), (970.4, 972.1, 'airport_bridge', 'full')],
+ 's02_stabilite_politique': [(1077.5, 1082.6, 'airport_luggage', 'full'), (1084.9, 1087.2, 'kl_petronas', 'full')],
+ 's03_stabilite_juridique': [(1121.6, 1126.9, 'laptop_office', 'full'), (1131.8, 1136.1, 'writing_paper', 'pip')],
+ 's04_perennite_fiscale': [(1196.0, 1201.0, 'beach_coast', 'full')],
+ 's05_trois_questions': [(1234.5, 1238.6, 'cash_plan', 'full'), (1272.6, 1277.6, 'dubai_highway', 'pip')],
+ 's06_prison_doree': [(1331.0, 1338.4, 'sign_woman', 'full'), (1351.2, 1358.2, 'cash_count', 'full')],
+ 's07_taxe_cachee': [(1372.2, 1374.4, 'cash_desk', 'full'), (1395.5, 1398.8, 'laptop_woman', 'pip')],
+ 's08_statut_resident': [(1447.3, 1452.7, 'walk_sidewalk', 'full'), (1471.4, 1476.5, 'sign_docs', 'full')],
+ 's09_passeport': [(1490.7, 1495.6, 'airport_wait', 'full'), (1499.3, 1503.7, 'kl_bridge', 'full')],
+ 's10_ratio_cout': [(1560.4, 1567.4, 'grocery_timelapse', 'full'), (1576.1, 1578.3, 'dubai_sunset', 'full'), (1578.3, 1580.3, 'kl_night', 'full')],
+ 's11_techniques_terrain': [(1630.6, 1637.4, 'grocery_mask', 'full'), (1644.3, 1648.2, 'walk_scooter', 'full')],
+ 's12_le_meilleur_pays_toi': [(1735.8, 1738.4, 'beach_waves', 'full')],
+}
+for _s in SHORTS: _s['broll'] = BROLL.get(_s['id'], [])

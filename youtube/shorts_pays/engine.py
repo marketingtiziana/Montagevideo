@@ -463,7 +463,68 @@ def screen(img, leak, p, amt):
     f = img.astype(np.float32) / 255
     return (255 * (1 - (1 - f) * (1 - lk))).clip(0, 255).astype(np.uint8)
 
-def stage_compose(sh, psegs, total, spans, preview=False):
+BROLL_DIR = os.path.join(HERE, 'assets', 'broll')
+def grade(img):
+    """Étalonnage B-roll vers la palette : saturation réduite, léger réchauffement, contraste doux."""
+    f = img.astype(np.float32)
+    g = f.mean(2, keepdims=True); f = g + (f - g) * .72
+    f = f * np.array([.95, 1.0, 1.04], np.float32)
+    f = 18 + f * .93
+    return f.clip(0, 255).astype(np.uint8)
+
+class Broll:
+    """Plans d'illustration (manifest : broll=[(t0, t1, fichier, 'full'|'pip')]) : plein écran ou polaroïd incrusté.
+    Entrée / sortie en fondu enchaîné doux (flou qui se dissipe + léger dézoom), sans flash."""
+    TB = 9
+    def __init__(self, sh, o, spans):
+        self.items = []
+        for t0, t1, name, mode in sh.get('broll', ()):
+            a, b = round(o(t0) * FPS), round(o(t1) * FPS)
+            for ca, cb in spans:                      # jamais sur une carte : on garde 5 images d'écart
+                if a < ca <= b + 12: b = min(b, ca - 12)
+                if ca <= a < cb + 12: a = max(a, cb + 12)
+            if sh.get('hook'): a = max(a, round(HK.HOOK * FPS))     # l'accroche s'affiche sur le visage
+            if b - a >= 22: self.items.append([a, b, name, mode, None, False])
+        for p_, n_ in zip(self.items, self.items[1:]):              # plans qui se suivent : fondu direct de l'un à l'autre
+            if n_[0] - p_[1] <= 8 and p_[3] == n_[3] == 'full': p_[1] = n_[0] + self.TB; p_[5] = True
+        y0 = 170; self.pip = (44, y0, 330, 440)
+    def frame(self, it, f):
+        if it[4] is None: it[4] = cv2.VideoCapture(os.path.join(BROLL_DIR, it[2] + '.mp4'))
+        ok, img = it[4].read()
+        if not ok:
+            it[4].set(cv2.CAP_PROP_POS_FRAMES, 0); ok, img = it[4].read()
+        return grade(img)
+    def apply(self, f, frame):
+        for it in self.items:
+            a, b, name, mode, _, hold = it
+            if not (a <= f < b): continue
+            img = self.frame(it, f)
+            n = f - a; t_in = ease5((n + 1) / self.TB); t_out = 1.0 if hold else ease5((b - f) / self.TB); t = min(t_in, t_out)
+            z = 1.0 + .06 * (n / max(1, b - a)) + .05 * (1 - t)            # poussée lente + dézoom d'entrée
+            M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 960 * (1 - z)]])
+            img = cv2.warpAffine(img, M, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            if mode == 'full':
+                if t < 1:
+                    sg = 14 * (1 - t)
+                    img = cv2.GaussianBlur(img, (0, 0), sg) if sg > .5 else img
+                    frame = (img.astype(np.float32) * t + frame.astype(np.float32) * (1 - t)).astype(np.uint8)
+                else: frame = img
+            else:
+                x, y, w, h = self.pip; bw = 12
+                pic = cv2.resize(img[160:1760], (w, h), interpolation=cv2.INTER_AREA)
+                card = np.empty((h + 2 * bw, w + 2 * bw, 3), np.uint8); card[:] = (228, 237, 243); card[bw:bw + h, bw:bw + w] = pic
+                ang = -3.0 + 2.0 * (1 - t); sc = .92 + .08 * t
+                cx, cy = x + w / 2, y + h / 2 + 30 * (1 - t)
+                R = cv2.getRotationMatrix2D(((w + 2 * bw) / 2, (h + 2 * bw) / 2), ang, sc)
+                R[0, 2] += cx - (w + 2 * bw) / 2; R[1, 2] += cy - (h + 2 * bw) / 2
+                warped = cv2.warpAffine(card, R, (W, Hh), flags=cv2.INTER_LINEAR)
+                m = cv2.warpAffine(np.ones(card.shape[:2], np.float32), R, (W, Hh), flags=cv2.INTER_LINEAR)[:, :, None]
+                shd = cv2.GaussianBlur(np.roll(m, (14, 8), (0, 1)), (0, 0), 14) * .35 * t
+                fr = frame.astype(np.float32) * (1 - shd)
+                frame = (warped.astype(np.float32) * m * t + fr * (1 - m * t)).astype(np.uint8)
+        return frame
+
+def stage_compose(sh, o, psegs, total, spans, preview=False):
     d = os.path.join(BUILD, sh['id'])
     starts, acc = [], 0
     for s, e in psegs: starts.append(acc); acc += e - s
@@ -477,7 +538,7 @@ def stage_compose(sh, psegs, total, spans, preview=False):
     px, py, pw, ph = PIP; mask = rounded_mask(pw, ph, 22); bmask = rounded_mask(pw + 6, ph + 6, 24)
     shadow = cv2.GaussianBlur(np.pad(bmask[:, :, 0], 40), (0, 0), 12)[:, :, None] * .2
     n_total = total + round(CTA_DUR * FPS); last = None; fsz = W * Hh * 3
-    LEAK = make_leak()
+    broll = Broll(sh, o, spans)
     for f in range(n_total):
         if f < total:
             buf = dec.stdout.read(fsz)
@@ -489,16 +550,17 @@ def stage_compose(sh, psegs, total, spans, preview=False):
         u = (min(f, total - 1) - starts[k]) / max(12, seg_len)
         z = 1.0 + 0.035 * (u if k % 2 == 0 else 1 - u)
         pk = (min(f, total - 1) - starts[k]) / 6.0
-        if k > 0 and pk < 1: z += .07 * (1 - pk) ** 3          # « punch » d'impact à chaque coupe caméra
+        if k > 0 and pk < 1: z += .025 * (1 - pk) ** 3          # « punch » d'impact à chaque coupe caméra
         M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 700 * (1 - z)]])
         frame = cv2.warpAffine(cam, M, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         if k > 0 and pk < .67:                                   # coupe : flou de zoom radial + halo lumineux qui s'efface
-            acc = frame.astype(np.float32); nS = 4
+            acc = frame.astype(np.float32); nS = 3
             for j in range(1, nS):
-                zz = z * (1 + .025 * j * (1 - pk * 1.5))
+                zz = z * (1 + .01 * j * (1 - pk * 1.5))
                 Mj = np.float32([[zz, 0, 540 * (1 - zz)], [0, zz, 700 * (1 - zz)]])
                 acc += cv2.warpAffine(cam, Mj, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-            frame = screen((acc / nS).astype(np.uint8), LEAK, .3 + pk, .45 * (1 - pk * 1.5))
+            frame = (acc / nS).astype(np.uint8)
+        frame = broll.apply(f, frame)
         ci = next((i for i, (a, b) in enumerate(spans) if a <= f < b), None)
         if ci is not None:
             a, b = spans[ci]
@@ -531,7 +593,7 @@ def stage_compose(sh, psegs, total, spans, preview=False):
                     acc += place_cam(cf.copy(), frame, lerp(0, px, tt), lerp(0, py, tt), lerp(W, pw, tt), lerp(Hh, ph, tt),
                                      lerp(0, 22, tt), lerp(0, 3, tt), lerp(Hh, 1440, tt))
                 pr = (k_in + 1) / TI if mode == 'in' else 1 - k_out / TO
-                frame = screen((acc / 3).astype(np.uint8), LEAK, pr, .55 * np.sin(np.pi * min(1, pr)))
+                frame = (acc / 3).astype(np.uint8)
             else:
                 frame = place_cam(cf, frame, rx, ry, rw, rh, lerp(0, 22, t_), lerp(0, 3, t_), lerp(Hh, 1440, t_)).astype(np.uint8)
         if sh.get('hook') and f < round(HK.HOOK * FPS):
@@ -555,7 +617,7 @@ def run(sid, stages, preview=False):
     if 'cards' in stages: stage_cards(sh, o, total)
     if 'audio' in stages: stage_audio(sh, segs, psegs, o, total, spans, card_events(sh, o, spans))
     if 'subs' in stages: stage_subs(sh, o, kept, total, spans, sh['cards'] + [dict(tpl='cta')])
-    if 'compose' in stages: print('OK', stage_compose(sh, psegs, total, spans, preview), flush=True)
+    if 'compose' in stages: print('OK', stage_compose(sh, o, psegs, total, spans, preview), flush=True)
 
 if __name__ == '__main__':
     a = sys.argv[1:]
