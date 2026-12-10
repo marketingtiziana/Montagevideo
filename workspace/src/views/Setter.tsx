@@ -1,4 +1,4 @@
-import { Activity, Check, ChevronRight, Copy, ExternalLink, MessageSquarePlus, Plus, RefreshCw, Trash2, Video } from 'lucide-react'
+import { Activity, Check, ChevronDown, ChevronRight, Copy, ExternalLink, MessageSquarePlus, Plus, RefreshCw, Share2, Trash2, Video } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Page } from '../components/AppShell'
 import { PILLARS } from '../lib/constants'
@@ -56,7 +56,7 @@ function useName() {
   return [name, save] as const
 }
 
-function CopyBtn({ text, label }: { text: string; label: string }) {
+function CopyBtn({ text, label, className = '' }: { text: string; label: string; className?: string }) {
   const [done, setDone] = useState(false)
   return (
     <button
@@ -71,7 +71,7 @@ function CopyBtn({ text, label }: { text: string; label: string }) {
           /* presse-papiers refusé par le navigateur */
         }
       }}
-      className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[12.5px] font-medium hover:border-line-strong disabled:opacity-40"
+      className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[12.5px] font-medium disabled:opacity-40 ${done ? 'border-[#1f6b3a] bg-[#1f6b3a] text-white' : 'border-line bg-surface hover:border-line-strong'} ${className}`}
     >
       {done ? <Check size={13} /> : <Copy size={13} />}
       {done ? 'Copié' : label}
@@ -81,12 +81,36 @@ function CopyBtn({ text, label }: { text: string; label: string }) {
 
 function VideoRow({ title, url, meta, onDelete }: { title: string; url: string; meta?: string; onDelete?: () => void }) {
   const id = ytId(url)
+  const canShare = typeof navigator !== 'undefined' && 'share' in navigator
   return (
-    <li className="flex items-center gap-3 rounded-md border border-line bg-surface p-2" data-video>
-      <a href={url} target="_blank" rel="noreferrer" className="block w-[120px] shrink-0 overflow-hidden rounded bg-surface-3">
-        {id ? <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} alt="" className="aspect-video w-full object-cover" loading="lazy" /> : <div className="aspect-video" />}
-      </a>
-      <div className="min-w-0 flex-1">
+    <li className="flex items-center gap-3 rounded-md border border-line bg-surface p-2 max-lg:flex-col max-lg:items-stretch max-lg:gap-2.5 max-lg:rounded-xl max-lg:p-2.5" data-video>
+      <div className="flex min-w-0 flex-1 items-center gap-3 lg:contents">
+        <a href={url} target="_blank" rel="noreferrer" className="block w-[120px] shrink-0 overflow-hidden rounded bg-surface-3 max-lg:w-[112px] max-lg:rounded-lg">
+          {id ? <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} alt="" className="aspect-video w-full object-cover" loading="lazy" /> : <div className="aspect-video" />}
+        </a>
+        <div className="min-w-0 flex-1 lg:hidden">
+          <p className="line-clamp-3 text-[13.5px] font-medium leading-snug">{title}</p>
+          {meta && <p className="mt-0.5 text-[11px] text-ink-3">{meta}</p>}
+        </div>
+      </div>
+      {/* smartphone : gros boutons sur toute la largeur */}
+      <div className="flex gap-2 lg:hidden">
+        <CopyBtn text={url} label="Copier le lien" className="h-11 flex-1 justify-center rounded-lg text-[14px]" />
+        {canShare && (
+          <button type="button" onClick={() => navigator.share({ title, url }).catch(() => {})} aria-label="Partager" className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface" data-share>
+            <Share2 size={16} />
+          </button>
+        )}
+        <a href={url} target="_blank" rel="noreferrer" aria-label="Ouvrir sur YouTube" className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface">
+          <ExternalLink size={16} />
+        </a>
+        {onDelete && (
+          <button type="button" onClick={onDelete} className="flex h-11 w-9 items-center justify-center text-ink-3" aria-label="Retirer la vidéo">
+            <Trash2 size={15} />
+          </button>
+        )}
+      </div>
+      <div className="min-w-0 flex-1 max-lg:hidden">
         <p className="line-clamp-2 text-[13px] font-medium leading-snug">{title}</p>
         {meta && <p className="mt-0.5 text-[11px] text-ink-3">{meta}</p>}
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -105,7 +129,7 @@ function VideoRow({ title, url, meta, onDelete }: { title: string; url: string; 
   )
 }
 
-function CategoryCard({ cat, extra, onChange, name }: { cat: (typeof CATS)[number]; extra: Vid[]; onChange: () => void; name: string }) {
+function CategoryCard({ cat, extra, onChange, name, expanded, onToggle }: { cat: (typeof CATS)[number]; extra: Vid[]; onChange: () => void; name: string; expanded: boolean; onToggle: () => void }) {
   const [open, setOpen] = useState(false)
   const [title, setTitle] = useState('')
   const [url, setUrl] = useState('')
@@ -132,10 +156,18 @@ function CategoryCard({ cat, extra, onChange, name }: { cat: (typeof CATS)[numbe
   }
 
   return (
-    <article className="card overflow-hidden" data-cat={cat.id}>
+    <article className="card scroll-mt-4 overflow-hidden" data-cat={cat.id} id={`cat-${cat.id}`}>
       <div className="h-1" style={{ background: cat.color }} />
-      <div className="space-y-3 p-4">
-        <div className="flex items-start justify-between gap-3">
+      {/* smartphone : la thématique est un bouton, on la touche pour dérouler ses vidéos */}
+      <button type="button" onClick={onToggle} aria-expanded={expanded} className="flex w-full items-center gap-3 px-4 py-3.5 text-left lg:hidden" data-cat-toggle>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-semibold leading-snug" style={{ color: cat.color }}>{cat.label}</span>
+          <span className="mt-0.5 block text-[12px] text-ink-3">{total ? `${total} vidéo${total > 1 ? 's' : ''} à envoyer` : 'Pas encore de vidéo'}</span>
+        </span>
+        <ChevronDown size={20} className={`shrink-0 text-ink-3 transition-transform ${expanded ? 'rotate-180' : ''}`} />
+      </button>
+      <div className={`space-y-3 p-4 max-lg:border-t max-lg:border-line max-lg:pt-3 ${expanded ? '' : 'max-lg:hidden'}`}>
+        <div className="flex items-start justify-between gap-3 max-lg:hidden">
           <h3 className="text-[15px] font-semibold leading-snug" style={{ color: cat.color }}>
             {cat.label}
           </h3>
@@ -144,7 +176,7 @@ function CategoryCard({ cat, extra, onChange, name }: { cat: (typeof CATS)[numbe
           </span>
         </div>
         {said.length > 0 && (
-          <p className="text-[12.5px] text-ink-2">
+          <p className="text-[12.5px] text-ink-2 max-lg:rounded-lg max-lg:bg-surface-2 max-lg:p-2.5">
             <span className="text-ink-3">Quand le prospect parle de : </span>
             {said.map((p) => p.title).join(' · ')}
           </p>
@@ -267,6 +299,8 @@ function NoteBox({ id, title, hint, placeholder, withCategory, items, onAdd, onD
 export default function Setter() {
   const [vids, setVids] = useState<Vid[]>([])
   const [fbs, setFbs] = useState<Fb[]>([])
+  /* smartphone : thématique déroulée */
+  const [openCat, setOpenCat] = useState<string | null>(null)
   const [loadErr, setLoadErr] = useState('')
   const [name] = useName()
 
@@ -335,15 +369,30 @@ export default function Setter() {
         <div className="flex items-end justify-between gap-3">
           <div>
             <h2 className="text-[20px] font-semibold">Vidéos à envoyer par problématique</h2>
-            <p className="mt-1 text-[13px] text-ink-2">Vidéos de la chaîne YouTube Fynovates. Repère la catégorie du prospect, copie le lien, envoie-le.</p>
+            <p className="mt-1 text-[13px] text-ink-2">
+              <span className="max-lg:hidden">Vidéos de la chaîne YouTube Fynovates. Repère la catégorie du prospect, copie le lien, envoie-le.</span>
+              <span className="lg:hidden">Touche la thématique du prospect : ses vidéos s’affichent, copie le lien et envoie-le.</span>
+            </p>
           </div>
           <button type="button" onClick={load} className="inline-flex items-center gap-1 text-[12px] text-ink-3 hover:text-ink">
             <RefreshCw size={12} /> Actualiser
           </button>
         </div>
-        <div className="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
+        <div className="grid gap-4 max-lg:gap-2.5 xl:grid-cols-2 [&>*]:min-w-0">
           {CATS.map((c) => (
-            <CategoryCard key={c.id} cat={c} extra={vids.filter((v) => v.category === c.id)} onChange={load} name={name} />
+            <CategoryCard
+              key={c.id}
+              cat={c}
+              extra={vids.filter((v) => v.category === c.id)}
+              onChange={load}
+              name={name}
+              expanded={openCat === c.id}
+              onToggle={() => {
+                const next = openCat === c.id ? null : c.id
+                setOpenCat(next)
+                if (next) setTimeout(() => document.getElementById(`cat-${next}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+              }}
+            />
           ))}
         </div>
       </section>
