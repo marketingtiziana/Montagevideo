@@ -143,7 +143,7 @@ SHORTS += [
             ('text', '€  $', 800, 1100, 130, 1389.2, M), ('text', 'devises fortes', 800, 1270, 56, 1388.0),
             ('text', 'monnaie locale → le quotidien', 540, 1470, 60, 1391.9)]),
         sk((1398.9, 1411.2), [('text', 'La *transparence*', 540, 880, 100, 1399.1, M), ('icon', 'bank', 260, 1110, 200, 1399.6),
-            ('arrow', 380, 1110, 700, 1110, 1400.6), ('text', 'échange automatique', 540, 1030, 50, 1400.9), ('icon', 'globe', 820, 1110, 200, 1402.5),
+            ('arrow', 380, 1110, 700, 1110, 1400.6), ('text', 'échange automatique', 540, 1250, 50, 1400.9), ('icon', 'globe', 820, 1110, 200, 1402.5),
             ('text', 'résidence fiscale réelle', 520, 1380, 64, 1405.8), ('check', 890, 1370, 80, 1409.8)],
            note=('Norme', "Norme commune de déclaration (CRS) de l'OCDE : plus de 110 juridictions.", 1401.0)),
       ]),
