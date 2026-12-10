@@ -122,9 +122,9 @@ REF_CSS = """
 @font-face{font-family:PFI;src:url('file:///root/.fonts/PlayfairI.ttf')}
 @font-face{font-family:PFR;src:url('file:///root/.fonts/PlayfairR.ttf')}
 :root{--navy:#111111;--violet:#111111;--lav:#FFFFFF;--pop:cubic-bezier(.3,1.5,.5,1)}
-body{background:#DFDFDF;color:#111}
-.paper{background:url('file:///home/user/Montagevideo/youtube/shorts_pays/assets/paper_grey.png') center/cover}
-.dark .paper{background:url('file:///home/user/Montagevideo/youtube/shorts_pays/assets/paper_dark.png') center/cover}
+body{background:#F3EDE4;color:#1A1919}
+.paper{background:url('file:///home/user/Montagevideo/youtube/shorts_pays/assets/paper_ivory.png') center/cover}
+.dark .paper{background:url('file:///home/user/Montagevideo/youtube/shorts_pays/assets/paper_anth.png') center/cover}
 .grain,.fibers,.dots,.mark{display:none}
 @keyframes pop{0%{opacity:0;transform:scale(.9)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
 .em{font-family:Inter;font-weight:900;font-style:normal;text-transform:uppercase;letter-spacing:.02em;background:none!important;padding:0;margin:0;color:inherit}

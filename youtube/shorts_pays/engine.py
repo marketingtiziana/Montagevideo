@@ -325,10 +325,10 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: C,Playfair Italic,84,&H00FFFFFF,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,0,0,1,0,3,5,70,70,0,1
-Style: K,Inter Black,86,&H00FFFFFF,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,2,0,1,0,3,5,60,60,0,1
-Style: P,Playfair Italic,80,&H00111111,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,70,70,0,1
-Style: Q,Inter Black,82,&H00111111,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,2,0,1,0,0,5,60,60,0,1
+Style: C,Playfair Italic,84,&H00E4EDF3,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,0,0,1,0,3,5,70,70,0,1
+Style: K,Inter Black,86,&H008CA8E0,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,2,0,1,0,3,5,60,60,0,1
+Style: P,Playfair Italic,80,&H0019191A,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,70,70,0,1
+Style: Q,Inter Black,82,&H0019191A,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,2,0,1,0,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -405,7 +405,8 @@ def stage_compose(sh, psegs, total, spans, preview=False):
                 sc = 1.0
                 pip = cv2.resize(frame[0:1440, :], (pw, ph), interpolation=cv2.INTER_AREA).astype(np.float32)
                 bw, bh = pw + 6, ph + 6
-                full = np.full((bh, bw, 3), 255, np.float32); full[3:3 + ph, 3:3 + pw] = pip * mask + 255 * (1 - mask)
+                IV = np.array([228, 237, 243], np.float32)   # bord soie ivoire #F3EDE4 (BGR)
+                full = np.empty((bh, bw, 3), np.float32); full[:] = IV; full[3:3 + ph, 3:3 + pw] = pip * mask + IV * (1 - mask)
                 if sc != 1.0:
                     nw, nh = max(2, int(bw * sc)), max(2, int(bh * sc))
                     full = cv2.resize(full, (nw, nh)); bm = cv2.resize(bmask, (nw, nh))[:, :, None]

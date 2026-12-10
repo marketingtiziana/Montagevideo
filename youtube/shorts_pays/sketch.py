@@ -25,35 +25,35 @@ CSS = """
 .ob{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
 .st{filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 16px 18px rgba(0,0,0,.28))}
 .dark .st{filter:drop-shadow(0 16px 22px rgba(0,0,0,.6))}
-.tx{position:absolute;white-space:nowrap;font-family:PFI;font-weight:500;color:#111;line-height:1.05;transform:translate(-50%,-50%)}
+.tx{position:absolute;white-space:nowrap;font-family:PFI;font-weight:500;color:#1A1919;line-height:1.05;transform:translate(-50%,-50%)}
 .tx.mk{font-family:Inter;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
 .tx .em{font-family:Inter;font-weight:900;text-transform:uppercase;font-style:normal}
-.dark .tx{color:#F2F2F2}
-.bdg{position:absolute;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Inter;font-weight:900;border:4px solid #fff;box-shadow:0 10px 18px rgba(0,0,0,.25)}
-.dark .bdg{background:#F2F2F2;color:#111;border-color:#121212}
-.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 22px 40px rgba(0,0,0,.18)}
-.dark .card{background:#1E1E1E}
-.hr{position:absolute;height:5px;background:#111;border-radius:3px;transform-origin:left center}
-.dark .hr{background:#F2F2F2}
+.dark .tx{color:#F3EDE4}
+.bdg{position:absolute;border-radius:50%;background:#1A1919;color:#F3EDE4;display:flex;align-items:center;justify-content:center;font-family:Inter;font-weight:900;border:4px solid #F3EDE4;box-shadow:0 10px 18px rgba(0,0,0,.25)}
+.dark .bdg{background:#E0A88C;color:#1A1919;border-color:#1A1919}
+.card{position:absolute;background:#FBF8F3;border-radius:28px;box-shadow:0 22px 40px rgba(0,0,0,.18)}
+.dark .card{background:#3C404C}
+.hr{position:absolute;height:5px;background:#E0A88C;border-radius:3px;transform-origin:left center}
+.dark .hr{background:#E0A88C}
 .cloud{position:absolute;left:50%;top:8%;width:78%;margin-left:-39%;height:26%}
 /* scène remontée et resserrée (zone utile 600-1450, marges latérales) + lente poussée caméra */
 .stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 860px;transform:translateY(-250px) scale(.9)}
 .zoom{position:absolute;inset:0;transform-origin:540px 1000px;animation:zoomin var(--dur) linear 0s both}
 @keyframes zoomin{from{transform:scale(1)}to{transform:scale(1.035)}}
 /* pastille autocollant : disque blanc + ruban adhésif + flottement */
-.stk{border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+.stk{border-radius:50%;background:#FBF8F3;display:flex;align-items:center;justify-content:center;
   box-shadow:0 18px 30px rgba(0,0,0,.22),0 3px 0 rgba(0,0,0,.06)}
-.dark .stk{background:#F4F4F4;box-shadow:0 18px 36px rgba(0,0,0,.65)}
+.dark .stk{background:#F3EDE4;box-shadow:0 18px 36px rgba(0,0,0,.65)}
 .stk::after{content:'';position:absolute;inset:7%;border-radius:50%;border:2px dashed rgba(0,0,0,.12)}
-.tape{position:absolute;left:50%;top:-4%;width:42%;height:15%;margin-left:-21%;background:rgba(214,208,192,.82);
+.tape{position:absolute;left:50%;top:-4%;width:42%;height:15%;margin-left:-21%;background:rgba(224,168,140,.85);
   transform:rotate(-6deg);box-shadow:0 2px 4px rgba(0,0,0,.12);clip-path:polygon(0 8%,4% 0,9% 10%,14% 0,20% 9%,80% 6%,86% 0,91% 10%,96% 0,100% 8%,100% 92%,95% 100%,90% 90%,84% 100%,78% 91%,20% 94%,14% 100%,9% 90%,4% 100%,0 92%)}
 .fl{animation:float 2.6s ease-in-out infinite alternate}
 @keyframes float{from{transform:translateY(0) rotate(0)}to{transform:translateY(-9px) rotate(1deg)}}
 @keyframes popt{0%{opacity:0;filter:blur(10px);transform:translate(-50%,-50%) scale(.9)}60%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1.05)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
 @keyframes poptl{0%{opacity:0;filter:blur(10px);transform:translate(-30px,-50%)}100%{opacity:1;filter:blur(0);transform:translate(0,-50%)}}
 /* mots-clés : étiquette inversée (façon étiqueteuse) */
-.tx .lab{display:inline-block;background:#111!important;color:#fff;font-family:Inter;font-weight:900;text-transform:uppercase;font-style:normal;padding:.04em .24em .08em;margin:0 .04em;border-radius:.14em;transform:rotate(-1.5deg);line-height:1}
-.dark .tx .lab{background:#F2F2F2!important;color:#111}
+.tx .lab{display:inline-block;background:#E0A88C!important;color:#1A1919;font-family:Inter;font-weight:900;text-transform:uppercase;font-style:normal;padding:.04em .24em .08em;margin:0 .04em;border-radius:.14em;transform:rotate(-1.5deg);line-height:1}
+.dark .tx .lab{background:#E0A88C!important;color:#1A1919}
 .tx.mk .lab{transform:rotate(-2deg)}
 """
 DARK = [False]
@@ -77,7 +77,7 @@ document.fonts.ready.then(()=>{
  window.READY=true;
 });
 """
-def ink(): return '#F2F2F2' if DARK[0] else '#111111'
+def ink(): return '#F3EDE4' if DARK[0] else '#1A1919'
 
 def _pop(t, rot=0, cls='ob', extra=''):
     return f'class="{cls}" style="--r:{rot}deg;animation:popr .42s cubic-bezier(.3,1.5,.5,1) {t:.3f}s both;{extra}"'
@@ -85,7 +85,7 @@ def _pop(t, rot=0, cls='ob', extra=''):
 def _rot(x, y): return ((int(x) * 7 + int(y) * 3) % 9 - 4) * .8          # légère inclinaison « collée à la main », stable
 
 def icon(name, x, y, s, t, color=None):
-    c = '#111111'; d = int(s * 1.08); ic = int(s * .62)
+    c = '#1A1919'; d = int(s * 1.08); ic = int(s * .62)
     svg = (f'<svg width="{ic}" height="{ic}" viewBox="0 0 120 120" fill="none" stroke="{c}" stroke-width="7.5" stroke-linecap="round" '
            f'stroke-linejoin="round">{ICONS[name]}</svg>')
     tape = '<div class="tape"></div>' if (int(x) + int(y)) % 3 else ''
@@ -93,10 +93,10 @@ def icon(name, x, y, s, t, color=None):
             f'<div class="fl" style="position:absolute;inset:0;animation-delay:{-(int(x) % 7) * .3:.1f}s"><div class="stk" style="position:absolute;inset:0">{svg}</div>{tape}</div></div>')
 
 CLOUD = ('<svg class="cloud" viewBox="0 0 120 40"><path d="M14 34a12 12 0 0 1 4-23 16 16 0 0 1 30-5 14 14 0 0 1 26 2 13 13 0 0 1 24 6 11 11 0 0 1 8 20z" '
-         'fill="#F4F4F4" stroke="#111" stroke-width="2"/></svg>')
+         'fill="#F3EDE4" stroke="#1A1919" stroke-width="2"/></svg>')
 
 def person(x, y, s, t, mood='neutral'):
-    c = '#2B2B2B' if not DARK[0] else '#D9D9D9'
+    c = '#3C404C' if not DARK[0] else '#E0A88C'
     w, h = s, s * 1.25
     body = (f'<svg width="{w}" height="{h}" viewBox="0 0 120 150"><circle cx="60" cy="42" r="30" fill="{c}"/>'
             f'<path d="M8 150c0-46 22-70 52-70s52 24 52 70z" fill="{c}"/></svg>')
@@ -138,7 +138,7 @@ def card(x, y, w, h, t):
 def bubble(x, y, w, h, t):
     l, tp = x - w / 2, y - h / 2
     return (f'<div style="position:absolute;left:{l:.0f}px;top:{tp:.0f}px;width:{w}px;height:{h}px;animation:popb .4s cubic-bezier(.3,1.5,.5,1) {t:.3f}s both;transform-origin:15% 100%">'
-            f'<div class="card" style="inset:0"></div><svg style="position:absolute;left:{w * .12:.0f}px;top:{h - 2}px" width="70" height="60"><path d="M0 0h60L8 56z" fill="{"#1E1E1E" if DARK[0] else "#fff"}"/></svg></div>')
+            f'<div class="card" style="inset:0"></div><svg style="position:absolute;left:{w * .12:.0f}px;top:{h - 2}px" width="70" height="60"><path d="M0 0h60L8 56z" fill="{"#3C404C" if DARK[0] else "#FBF8F3"}"/></svg></div>')
 
 def scene(c):
     DARK[0] = bool(c.get('dark')); out = []
@@ -159,7 +159,7 @@ def scene(c):
     out.sort(key=lambda h: 0 if ('class="card"' in h[:60] or h.startswith('<div style="position:absolute;left') ) else 1)
     note = ''
     if c.get('note'):
-        tag, txt, t = c['note']; col = '#9A9A9A' if DARK[0] else '#555'
+        tag, txt, t = c['note']; col = '#A9A4A0' if DARK[0] else '#3C404C'
         note = (f'<div style="position:absolute;left:70px;right:70px;top:{c.get("note_y", 1740)}px;text-align:center;font:400 25px/1.35 Inter;color:{col};'
                 f'animation:ch .01s linear {t:.3f}s both"><b style="font-weight:800;color:{ink()};letter-spacing:.12em;text-transform:uppercase;font-size:20px;margin-right:10px">{H.escape(tag)}</b>{H.escape(txt)}</div>')
     return ('<style>@keyframes popb{0%{opacity:0;transform:scale(.9)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}</style>'

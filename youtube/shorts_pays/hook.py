@@ -12,15 +12,15 @@ def page(lines, dur=HOOK):
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:PFI;src:url(file:///root/.fonts/PlayfairI.ttf)}}
 html,body{{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}}
-.bg{{position:absolute;left:0;right:0;top:700px;height:900px;background:radial-gradient(ellipse 75% 50% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,0) 72%);animation:fi .3s ease both, fo .3s ease {dur - .3:.2f}s forwards}}
+.bg{{position:absolute;left:0;right:0;top:700px;height:900px;background:radial-gradient(ellipse 75% 50% at 50% 50%,rgba(26,25,25,.6),rgba(26,25,25,0) 72%);animation:fi .3s ease both, fo .3s ease {dur - .3:.2f}s forwards}}
 .g{{position:absolute;left:0;right:0;top:960px;text-align:center;animation:out .3s cubic-bezier(.5,0,.8,.4) {dur - .3:.2f}s forwards}}
-.l1{{font-family:'Playfair Italic',PFI;font-style:italic;font-weight:500;font-size:96px;color:#fff;line-height:1.05;text-shadow:0 4px 18px rgba(0,0,0,.55);white-space:nowrap;display:inline-block}}
+.l1{{font-family:'Playfair Italic',PFI;font-style:italic;font-weight:500;font-size:96px;color:#F3EDE4;line-height:1.05;text-shadow:0 4px 18px rgba(0,0,0,.55);white-space:nowrap;display:inline-block}}
 .w{{display:inline-block;animation:wi .38s cubic-bezier(.2,.9,.3,1) both}}
 .l2w{{margin-top:26px}}
-.l2{{display:inline-block;font:900 100px/1 Inter;text-transform:uppercase;letter-spacing:.01em;color:#111;background:#fff;padding:.14em .3em .16em;border-radius:.16em;
+.l2{{display:inline-block;font:900 100px/1 Inter;text-transform:uppercase;letter-spacing:.01em;color:#1A1919;background:#F3EDE4;padding:.14em .3em .16em;border-radius:.16em;
   transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.4);white-space:nowrap;animation:pop .5s cubic-bezier(.3,1.5,.5,1) {t2:.2f}s both}}
-.em{{display:inline-block;background:#111;color:#fff;padding:.03em .18em .07em;border-radius:.12em;transform:rotate(1.5deg)}}
-.ul{{height:7px;width:0;background:#fff;margin:22px auto 0;border-radius:4px;animation:ul .45s cubic-bezier(.4,0,.2,1) {t2 + .35:.2f}s forwards;box-shadow:0 3px 10px rgba(0,0,0,.4)}}
+.em{{display:inline-block;background:#E0A88C;color:#1A1919;padding:.03em .18em .07em;border-radius:.12em;transform:rotate(1.5deg)}}
+.ul{{height:7px;width:0;background:#E0A88C;margin:22px auto 0;border-radius:4px;animation:ul .45s cubic-bezier(.4,0,.2,1) {t2 + .35:.2f}s forwards;box-shadow:0 3px 10px rgba(0,0,0,.4)}}
 @keyframes wi{{from{{opacity:0;filter:blur(12px);transform:translateY(28px)}}to{{opacity:1;filter:blur(0);transform:none}}}}
 @keyframes pop{{0%{{opacity:0;transform:rotate(-2deg) scale(.6)}}60%{{opacity:1;transform:rotate(-2deg) scale(1.08)}}100%{{opacity:1;transform:rotate(-2deg) scale(1)}}}}
 @keyframes ul{{to{{width:420px}}}}
