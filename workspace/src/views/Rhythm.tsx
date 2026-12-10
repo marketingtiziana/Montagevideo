@@ -68,13 +68,14 @@ export default function RhythmView() {
           Les fréquences sont validées. La répartition par jour des rythmes « 3 par semaine » et « 3 à 4 par semaine » est un exemple, à ajuster. Le jour de sortie du long format YouTube n’est pas défini.
         </p>
         <div className="overflow-x-auto rounded-xl border border-line bg-surface scroll-thin">
-          <table className="w-full min-w-[880px] border-collapse">
+          <table className="w-full border-collapse lg:min-w-[880px]">
             <thead>
               <tr className="bg-surface-2">
-                <th className="w-[280px] border-b border-line px-3 py-2 text-left text-[11px] font-medium text-ink-3">Contenu</th>
+                <th className="border-b border-line px-2 py-2 lg:w-[280px] lg:px-3 text-left text-[11px] font-medium text-ink-3">Contenu</th>
                 {DAYS.map((d) => (
-                  <th key={d} className="border-b border-l border-line px-2 py-2 text-center text-[11px] font-medium text-ink-2">
-                    {d}
+                  <th key={d} className="w-[28px] border-b border-l border-line px-0.5 py-2 text-center text-[11px] font-medium text-ink-2 lg:w-auto lg:px-2">
+                    <span className="lg:hidden">{d.slice(0, 1)}</span>
+                    <span className="max-lg:hidden">{d}</span>
                   </th>
                 ))}
               </tr>
@@ -82,15 +83,15 @@ export default function RhythmView() {
             <tbody>
               {rhythms.map((r) => (
                 <tr key={r.id}>
-                  <td className="border-b border-line px-3 py-2">
-                    <div className="flex items-center gap-2 text-[12.5px]">
+                  <td className="border-b border-line px-2 py-2 lg:px-3">
+                    <div className="flex items-center gap-2 text-[11.5px] leading-snug lg:text-[12.5px]">
                       <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: PLATFORMS[r.platform].color }} />
                       {r.label}
                     </div>
                     <div className="pl-4 text-[11px] text-ink-3">{r.frequency}</div>
                   </td>
                   {r.days === null ? (
-                    <td colSpan={7} className="border-b border-l border-line px-3 py-2 text-center text-[11.5px] text-ink-3">
+                    <td colSpan={7} className="border-b border-l border-line px-1.5 py-2 text-center lg:px-3 text-[11.5px] text-ink-3">
                       {r.perWeek[1] ? `${r.frequency} — jour à définir` : 'À RENSEIGNER'}
                     </td>
                   ) : (
@@ -98,7 +99,7 @@ export default function RhythmView() {
                       const on = r.days!.includes(i)
                       const optional = r.perWeek[0] !== r.perWeek[1] && on && i === r.days![r.days!.length - 1]
                       return (
-                        <td key={i} className="border-b border-l border-line p-1.5 text-center">
+                        <td key={i} className="border-b border-l border-line p-0.5 text-center lg:p-1.5">
                           {on && (
                             <span
                               className={clsx('mx-auto block h-6 rounded-md', optional && 'opacity-40')}

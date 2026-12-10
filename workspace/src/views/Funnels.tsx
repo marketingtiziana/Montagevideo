@@ -165,7 +165,7 @@ export default function Funnels() {
             </button>
           </div>
           {shown.length === 0 ? (
-            <p className="card p-4 text-[13px] text-ink-3">{items.length ? 'Aucun lien ne correspond.' : 'Aucun funnel pour l’instant. Ajoute le premier lien à gauche.'}</p>
+            <p className="card p-4 text-[13px] text-ink-3">{items.length ? 'Aucun lien ne correspond.' : 'Aucun funnel pour l’instant. Ajoute le premier lien avec le formulaire.'}</p>
           ) : (
             <ul className="space-y-2">
               {shown.map((f) => (

@@ -75,7 +75,22 @@ function Block({ b }: { b: BBBlock }) {
       )
     case 'table':
       return (
-        <div className="overflow-x-auto rounded-xl border border-line">
+        <>
+        {/* smartphone : chaque ligne devient une fiche */}
+        <div className="divide-y divide-line rounded-xl border border-line bg-surface sm:hidden">
+          {b.rows.map((r, i) => (
+            <div key={i} className="px-3 py-2.5 text-[13px] leading-relaxed">
+              <div className="font-medium text-ink">{r[0]}</div>
+              {r.slice(1).map((c, j) => (
+                <div key={j} className="mt-1 text-ink-2">
+                  <span className="mr-1.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink-3">{b.head[j + 1]}</span>
+                  {c}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="overflow-x-auto rounded-xl border border-line max-sm:hidden">
           <table className="w-full min-w-[560px] border-collapse text-left text-[13px]">
             <thead>
               <tr className="bg-surface-2">
@@ -91,6 +106,7 @@ function Block({ b }: { b: BBBlock }) {
             </tbody>
           </table>
         </div>
+        </>
       )
     case 'cards':
       return (

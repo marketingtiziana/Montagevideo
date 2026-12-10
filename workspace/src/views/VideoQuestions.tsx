@@ -194,7 +194,7 @@ export default function VideoQuestions() {
           </button>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
-              <button type="button" onClick={() => toggle(v.id)} className="min-w-0 flex-1 text-left text-[14px] font-medium leading-snug">
+              <button type="button" onClick={() => toggle(v.id)} className="min-w-0 flex-1 text-left text-[14px] font-medium leading-snug max-sm:basis-full">
                 {v.q}
               </button>
               <div className="flex shrink-0 items-center gap-1.5">

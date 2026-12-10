@@ -324,7 +324,7 @@ export default function Setter() {
             <RefreshCw size={12} /> Actualiser
           </button>
         </div>
-        <div className="grid gap-4 xl:grid-cols-2">
+        <div className="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
           {CATS.map((c) => (
             <CategoryCard key={c.id} cat={c} extra={vids.filter((v) => v.category === c.id)} onChange={load} name={name} />
           ))}
@@ -342,7 +342,7 @@ export default function Setter() {
           </button>
         </div>
         <p className="text-[11.5px] text-ink-3">Pas de nom, de numéro ni de coordonnées du prospect.</p>
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
           <NoteBox
             id="retours-prospects"
             title="Problématiques prospects"

@@ -229,7 +229,7 @@ export default function FynTextures() {
           ))}
         </div>
       <Section title="Charte graphique — les couleurs Fynovates en textures" aside={<span className="text-[11.5px] text-ink-3">Clique sur une couleur pour copier son code</span>}>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0">
           {list.map(({ t, n }) => (
             <div key={t.id} className="rounded-xl border border-line bg-surface p-3">
               <div className="flex items-baseline justify-between">
@@ -249,13 +249,13 @@ export default function FynTextures() {
 
       <Section title="Logo Fynovates — déclinaisons en textures" aside={<span className="text-[11.5px] text-ink-3">Proposition 1 → {PROPS.length} · même numérotation que le feed</span>}>
         <p className="mb-3 text-[12.5px] text-ink-3">Le logo officiel (fichier vectoriel, jamais redessiné) sur chaque texture : bleu nuit, gris perle, quasi-noir, photo de profil ronde et beige. Les filtres par famille trient la charte, le logo et le feed.</p>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0">
           {list.map((p) => <LogoCard key={p.n} p={p} />)}
         </div>
       </Section>
 
       <Section title="Feed Instagram Fynovates — déclinaisons en textures" aside={<span className="text-[11.5px] text-ink-3">Proposition 1 → {PROPS.length}</span>}>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
           {list.map((p) => (
             <article key={p.n} className="overflow-hidden rounded-2xl border border-line bg-surface">
               <div className="flex items-baseline justify-between gap-3 px-4 pt-4">
