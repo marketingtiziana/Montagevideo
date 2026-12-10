@@ -174,7 +174,7 @@ def groove(n, seed=11, bpm=104):
         k = int(dur * SR); x = rng.standard_normal(k).astype(np.float32)
         if hp: x = np.diff(x, prepend=0)
         return (g * x * np.exp(-np.arange(k) / SR * dec)).astype(np.float32)
-    pads = [[tone(hz(m), beat * 4.1, .018, .5, .2) for m in ch] for ch in prog]
+    pads = [[tone(hz(m), beat * 4.1, .026, .5, .2) for m in ch] for ch in prog]
     t, bar = 0.0, 0
     while t < n / SR + 1:
         ch = prog[bar % 4]
@@ -182,15 +182,15 @@ def groove(n, seed=11, bpm=104):
         for b in range(4):
             tb = t + b * beat
             add(kick(), tb)
-            add(noise(.05, .045, 80), tb + beat / 2)                    # charleston contretemps
-            add(noise(.03, .02, 120), tb + beat / 4 * 3)
+            add(noise(.05, .07, 80), tb + beat / 2)                    # charleston contretemps
+            add(noise(.03, .035, 120), tb + beat / 4 * 3)
             if b in (1, 3): add(noise(.16, .05, 22, False) * .8, tb)    # clap doux
-            add(tone(hz(ch[0] - 24), beat * .9, .09, 5, .5), tb + (0 if b % 2 == 0 else beat / 2))   # basse
+            add(tone(hz(ch[0] - 24), beat * .9, .06, 5, .8), tb + (0 if b % 2 == 0 else beat / 2))   # basse
         arp = [0, 2, 1, 3, 2, 4, 3, 1]
         for i_ in range(16):
             if (i_ * 7 + bar) % 5 == 0: continue                         # respirations dans l'arpège
             m = ch[arp[i_ % 8]] + 12
-            add(tone(hz(m), s16 * 1.6, .022 * (1.2 if i_ % 4 == 0 else .8), 14), t + i_ * s16)
+            add(tone(hz(m), s16 * 1.6, .04 * (1.2 if i_ % 4 == 0 else .8), 14), t + i_ * s16)
         t += 4 * beat; bar += 1
     out = out[:n]
     out = np.convolve(out, np.ones(3, np.float32) / 3, 'same')
@@ -256,7 +256,13 @@ def stage_audio(sh, segs, psegs, o, total, spans, events):
         seg = v[int(s / FPS * SR):int(e / FPS * SR)].copy(); seg[:fade] *= ramp; seg[-fade:] *= ramp[::-1]
         out[pos:pos + len(seg)] += seg; pos += len(seg)
     write_wav(os.path.join(d, 'voice.wav'), out[:n])
-    mus = groove(n) * .45
+    mus = groove(n)
+    # calibrage : musique ~8 dB sous la voix parlée (avant ducking léger), audible sur téléphone sans gêner la voix
+    vb = out[:n][:len(out[:n]) // 4800 * 4800].reshape(-1, 4800); vr = np.sqrt((vb ** 2).mean(1)); vs = vr[vr > np.percentile(vr, 40)].mean()
+    cs = np.cumsum(np.concatenate([[0], mus])); K = 401                  # passe-haut doux (~100 Hz) : pas de grave qui couvre la voix
+    lp = (cs[K:] - cs[:-K]) / K; lp = np.concatenate([np.full(K // 2, lp[0]), lp, np.full(len(mus) - len(lp) - K // 2, lp[-1])])
+    mus = (mus - lp).astype(np.float32)
+    mus *= vs * 10 ** (1 / 20) / max(1e-6, np.sqrt((mus ** 2).mean()))
     mus[:SR // 3] *= np.linspace(0, 1, SR // 3); mus[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))
     sfx = np.zeros(n + 2 * SR, np.float32)
     def put(x, t, g):
@@ -277,7 +283,7 @@ def stage_audio(sh, segs, psegs, o, total, spans, events):
         elif kind == 'pop': pass                                                    # plus de « bip » sur les apparitions
         elif kind == 'key': put(click(int(t * 1000)), t, 1.0)
     write_wav(os.path.join(d, 'music.wav'), mus); write_wav(os.path.join(d, 'sfx.wav'), sfx[:n])
-    fc = ("[0:a]asplit=2[v][vk];[1:a][vk]sidechaincompress=threshold=0.012:ratio=6:attack=25:release=500[md];"
+    fc = ("[0:a]asplit=2[v][vk];[1:a][vk]sidechaincompress=threshold=0.03:ratio=2.5:attack=40:release=400[md];"
           "[v][md][2:a]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=9")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(d, 'voice.wav'), '-i', os.path.join(d, 'music.wav'),
                     '-i', os.path.join(d, 'sfx.wav'), '-filter_complex', fc, '-ar', str(SR), os.path.join(d, 'mix.wav')], check=True)
@@ -313,7 +319,7 @@ def card_events(sh, o, spans):
 # ------------------------------------------------------------------ sous-titres
 EXTRA_FIX = [(r"aujourd on", "aujourd'hui, on"), (r"s'expatrier C'est", "s'expatrier ? C'est"),
              (r"parce que meilleur pays", "parce que le meilleur pays"), (r"vraie vie\?", "vraie vie."),
-             (r"internationale'il est au milieu de tensions? proche", "internationale ou est-ce qu'il est au milieu de tensions ? Un pays proche"),
+             (r"internationale'il est au milieu de tensions? proche", "internationale ou est-ce qu'il est au milieu de tension ? Un pays proche"),
 ]
 EXTRA_POST = [(r"disruption minimal\b(?!e)", "disruption minimale")]
 def norm(w): return re.sub(r"[«»,.?!:;…\"]", '', w).lower().replace('’', "'")
@@ -441,6 +447,22 @@ def place_cam(base, cam, x, y, w, h, r, bw, ch):
     paste(pic, rounded_mask(w, h, max(1, int(r))) if r >= 1 else np.ones((h, w, 1), np.float32), x, y)
     return base
 
+def make_leak(seed=3):
+    """Halo lumineux chaud (« light leak ») : bande 2W de larges taches floues beige/ivoire, à glisser pendant les transitions."""
+    rng = np.random.default_rng(seed); L = np.zeros((Hh // 4, W // 2, 3), np.float32)
+    cols = [(140, 168, 224), (190, 215, 245), (110, 150, 235)]
+    for i in range(7):
+        c = cols[i % 3]; cx, cy = rng.integers(0, W // 2), rng.integers(0, Hh // 4); r = rng.integers(60, 150)
+        blob = np.zeros(L.shape[:2], np.float32); cv2.circle(blob, (int(cx), int(cy)), int(r), 1.0, -1)
+        blob = cv2.GaussianBlur(blob, (0, 0), r * .8)[:, :, None]; L += blob * np.array(c, np.float32) / 255
+    return cv2.resize(np.clip(L, 0, 1), (2 * W, Hh), interpolation=cv2.INTER_CUBIC)
+def screen(img, leak, p, amt):
+    """Fusion « écran » du halo, qui traverse l'image de gauche à droite selon p (0→1)."""
+    if amt <= 0: return img
+    x0 = int((1 - p) * W); lk = leak[:, x0:x0 + W] * amt
+    f = img.astype(np.float32) / 255
+    return (255 * (1 - (1 - f) * (1 - lk))).clip(0, 255).astype(np.uint8)
+
 def stage_compose(sh, psegs, total, spans, preview=False):
     d = os.path.join(BUILD, sh['id'])
     starts, acc = [], 0
@@ -455,6 +477,7 @@ def stage_compose(sh, psegs, total, spans, preview=False):
     px, py, pw, ph = PIP; mask = rounded_mask(pw, ph, 22); bmask = rounded_mask(pw + 6, ph + 6, 24)
     shadow = cv2.GaussianBlur(np.pad(bmask[:, :, 0], 40), (0, 0), 12)[:, :, None] * .2
     n_total = total + round(CTA_DUR * FPS); last = None; fsz = W * Hh * 3
+    LEAK = make_leak()
     for f in range(n_total):
         if f < total:
             buf = dec.stdout.read(fsz)
@@ -469,6 +492,13 @@ def stage_compose(sh, psegs, total, spans, preview=False):
         if k > 0 and pk < 1: z += .07 * (1 - pk) ** 3          # « punch » d'impact à chaque coupe caméra
         M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 700 * (1 - z)]])
         frame = cv2.warpAffine(cam, M, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        if k > 0 and pk < .67:                                   # coupe : flou de zoom radial + halo lumineux qui s'efface
+            acc = frame.astype(np.float32); nS = 4
+            for j in range(1, nS):
+                zz = z * (1 + .025 * j * (1 - pk * 1.5))
+                Mj = np.float32([[zz, 0, 540 * (1 - zz)], [0, zz, 700 * (1 - zz)]])
+                acc += cv2.warpAffine(cam, Mj, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            frame = screen((acc / nS).astype(np.uint8), LEAK, .3 + pk, .45 * (1 - pk * 1.5))
         ci = next((i for i, (a, b) in enumerate(spans) if a <= f < b), None)
         if ci is not None:
             a, b = spans[ci]
@@ -494,7 +524,16 @@ def stage_compose(sh, psegs, total, spans, preview=False):
                 sh_ = shadow; y0, x0 = py - 3 - 40 + 8, px - 3 - 40
                 hh_, ww_ = sh_.shape[:2]
                 cf[max(0, y0):y0 + hh_, max(0, x0):x0 + ww_] *= (1 - al_ * sh_[max(0, -y0):, max(0, -x0):][:Hh - max(0, y0), :W - max(0, x0)])
-            frame = place_cam(cf, frame, rx, ry, rw, rh, lerp(0, 22, t_), lerp(0, 3, t_), lerp(Hh, 1440, t_)).astype(np.uint8)
+            if mode:                                        # flou de mouvement : 3 sous-images entre l'image précédente et celle-ci
+                tp = ease5(k_in / TI) if mode == 'in' else ease5((k_out + 1) / TO)
+                acc = np.zeros_like(cf)
+                for tt in np.linspace(tp, t_, 3):
+                    acc += place_cam(cf.copy(), frame, lerp(0, px, tt), lerp(0, py, tt), lerp(W, pw, tt), lerp(Hh, ph, tt),
+                                     lerp(0, 22, tt), lerp(0, 3, tt), lerp(Hh, 1440, tt))
+                pr = (k_in + 1) / TI if mode == 'in' else 1 - k_out / TO
+                frame = screen((acc / 3).astype(np.uint8), LEAK, pr, .55 * np.sin(np.pi * min(1, pr)))
+            else:
+                frame = place_cam(cf, frame, rx, ry, rw, rh, lerp(0, 22, t_), lerp(0, 3, t_), lerp(Hh, 1440, t_)).astype(np.uint8)
         if sh.get('hook') and f < round(HK.HOOK * FPS):
             hp = os.path.join(d, 'hook', f'f{f:04d}.png')
             ov = cv2.imread(hp, cv2.IMREAD_UNCHANGED) if os.path.exists(hp) else None
