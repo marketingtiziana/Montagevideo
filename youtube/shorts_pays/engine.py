@@ -1,0 +1,399 @@
+"""Shorts 9:16 (1080x1920) au montage du short de référence :
+- intervenante plein cadre, recadrages A / B / C alternés à chaque coupe (punch-in), coupes toutes les 1,2–3 s, poussée lente ;
+- B-roll plein écran (cartes papier : téléphone, bloc-notes, contraste, mot fort, VS, frise) avec incrustation caméra arrondie en haut à droite ;
+- sous-titres 1 à 3 mots : serif italique (Fraunces Italic) + mots-clés en CAPITALES grasses (Inter ExtraBold) avec pop ;
+- son : voix traitée de la vidéo longue (mêmes coupes), musique lo-fi très basse, whoosh sur les coupes, pops, frappe clavier ;
+- carton final : la vidéo complète sur la chaîne.
+usage : python3 engine.py s01_meilleur_pays [--stage cam,cards,audio,subs,compose] [--preview]
+"""
+import json, os, re, sys, subprocess, wave, numpy as np, cv2, copy
+HERE = os.path.dirname(os.path.abspath(__file__)); V8 = os.path.join(os.path.dirname(HERE), 'v8_pays')
+sys.path.insert(0, V8); sys.path.insert(0, HERE)
+from manifest import SHORTS, TITLE
+import cards as CD
+S = '/tmp/claude-0/-home-user-Montagevideo/c23a969a-4b44-5e26-b3c0-97a3dc6e6851/scratchpad/s0806'
+MEZZ, VOICE = os.environ.get('SP_MEZZ', S + '/mezz.mp4'), os.environ.get('SP_VOICE', S + '/voice_proc.wav')
+RENDER = os.path.join(V8, 'assets', 'render.js')
+BUILD, OUT = os.path.join(HERE, 'build'), os.path.join(HERE, 'output')
+FPS, W, Hh, SR = 25, 1080, 1920, 48000
+CTA_DUR = 2.4
+GRADE = ("curves=master='0/0.015 0.2/0.19 0.5/0.505 0.8/0.81 0.93/0.905 1/0.94',"
+         "colorbalance=rs=-0.01:bs=0.01:rh=-0.012:bh=0.008,eq=saturation=1.03:contrast=1.02")
+# recadrages verticaux dans l'image 1920x1080 (visage x≈960) : (largeur, x, y), hauteur = largeur·16/9
+FRAMES = {'A': (606, 657, 0), 'B': (520, 700, 0), 'C': (450, 735, 14)}
+ORDER = ['A', 'C', 'B', 'A', 'B', 'C']
+PIP = (780, 110, 260, 346)          # x, y, l, h de l'incrustation caméra pendant les cartes
+SUB_Y_CAM, SUB_Y_CARD = 1310, 572
+
+# ------------------------------------------------------------------ découpage
+def segments(a, b, skip=()):
+    edl = json.load(open(os.path.join(V8, 'build', 'edl.json')))
+    out = []
+    for s, e in edl:
+        parts = [(max(s, a), min(e, b))]
+        for x, y in skip:
+            nxt = []
+            for p, q in parts:
+                if y <= p or x >= q: nxt.append((p, q)); continue
+                if p < x: nxt.append((p, x))
+                if y < q: nxt.append((y, q))
+            parts = nxt
+        for s2, e2 in parts:
+            if e2 - s2 > 0.2: out.append((round(s2 * FPS), round(e2 * FPS)))
+    return out
+
+def mapper(segs):
+    starts, acc = [], 0
+    for s, e in segs: starts.append(acc); acc += e - s
+    def o(t):
+        f = t * FPS
+        for (s, e), st in zip(segs, starts):
+            if f < s: return st / FPS
+            if f < e: return (st + f - s) / FPS
+        return acc / FPS
+    def kept(t):
+        f = t * FPS
+        for (s, e), st in zip(segs, starts):
+            if s <= f < e: return (st + f - s) / FPS
+        return None
+    return o, kept, acc
+
+def load_words():
+    return json.load(open(os.path.join(V8, 'words_flat.json')))
+
+def picture_segments(segs, max_len=3.0, min_len=1.2):
+    """Chaque plan de l'EDL est un plan image ; les plans > 3 s sont recoupés entre deux mots (de préférence après une ponctuation)."""
+    W_ = load_words(); gaps = []
+    for w in W_:
+        g = round((w['e'] + 0.04) * FPS); p = w['w'].strip()[-1:] in ',.?!:;'
+        gaps.append((g, p))
+    out = []
+    for s, e in segs:
+        a = s
+        while (e - a) > max_len * FPS:
+            cand = [(g, p) for g, p in gaps if a + min_len * FPS <= g <= e - min_len * FPS and g - a <= max_len * FPS]
+            if not cand: break
+            target = a + 2.2 * FPS
+            g = min(cand, key=lambda x: abs(x[0] - target) - (0.6 * FPS if x[1] else 0))[0]
+            out.append((a, g)); a = g
+        out.append((a, e))
+    return out
+
+# ------------------------------------------------------------------ cartes
+def card_spans(sh, o):
+    sp = []
+    for c in sh['cards']:
+        a, b = round(o(c['src'][0]) * FPS), round(o(c['src'][1]) * FPS)
+        sp.append((a, b))
+    return sp
+
+def to_local(x, o, t0):
+    """Temps source (> 500 s) -> secondes de sortie relatives au début de la carte."""
+    if isinstance(x, dict): return {k: (v if k == 'src' else to_local(v, o, t0)) for k, v in x.items()}
+    if isinstance(x, (list, tuple)): return type(x)(to_local(v, o, t0) for v in x)
+    if isinstance(x, float) and x > 500: return round(o(x) - t0, 3)
+    return x
+
+def stage_cards(sh, o, total):
+    d = os.path.join(BUILD, sh['id']); jobs = []
+    allc = list(sh['cards']) + [dict(tpl='cta', title=TITLE)]
+    spans = card_spans(sh, o) + [(total, total + round(CTA_DUR * FPS))]
+    for k, (c, (a, b)) in enumerate(zip(allc, spans)):
+        cd = os.path.join(d, f'card{k:02d}'); os.makedirs(cd, exist_ok=True)
+        for f in os.listdir(cd):
+            if f.endswith('.png'): os.remove(os.path.join(cd, f))
+        loc = to_local(copy.deepcopy(c), o, a / FPS)
+        open(os.path.join(cd, 'index.html'), 'w').write(CD.page(loc))
+        jobs.append(['node', RENDER, os.path.join(cd, 'index.html'), cd, f'{(b - a) / FPS:.3f}', str(FPS)])
+    env = dict(os.environ, VW='1080', VH='1920'); run = []
+    for j in jobs:
+        run.append(subprocess.Popen(j, env=env))
+        while sum(p.poll() is None for p in run) >= 3:
+            run[[p.poll() is None for p in run].index(True)].wait()
+    for p in run: p.wait()
+    return spans
+
+# ------------------------------------------------------------------ caméra
+def stage_cam(sh, psegs):
+    d = os.path.join(BUILD, sh['id']); os.makedirs(d, exist_ok=True); parts = []
+    prev = None
+    for i, (s, e) in enumerate(psegs):
+        fr = ORDER[i % len(ORDER)]
+        if fr == prev: fr = ORDER[(i + 1) % len(ORDER)]
+        prev = fr; w, x, y = FRAMES[fr]; h = round(w * 16 / 9)
+        out = os.path.join(d, f'c{i:03d}.mp4'); parts.append(out)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{s / FPS:.4f}', '-i', MEZZ, '-frames:v', str(e - s), '-an',
+                        '-vf', f'crop={w}:{h}:{x}:{y},scale=1080:1920:flags=lanczos,{GRADE},format=yuv420p',
+                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-r', str(FPS), out], check=True)
+    lst = os.path.join(d, 'cam_list.txt'); open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', os.path.join(d, 'cam.mp4')], check=True)
+    for p in parts: os.remove(p)
+
+# ------------------------------------------------------------------ son
+def read_wav(p):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+def write_wav(p, x):
+    y = (np.clip(x, -1, 1) * 32767).astype(np.int16)
+    with wave.open(p, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.tobytes())
+
+def lofi(n, seed=5, bpm=78):
+    """Boucle lo-fi originale très douce : accords de piano électrique feutrés, kick et charley étouffés, craquements de vinyle."""
+    import mix as M
+    rng = np.random.default_rng(seed); out = np.zeros(n + 4 * SR, np.float32)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12); beat = 60 / bpm
+    prog = [[50, 57, 60, 64, 65], [55, 62, 65, 69, 72], [48, 55, 59, 62, 64], [53, 60, 64, 67, 69]]   # Dm9 G13 Cmaj9 Fmaj9
+    def ep(f, dur, g):
+        k = int(dur * SR); t = np.arange(k) / SR
+        env = (1 - np.exp(-t * 90)) * np.exp(-t * 1.6)
+        trem = 1 + .12 * np.sin(2 * np.pi * 4.2 * t)
+        return (g * env * trem * (np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t) * np.exp(-t * 4))).astype(np.float32)
+    def add(x, t):
+        i = int(t * SR)
+        if i < len(out): out[i:i + len(x)] += x[:len(out) - i]
+    def kick():
+        k = int(.35 * SR); t = np.arange(k) / SR; f = 50 + 70 * np.exp(-t * 30)
+        return (.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)).astype(np.float32)
+    def hat():
+        k = int(.06 * SR); x = rng.standard_normal(k).astype(np.float32); x = np.diff(x, prepend=0)
+        return (.05 * x * np.exp(-np.arange(k) / SR * 70)).astype(np.float32)
+    t, bar = 0.0, 0
+    while t < n / SR + 1:
+        ch = prog[bar % 4]
+        for j, m in enumerate(ch): add(ep(hz(m), beat * 4.2, .03 / (1 + .3 * j)), t + .012 * j)
+        add(ep(hz(ch[0] - 12), beat * 3.8, .05), t)
+        for b in range(4):
+            tb = t + b * beat
+            if b in (0, 2) or (b == 3 and bar % 2): add(kick(), tb + (beat / 2 if b == 3 else 0))
+            for h in range(2): add(hat() * (1 if h == 0 else .6), tb + h * beat / 2 + (.035 if h else 0))
+        t += 4 * beat; bar += 1
+    out = out[:n]
+    out = np.convolve(out, np.ones(8, np.float32) / 8, 'same')          # étouffé
+    crackle = np.zeros(n, np.float32); idx = rng.integers(0, n, n // 2400); crackle[idx] = rng.standard_normal(len(idx)) * .05
+    hiss = np.convolve(rng.standard_normal(n).astype(np.float32), np.ones(30) / 30, 'same') * .004
+    return (out * 1.4 + crackle + hiss).astype(np.float32)
+
+def click(seed):
+    rng = np.random.default_rng(seed); k = int(.025 * SR)
+    x = rng.standard_normal(k).astype(np.float32); x = np.diff(x, prepend=0)
+    return (x * np.exp(-np.arange(k) / SR * 260) * .10).astype(np.float32)
+
+def stage_audio(sh, segs, psegs, o, total, spans, events):
+    import mix as M
+    d = os.path.join(BUILD, sh['id']); n = int((total / FPS + CTA_DUR) * SR)
+    v = read_wav(VOICE); out = np.zeros(n + SR, np.float32)
+    fade = int(.008 * SR); ramp = np.linspace(0, 1, fade, dtype=np.float32); pos = 0
+    for s, e in segs:
+        seg = v[int(s / FPS * SR):int(e / FPS * SR)].copy(); seg[:fade] *= ramp; seg[-fade:] *= ramp[::-1]
+        out[pos:pos + len(seg)] += seg; pos += len(seg)
+    write_wav(os.path.join(d, 'voice.wav'), out[:n])
+    mus = lofi(n) * .55
+    mus[:SR // 3] *= np.linspace(0, 1, SR // 3); mus[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))
+    sfx = np.zeros(n + 2 * SR, np.float32)
+    def put(x, t, g):
+        k = int(max(0, t) * SR); sfx[k:k + len(x)] += (x * g)[:len(sfx) - k]
+    cuts, acc = [], 0
+    for s, e in psegs: acc += e - s; cuts.append(acc / FPS)
+    in_card = lambda t: any(a / FPS - .05 <= t < b / FPS for a, b in spans)
+    for i, t in enumerate(cuts[:-1]):
+        if not in_card(t): put(M.whoosh(.28, seed=50 + i), t - .14, .22)          # whoosh discret sur chaque coupe caméra
+    for i, (a, b) in enumerate(spans):
+        put(M.whoosh(.42, seed=i), a / FPS - .2, .55)                                # entrée de carte
+        if i < len(spans) - 1: put(M.whoosh(.32, seed=90 + i), b / FPS - .16, .3)   # sortie
+    for t, kind in events:
+        if kind == 'pop': put(M.blip(1500, .09, .5), t, 1.0); put(M.blip(2250, .06, .3), t + .02, 1.0)
+        elif kind == 'key': put(click(int(t * 1000)), t, 1.0)
+    write_wav(os.path.join(d, 'music.wav'), mus); write_wav(os.path.join(d, 'sfx.wav'), sfx[:n])
+    fc = ("[0:a]asplit=2[v][vk];[1:a][vk]sidechaincompress=threshold=0.012:ratio=6:attack=25:release=500[md];"
+          "[v][md][2:a]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=9")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(d, 'voice.wav'), '-i', os.path.join(d, 'music.wav'),
+                    '-i', os.path.join(d, 'sfx.wav'), '-filter_complex', fc, '-ar', str(SR), os.path.join(d, 'mix.wav')], check=True)
+
+def card_events(sh, o, spans):
+    """Instants (sortie) des pops d'éléments et des frappes clavier, pour le bruitage."""
+    ev = []
+    for c, (a, b) in zip(sh['cards'], spans):
+        loc = to_local(copy.deepcopy(c), o, a / FPS); t0 = a / FPS
+        if c['tpl'] == 'note':
+            for it in loc['items']:
+                ev.append((t0 + it[1], 'pop'))
+                txt = re.sub(r'\*', '', it[0])
+                for i, ch in enumerate(txt):
+                    if ch != ' ' and i % 2 == 0: ev.append((t0 + it[1] + .18 + i / 34, 'key'))
+        elif c['tpl'] in ('chat',):
+            ev += [(t0 + m[1], 'pop') for m in loc['msgs']]
+        elif c['tpl'] == 'notifs':
+            ev += [(t0 + m[3], 'pop') for m in loc['notifs']]
+        elif c['tpl'] == 'contrast':
+            ev += [(t0 + loc['a'][2] + .25, 'pop'), (t0 + loc['b'][2] + .25, 'pop')]
+        elif c['tpl'] == 'word':
+            ev += [(t0 + loc.get('t', 0) + .15, 'pop')]
+        elif c['tpl'] == 'vs':
+            ev += [(t0 + r[1], 'pop') for side in ('l', 'r') for r in loc[side]['rows']]
+        elif c['tpl'] == 'timeline':
+            ev += [(t0 + e[2], 'pop') for e in loc['events']]
+    ev.append((spans[-1][0] / FPS + .55, 'pop'))
+    return ev
+
+# ------------------------------------------------------------------ sous-titres
+EXTRA_FIX = [(r"aujourd on", "aujourd'hui, on")]
+def norm(w): return re.sub(r"[«»,.?!:;…\"]", '', w).lower().replace('’', "'")
+
+def chunks(ws, kws):
+    kwl = [k.lower().split() for k in kws]
+    tag = [None] * len(ws)
+    for g, k in enumerate(kwl):
+        for i in range(len(ws) - len(k) + 1):
+            if all(norm(ws[i + j]['t']) == k[j] for j in range(len(k))) and all(tag[i + j] is None for j in range(len(k))):
+                for j in range(len(k)): tag[i + j] = (g, i)
+    out, cur = [], []
+    def flush():
+        nonlocal cur
+        if cur: out.append(dict(ws=cur, kw=False)); cur = []
+    i = 0
+    while i < len(ws):
+        if tag[i] is not None:
+            flush(); g, st = tag[i]; L = len(kwl[g])
+            out.append(dict(ws=ws[i:i + L], kw=True)); i += L; continue
+        w = ws[i]
+        if cur and (len(cur) >= 3 or sum(len(x['t']) + 1 for x in cur) + len(w['t']) > 17): flush()
+        cur.append(w)
+        if w['t'][-1:] in ',.?!:;': flush()
+        i += 1
+    flush()
+    for k, c in enumerate(out):
+        c['s'] = c['ws'][0]['s']
+        nxt = out[k + 1]['ws'][0]['s'] if k + 1 < len(out) else None
+        end = c['ws'][-1]['e'] + .3
+        c['e'] = min(nxt, max(end, c['ws'][-1]['e'] + .05)) if nxt is not None and nxt - c['ws'][-1]['e'] < .6 else end
+        txt = ' '.join(x['t'] for x in c['ws'])
+        txt = re.sub(r'[,.;:]+$', '', txt).replace(' ?', ' ?').replace(' !', ' !')
+        c['txt'] = txt.upper() if c['kw'] else txt
+    return out
+
+def ass_col(hexc, a='00'):
+    h = hexc.lstrip('#'); return f'&H{a}{h[4:6]}{h[2:4]}{h[0:2]}'.upper()
+
+def stage_subs(sh, o, kept, total, spans, cards):
+    import subs as SB
+    SB.FIX[:0] = EXTRA_FIX
+    W_ = [w for w in SB.load_words() if not any(x <= (w['s'] + w['e']) / 2 < y for x, y in sh.get('skip', ()))]
+    ws = SB.words_of(SB.apply_fixes(SB.stream(W_, sh['src'][0], sh['src'][1], kept)))
+    if ws: ws[0]['t'] = ws[0]['t'][:1].upper() + ws[0]['t'][1:]
+    cs = chunks(ws, sh.get('kw', []))
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Fraunces Italic,86,&H00FFFFFF,&H00FFFFFF,&H64000000,&H8C000000,0,0,0,0,100,100,0,0,1,2.4,3,5,70,70,0,1
+Style: K,Inter ExtraBold,92,{ass_col('#A99FFF')},&H00FFFFFF,&H64000000,&H8C000000,0,0,0,0,100,100,1,0,1,2.6,3,5,60,60,0,1
+Style: P,Fraunces Italic,78,{ass_col('#0D082E')},&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,70,70,0,1
+Style: Q,Inter ExtraBold,84,{ass_col('#5B4BFF')},&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,1,0,1,0,0,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    def card_at(t):
+        for c, (a, b) in zip(cards, spans):
+            if a / FPS - .02 <= t < b / FPS: return c
+        return None
+    lines, srt = [], []
+    for i, c in enumerate(cs):
+        e = min(c['e'], total / FPS - .02)
+        if e <= c['s']: continue
+        cd = card_at(c['s'] + .05)
+        on_paper = cd is not None and not cd.get('dark')
+        st = ('Q' if c['kw'] else 'P') if on_paper else ('K' if c['kw'] else 'C')
+        y = SUB_Y_CARD if cd is not None else SUB_Y_CAM
+        pop = r'\fscx72\fscy72\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)' if c['kw'] else r'\fscx88\fscy88\t(0,110,\fscx100\fscy100)'
+        lines.append(f"Dialogue: 0,{SB.ts_ass(max(0, c['s']))},{SB.ts_ass(e)},{st},,0,0,0,,{{\\an5\\pos(540,{y}){pop}}}{c['txt']}")
+        srt.append((c['s'], e, ' '.join(x['t'] for x in c['ws'])))
+    d = os.path.join(BUILD, sh['id'])
+    open(os.path.join(d, 'subs.ass'), 'w').write(head + '\n'.join(lines) + '\n')
+    os.makedirs(os.path.join(OUT, 'subtitles'), exist_ok=True)
+    with open(os.path.join(OUT, 'subtitles', sh['id'] + '.srt'), 'w') as f:
+        for k, (a, b, t) in enumerate(srt, 1): f.write(f"{k}\n{SB.ts_srt(a)} --> {SB.ts_srt(b)}\n{t}\n\n")
+
+# ------------------------------------------------------------------ assemblage
+def rounded_mask(w, h, r):
+    m = np.zeros((h, w), np.uint8); cv2.rectangle(m, (r, 0), (w - r, h), 255, -1); cv2.rectangle(m, (0, r), (w, h - r), 255, -1)
+    for cx, cy in ((r, r), (w - r - 1, r), (r, h - r - 1), (w - r - 1, h - r - 1)): cv2.circle(m, (cx, cy), r, 255, -1, cv2.LINE_AA)
+    return m.astype(np.float32)[:, :, None] / 255
+
+def stage_compose(sh, psegs, total, spans, preview=False):
+    d = os.path.join(BUILD, sh['id'])
+    starts, acc = [], 0
+    for s, e in psegs: starts.append(acc); acc += e - s
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', os.path.join(d, 'cam.mp4'), '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
+    os.makedirs(os.path.join(OUT, 'shorts'), exist_ok=True)
+    outf = os.path.join(OUT, 'shorts', f"{sh['id']}.mp4")
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', str(FPS), '-i', '-',
+                            '-i', os.path.join(d, 'mix.wav'), '-vf', f"ass='{os.path.join(d, 'subs.ass')}'", '-map', '0:v', '-map', '1:a',
+                            '-c:v', 'libx264', '-preset', 'faster' if preview else 'medium', '-crf', '22' if preview else '18', '-pix_fmt', 'yuv420p',
+                            '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', outf], stdin=subprocess.PIPE)
+    px, py, pw, ph = PIP; mask = rounded_mask(pw, ph, 30); bmask = rounded_mask(pw + 12, ph + 12, 36)
+    shadow = cv2.GaussianBlur(np.pad(bmask[:, :, 0], 40), (0, 0), 16)[:, :, None] * .35
+    n_total = total + round(CTA_DUR * FPS); last = None; fsz = W * Hh * 3
+    for f in range(n_total):
+        if f < total:
+            buf = dec.stdout.read(fsz)
+            cam = np.frombuffer(buf, np.uint8).reshape(Hh, W, 3) if len(buf) == fsz else last
+        else: cam = last
+        last = cam
+        k = max(i for i, st in enumerate(starts) if st <= min(f, total - 1))
+        seg_len = (starts[k + 1] if k + 1 < len(starts) else total) - starts[k]
+        u = (min(f, total - 1) - starts[k]) / max(12, seg_len)
+        z = 1.0 + 0.035 * (u if k % 2 == 0 else 1 - u)
+        M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 700 * (1 - z)]])
+        frame = cv2.warpAffine(cam, M, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        ci = next((i for i, (a, b) in enumerate(spans) if a <= f < b), None)
+        if ci is not None:
+            a, b = spans[ci]
+            png = os.path.join(d, f'card{ci:02d}', f'f{min(f - a, b - a - 1):04d}.png')
+            card = cv2.imread(png, cv2.IMREAD_COLOR)
+            if ci < len(spans) - 1:                       # incrustation caméra (sauf sur le carton final)
+                ta = (f - a) / FPS; sc = min(1.0, .6 + .4 * ta / .22) if ta < .22 else 1.0
+                sc = sc * (1.06 if .12 < ta < .22 else 1)
+                pip = cv2.resize(frame[0:1440, :], (pw, ph), interpolation=cv2.INTER_AREA).astype(np.float32)
+                bw, bh = pw + 12, ph + 12
+                full = np.full((bh, bw, 3), 255, np.float32); full[6:6 + ph, 6:6 + pw] = pip * mask + 255 * (1 - mask)
+                if sc != 1.0:
+                    nw, nh = max(2, int(bw * sc)), max(2, int(bh * sc))
+                    full = cv2.resize(full, (nw, nh)); bm = cv2.resize(bmask, (nw, nh))[:, :, None]
+                else: nw, nh, bm = bw, bh, bmask
+                cx, cy = px - 6 + (bw - nw) // 2, py - 6 + (bh - nh) // 2
+                cf = card.astype(np.float32)
+                sh_ = cv2.resize(shadow, (nw + 80, nh + 80))[:, :, None]
+                y0, x0 = cy - 40 + 14, cx - 40
+                ys, xs = slice(max(0, y0), min(Hh, y0 + nh + 80)), slice(max(0, x0), min(W, x0 + nw + 80))
+                cf[ys, xs] *= (1 - sh_[ys.start - y0:ys.stop - y0, xs.start - x0:xs.stop - x0])
+                cf[cy:cy + nh, cx:cx + nw] = full * bm + cf[cy:cy + nh, cx:cx + nw] * (1 - bm)
+                frame = cf.astype(np.uint8)
+            else: frame = card
+        enc.stdin.write(np.ascontiguousarray(frame).tobytes())
+    enc.stdin.close(); enc.wait(); dec.wait()
+    return outf
+
+def run(sid, stages, preview=False):
+    sh = next(s for s in SHORTS if s['id'] == sid)
+    segs = segments(*sh['src'], sh.get('skip', ())); o, kept, total = mapper(segs)
+    psegs = picture_segments(segs)
+    os.makedirs(os.path.join(BUILD, sid), exist_ok=True)
+    spans = card_spans(sh, o) + [(total, total + round(CTA_DUR * FPS))]
+    print(sid, f'{total / FPS:.1f}s + CTA', len(psegs), 'plans', len(sh['cards']), 'cartes', flush=True)
+    if 'cam' in stages: stage_cam(sh, psegs)
+    if 'cards' in stages: stage_cards(sh, o, total)
+    if 'audio' in stages: stage_audio(sh, segs, psegs, o, total, spans, card_events(sh, o, spans))
+    if 'subs' in stages: stage_subs(sh, o, kept, total, spans, sh['cards'] + [dict(tpl='cta', dark=True)])
+    if 'compose' in stages: print('OK', stage_compose(sh, psegs, total, spans, preview), flush=True)
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    st = a[a.index('--stage') + 1].split(',') if '--stage' in a else ['cam', 'cards', 'audio', 'subs', 'compose']
+    for sid in ([s['id'] for s in SHORTS] if a[0] == 'all' else a[0].split(',')): run(sid, st, '--preview' in a)
