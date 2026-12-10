@@ -147,6 +147,48 @@ def write_wav(p, x):
     y = (np.clip(x, -1, 1) * 32767).astype(np.int16)
     with wave.open(p, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.tobytes())
 
+def groove(n, seed=11, bpm=104):
+    """Fond musical original, rythmé mais léger : kick feutré quatre temps, charleston à contretemps, clap doux,
+    arpège pluck en doubles-croches et basse ronde sur Am9 – Fmaj7 – C6/9 – G6."""
+    rng = np.random.default_rng(seed); out = np.zeros(n + 4 * SR, np.float32)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12); beat = 60 / bpm; s16 = beat / 4
+    prog = [[57, 60, 64, 67, 71], [53, 57, 60, 64, 67], [48, 52, 55, 57, 62], [55, 59, 62, 64, 69]]
+    def add(x, t):
+        i = int(t * SR)
+        if 0 <= i < len(out): out[i:i + len(x)] += x[:len(out) - i]
+    def tone(f, dur, g, dec, h=.35):
+        k = int(dur * SR); t = np.arange(k) / SR
+        env = (1 - np.exp(-t * 400)) * np.exp(-t * dec)
+        return (g * env * (np.sin(2 * np.pi * f * t) + h * np.sin(4 * np.pi * f * t) + .12 * np.sin(6 * np.pi * f * t))).astype(np.float32)
+    def kick():
+        k = int(.3 * SR); t = np.arange(k) / SR; f = 48 + 90 * np.exp(-t * 38)
+        return (.55 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 11)).astype(np.float32)
+    def noise(dur, g, dec, hp=True):
+        k = int(dur * SR); x = rng.standard_normal(k).astype(np.float32)
+        if hp: x = np.diff(x, prepend=0)
+        return (g * x * np.exp(-np.arange(k) / SR * dec)).astype(np.float32)
+    pads = [[tone(hz(m), beat * 4.1, .018, .5, .2) for m in ch] for ch in prog]
+    t, bar = 0.0, 0
+    while t < n / SR + 1:
+        ch = prog[bar % 4]
+        for x in pads[bar % 4]: add(x, t)
+        for b in range(4):
+            tb = t + b * beat
+            add(kick(), tb)
+            add(noise(.05, .045, 80), tb + beat / 2)                    # charleston contretemps
+            add(noise(.03, .02, 120), tb + beat / 4 * 3)
+            if b in (1, 3): add(noise(.16, .05, 22, False) * .8, tb)    # clap doux
+            add(tone(hz(ch[0] - 24), beat * .9, .09, 5, .5), tb + (0 if b % 2 == 0 else beat / 2))   # basse
+        arp = [0, 2, 1, 3, 2, 4, 3, 1]
+        for i_ in range(16):
+            if (i_ * 7 + bar) % 5 == 0: continue                         # respirations dans l'arpège
+            m = ch[arp[i_ % 8]] + 12
+            add(tone(hz(m), s16 * 1.6, .022 * (1.2 if i_ % 4 == 0 else .8), 14), t + i_ * s16)
+        t += 4 * beat; bar += 1
+    out = out[:n]
+    out = np.convolve(out, np.ones(3, np.float32) / 3, 'same')
+    return (out * 1.3).astype(np.float32)
+
 def lofi(n, seed=5, bpm=78):
     """Boucle lo-fi originale très douce : accords de piano électrique feutrés, kick et charley étouffés, craquements de vinyle."""
     import mix as M
@@ -207,7 +249,7 @@ def stage_audio(sh, segs, psegs, o, total, spans, events):
         seg = v[int(s / FPS * SR):int(e / FPS * SR)].copy(); seg[:fade] *= ramp; seg[-fade:] *= ramp[::-1]
         out[pos:pos + len(seg)] += seg; pos += len(seg)
     write_wav(os.path.join(d, 'voice.wav'), out[:n])
-    mus = lofi(n) * .55
+    mus = groove(n) * .45
     mus[:SR // 3] *= np.linspace(0, 1, SR // 3); mus[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))
     sfx = np.zeros(n + 2 * SR, np.float32)
     def put(x, t, g):
@@ -264,8 +306,9 @@ def card_events(sh, o, spans):
 # ------------------------------------------------------------------ sous-titres
 EXTRA_FIX = [(r"aujourd on", "aujourd'hui, on"), (r"s'expatrier C'est", "s'expatrier ? C'est"),
              (r"parce que meilleur pays", "parce que le meilleur pays"), (r"vraie vie\?", "vraie vie."),
-             (r"internationale'il est au milieu de tensions proche", "internationale ou est-ce qu'il est au milieu de tensions ? Un pays proche"),
-             (r"disruption minimal\b", "disruption minimale")]
+             (r"internationale'il est au milieu de tensions? proche", "internationale ou est-ce qu'il est au milieu de tensions ? Un pays proche"),
+]
+EXTRA_POST = [(r"disruption minimal\b(?!e)", "disruption minimale")]
 def norm(w): return re.sub(r"[«»,.?!:;…\"]", '', w).lower().replace('’', "'")
 
 def chunks(ws, kws):
@@ -311,7 +354,7 @@ def ass_col(hexc, a='00'):
 
 def stage_subs(sh, o, kept, total, spans, cards):
     import subs as SB
-    SB.FIX[:0] = EXTRA_FIX
+    SB.FIX[:0] = EXTRA_FIX; SB.FIX += EXTRA_POST
     W_ = [w for w in SB.load_words() if not any(x <= (w['s'] + w['e']) / 2 < y for x, y in sh.get('skip', ()))]
     ws = SB.words_of(SB.apply_fixes(SB.stream(W_, sh['src'][0], sh['src'][1], kept)))
     if ws: ws[0]['t'] = ws[0]['t'][:1].upper() + ws[0]['t'][1:]
