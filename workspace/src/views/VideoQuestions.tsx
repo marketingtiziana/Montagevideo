@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Clapperboard, Copy, Search, Trash2 } from 'lucide-react'
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Clapperboard, Copy, Search, Trash2, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page } from '../components/AppShell'
@@ -68,6 +68,11 @@ export default function VideoQuestions() {
   const [q, setQ] = useState('')
   const [copied, setCopied] = useState(false)
   const [planOpen, setPlanOpen] = useState(false)
+  /* smartphone (proposition A) : thème → sous-thème → questions */
+  const [mPillar, setMPillar] = useState<PillarId | null>(null)
+  const [mProblem, setMProblem] = useState<string | null>(null)
+  const [mFormat, setMFormat] = useState<QFormatId | null>(null)
+  const [mq, setMq] = useState('')
   /* thématiques déjà envoyées dans « À tourner » : source → tourné ou non */
   const [sent, setSent] = useState<Map<string, boolean>>(new Map())
   const [sending, setSending] = useState('')
@@ -224,8 +229,171 @@ export default function VideoQuestions() {
     )
   }
 
+  /* ---------- smartphone : navigation étape par étape ---------- */
+  const toTop = () => document.querySelector('main')?.scrollTo({ top: 0 })
+  const go = (pl: PillarId | null, pr: string | null = null, f: QFormatId | null = null) => {
+    setMPillar(pl); setMProblem(pr); setMFormat(f); toTop()
+  }
+  const short = (pid: string) => pid.replace(/^PB-/, '')
+  const qsOf = (pid: string) => videoQuestions.filter((v) => v.problem === pid)
+  const mResults = mq.trim() ? videoQuestions.filter((v) => { const p = byProblem.get(v.problem); return p && norm([v.q, p.title, ...(questionPlan[v.id]?.subs || [])].join(' ')).includes(norm(mq)) }) : []
+  const backBtn = (label: string, onClick: () => void) => (
+    <button type="button" onClick={onClick} className="-ml-1 mb-2 inline-flex items-center gap-0.5 text-[13px] font-medium text-ink-2" data-mback>
+      <ChevronLeft size={16} /> {label}
+    </button>
+  )
+  const mQuestion = (v: (typeof videoQuestions)[number], withLink = false) => {
+    const plan = questionPlan[v.id]
+    const p = byProblem.get(v.problem)!
+    return (
+      <li key={v.id} className="border-b border-line px-3.5 py-3.5 last:border-b-0" data-mq>
+        <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+          {plan && <FormatTag id={plan.format} />}
+          <span className="rounded-md bg-surface-2 px-1.5 py-0.5 text-[10.5px] text-ink-3">{v.angle}</span>
+        </div>
+        <div className="text-[15px] font-semibold leading-snug">{v.q}</div>
+        {plan && (
+          <ol className="mt-2 space-y-1 text-[13px] leading-snug text-ink-2">
+            {plan.subs.map((x, i) => (
+              <li key={i} className="flex gap-2">
+                <span className="w-3 shrink-0 text-right tabular-nums text-ink-3">{i + 1}</span>
+                <span>{x}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+        {withLink && (
+          <button type="button" onClick={() => { setMq(''); go(p.pillar, p.id) }} className="mt-2 inline-flex items-center gap-0.5 text-[12px] font-medium text-ink-2">
+            {PILLARS[p.pillar].short} › {short(p.id)} · {p.title} <ChevronRight size={12} />
+          </button>
+        )}
+      </li>
+    )
+  }
+
+  const mobile = () => {
+    /* étape 3 : questions d’un sous-thème */
+    if (mProblem) {
+      const p = byProblem.get(mProblem)!
+      const qs = qsOf(mProblem)
+      return (
+        <div className="lg:hidden" data-mstep="3">
+          {backBtn(PILLARS[p.pillar].short, () => go(p.pillar))}
+          <div className="text-[12px] text-ink-3">{PILLARS[p.pillar].short} › {short(p.id)}</div>
+          <h1 className="mt-1 text-[21px] font-bold leading-tight">{p.title}</h1>
+          <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-3">{p.situation}</p>
+          <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-3">{qs.length} questions</div>
+          <ul className="card mt-2 overflow-hidden">{qs.map((v) => mQuestion(v))}</ul>
+          <div className="h-24" />
+          <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3">
+            {sendErr && <p className="mb-2 text-[12px] text-red-600">{sendErr}</p>}
+            {sent.has(mProblem) ? (
+              <Link to="/a-tourner" className="flex h-[52px] items-center justify-center gap-2 rounded-2xl border border-line bg-surface-2 text-[15px] font-semibold text-ink-2" data-sent={mProblem}>
+                <Check size={18} /> {sent.get(mProblem) ? 'Déjà tourné' : 'Déjà dans « À tourner » · voir'}
+              </Link>
+            ) : (
+              <button type="button" onClick={() => sendToShoot(mProblem)} disabled={!!sending} className="flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-ink text-[15.5px] font-semibold text-surface disabled:opacity-50" data-msend>
+                <Clapperboard size={18} /> {sending === mProblem ? 'Envoi…' : 'Ajouter à « À tourner »'}
+              </button>
+            )}
+          </div>
+        </div>
+      )
+    }
+    /* étape 2 : sous-thèmes d’un thème */
+    if (mPillar) {
+      const subs = problems.filter((p) => p.pillar === mPillar && qsOf(p.id).length)
+      return (
+        <div className="lg:hidden" data-mstep="2">
+          {backBtn('Thèmes', () => go(null))}
+          <div className="flex items-center gap-2">
+            <span className="h-3 w-3 rounded-full" style={{ background: PILLARS[mPillar].color }} />
+            <span className="text-[12px] text-ink-3">{subs.length} sous-thèmes · {subs.reduce((a, p) => a + qsOf(p.id).length, 0)} questions</span>
+          </div>
+          <h1 className="mt-1 text-[21px] font-bold leading-tight">{PILLARS[mPillar].label}</h1>
+          <ul className="card mt-4 overflow-hidden">
+            {subs.map((p) => (
+              <li key={p.id} className="border-b border-line last:border-b-0">
+                <button type="button" onClick={() => go(mPillar, p.id)} className="flex w-full items-center gap-3 px-3.5 py-3.5 text-left" data-msub={p.id}>
+                  <span className="w-9 shrink-0 text-[12px] font-semibold tabular-nums text-ink-3">{short(p.id)}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[14.5px] font-semibold leading-snug">{p.title}</span>
+                    <span className="mt-0.5 flex items-center gap-1.5 text-[12px] text-ink-3">
+                      {qsOf(p.id).length} questions
+                      {sent.has(p.id) && <span className="rounded-full bg-[#e3f1e8] px-1.5 text-[10.5px] font-semibold text-[#1f6b3a]">{sent.get(p.id) ? 'Tourné' : 'Dans À tourner'}</span>}
+                    </span>
+                  </span>
+                  <ChevronRight size={17} className="shrink-0 text-ink-3" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    /* étape « par format » */
+    if (mFormat) {
+      const qs = videoQuestions.filter((v) => questionPlan[v.id]?.format === mFormat)
+      const f = FMT.get(mFormat)
+      return (
+        <div className="lg:hidden" data-mstep="format">
+          {backBtn('Thèmes', () => go(null))}
+          <div className="text-[12px] text-ink-3">Format {f?.n} · {qs.length} questions</div>
+          <h1 className="mt-1 text-[21px] font-bold leading-tight">{FMT_SHORT[mFormat]}</h1>
+          <p className="mt-1 text-[12.5px] text-ink-3">{FMT_USE[mFormat]}</p>
+          <ul className="card mt-4 overflow-hidden">{qs.map((v) => mQuestion(v, true))}</ul>
+        </div>
+      )
+    }
+    /* étape 1 : thèmes */
+    const pillarsWithQ = PILLAR_IDS.filter((id) => videoQuestions.some((v) => byProblem.get(v.problem)?.pillar === id))
+    return (
+      <div className="lg:hidden" data-mstep="1">
+        <div className="text-[12px] text-ink-3">{videoQuestions.length} questions · {pillarsWithQ.length} thèmes</div>
+        <h1 className="mt-0.5 text-[22px] font-bold">Choisis un thème</h1>
+        <div className="mt-3 flex h-11 items-center gap-2 rounded-xl border border-line bg-surface px-3">
+          <Search size={16} className="shrink-0 text-ink-3" />
+          <input value={mq} onChange={(e) => setMq(e.target.value)} placeholder="Rechercher une question, un sujet…" className="min-w-0 flex-1 bg-transparent text-[15px] outline-none" data-msearch />
+          {mq && <button type="button" onClick={() => setMq('')} aria-label="Effacer" className="text-ink-3"><X size={16} /></button>}
+        </div>
+        {mq.trim() ? (
+          <>
+            <div className="mt-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-3">{mResults.length} résultat{mResults.length > 1 ? 's' : ''}</div>
+            {mResults.length > 0 && <ul className="card mt-2 overflow-hidden">{mResults.slice(0, 40).map((v) => mQuestion(v, true))}</ul>}
+          </>
+        ) : (
+          <>
+            <div className="mt-4 grid grid-cols-2 gap-2.5">
+              {pillarsWithQ.map((id) => {
+                const subs = problems.filter((p) => p.pillar === id && qsOf(p.id).length)
+                const n = subs.reduce((a, p) => a + qsOf(p.id).length, 0)
+                return (
+                  <button key={id} type="button" onClick={() => go(id)} className="flex h-[112px] flex-col justify-between rounded-2xl p-3.5 text-left text-white" style={{ background: PILLARS[id].color }} data-mtile={id}>
+                    <span className="text-[15px] font-semibold leading-snug">{PILLARS[id].short}</span>
+                    <span className="text-[11.5px] leading-snug opacity-80">{subs.length} sous-thèmes · {n} questions</span>
+                  </button>
+                )
+              })}
+            </div>
+            <div className="mt-6 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-3">Ou par format de tournage</div>
+            <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
+              {QFORMAT_IDS.map((f) => (
+                <button key={f} type="button" onClick={() => go(null, null, f)} className="shrink-0 rounded-full border border-line bg-surface px-3.5 py-2 text-[13px] font-medium text-ink-2" data-mfmt={f}>
+                  <span className="text-ink-3">{FMT.get(f)?.n}</span> {FMT_SHORT[f]} <span className="text-ink-3">· {fmtCount.get(f) || 0}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-5 text-[11.5px] leading-relaxed text-ink-3">Ce sont des propositions : les réponses fiscales et juridiques restent à valider par un expert.</p>
+          </>
+        )}
+      </div>
+    )
+  }
+
   return (
     <Page wide>
+      {mobile()}
+      <div className="hidden lg:block">
       <PageHeader
         eyebrow="Idées de contenus · YouTube long format"
         title="Questions pour les grandes vidéos académiques"
@@ -431,6 +599,7 @@ export default function VideoQuestions() {
             )}
           </div>
         </aside>
+      </div>
       </div>
     </Page>
   )
