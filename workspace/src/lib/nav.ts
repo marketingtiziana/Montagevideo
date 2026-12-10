@@ -15,7 +15,10 @@ export const NAV: NavGroup[] = [
   {
     label: 'Prioritaire',
     highlight: true,
-    items: [{ path: '/setter', label: 'Espace setter' }],
+    items: [
+      { path: '/setter', label: 'Espace setter' },
+      { path: '/a-tourner', label: 'À tourner' },
+    ],
   },
   {
     label: 'À réagir',

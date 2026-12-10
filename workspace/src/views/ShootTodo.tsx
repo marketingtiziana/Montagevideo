@@ -1,0 +1,200 @@
+import { Check, ChevronDown, ChevronUp, Plus, RefreshCw, Trash2 } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Page } from '../components/AppShell'
+import { PageHeader } from '../components/ui'
+
+/* À tourner : to-do partagée des contenus à tourner, triée par priorité. Cocher un contenu le barre (tourné).
+   Stockage : table public.shoot_todo (Supabase, projet marketing), lisible et modifiable avec la clé publique. */
+
+const API = 'https://rscnqkmeczicigxvgtxf.supabase.co/rest/v1/shoot_todo'
+const KEY = 'sb_publishable_ZRFyPyUJEUMWpaxnESChaA_j3EZGLV2'
+const H = { apikey: KEY, 'Content-Type': 'application/json' }
+
+const PRIO = [
+  { id: 1, label: 'Urgent', dot: '#c2410c' },
+  { id: 2, label: 'Normal', dot: '#a16207' },
+  { id: 3, label: 'Plus tard', dot: '#9ca3af' },
+] as const
+const BRAND: Record<string, string> = { fn: 'Fynovates', tz: 'Tiziana' }
+
+interface Todo { id: string; created_at: string; title: string; brand: string; priority: number; note: string | null; done: boolean; done_at: string | null }
+
+const fmt = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })
+
+export default function ShootTodo() {
+  const [items, setItems] = useState<Todo[]>([])
+  const [err, setErr] = useState('')
+  const [title, setTitle] = useState('')
+  const [brand, setBrand] = useState<'fn' | 'tz'>('fn')
+  const [prio, setPrio] = useState(2)
+  const [note, setNote] = useState('')
+  const [filter, setFilter] = useState<'all' | 'fn' | 'tz'>('all')
+  const [showDone, setShowDone] = useState(true)
+
+  const load = useCallback(async () => {
+    try {
+      const r = await fetch(`${API}?select=*&order=priority.asc,created_at.asc`, { headers: H })
+      if (!r.ok) throw new Error()
+      setItems(await r.json())
+      setErr('')
+    } catch {
+      setErr('Chargement impossible pour le moment.')
+    }
+  }, [])
+  useEffect(() => {
+    load()
+  }, [load])
+
+  const patch = async (id: string, body: Partial<Todo>) => {
+    setItems((xs) => xs.map((x) => (x.id === id ? { ...x, ...body } : x)))
+    const r = await fetch(`${API}?id=eq.${id}`, { method: 'PATCH', headers: H, body: JSON.stringify(body) })
+    if (!r.ok) setErr('Modification non enregistrée, réessaie.')
+    load()
+  }
+  const add = async () => {
+    if (!title.trim()) return
+    const r = await fetch(API, { method: 'POST', headers: H, body: JSON.stringify({ title: title.trim(), brand, priority: prio, note: note.trim() || null }) })
+    if (!r.ok) return setErr('Ajout impossible, réessaie.')
+    setTitle('')
+    setNote('')
+    load()
+  }
+  const del = async (id: string) => {
+    if (!confirm('Supprimer ce contenu de la liste ?')) return
+    await fetch(`${API}?id=eq.${id}`, { method: 'DELETE', headers: H })
+    load()
+  }
+
+  const visible = useMemo(() => items.filter((x) => filter === 'all' || x.brand === filter), [items, filter])
+  const todo = visible.filter((x) => !x.done)
+  const done = visible.filter((x) => x.done).sort((a, b) => (b.done_at ?? '').localeCompare(a.done_at ?? ''))
+
+  const Row = ({ t }: { t: Todo }) => {
+    const p = PRIO.find((x) => x.id === t.priority) ?? PRIO[1]
+    return (
+      <li className="group flex items-start gap-3 border-b border-line px-1 py-2.5 last:border-b-0" data-todo>
+        <button
+          type="button"
+          onClick={() => patch(t.id, { done: !t.done, done_at: t.done ? null : new Date().toISOString() })}
+          aria-label={t.done ? 'Marquer comme à tourner' : 'Marquer comme tourné'}
+          className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border transition-colors ${t.done ? 'border-ink bg-ink text-surface' : 'border-line-strong bg-surface hover:border-ink'}`}
+        >
+          {t.done && <Check size={12} strokeWidth={3} />}
+        </button>
+        <div className="min-w-0 flex-1">
+          <div className={`text-[14px] leading-snug ${t.done ? 'text-ink-3 line-through decoration-ink-3' : 'text-ink'}`}>{t.title}</div>
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11.5px] text-ink-3">
+            <span>{BRAND[t.brand]}</span>
+            {t.note && <span>· {t.note}</span>}
+            {t.done && t.done_at && <span>· tourné le {fmt(t.done_at)}</span>}
+          </div>
+        </div>
+        {!t.done && (
+          <div className="flex items-center gap-0.5 opacity-60 group-hover:opacity-100">
+            <span className="mr-1 hidden items-center gap-1 text-[11px] text-ink-3 sm:flex">
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.dot }} />
+              {p.label}
+            </span>
+            <button type="button" disabled={t.priority === 1} onClick={() => patch(t.id, { priority: t.priority - 1 })} aria-label="Monter la priorité" className="flex h-7 w-7 items-center justify-center rounded text-ink-3 hover:bg-surface-3 hover:text-ink disabled:opacity-30">
+              <ChevronUp size={14} />
+            </button>
+            <button type="button" disabled={t.priority === 3} onClick={() => patch(t.id, { priority: t.priority + 1 })} aria-label="Baisser la priorité" className="flex h-7 w-7 items-center justify-center rounded text-ink-3 hover:bg-surface-3 hover:text-ink disabled:opacity-30">
+              <ChevronDown size={14} />
+            </button>
+          </div>
+        )}
+        <button type="button" onClick={() => del(t.id)} aria-label="Supprimer" className="flex h-7 w-7 items-center justify-center rounded text-ink-3 opacity-0 hover:text-red-600 group-hover:opacity-100">
+          <Trash2 size={13} />
+        </button>
+      </li>
+    )
+  }
+
+  return (
+    <Page>
+      <PageHeader eyebrow="Prioritaire" title="À tourner" description="Les contenus à tourner, du plus urgent au moins urgent. Coche un contenu quand il est tourné : il passe barré en bas de la liste. Liste partagée avec toute l’équipe." />
+      {err && <p className="mb-3 text-[13px] text-red-600">{err}</p>}
+
+      <div className="card mb-6 p-3">
+        <div className="flex gap-2">
+          <input
+            className="h-9 min-w-0 flex-1 rounded-md border border-line bg-surface px-3 text-[13.5px]"
+            placeholder="Ajouter un contenu à tourner…"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && add()}
+            maxLength={200}
+          />
+          <button type="button" onClick={add} className="inline-flex h-9 items-center gap-1.5 rounded-md bg-ink px-3.5 text-[13px] font-medium text-surface">
+            <Plus size={14} /> Ajouter
+          </button>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px]">
+          <div className="flex rounded-md border border-line p-0.5">
+            {PRIO.map((p) => (
+              <button key={p.id} type="button" onClick={() => setPrio(p.id)} className={`flex items-center gap-1.5 rounded px-2 py-1 ${prio === p.id ? 'bg-surface-3 font-medium text-ink' : 'text-ink-3'}`}>
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.dot }} />
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex rounded-md border border-line p-0.5">
+            {(['fn', 'tz'] as const).map((b) => (
+              <button key={b} type="button" onClick={() => setBrand(b)} className={`rounded px-2 py-1 ${brand === b ? 'bg-surface-3 font-medium text-ink' : 'text-ink-3'}`}>
+                {BRAND[b]}
+              </button>
+            ))}
+          </div>
+          <input className="h-7 min-w-[160px] flex-1 rounded-md border border-line bg-surface px-2.5 text-[12px]" placeholder="Note (facultatif) : format, plateforme, lieu…" value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} />
+        </div>
+      </div>
+
+      <div className="mb-2 flex items-center gap-1.5 text-[12px]">
+        {(['all', 'fn', 'tz'] as const).map((f) => (
+          <button key={f} type="button" onClick={() => setFilter(f)} className={`rounded-full border px-2.5 py-1 ${filter === f ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2'}`}>
+            {f === 'all' ? 'Tout' : BRAND[f]}
+          </button>
+        ))}
+        <span className="ml-2 text-ink-3">
+          {todo.length} à tourner · {done.length} tourné{done.length > 1 ? 's' : ''}
+        </span>
+        <button type="button" onClick={load} className="ml-auto inline-flex items-center gap-1 text-ink-3 hover:text-ink">
+          <RefreshCw size={12} /> Actualiser
+        </button>
+      </div>
+
+      <div className="card px-3 py-1">
+        {todo.length === 0 ? (
+          <p className="py-4 text-center text-[13px] text-ink-3">{items.length ? 'Tout est tourné.' : 'Rien à tourner pour l’instant. Ajoute le premier contenu au-dessus.'}</p>
+        ) : (
+          PRIO.map((p) => {
+            const group = todo.filter((t) => t.priority === p.id)
+            if (!group.length) return null
+            return (
+              <section key={p.id} className="pt-2">
+                <div className="flex items-center gap-1.5 px-1 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3">
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.dot }} />
+                  {p.label} <span className="font-normal">({group.length})</span>
+                </div>
+                <ul>{group.map((t) => <Row key={t.id} t={t} />)}</ul>
+              </section>
+            )
+          })
+        )}
+      </div>
+
+      {done.length > 0 && (
+        <div className="mt-6">
+          <button type="button" onClick={() => setShowDone((v) => !v)} className="mb-2 inline-flex items-center gap-1 text-[12px] font-medium text-ink-3 hover:text-ink">
+            {showDone ? <ChevronDown size={13} /> : <ChevronUp size={13} />} Tournés ({done.length})
+          </button>
+          {showDone && (
+            <div className="card px-3 py-1">
+              <ul>{done.map((t) => <Row key={t.id} t={t} />)}</ul>
+            </div>
+          )}
+        </div>
+      )}
+    </Page>
+  )
+}

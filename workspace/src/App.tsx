@@ -24,6 +24,7 @@ const TiktokFnBranding = lazy(() => import('./views/plaquette/TiktokFnBranding')
 const LinkedinTzBranding = lazy(() => import('./views/plaquette/LinkedinTzBranding'))
 const Setter = lazy(() => import('./views/Setter'))
 const Funnels = lazy(() => import('./views/Funnels'))
+const ShootTodo = lazy(() => import('./views/ShootTodo'))
 const LinkedinFnBranding = lazy(() => import('./views/plaquette/LinkedinFnBranding'))
 const PlaquetteAssets = lazy(() => import('./views/plaquette/Assets'))
 
@@ -73,6 +74,7 @@ export default function App() {
                 <Route path="/" element={<Navigate to="/setter" replace />} />
                 <Route path="/setter" element={<Setter />} />
                 <Route path="/funnels" element={<Funnels />} />
+                <Route path="/a-tourner" element={<ShootTodo />} />
                 <Route path="/brand-book/:id" element={<BrandBook />} />
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/journeys" element={<Journeys />} />
