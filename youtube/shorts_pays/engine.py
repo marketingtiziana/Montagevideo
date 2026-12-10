@@ -107,7 +107,7 @@ def stage_cards(sh, o, total):
             if f.endswith('.png'): os.remove(os.path.join(cd, f))
         loc = to_local(copy.deepcopy(c), o, a / FPS); loc['dur'] = (b - a) / FPS
         if loc.get('els'):                    # rien n'apparaît pendant la transition de sortie (0,5 s) : avance les derniers éléments
-            lim = max(.3, loc['dur'] - 1.0); els = []
+            lim = max(.3, min(loc['dur'] - 2.5, loc['dur'] * .6)); els = []
             for e in loc['els']:
                 e = list(e); ti = 5 if e[0] in ('icon', 'text', 'arrow', 'circle', 'box', 'bubble', 'graph') else 4
                 if isinstance(e[ti], (int, float)) and e[ti] > lim: e[ti] = round(lim - (e[ti] - lim) * .0, 3)
@@ -389,7 +389,7 @@ def scrap_lines(SB, a_, b_, y, txt, first, seed):
     pts = top + [(w, h * .5)] + bot + [(0, h * .5)]
     path = 'm ' + ' l '.join(f'{x_:.0f} {y_:.0f}' for x_, y_ in pts)
     rt = float(rng.uniform(-3, 1.5))
-    an = (r'\fscx135\fscy135\frz%.1f\alpha&HFF&\t(0,50,\alpha&H00&)\t(0,230,0.5,\fscx100\fscy100\frz%.1f)' % (rt - 7, rt)) if first else r'\frz%.1f' % rt
+    an = (r'\fscx108\fscy108\frz%.1f\alpha&HFF&\t(0,120,\alpha&H00&)\t(0,260,0.6,\fscx100\fscy100\frz%.1f)' % (rt - 3, rt)) if first else r'\frz%.1f' % rt
     T0, T1 = SB.ts_ass(a_), SB.ts_ass(b_)
     out = [f"Dialogue: 2,{T0},{T1},C,,0,0,0,,{{\\an5\\pos({540 + 7},{y + 11}){an}\\bord0\\shad0\\1c&H000000&\\1a&HA0&\\blur4\\p1}}{path}",
            f"Dialogue: 3,{T0},{T1},C,,0,0,0,,{{\\an5\\pos(540,{y}){an}\\bord0\\shad0\\1c&HF3F9FD&\\p1}}{path}"]
@@ -513,7 +513,7 @@ def grade(img):
 class Broll:
     """Plans d'illustration (manifest : broll=[(t0, t1, fichier, 'full'|'pip')]) : plein écran ou polaroïd incrusté.
     Entrée / sortie en fondu enchaîné doux (flou qui se dissipe + léger dézoom), sans flash."""
-    TB = 9
+    TB = 6
     def __init__(self, sh, o, spans):
         self.items = []
         for t0, t1, name, mode in sh.get('broll', ()):
@@ -522,7 +522,7 @@ class Broll:
                 if a < ca <= b + 12: b = min(b, ca - 12)
                 if ca <= a < cb + 12: a = max(a, cb + 12)
             if sh.get('hook'): a = max(a, round(HK.HOOK * FPS))     # l'accroche s'affiche sur le visage
-            if b - a >= 22: self.items.append([a, b, name, mode, None, False])
+            if b - a >= 62: self.items.append([a, b, name, 'full', None, False])
         for p_, n_ in zip(self.items, self.items[1:]):              # plans qui se suivent : fondu direct de l'un à l'autre
             if n_[0] - p_[1] <= 8 and p_[3] == n_[3] == 'full': p_[1] = n_[0] + self.TB; p_[5] = True
         y0 = 170; self.pip = (44, y0, 330, 440)
@@ -541,28 +541,8 @@ class Broll:
             z = 1.0 + .06 * (n / max(1, b - a))            # poussée lente
             M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 960 * (1 - z)]])
             img = cv2.warpAffine(img, M, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-            if mode == 'full':
-                if t < 1:                                   # poussée latérale nette : le plan entre par la droite et pousse l'image
-                    entering = t_in < t_out or hold
-                    off = int(round((1 - t) * W))
-                    out = np.empty_like(frame)
-                    if entering: out[:, :W - off] = frame[:, off:]; out[:, W - off:] = img[:, :off]
-                    else: out[:, :W - off] = img[:, off:]; out[:, W - off:] = frame[:, :off]   # sortie : le plan part à gauche
-                    frame = out
-                else: frame = img
-            else:
-                x, y, w, h = self.pip; bw = 12
-                pic = cv2.resize(img[160:1760], (w, h), interpolation=cv2.INTER_AREA)
-                card = np.empty((h + 2 * bw, w + 2 * bw, 3), np.uint8); card[:] = (228, 237, 243); card[bw:bw + h, bw:bw + w] = pic
-                ang = -3.0 + 2.0 * (1 - t); sc = .92 + .08 * t
-                cx, cy = x + w / 2, y + h / 2 + 30 * (1 - t)
-                R = cv2.getRotationMatrix2D(((w + 2 * bw) / 2, (h + 2 * bw) / 2), ang, sc)
-                R[0, 2] += cx - (w + 2 * bw) / 2; R[1, 2] += cy - (h + 2 * bw) / 2
-                warped = cv2.warpAffine(card, R, (W, Hh), flags=cv2.INTER_LINEAR)
-                m = cv2.warpAffine(np.ones(card.shape[:2], np.float32), R, (W, Hh), flags=cv2.INTER_LINEAR)[:, :, None]
-                shd = cv2.GaussianBlur(np.roll(m, (14, 8), (0, 1)), (0, 0), 14)[:, :, None] * .35 * t
-                fr = frame.astype(np.float32) * (1 - shd)
-                frame = (warped.astype(np.float32) * m * t + fr * (1 - m * t)).astype(np.uint8)
+            if t < 1: frame = (img.astype(np.float32) * t + frame.astype(np.float32) * (1 - t)).astype(np.uint8)
+            else: frame = img
         return frame
 
 def stage_compose(sh, o, psegs, total, spans, preview=False):
@@ -579,7 +559,7 @@ def stage_compose(sh, o, psegs, total, spans, preview=False):
     px, py, pw, ph = PIP; mask = rounded_mask(pw, ph, 22); bmask = rounded_mask(pw + 6, ph + 6, 24)
     shadow = cv2.GaussianBlur(np.pad(bmask[:, :, 0], 40), (0, 0), 12)[:, :, None] * .2
     n_total = total + round(CTA_DUR * FPS); last = None; fsz = W * Hh * 3
-    broll = Broll(sh, o, spans)
+    broll = Broll(sh, o, spans); last_card = None
     for f in range(n_total):
         if f < total:
             buf = dec.stdout.read(fsz)
@@ -589,9 +569,7 @@ def stage_compose(sh, o, psegs, total, spans, preview=False):
         k = max(i for i, st in enumerate(starts) if st <= min(f, total - 1))
         seg_len = (starts[k + 1] if k + 1 < len(starts) else total) - starts[k]
         u = (min(f, total - 1) - starts[k]) / max(12, seg_len)
-        z = 1.0 + 0.035 * (u if k % 2 == 0 else 1 - u)
-        pk = (min(f, total - 1) - starts[k]) / 5.0
-        if k > 0 and pk < 1: z += .05 * (1 - pk) ** 2          # petit « punch » net à chaque coupe          # « punch » d'impact à chaque coupe caméra
+        z = 1.0 + 0.02 * u                                     # poussée lente, sans à-coup aux coupes
         M = np.float32([[z, 0, 540 * (1 - z)], [0, z, 700 * (1 - z)]])
         frame = cv2.warpAffine(cam, M, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         frame = broll.apply(f, frame)
@@ -600,26 +578,20 @@ def stage_compose(sh, o, psegs, total, spans, preview=False):
             a, b = spans[ci]
             png = os.path.join(d, f'card{ci:02d}', f'f{min(f - a, b - a - 1):04d}.png')
             card = cv2.imread(png, cv2.IMREAD_COLOR)
-            # --- transitions « caméra → incrustation » : à l'entrée, l'image plein cadre se rétracte en fenêtre arrondie
-            # vers sa place en haut à droite pendant que la carte se révèle (léger dézoom) ; à la sortie, la fenêtre
-            # se redéploie en plein cadre (la carte recule derrière). Courbe ease-in-out quintique.
-            TI = TO = 9
-            k_in, k_out = f - a, b - 1 - f
-            if k_in < TI and a > 0: t_ = ease5((k_in + 1) / TI); mode = 'in'
-            elif k_out < TO and b < total: t_ = ease5(k_out / TO); mode = 'out'
-            else: t_ = 1.0; mode = None
-            if mode:
-                zc = 1.0 + .05 * (1 - t_) if mode == 'in' else 1.0 + .04 * (1 - t_)
-                Mz = np.float32([[zc, 0, 540 * (1 - zc)], [0, zc, 960 * (1 - zc)]])
-                card = cv2.warpAffine(card, Mz, (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-            rx, ry = lerp(0, px, t_), lerp(0, py, t_); rw, rh = lerp(W, pw, t_), lerp(Hh, ph, t_)
+            # fondu enchaîné court (6 images) ; la caméra est déjà dans sa fenêtre en haut à droite
             cf = card.astype(np.float32)
-            if t_ > .8:                                     # ombre portée qui apparaît en fin de rétraction
-                al_ = (t_ - .8) / .2
-                sh_ = shadow; y0, x0 = py - 3 - 40 + 8, px - 3 - 40
-                hh_, ww_ = sh_.shape[:2]
-                cf[max(0, y0):y0 + hh_, max(0, x0):x0 + ww_] *= (1 - al_ * sh_[max(0, -y0):, max(0, -x0):][:Hh - max(0, y0), :W - max(0, x0)])
-            frame = place_cam(cf, frame, rx, ry, rw, rh, lerp(0, 22, t_), lerp(0, 3, t_), lerp(Hh, 1440, t_)).astype(np.uint8)
+            sh_ = shadow; y0, x0 = py - 3 - 40 + 8, px - 3 - 40; hh_, ww_ = sh_.shape[:2]
+            cf[max(0, y0):y0 + hh_, max(0, x0):x0 + ww_] *= (1 - sh_[max(0, -y0):, max(0, -x0):][:Hh - max(0, y0), :W - max(0, x0)])
+            comp = place_cam(cf, frame, px, py, pw, ph, 22, 3, 1440)
+            TF = 6
+            adj_prev = ci > 0 and spans[ci - 1][1] == a
+            adj_next = ci + 1 < len(spans) and spans[ci + 1][0] == b and spans[ci + 1][1] > b
+            k_in, k_out = f - a, b - 1 - f
+            src = last_card if (adj_prev and last_card is not None) else frame.astype(np.float32)
+            if k_in < TF and a > 0: t_ = ease5((k_in + 1) / (TF + 1)); comp = comp * t_ + src * (1 - t_)
+            elif k_out < TF and b < total and not adj_next: t_ = ease5((k_out + 1) / (TF + 1)); comp = comp * t_ + frame.astype(np.float32) * (1 - t_)
+            if k_in >= TF or a == 0: last_card = comp
+            frame = comp.clip(0, 255).astype(np.uint8)
         if sh.get('hook') and f < round(HK.HOOK * FPS):
             hp = os.path.join(d, 'hook', f'f{f:04d}.png')
             ov = cv2.imread(hp, cv2.IMREAD_UNCHANGED) if os.path.exists(hp) else None
@@ -633,7 +605,7 @@ def stage_compose(sh, o, psegs, total, spans, preview=False):
 def run(sid, stages, preview=False):
     sh = next(s for s in SHORTS if s['id'] == sid)
     segs = segments(*sh['src'], sh.get('skip', ())); o, kept, total = mapper(segs)
-    psegs = picture_segments(segs)
+    psegs = picture_segments(segs, max_len=999.0)
     os.makedirs(os.path.join(BUILD, sid), exist_ok=True)
     spans = card_spans(sh, o) + [(total, total + round(CTA_DUR * FPS))]
     print(sid, f'{total / FPS:.1f}s + CTA', len(psegs), 'plans', len(sh['cards']), 'cartes', flush=True)

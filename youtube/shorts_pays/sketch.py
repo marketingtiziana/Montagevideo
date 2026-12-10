@@ -81,13 +81,13 @@ CSS = """
 /* mots-clés : posés sur un bout de papier déchiré (ombre nette, légère inclinaison), qui se plaque d'un coup sec,
    puis lettres en italique qui se révèlent. Ni gras, ni surlignage. */
 .tx .lab{display:inline-block;position:relative;margin:0 .08em;filter:drop-shadow(0 .06em .05em rgba(0,0,0,.28));
-  animation:slap .38s cubic-bezier(.2,1.4,.4,1) both;transform-origin:50% 60%}
+  animation:slap .45s cubic-bezier(.16,1,.3,1) both;transform-origin:50% 60%}
 .tx .lab .pp{position:absolute;inset:-.1em -.28em -.14em -.28em;background:linear-gradient(176deg,#FFFFFD,#F7F2EA);
   clip-path:polygon(0% 6%,6% 0%,14% 5%,23% 1%,31% 6%,40% 2%,49% 6%,58% 1%,67% 5%,76% 0%,85% 5%,93% 1%,100% 7%,99% 50%,100% 94%,92% 100%,84% 95%,75% 99%,66% 94%,57% 100%,48% 95%,39% 99%,30% 94%,21% 100%,12% 95%,4% 99%,0% 93%,1% 50%)}
 .dark .tx .lab .pp{background:linear-gradient(176deg,#F7F2EA,#E9E1D5)}
 .tx .lab .tw{position:relative;font-family:PFI;font-style:italic;font-size:1.08em;color:#1A1919;white-space:nowrap}
 .tx .lab .lt{display:inline-block;animation:ltin .45s cubic-bezier(.16,1,.3,1) both}
-@keyframes slap{0%{opacity:0;transform:rotate(-9deg) scale(1.35)}100%{opacity:1;transform:rotate(var(--rt,-2deg)) scale(1)}}
+@keyframes slap{0%{opacity:0;transform:rotate(-4deg) scale(1.08)}100%{opacity:1;transform:rotate(var(--rt,-2deg)) scale(1)}}
 @keyframes ltin{from{opacity:0;transform:translateY(.22em)}to{opacity:1;transform:none}}
 """
 DARK = [False]
