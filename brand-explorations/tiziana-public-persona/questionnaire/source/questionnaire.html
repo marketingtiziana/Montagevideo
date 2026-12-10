@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Tiziana — Questionnaire Public Persona</title>
+<link rel="stylesheet" href="../../document-source/fonts.css">
+<style>
+@page{size:210mm 297mm;margin:14mm 14mm 16mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#22180F;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9.4pt;line-height:1.4}
+.cover{height:265mm;background:#22180F;color:#F6F1EA;padding:22mm 18mm;display:flex;flex-direction:column;justify-content:space-between;break-after:page;margin:-14mm -14mm 0;width:210mm;height:297mm}
+.k{font:600 7.4pt Inter;letter-spacing:.22em;text-transform:uppercase;color:#A9835F}
+.h{font:400 48pt/.9 'Bebas Neue';letter-spacing:.01em}
+.sec{break-before:page}
+.sec h2{font:400 26pt/.95 'Bebas Neue';margin:1mm 0 2mm}
+.sub{font:400 15pt 'Bebas Neue';margin:5mm 0 2mm;color:#5C4332}
+.intro{font-style:italic;color:#5C4332;margin-bottom:3mm}
+.q{break-inside:avoid;margin-bottom:3.6mm}
+.qt{font-weight:600;margin-bottom:1.4mm;display:flex;gap:2.5mm}.qt b{color:#A9835F;min-width:7mm}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}
+.col{border:.25mm solid #D9C7B2;border-radius:1.4mm;height:17mm;padding:1.2mm 1.8mm;font:600 5.8pt Inter;letter-spacing:.12em;text-transform:uppercase;color:#A9835F;background:#fff}
+.one{border:.25mm solid #D9C7B2;border-radius:1.4mm;height:24mm;background:#fff}
+table{width:100%;border-collapse:collapse;margin-top:2mm;break-inside:avoid}
+th{font:700 6.6pt Inter;letter-spacing:.1em;text-transform:uppercase;color:#8B7A69;text-align:left;padding:1.4mm;border-bottom:.35mm solid #22180F}
+td{padding:1.8mm 1.4mm;border-bottom:.2mm solid #E2D6C7;font-size:8.8pt;vertical-align:middle}
+.dots{white-space:nowrap}.dots span{display:inline-block;width:4.2mm;height:4.2mm;border:.3mm solid #A9835F;border-radius:50%;margin-right:1mm;text-align:center;font:600 5.8pt/3.7mm Inter;color:#A9835F}
+.box{border:.25mm solid #D9C7B2;background:#FBF8F4;border-radius:1.6mm;padding:3mm;margin:3mm 0}
+.chk{display:inline-block;width:3.4mm;height:3.4mm;border:.3mm solid #A9835F;border-radius:.6mm;margin-right:1.2mm;vertical-align:-.6mm}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5mm 4mm;font-size:8pt;margin:2mm 0}
+</style></head>
+<body><div id="q"></div><script src="data.js"></script><script>
+const fr = (t) => t.replace(/ ([?:!;»])/g, ' $1').replace(/« /g, '« ')
+const three = () => `<div class="cols"><div class="col">Moi aujourd’hui</div><div class="col">Moi en public</div><div class="col">Moi en devenir</div></div>`
+const qb = (n, t, single) => `<div class="q"><div class="qt"><b>${n}</b><span>${t}</span></div>${single ? '<div class="one"></div>' : three()}</div>`
+const dots = (a, b) => `<span class="dots">${Array.from({ length: b - a + 1 }, (_, i) => `<span>${a + i}</span>`).join('')}</span>`
+let h = `<section class="cover"><div><div class="k">Tiziana — Public Persona</div><div class="h" style="margin-top:8mm">QUESTIONNAIRE<br><span style="color:#A9835F">D’EXPLORATION<br>APPROFONDIE</span></div><p style="margin-top:8mm;font-size:12pt;color:#D9C7B2;max-width:140mm">Objectif : construire une personnalité publique forte, singulière, crédible et mémorable autour de Tiziana, dirigeante d’un cabinet international.</p></div>
+<div style="border-top:.3mm solid #45362A;padding-top:5mm"><div class="k">Consignes pour répondre</div><p style="margin-top:2mm;color:#F6F1EA">Répondre avec sincérité, sans chercher à donner la réponse la plus élégante ou la plus valorisante.</p>
+<p style="margin-top:2mm;color:#F6F1EA">Pour chaque sujet, distinguer trois choses :</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:2mm">${[['Moi aujourd’hui', 'ce que je suis et fais naturellement.'], ['Moi en public', 'ce que je suis prête à montrer et à exprimer.'], ['Moi en devenir', 'ce que je souhaite développer ou assumer davantage.']].map(([a, b]) => `<div style="border:.3mm solid #45362A;border-radius:1.6mm;padding:3mm"><div style="font:400 14pt 'Bebas Neue';color:#A9835F">${a}</div><p style="color:#D9C7B2;font-size:9pt">${b}</p></div>`).join('')}</div>
+<p style="margin-top:3mm;color:#D9C7B2">Ne pas répondre uniquement par des adjectifs. Donner des exemples, des situations vécues, des préférences précises et des opinions personnelles. Lorsqu’une réponse est difficile, l’indiquer plutôt que de fabriquer une réponse.</p>
+<p style="margin-top:4mm;font-size:8pt;color:#8B7A69">Les réponses restent confidentielles et servent uniquement à construire le Persona Book de Tiziana.</p></div></section>`
+for (const s of Q) {
+  h += `<section class="sec"><div class="k">${s.n}</div><h2>${s.t.toUpperCase()}</h2>${s.intro ? `<p class="intro">${s.intro}</p>` : ''}`
+  if (s.env) {
+    h += `<div class="sub">A. Les environnements dans lesquels tu souhaites apparaître</div><p class="intro">Pour chaque environnement, noter l’intérêt, le confort personnel et l’ambition de présence, de 1 à 5.</p><table><tr><th>Environnement</th><th>Intérêt</th><th>Confort</th><th>Ambition</th></tr>${s.env.map((e) => `<tr><td><b>${e}</b></td><td>${dots(1, 5)}</td><td>${dots(1, 5)}</td><td>${dots(1, 5)}</td></tr>`).join('')}</table>`
+    h += `<div class="sub" style="break-before:page">${s.sub2}</div>`
+  }
+  if (s.sub) h += `<div class="sub">${s.sub}</div>`
+  let n = 0
+  for (const it of s.items || []) {
+    if (Array.isArray(it)) { h += `<div class="sub">${it[0]}</div>`; continue }
+    n++
+    const lab = s.letters ? String.fromCharCode(64 + n) : s.complete ? '→' : n
+    h += qb(lab, it, s.single)
+  }
+  if (s.freq) h += `<div style="break-inside:avoid"><div class="sub">C. Fréquence souhaitée</div><p class="intro">Choisir une fréquence réaliste et acceptable pour toi.</p><table><tr><th>Format</th><th>Fréquence</th></tr>${s.freq.map(([a, o]) => `<tr><td><b>${a}</b></td><td>${o.map((x) => `<span style="margin-right:4mm;white-space:nowrap"><span class="chk"></span>${x}</span>`).join('')}</td></tr>`).join('')}</table></div>${qb('', 'Quelles fréquences seraient stimulantes ? Lesquelles deviendraient une contrainte ?', true)}`
+  if (s.scale) h += `<div class="sub">${s.scale.title}</div><table><tr><th>Dimension</th><th>1</th><th style="text-align:center">Intensité</th><th style="text-align:right">5</th></tr>${s.scale.rows.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td style="font-size:8pt;color:#8B7A69">${b}</td><td style="text-align:center">${dots(1, 5)}</td><td style="font-size:8pt;color:#8B7A69;text-align:right">${c}</td></tr>`).join('')}</table>`
+  if (s.after) { s.after.items.forEach((x, i) => (h += qb(s.after.start + i, x))) }
+  if (s.stance) h += `<div class="sub" style="break-before:page">Mesure de l’intensité des prises de position</div><div class="legend">${s.stance.legend.map(([a, b]) => `<div><b style="color:#A9835F">${a}</b> · ${b}</div>`).join('')}</div><table><tr><th>Sujet</th><th>Intensité (0 à 5)</th><th>Commentaire</th></tr>${s.stance.topics.map((t) => `<tr><td><b>${t}</b></td><td>${dots(0, 5)}</td><td style="width:45%"></td></tr>`).join('')}</table>`
+  if (s.exercise) h += `<div class="box"><div class="k">Exercice</div><p style="margin-top:1mm">${s.exercise}</p><div class="one" style="height:30mm;margin-top:2mm"></div></div>`
+  if (s.last) h += `<div class="box" style="background:#22180F;color:#F6F1EA;border:0;margin-top:5mm"><div class="k">Dernière question</div><p style="margin-top:1.5mm;font-size:11pt">${s.last}</p></div><div class="one" style="height:45mm"></div>`
+  h += '</section>'
+}
+document.getElementById('q').innerHTML = fr(h)
+document.fonts.ready.then(() => (document.body.dataset.ready = '1'))
+</script></body></html>

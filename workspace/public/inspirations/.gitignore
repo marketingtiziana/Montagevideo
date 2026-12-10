@@ -1,0 +1,2 @@
+# La racine ignore *.mp4 : on autorise les vidéos d’inspiration ici.
+!*.mp4
