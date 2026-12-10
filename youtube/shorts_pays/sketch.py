@@ -72,6 +72,8 @@ CSS = """
 .stk::after{content:'';position:absolute;inset:7%;border-radius:50%;border:2px dashed rgba(0,0,0,.12)}
 .tape{position:absolute;left:50%;top:-4%;width:42%;height:15%;margin-left:-21%;background:rgba(224,168,140,.85);
   transform:rotate(-6deg);box-shadow:0 2px 4px rgba(0,0,0,.12);clip-path:polygon(0 8%,4% 0,9% 10%,14% 0,20% 9%,80% 6%,86% 0,91% 10%,96% 0,100% 8%,100% 92%,95% 100%,90% 90%,84% 100%,78% 91%,20% 94%,14% 100%,9% 90%,4% 100%,0 92%)}
+.ph{filter:drop-shadow(0 22px 26px rgba(26,25,25,.32)) drop-shadow(0 4px 6px rgba(26,25,25,.18))}
+.dark .ph{filter:drop-shadow(0 24px 30px rgba(0,0,0,.7)) brightness(1.08)}
 .fl{animation:float 2.6s ease-in-out infinite alternate}
 @keyframes float{from{transform:translateY(0) rotate(0)}to{transform:translateY(-9px) rotate(1deg)}}
 @keyframes popt{0%{opacity:0;filter:blur(10px);transform:translate(-50%,-50%) scale(.9)}60%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1.05)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
@@ -109,7 +111,19 @@ def _pop(t, rot=0, cls='ob', extra=''):
 
 def _rot(x, y): return ((int(x) * 7 + int(y) * 3) % 9 - 4) * .8          # légère inclinaison « collée à la main », stable
 
+import os
+PHOTOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'photos')
+def photo(name, x, y, s, t):
+    """Objet photographié détouré, noir et blanc, ombre portée douce (comme la référence)."""
+    f = os.path.join(PHOTOS, name + '.png'); d = int(s * 1.45)
+    return (f'<div {_pop(t, _rot(x, y) * .5, "ob", f"left:{x}px;top:{y}px;width:{d}px;height:{d}px")}>'
+            f'<div class="fl" style="position:absolute;inset:0;animation-delay:{-(int(x) % 7) * .3:.1f}s">'
+            f'<img class="ph" src="file://{f}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div></div>')
+
+ALIAS = {'cal': 'clock', 'sand': 'clock', 'chart': 'coins', 'receipt': 'doc', 'walk': 'bag', 'family': 'house'}
 def icon(name, x, y, s, t, color=None):
+    name = ALIAS.get(name, name)
+    if os.path.exists(os.path.join(PHOTOS, name + '.png')): return photo(name, x, y, s, t)
     c = '#1A1919'; d = int(s * 1.08); ic = int(s * .62)
     body = re.sub(r'<(path|rect|circle|line|polyline|polygon|ellipse)\b', r'<\1 pathLength="1"', ICONS[name])
     svg = (f'<svg width="{ic}" height="{ic}" viewBox="0 0 120 120" fill="none" stroke="{c}" stroke-width="7.5" stroke-linecap="round" '
