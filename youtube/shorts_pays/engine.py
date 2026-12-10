@@ -106,6 +106,13 @@ def stage_cards(sh, o, total):
         for f in os.listdir(cd):
             if f.endswith('.png'): os.remove(os.path.join(cd, f))
         loc = to_local(copy.deepcopy(c), o, a / FPS); loc['dur'] = (b - a) / FPS
+        if loc.get('els'):                    # rien n'apparaît pendant la transition de sortie (0,5 s) : avance les derniers éléments
+            lim = max(.3, loc['dur'] - 1.0); els = []
+            for e in loc['els']:
+                e = list(e); ti = 5 if e[0] in ('icon', 'text', 'arrow', 'circle', 'box', 'bubble') else 4
+                if isinstance(e[ti], (int, float)) and e[ti] > lim: e[ti] = round(lim - (e[ti] - lim) * .0, 3)
+                els.append(tuple(e))
+            loc['els'] = els
         open(os.path.join(cd, 'index.html'), 'w').write(CD.page(loc))
         jobs.append(['node', RENDER, os.path.join(cd, 'index.html'), cd, f'{(b - a) / FPS:.3f}', str(FPS)])
     if sh.get('hook'):
@@ -258,12 +265,12 @@ def stage_audio(sh, segs, psegs, o, total, spans, events):
     for s, e in psegs: acc += e - s; cuts.append(acc / FPS)
     in_card = lambda t: any(a / FPS - .05 <= t < b / FPS for a, b in spans)
     for i, t in enumerate(cuts[:-1]):
-        if not in_card(t): put(M.whoosh(.28, seed=50 + i), t - .14, .22)          # whoosh discret sur chaque coupe caméra
+        if not in_card(t): pass  # sans son de transition
     for i, (a, b) in enumerate(spans):
         if b <= a: continue
-        put(M.whoosh(.5, seed=i), a / FPS - .08, .45)                                # entrée de carte
-        if i < len(spans) - 1: put(M.whoosh(.5, seed=90 + i), (b - 13) / FPS - .05, .4)
-    if sh.get('hook'): put(M.whoosh(.5, seed=7), 0.0, .35)   # sortie
+        pass  # sans son de transition : put(M.whoosh(.5, seed=i), a / FPS - .08, .45)                                # entrée de carte
+        if i < len(spans) - 1: pass  # sans son de transition
+    if sh.get('hook'): pass  # sans son de transition   # sortie
     for ev in events:
         t, kind = ev[0], ev[1]
         if kind == 'draw': put(scribble(ev[2], int(t * 100)), t, 1.0)
