@@ -196,6 +196,40 @@ def groove(n, seed=11, bpm=104):
     out = np.convolve(out, np.ones(3, np.float32) / 3, 'same')
     return (out * 1.3).astype(np.float32)
 
+def ambient(n, seed=3, bpm=84):
+    """Fond sonore discret et « corporate » original : nappe chaude tenue, piano feutré clairsemé,
+    pulsation douce en croches (pas de batterie, pas de claps), sur Fmaj9 – Am7 – Dm9 – Bbmaj7."""
+    rng = np.random.default_rng(seed); out = np.zeros(n + 6 * SR, np.float32)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12); beat = 60 / bpm
+    prog = [[53, 60, 64, 67, 69], [57, 60, 64, 67, 72], [50, 57, 60, 64, 65], [46, 53, 57, 62, 65]]
+    def add(x, t):
+        i = int(t * SR)
+        if 0 <= i < len(out): out[i:i + len(x)] += x[:len(out) - i]
+    def pad(f, dur, g):
+        k = int(dur * SR); t = np.arange(k) / SR
+        env = np.minimum(1, t / 1.2) * np.minimum(1, (dur - t) / 1.0)
+        det = sum(np.sin(2 * np.pi * f * (1 + d) * t + rng.uniform(0, 6)) for d in (-.003, 0, .003)) / 3
+        return (g * env * (det + .15 * np.sin(4 * np.pi * f * t))).astype(np.float32)
+    def piano(f, dur, g):
+        k = int(dur * SR); t = np.arange(k) / SR
+        env = (1 - np.exp(-t * 300)) * np.exp(-t * 2.2)
+        return (g * env * (np.sin(2 * np.pi * f * t) + .25 * np.sin(4 * np.pi * f * t) * np.exp(-t * 6))).astype(np.float32)
+    def pulse(f, g):
+        k = int(beat / 2 * .9 * SR); t = np.arange(k) / SR
+        return (g * np.sin(2 * np.pi * f * t) * (1 - np.exp(-t * 200)) * np.exp(-t * 9)).astype(np.float32)
+    t, bar = 0.0, 0
+    while t < n / SR + 1:
+        ch = prog[bar % 4]; L = 4 * beat
+        for j, m in enumerate(ch[1:]): add(pad(hz(m), L + 1.0, .022), t - .5)
+        for i_ in range(8): add(pulse(hz(ch[0] - 12), .05 * (1 if i_ % 2 == 0 else .6)), t + i_ * beat / 2)
+        mel = [ch[4] + 12, ch[2] + 12, ch[3] + 12]
+        for k_, b in enumerate((0, 1.5, 3) if bar % 2 == 0 else (0, 2)):
+            add(piano(hz(mel[k_ % 3]), beat * 2.5, .035), t + b * beat)
+        t += L; bar += 1
+    out = out[:n]
+    out = np.convolve(out, np.ones(6, np.float32) / 6, 'same')          # doux, sans aigus agressifs
+    return out.astype(np.float32)
+
 def lofi(n, seed=5, bpm=78):
     """Boucle lo-fi originale très douce : accords de piano électrique feutrés, kick et charley étouffés, craquements de vinyle."""
     import mix as M
@@ -256,13 +290,13 @@ def stage_audio(sh, segs, psegs, o, total, spans, events):
         seg = v[int(s / FPS * SR):int(e / FPS * SR)].copy(); seg[:fade] *= ramp; seg[-fade:] *= ramp[::-1]
         out[pos:pos + len(seg)] += seg; pos += len(seg)
     write_wav(os.path.join(d, 'voice.wav'), out[:n])
-    mus = groove(n)
-    # calibrage : musique ~8 dB sous la voix parlée (avant ducking léger), audible sur téléphone sans gêner la voix
+    mus = ambient(n)
+    # calibrage : fond ~17 dB sous la voix parlée (avant ducking léger), audible sur téléphone sans gêner la voix
     vb = out[:n][:len(out[:n]) // 4800 * 4800].reshape(-1, 4800); vr = np.sqrt((vb ** 2).mean(1)); vs = vr[vr > np.percentile(vr, 40)].mean()
     cs = np.cumsum(np.concatenate([[0], mus])); K = 401                  # passe-haut doux (~100 Hz) : pas de grave qui couvre la voix
     lp = (cs[K:] - cs[:-K]) / K; lp = np.concatenate([np.full(K // 2, lp[0]), lp, np.full(len(mus) - len(lp) - K // 2, lp[-1])])
     mus = (mus - lp).astype(np.float32)
-    mus *= vs * 10 ** (1 / 20) / max(1e-6, np.sqrt((mus ** 2).mean()))
+    mus *= vs * 10 ** (-17 / 20) / max(1e-6, np.sqrt((mus ** 2).mean()))
     mus[:SR // 3] *= np.linspace(0, 1, SR // 3); mus[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))
     sfx = np.zeros(n + 2 * SR, np.float32)
     def put(x, t, g):
@@ -283,7 +317,7 @@ def stage_audio(sh, segs, psegs, o, total, spans, events):
         elif kind == 'pop': pass                                                    # plus de « bip » sur les apparitions
         elif kind == 'key': put(click(int(t * 1000)), t, 1.0)
     write_wav(os.path.join(d, 'music.wav'), mus); write_wav(os.path.join(d, 'sfx.wav'), sfx[:n])
-    fc = ("[0:a]asplit=2[v][vk];[1:a][vk]sidechaincompress=threshold=0.03:ratio=2.5:attack=40:release=400[md];"
+    fc = ("[0:a]asplit=2[v][vk];[1:a][vk]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=600[md];"
           "[v][md][2:a]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=9")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(d, 'voice.wav'), '-i', os.path.join(d, 'music.wav'),
                     '-i', os.path.join(d, 'sfx.wav'), '-filter_complex', fc, '-ar', str(SR), os.path.join(d, 'mix.wav')], check=True)
@@ -329,7 +363,7 @@ EXTRA_POST = [(r"disruption minimal\b(?!e)", "disruption minimale"),
               (r"parcours du combattant le contrôle", "parcours du combattant ? Ensuite, le contrôle"),
               (r"tous les deux ans Regarde", "tous les deux ans ? Regarde"), (r"en cours de le refera", "en cours de partie le refera"),
               (r"personne ne Être", "personne ne fait : être"), (r"moins\. la Malaisie", "moins. La Malaisie"),
-              (r"nature, quatre vies", "nature, cadre de vie"), (r"n'existe pas, Il existe", "n'existe pas. Il existe")]
+              (r"nature, quatre vies", "nature, cadre de vie"), (r"n'existe pas, Il existe", "n'existe pas. Il existe"), (r"fragile et le met", "fragile, elle le met")]
 def norm(w): return re.sub(r"[«»,.?!:;…\"]", '', w).lower().replace('’', "'")
 
 def chunks(ws, kws):
