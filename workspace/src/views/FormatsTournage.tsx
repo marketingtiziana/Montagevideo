@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Page } from '../components/AppShell'
 import { ScreenSchema, SetSchema } from '../components/FormatSchemas'
 import { PageHeader } from '../components/ui'
@@ -6,6 +8,10 @@ import { formatsTournage } from '../lib/seed/formatsTournage'
 /* Notice visuelle des formats à tourner : définition validée + schémas. */
 
 export default function FormatsTournage() {
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' })
+  }, [hash])
   return (
     <Page wide>
       <PageHeader
