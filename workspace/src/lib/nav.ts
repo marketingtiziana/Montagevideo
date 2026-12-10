@@ -11,6 +11,8 @@ export interface NavGroup {
   whiteLabel?: boolean
   /** couleur de la bulle (défaut : bleu foncé) */
   bg?: string
+  /** parties regroupées dans une même bulle blanche (texte noir) */
+  whiteBox?: 'top' | 'bottom'
   cinema?: boolean
   items: NavItem[]
 }
@@ -34,6 +36,7 @@ export const NAV: NavGroup[] = [
   },
   {
     label: 'Fynovates',
+    whiteBox: 'top',
     items: [
       { path: '/brand-book/fn', label: 'ADN' },
       { path: '/da/fn-textures', label: 'Branding', vote: true },
@@ -41,6 +44,7 @@ export const NAV: NavGroup[] = [
   },
   {
     label: 'Tiziana Caci',
+    whiteBox: 'bottom',
     items: [
       { path: '/brand-book/tz', label: 'ADN' },
       { path: '/da/tz-palettes', label: 'Branding', vote: true },

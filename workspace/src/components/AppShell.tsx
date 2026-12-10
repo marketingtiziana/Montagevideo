@@ -81,14 +81,14 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         <nav className="flex-1 overflow-y-auto px-3 py-3 scroll-thin" aria-label="Navigation principale">
           {NAV.map((g) => (
-            <div key={g.label} className={clsx('mb-4', g.highlight && 'rounded-lg p-1.5', g.cinema && 'rounded-lg border border-line bg-surface p-1.5')} style={g.highlight ? { background: g.bg ?? '#0d082e' } : undefined}>
+            <div key={g.label} className={clsx(g.whiteBox === 'top' ? 'mb-0' : 'mb-4', g.highlight && 'rounded-lg p-1.5', g.whiteBox && 'border-x border-line bg-white px-1.5', g.whiteBox === 'top' && 'rounded-t-lg border-t pt-1.5 pb-2', g.whiteBox === 'bottom' && 'rounded-b-lg border-b pb-1.5', g.cinema && 'rounded-lg border border-line bg-surface p-1.5')} style={g.highlight ? { background: g.bg ?? '#0d082e' } : undefined}>
               {g.cinema ? (
                 <div className="eyebrow flex items-center gap-1.5 px-2 pb-1.5 pt-1">
                   <Clapperboard size={11} strokeWidth={2} />
                   {g.label}
                 </div>
               ) : (
-                <div className={clsx('eyebrow px-2 pb-1.5', g.highlight && (g.whiteLabel ? 'pt-1 !text-white' : 'pt-1 !text-white/60'))}>{g.label}</div>
+                <div className={clsx('eyebrow px-2 pb-1.5', g.whiteBox && 'pt-1 !text-black', g.highlight && (g.whiteLabel ? 'pt-1 !text-white' : 'pt-1 !text-white/60'))}>{g.label}</div>
               )}
               {g.items.map((it) => (
                 <NavLink
@@ -103,6 +103,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                         ? isActive
                           ? 'bg-ink font-medium text-surface'
                           : 'font-medium text-ink hover:bg-surface-3'
+                        : g.whiteBox
+                        ? isActive
+                          ? 'bg-black/[0.07] font-semibold text-black'
+                          : 'font-medium text-black hover:bg-black/[0.04]'
                         : g.highlight
                         ? isActive
                           ? 'bg-white font-semibold text-[var(--hl)]'
