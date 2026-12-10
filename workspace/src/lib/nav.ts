@@ -19,6 +19,8 @@ export const NAV: NavGroup[] = [
   {
     label: 'Prioritaire',
     highlight: true,
+    whiteLabel: true,
+    bg: '#6b1414',
     items: [
       { path: '/setter', label: 'Espace setter' },
       { path: '/a-tourner', label: 'À tourner' },
