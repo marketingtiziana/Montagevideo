@@ -519,7 +519,7 @@ class Broll:
                 R[0, 2] += cx - (w + 2 * bw) / 2; R[1, 2] += cy - (h + 2 * bw) / 2
                 warped = cv2.warpAffine(card, R, (W, Hh), flags=cv2.INTER_LINEAR)
                 m = cv2.warpAffine(np.ones(card.shape[:2], np.float32), R, (W, Hh), flags=cv2.INTER_LINEAR)[:, :, None]
-                shd = cv2.GaussianBlur(np.roll(m, (14, 8), (0, 1)), (0, 0), 14) * .35 * t
+                shd = cv2.GaussianBlur(np.roll(m, (14, 8), (0, 1)), (0, 0), 14)[:, :, None] * .35 * t
                 fr = frame.astype(np.float32) * (1 - shd)
                 frame = (warped.astype(np.float32) * m * t + fr * (1 - m * t)).astype(np.uint8)
         return frame
