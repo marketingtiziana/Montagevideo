@@ -185,8 +185,8 @@ SHORTS += [
       kw=['coût de la vie', 'ratio', 'dubaï', 'kuala lumpur', 'excédent', 'patrimoine'],
       cards=[
         sk((1567.5, 1576.0), [("text", "« c'est cher ? »", 540, 890, 80, 1567.5), ('strike', 330, 750, 895, 1568.0),
-            ("text", "ce que j'obtiens / ce que je paie", 540, 1040, 56, 1569.0), ('icon', 'scale', 540, 1240, 240, 1571.5),
-            ('text', 'le *ratio*', 540, 1470, 120, 1572.1, M)]),
+            ("text", "ce que j'obtiens / ce que je paie", 540, 1010, 56, 1569.0), ('icon', 'scale', 540, 1250, 220, 1571.5),
+            ('text', 'le *ratio*', 540, 1500, 120, 1572.1, M)]),
         sk((1580.3, 1598.3), [('text', 'Dubaï', 290, 870, 96, 1580.4, M), ('text', "0 % d'impôt sur le revenu", 290, 990, 44, 1581.0),
             ('icon', 'bag', 290, 1150, 170, 1583.0), ('text', 'vie chère', 290, 1300, 58, 1583.6), ('text', 'ostentatoire', 290, 1390, 58, 1586.4),
             ('text', 'épargne −', 290, 1480, 58, 1590.5, RED),
