@@ -23,7 +23,8 @@ GRADE = ("curves=master='0/0.015 0.2/0.19 0.5/0.505 0.8/0.81 0.93/0.905 1/0.94',
 FRAMES = {'A': (606, 657, 0), 'B': (520, 700, 0), 'C': (450, 735, 14)}
 ORDER = ['A', 'C', 'B', 'A', 'B', 'C']
 PIP = (788, 58, 238, 317)          # x, y, l, h : ≈ 22 % de la largeur, 3 % du haut, 5 % du bord droit (référence)          # x, y, l, h de l'incrustation caméra pendant les cartes
-SUB_Y_CAM, SUB_Y_CARD = 1520, 560
+SUB_Y_CAM, SUB_Y_CARD = 1330, 470      # caméra : poitrine (hors visage, hors zone d'interface) ; cartes : sous l'incrustation
+import hook as HK
 
 # ------------------------------------------------------------------ découpage
 def segments(a, b, skip=()):
@@ -84,6 +85,7 @@ def card_spans(sh, o):
     sp = []
     for c in sh['cards']:
         a, b = round(o(c['src'][0]) * FPS), round(o(c['src'][1]) * FPS)
+        if sh.get('hook'): a = max(a, round(HK.HOOK * FPS))       # l'accroche d'ouverture passe d'abord
         sp.append((a, b))
     return sp
 
@@ -103,9 +105,15 @@ def stage_cards(sh, o, total):
         cd = os.path.join(d, f'card{k:02d}'); os.makedirs(cd, exist_ok=True)
         for f in os.listdir(cd):
             if f.endswith('.png'): os.remove(os.path.join(cd, f))
-        loc = to_local(copy.deepcopy(c), o, a / FPS)
+        loc = to_local(copy.deepcopy(c), o, a / FPS); loc['dur'] = (b - a) / FPS
         open(os.path.join(cd, 'index.html'), 'w').write(CD.page(loc))
         jobs.append(['node', RENDER, os.path.join(cd, 'index.html'), cd, f'{(b - a) / FPS:.3f}', str(FPS)])
+    if sh.get('hook'):
+        hd = os.path.join(d, 'hook'); os.makedirs(hd, exist_ok=True)
+        for f in os.listdir(hd):
+            if f.endswith('.png'): os.remove(os.path.join(hd, f))
+        open(os.path.join(hd, 'index.html'), 'w').write(HK.page(sh['hook']))
+        jobs.append(['node', RENDER, os.path.join(hd, 'index.html'), hd, f'{HK.HOOK:.3f}', str(FPS)])
     env = dict(os.environ, VW='1080', VH='1920'); run = []
     for j in jobs:
         run.append(subprocess.Popen(j, env=env))
@@ -211,12 +219,13 @@ def stage_audio(sh, segs, psegs, o, total, spans, events):
         if not in_card(t): put(M.whoosh(.28, seed=50 + i), t - .14, .22)          # whoosh discret sur chaque coupe caméra
     for i, (a, b) in enumerate(spans):
         if b <= a: continue
-        put(M.whoosh(.42, seed=i), a / FPS - .2, .55)                                # entrée de carte
-        if i < len(spans) - 1: put(M.whoosh(.32, seed=90 + i), b / FPS - .16, .3)   # sortie
+        put(M.whoosh(.42, seed=i), a / FPS - .2, .4)                                # entrée de carte
+        if i < len(spans) - 1: put(M.whoosh(.32, seed=90 + i), b / FPS - .16, .22)
+    if sh.get('hook'): put(M.whoosh(.5, seed=7), 0.0, .35)   # sortie
     for ev in events:
         t, kind = ev[0], ev[1]
         if kind == 'draw': put(scribble(ev[2], int(t * 100)), t, 1.0)
-        elif kind == 'pop': put(M.blip(1500, .09, .5), t, 1.0); put(M.blip(2250, .06, .3), t + .02, 1.0)
+        elif kind == 'pop': pass                                                    # plus de « bip » sur les apparitions
         elif kind == 'key': put(click(int(t * 1000)), t, 1.0)
     write_wav(os.path.join(d, 'music.wav'), mus); write_wav(os.path.join(d, 'sfx.wav'), sfx[:n])
     fc = ("[0:a]asplit=2[v][vk];[1:a][vk]sidechaincompress=threshold=0.012:ratio=6:attack=25:release=500[md];"
@@ -254,7 +263,9 @@ def card_events(sh, o, spans):
 
 # ------------------------------------------------------------------ sous-titres
 EXTRA_FIX = [(r"aujourd on", "aujourd'hui, on"), (r"s'expatrier C'est", "s'expatrier ? C'est"),
-             (r"parce que meilleur pays", "parce que le meilleur pays"), (r"vraie vie\?", "vraie vie.")]
+             (r"parce que meilleur pays", "parce que le meilleur pays"), (r"vraie vie\?", "vraie vie."),
+             (r"internationale'il est au milieu de tensions proche", "internationale ou est-ce qu'il est au milieu de tensions ? Un pays proche"),
+             (r"disruption minimal\b", "disruption minimale")]
 def norm(w): return re.sub(r"[«»,.?!:;…\"]", '', w).lower().replace('’', "'")
 
 def chunks(ws, kws):
@@ -327,18 +338,26 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             if a / FPS - .02 <= t < b / FPS: return c
         return None
     lines, srt = [], []
+    h0 = HK.HOOK if sh.get('hook') else 0.0
+    bounds = sorted({a / FPS for a, b in spans if b > a} | {b / FPS for a, b in spans if b > a})
     for i, c in enumerate(cs):
         e = min(c['e'], total / FPS - .02)
         if e <= c['s']: continue
-        cd = card_at(c['s'] + .05)
-        on_paper = cd is not None and not cd.get('dark')
-        st = ('Q' if c['kw'] else 'P') if on_paper else ('K' if c['kw'] else 'C')
-        y = SUB_Y_CARD if cd is not None else SUB_Y_CAM
-        t0, t1 = SB.ts_ass(max(0, c['s'])), SB.ts_ass(e)
-        pop = (r'\fscx80\fscy80\t(0,110,\fscx115\fscy115)\t(110,220,\fscx100\fscy100)' if c['kw']
-               else r'\fscx92\fscy92\t(0,100,\fscx100\fscy100)')
-        lines.append(f"Dialogue: 1,{t0},{t1},{st},,0,0,0,,{{\\an5\\pos(540,{y}){pop}}}{c['txt']}")
-        srt.append((c['s'], e, ' '.join(x['t'] for x in c['ws'])))
+        srt.append((max(0, c['s']), e, ' '.join(x['t'] for x in c['ws'])))
+        s0 = max(c['s'], h0, 0)                       # pas de sous-titre sous l'accroche d'ouverture
+        if e - s0 < .12: continue
+        # découpe aux bords des cartes : style et position suivent toujours ce qui est à l'écran
+        cutp = [s0] + [x for x in bounds if s0 < x < e] + [e]
+        for k in range(len(cutp) - 1):
+            a_, b_ = cutp[k], cutp[k + 1]
+            if b_ - a_ < .12: continue
+            cd = card_at(a_ + .01)
+            on_paper = cd is not None and not cd.get('dark')
+            st = ('Q' if c['kw'] else 'P') if on_paper else ('K' if c['kw'] else 'C')
+            y = SUB_Y_CARD if cd is not None else SUB_Y_CAM
+            pop = ((r'\fscx80\fscy80\t(0,110,\fscx115\fscy115)\t(110,220,\fscx100\fscy100)' if c['kw']
+                   else r'\fscx92\fscy92\t(0,100,\fscx100\fscy100)') if k == 0 else '')
+            lines.append(f"Dialogue: 1,{SB.ts_ass(a_)},{SB.ts_ass(b_)},{st},,0,0,0,,{{\\an5\\pos(540,{y}){pop}}}{c['txt']}")
     d = os.path.join(BUILD, sh['id'])
     open(os.path.join(d, 'subs.ass'), 'w').write(head + '\n'.join(lines) + '\n')
     os.makedirs(os.path.join(OUT, 'subtitles'), exist_ok=True)
@@ -400,6 +419,12 @@ def stage_compose(sh, psegs, total, spans, preview=False):
                 cf[cy:cy + nh, cx:cx + nw] = full * bm + cf[cy:cy + nh, cx:cx + nw] * (1 - bm)
                 frame = cf.astype(np.uint8)
             else: frame = card
+        if sh.get('hook') and f < round(HK.HOOK * FPS):
+            hp = os.path.join(d, 'hook', f'f{f:04d}.png')
+            ov = cv2.imread(hp, cv2.IMREAD_UNCHANGED) if os.path.exists(hp) else None
+            if ov is not None and ov.shape[2] == 4:
+                al = ov[:, :, 3:4].astype(np.float32) / 255
+                frame = (ov[:, :, :3] * al + frame.astype(np.float32) * (1 - al)).astype(np.uint8)
         enc.stdin.write(np.ascontiguousarray(frame).tobytes())
     enc.stdin.close(); enc.wait(); dec.wait()
     return outf

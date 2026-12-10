@@ -13,8 +13,6 @@ SHORTS = [
       title="« C'est quoi le meilleur pays pour s'expatrier ? »",
       kw=['meilleur pays', 'mauvaise question', 'pire cauchemar', 'épuisés', 'classement', 'mieux'],
       cards=[
-        dict(tpl='chat', src=(958.35, 961.06), who='Message', initial='M',
-             msgs=[("Tiziana, c'est quoi le *meilleur pays* pour s'expatrier ?", 958.5, 'l')]),
         sk((965.6, 969.8), [
             ('icon', 'doc', 290, 1000, 230, 965.7),
             ('text', 'Sur le papier', 290, 1190, 64, 966.0),
@@ -28,7 +26,7 @@ SHORTS = [
             ('text', "0 % d'impôt", 540, 900, 118, 974.3, {'font': 'marker'}),
             ('circle', 540, 905, 300, 105, 975.6),
             ('person', 270, 1400, 230, 972.7, 'happy'),
-            ('icon', 'island', 270, 1640, 200, 973.3),
+            ('icon', 'island', 130, 1560, 150, 973.3),
             ('arrow', 410, 1330, 680, 1330, 976.8),
             ('text', '2 ans plus tard', 545, 1240, 58, 977.0),
             ('person', 820, 1400, 230, 977.4, 'tired')]),
@@ -245,3 +243,20 @@ for _sid, _k in [('s02_stabilite_politique', 2), ('s03_stabilite_juridique', 0),
                  ('s09_passeport', 1), ('s10_ratio_cout', 2), ('s11_techniques_terrain', 0), ('s11_techniques_terrain', 3),
                  ('s12_le_meilleur_pays_toi', 0), ('s12_le_meilleur_pays_toi', 3)]:
     next(s for s in SHORTS if s['id'] == _sid)['cards'][_k]['dark'] = True
+
+# accroches textuelles d'ouverture (reprennent les propos de la vidéo, sans chiffre nouveau)
+HOOKS = {
+ 's01_meilleur_pays': ("Le meilleur pays", "pour *s'expatrier* ?"),
+ 's02_stabilite_politique': ("Le critère n°1", "n'est pas *la fiscalité*"),
+ 's03_stabilite_juridique': ("Et si les règles", "changeaient *demain* ?"),
+ 's04_perennite_fiscale': ("Le taux d'impôt", "n'est *pas* l'essentiel"),
+ 's05_trois_questions': ("Avant de choisir", "pose-toi *3 questions*"),
+ 's06_prison_doree': ("La meilleure fiscalité", "peut *s'effondrer*"),
+ 's07_taxe_cachee': ("Expatrié ? Attention", "à la *taxe cachée*"),
+ 's08_statut_resident': ("Vivre dans un pays", "≠ y être *résident*"),
+ 's09_passeport': ("Ce pays peut-il", "devenir *le tien* ?"),
+ 's10_ratio_cout': ("« C'est cher ? »", "*mauvaise question*"),
+ 's11_techniques_terrain': ("La technique du", "*ticket de caisse*"),
+ 's12_le_meilleur_pays_toi': ("Le meilleur pays", "dépend de *toi*"),
+}
+for _s in SHORTS: _s['hook'] = HOOKS[_s['id']]

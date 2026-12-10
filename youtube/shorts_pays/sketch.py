@@ -36,8 +36,47 @@ CSS = """
 .hr{position:absolute;height:5px;background:#111;border-radius:3px;transform-origin:left center}
 .dark .hr{background:#F2F2F2}
 .cloud{position:absolute;left:50%;top:8%;width:78%;margin-left:-39%;height:26%}
+/* scène remontée et resserrée (zone utile 600-1450, marges latérales) + lente poussée caméra */
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 860px;transform:translateY(-250px) scale(.9)}
+.zoom{position:absolute;inset:0;transform-origin:540px 1000px;animation:zoomin var(--dur) linear 0s both}
+@keyframes zoomin{from{transform:scale(1)}to{transform:scale(1.035)}}
+/* pastille autocollant : disque blanc + ruban adhésif + flottement */
+.stk{border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 18px 30px rgba(0,0,0,.22),0 3px 0 rgba(0,0,0,.06)}
+.dark .stk{background:#F4F4F4;box-shadow:0 18px 36px rgba(0,0,0,.65)}
+.stk::after{content:'';position:absolute;inset:7%;border-radius:50%;border:2px dashed rgba(0,0,0,.12)}
+.tape{position:absolute;left:50%;top:-4%;width:42%;height:15%;margin-left:-21%;background:rgba(214,208,192,.82);
+  transform:rotate(-6deg);box-shadow:0 2px 4px rgba(0,0,0,.12);clip-path:polygon(0 8%,4% 0,9% 10%,14% 0,20% 9%,80% 6%,86% 0,91% 10%,96% 0,100% 8%,100% 92%,95% 100%,90% 90%,84% 100%,78% 91%,20% 94%,14% 100%,9% 90%,4% 100%,0 92%)}
+.fl{animation:float 2.6s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0) rotate(0)}to{transform:translateY(-9px) rotate(1deg)}}
+@keyframes popt{0%{opacity:0;filter:blur(10px);transform:translate(-50%,-50%) scale(.9)}60%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1.05)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
+@keyframes poptl{0%{opacity:0;filter:blur(10px);transform:translate(-30px,-50%)}100%{opacity:1;filter:blur(0);transform:translate(0,-50%)}}
+/* mots-clés : étiquette inversée (façon étiqueteuse) */
+.tx .lab{display:inline-block;background:#111!important;color:#fff;font-family:Inter;font-weight:900;text-transform:uppercase;font-style:normal;padding:.04em .24em .08em;margin:0 .04em;border-radius:.14em;transform:rotate(-1.5deg);line-height:1}
+.dark .tx .lab{background:#F2F2F2!important;color:#111}
+.tx.mk .lab{transform:rotate(-2deg)}
 """
 DARK = [False]
+# ajuste chaque texte : ne déborde jamais du cadre, ne chevauche pas un texte voisin (réduction de taille puis décalage vertical)
+FIT = r"""
+document.fonts.ready.then(()=>{
+ const T=[...document.querySelectorAll('.sk .tx')];
+ T.forEach(e=>{e._x=parseFloat(e.style.left);e._y=parseFloat(e.style.top);e._fs=parseFloat(e.style.fontSize);e._l=e.classList.contains('al')});
+ const box=e=>{const w=e.offsetWidth,h=e.offsetHeight*.8;return e._l?[e._x,e._y-h/2,e._x+w,e._y+h/2]:[e._x-w/2,e._y-h/2,e._x+w/2,e._y+h/2]};
+ T.forEach(e=>{
+   let maxw=e._l?(1020-e._x):2*Math.min(e._x-30,1050-e._x);
+   T.forEach(o=>{ if(o===e||e._l||o._l) return;
+     if(Math.abs(o._y-e._y)<(o._fs+e._fs)*.6){const dx=Math.abs(o._x-e._x); if(dx>60) maxw=Math.min(maxw,dx-36);} });
+   const w=e.offsetWidth; if(w>maxw) e.style.fontSize=(e._fs*maxw/w).toFixed(1)+'px';
+ });
+ for(let i=0;i<T.length;i++){ for(let pass=0;pass<4;pass++){ let moved=false;
+   for(let j=0;j<T.length;j++){ if(j===i) continue; const a=box(T[i]),b=box(T[j]);
+     if(j>i) continue;
+     if(a[0]<b[2]-4&&a[2]>b[0]+4&&a[1]<b[3]&&a[3]>b[1]){ const dy=b[3]-a[1]+14; T[i]._y+=dy; T[i].style.top=T[i]._y+'px'; moved=true; } }
+   if(!moved) break; } }
+ window.READY=true;
+});
+"""
 def ink(): return '#F2F2F2' if DARK[0] else '#111111'
 
 def _pop(t, rot=0, cls='ob', extra=''):
@@ -46,10 +85,12 @@ def _pop(t, rot=0, cls='ob', extra=''):
 def _rot(x, y): return ((int(x) * 7 + int(y) * 3) % 9 - 4) * .8          # légère inclinaison « collée à la main », stable
 
 def icon(name, x, y, s, t, color=None):
-    c = ink()
-    svg = (f'<svg width="{s}" height="{s}" viewBox="0 0 120 120" fill="none" stroke="{c}" stroke-width="7" stroke-linecap="round" '
+    c = '#111111'; d = int(s * 1.08); ic = int(s * .62)
+    svg = (f'<svg width="{ic}" height="{ic}" viewBox="0 0 120 120" fill="none" stroke="{c}" stroke-width="7.5" stroke-linecap="round" '
            f'stroke-linejoin="round">{ICONS[name]}</svg>')
-    return f'<div {_pop(t, _rot(x, y), "ob st", f"left:{x}px;top:{y}px")}>{svg}</div>'
+    tape = '<div class="tape"></div>' if (int(x) + int(y)) % 3 else ''
+    return (f'<div {_pop(t, _rot(x, y), "ob", f"left:{x}px;top:{y}px;width:{d}px;height:{d}px")}>'
+            f'<div class="fl" style="position:absolute;inset:0;animation-delay:{-(int(x) % 7) * .3:.1f}s"><div class="stk" style="position:absolute;inset:0">{svg}</div>{tape}</div></div>')
 
 CLOUD = ('<svg class="cloud" viewBox="0 0 120 40"><path d="M14 34a12 12 0 0 1 4-23 16 16 0 0 1 30-5 14 14 0 0 1 26 2 13 13 0 0 1 24 6 11 11 0 0 1 8 20z" '
          'fill="#F4F4F4" stroke="#111" stroke-width="2"/></svg>')
@@ -64,11 +105,12 @@ def person(x, y, s, t, mood='neutral'):
 
 def text(txt, x, y, size, t, opts=None):
     o = opts or {}; s = H.escape(txt)
-    s = re.sub(r'\*(.+?)\*', r'<span class="em">\1</span>', s)
+    s = re.sub(r'\*(.+?)\*', r'<span class="lab">\1</span>', s)
     cls = 'tx mk' if o.get('font') == 'marker' else 'tx'
+    if o.get('align') == 'left': cls += ' al'
     if o.get('align') == 'left':
-        return f'<div class="{cls}" style="left:{x}px;top:{y}px;font-size:{size}px;transform:translate(0,-50%);animation:popl .4s cubic-bezier(.3,1.5,.5,1) {t:.3f}s both">{s}</div>', .4
-    return f'<div class="{cls}" style="left:{x}px;top:{y}px;font-size:{size}px;--r:0deg;animation:popr .4s cubic-bezier(.3,1.5,.5,1) {t:.3f}s both">{s}</div>', .4
+        return f'<div class="{cls}" style="left:{x}px;top:{y}px;font-size:{size}px;transform:translate(0,-50%);animation:poptl .38s cubic-bezier(.2,.9,.3,1) {t:.3f}s both">{s}</div>', .4
+    return f'<div class="{cls}" style="left:{x}px;top:{y}px;font-size:{size}px;animation:popt .42s cubic-bezier(.3,1.4,.5,1) {t:.3f}s both">{s}</div>', .4
 
 def _line(d, t, dur=.45, sw=4):
     return (f'<svg class="ln" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="{ink()}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">'
@@ -118,10 +160,11 @@ def scene(c):
     note = ''
     if c.get('note'):
         tag, txt, t = c['note']; col = '#9A9A9A' if DARK[0] else '#555'
-        note = (f'<div style="position:absolute;left:70px;right:70px;top:{c.get("note_y", 1775)}px;text-align:center;font:400 25px/1.35 Inter;color:{col};'
+        note = (f'<div style="position:absolute;left:70px;right:70px;top:{c.get("note_y", 1740)}px;text-align:center;font:400 25px/1.35 Inter;color:{col};'
                 f'animation:ch .01s linear {t:.3f}s both"><b style="font-weight:800;color:{ink()};letter-spacing:.12em;text-transform:uppercase;font-size:20px;margin-right:10px">{H.escape(tag)}</b>{H.escape(txt)}</div>')
     return ('<style>@keyframes popb{0%{opacity:0;transform:scale(.9)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}</style>'
-            '<div class="sk">' + ''.join(out) + '</div>' + note)
+            f'<div class="sk"><div class="stage"><div class="zoom" style="--dur:{c.get("dur", 5):.2f}s">' + ''.join(out) + note + '</div></div></div>'
+            + '<i id="m"></i><script>' + FIT + '</script>')
 
 def events(c, t0):
     """Instants des apparitions (pop UI) pour le bruitage."""
