@@ -1,4 +1,4 @@
-import { Check, Copy, ExternalLink, MessageSquarePlus, Plus, RefreshCw, Trash2, Video } from 'lucide-react'
+import { Activity, Check, ChevronRight, Copy, ExternalLink, MessageSquarePlus, Plus, RefreshCw, Trash2, Video } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Page } from '../components/AppShell'
 import { PILLARS } from '../lib/constants'
@@ -206,7 +206,7 @@ function NoteBox({ id, title, hint, placeholder, withCategory, items, onAdd, onD
   }, [items])
   const shown = filter === 'all' ? items : items.filter((f) => f.category === filter)
   return (
-    <div id={id} className="space-y-3">
+    <div id={id} className="scroll-mt-4 space-y-3">
       <div className="card space-y-3 p-4">
         <div>
           <div className="flex items-center gap-2 text-[15px] font-semibold">
@@ -306,15 +306,32 @@ export default function Setter() {
         <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">Prioritaire · Espace setter</div>
         <h1 className="mt-2 font-serif text-[34px] leading-tight md:text-[40px]">Espace setter</h1>
         <p className="mt-2 max-w-2xl text-[14px] text-white/75">La bonne vidéo à envoyer selon la problématique du prospect, et le journal partagé de ce que les prospects disent en messagerie.</p>
-        <div className="mt-5 flex flex-wrap gap-2 text-[12.5px]">
-          <a href="#videos" className="rounded-full bg-white px-3 py-1.5 font-medium text-[#0d082e]">1 · Vidéos à envoyer</a>
-          <a href="#retours" className="rounded-full border border-white/30 px-3 py-1.5 font-medium">2 · Retours de messagerie ({fbs.length})</a>
+        <div className="mt-5 grid gap-2 sm:grid-cols-3" data-jump>
+          {[
+            { id: 'videos', n: '1', icon: <Video size={16} />, label: 'Vidéos à envoyer par problématique', sub: `${CATS.length} catégories` },
+            { id: 'retours-prospects', n: '2', icon: <MessageSquarePlus size={16} />, label: 'Problématiques prospects', sub: `${fbs.filter((f) => f.kind !== 'dynamique').length} retour(s)` },
+            { id: 'dynamiques', n: '3', icon: <Activity size={16} />, label: 'Dynamiques de l’audience', sub: `${fbs.filter((f) => f.kind === 'dynamique').length} note(s)` },
+          ].map((j) => (
+            <button
+              key={j.id}
+              type="button"
+              onClick={() => document.getElementById(j.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="flex items-center gap-3 rounded-xl bg-white px-3.5 py-3 text-left text-[#0d082e] transition hover:bg-white/90"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0d082e] text-white">{j.icon}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13.5px] font-semibold leading-snug">{j.n} · {j.label}</span>
+                <span className="block text-[11.5px] text-[#0d082e]/60">{j.sub}</span>
+              </span>
+              <ChevronRight size={16} className="shrink-0 opacity-50" />
+            </button>
+          ))}
         </div>
       </div>
 
       {loadErr && <p className="mb-4 text-[13px] text-red-600">{loadErr}</p>}
 
-      <section id="videos" className="space-y-4">
+      <section id="videos" className="scroll-mt-4 space-y-4">
         <div className="flex items-end justify-between gap-3">
           <div>
             <h2 className="text-[20px] font-semibold">Vidéos à envoyer par problématique</h2>
