@@ -88,7 +88,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   {g.label}
                 </div>
               ) : (
-                <div className={clsx('eyebrow px-2 pb-1.5', g.highlight && 'pt-1 !text-white/60')}>{g.label}</div>
+                <div className={clsx('eyebrow px-2 pb-1.5', g.highlight && (g.whiteLabel ? 'pt-1 !text-white' : 'pt-1 !text-white/60'))}>{g.label}</div>
               )}
               {g.items.map((it) => (
                 <NavLink

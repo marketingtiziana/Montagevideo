@@ -7,6 +7,8 @@ export interface NavItem {
 export interface NavGroup {
   label: string
   highlight?: boolean
+  /** titre de partie en blanc plein (bulle bleu foncé) */
+  whiteLabel?: boolean
   cinema?: boolean
   items: NavItem[]
 }
@@ -51,6 +53,8 @@ export const NAV: NavGroup[] = [
   },
   {
     label: 'Plateformes',
+    highlight: true,
+    whiteLabel: true,
     items: [
       { path: '/channel/yt-fn', label: 'YouTube Fynovates', vote: true },
       { path: '/channel/ig-fn', label: 'Instagram Fynovates', vote: true },
