@@ -26,8 +26,8 @@ CSS = """
 .st{filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 16px 18px rgba(0,0,0,.28))}
 .dark .st{filter:drop-shadow(0 16px 22px rgba(0,0,0,.6))}
 .tx{position:absolute;white-space:nowrap;font-family:PFI;font-weight:500;color:#1A1919;line-height:1.05;transform:translate(-50%,-50%)}
-.tx.mk{font-family:Inter;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
-.tx .em{font-family:Inter;font-weight:900;text-transform:uppercase;font-style:normal}
+.tx.mk{font-family:PFI;font-style:italic;font-weight:500;letter-spacing:-.005em}
+.tx .em{font-family:PFI;font-style:italic}
 .dark .tx{color:#F3EDE4}
 .bdg{position:absolute;border-radius:50%;background:#1A1919;color:#F3EDE4;display:flex;align-items:center;justify-content:center;font-family:Inter;font-weight:900;border:4px solid #F3EDE4;box-shadow:0 10px 18px rgba(0,0,0,.25)}
 .dark .bdg{background:#E0A88C;color:#1A1919;border-color:#1A1919}
@@ -78,16 +78,23 @@ CSS = """
 @keyframes float{from{transform:translateY(0) rotate(0)}to{transform:translateY(-9px) rotate(1deg)}}
 @keyframes popt{0%{opacity:0;filter:blur(10px);transform:translate(-50%,-50%) scale(.9)}60%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1.05)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
 @keyframes poptl{0%{opacity:0;filter:blur(10px);transform:translate(-30px,-50%)}100%{opacity:1;filter:blur(0);transform:translate(0,-50%)}}
-/* mots-clés : étiquette inversée (façon étiqueteuse) */
-.tx .lab{display:inline-block;background:linear-gradient(#E0A88C,#E0A88C) no-repeat left center/100% 100%;color:#1A1919;font-family:Inter;font-weight:900;text-transform:uppercase;font-style:normal;padding:.04em .24em .08em;margin:0 .04em;border-radius:.14em;transform:rotate(-1.5deg);line-height:1}
-
-.tx.mk .lab{transform:rotate(-2deg)}
+/* mots-clés : italique plus grand, lettres qui se révèlent une à une (flou -> net, légère montée), d'abord teintées beige
+   puis qui se posent en encre : une lueur passe sur le mot. Ni gras, ni surlignage. */
+.tx .lab{display:inline-block;font-family:PFI;font-style:italic;font-size:1.14em;margin:0 .03em;white-space:nowrap}
+.tx .lab .lt{display:inline-block;animation:ltin .62s cubic-bezier(.16,1,.3,1) both, ltcol .9s ease both}
+@keyframes ltin{from{opacity:0;filter:blur(7px);transform:translateY(.28em) scale(.96)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes ltcol{0%,35%{color:#E0A88C}100%{color:var(--ink)}}
+.tx{--ink:#1A1919} .dark .tx{--ink:#F3EDE4}
 """
 DARK = [False]
 # ajuste chaque texte : ne déborde jamais du cadre, ne chevauche pas un texte voisin (réduction de taille puis décalage vertical)
 FIT = r"""
-document.fonts.ready.then(()=>{
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{
  const T=[...document.querySelectorAll('.sk .tx')];
+ // boîtes des objets (photos détourées : partie visible selon le format de l'image ; pastilles : cercle)
+ const OB=[...document.querySelectorAll('.sk .ob')].map(o=>{const x=parseFloat(o.style.left),y=parseFloat(o.style.top),d=parseFloat(o.style.width),h=parseFloat(o.style.height)||d;
+   const im=o.querySelector('img.ph'); let w=d,hh=h; if(im&&im.naturalWidth){const r=im.naturalWidth/im.naturalHeight; if(r>1){hh=d/r}else{w=d*r}}
+   w*=.9; hh*=.9; return [x-w/2,y-hh/2,x+w/2,y+hh/2,y]});
  T.forEach(e=>{e._x=parseFloat(e.style.left);e._y=parseFloat(e.style.top);e._fs=parseFloat(e.style.fontSize);e._l=e.classList.contains('al')});
  const box=e=>{const w=e.offsetWidth,h=e.offsetHeight*.8;return e._l?[e._x,e._y-h/2,e._x+w,e._y+h/2]:[e._x-w/2,e._y-h/2,e._x+w/2,e._y+h/2]};
  T.forEach(e=>{
@@ -96,6 +103,11 @@ document.fonts.ready.then(()=>{
      if(Math.abs(o._y-e._y)<(o._fs+e._fs)*.6){const dx=Math.abs(o._x-e._x); if(dx>60) maxw=Math.min(maxw,dx-36);} });
    const w=e.offsetWidth; if(w>maxw) e.style.fontSize=(e._fs*maxw/w).toFixed(1)+'px';
  });
+ // un texte qui mord sur un objet glisse sous l'objet (ou au-dessus s'il était dans sa moitié haute)
+ T.forEach(e=>{ for(let pass=0;pass<3;pass++){ let mv=false; const a=box(e);
+   OB.forEach(b=>{ if(a[0]<b[2]-6&&a[2]>b[0]+6&&a[1]<b[3]-6&&a[3]>b[1]+6){
+     const hh=a[3]-a[1]; e._y = (e._y>=b[4]) ? b[3]+hh/2+12 : b[1]-hh/2-12; e.style.top=e._y+'px'; mv=true; } });
+   if(!mv) break; } });
  for(let i=0;i<T.length;i++){ for(let pass=0;pass<4;pass++){ let moved=false;
    for(let j=0;j<T.length;j++){ if(j===i) continue; const a=box(T[i]),b=box(T[j]);
      if(j>i) continue;
@@ -154,7 +166,9 @@ def text(txt, x, y, size, t, opts=None):
     for i, (k, w) in enumerate(units):
         d = t + i * .07
         if k == 'lab':
-            out.append(f'<span class="lab" style="animation:wipe .42s cubic-bezier(.7,0,.2,1) {d:.3f}s both"><span class="wd" style="animation-delay:{d + .16:.3f}s">{H.escape(w)}</span></span>')
+            lts = ''.join(f'<span class="lt" style="animation-delay:{d + j * .045:.3f}s,{d + j * .045:.3f}s">{H.escape(ch)}</span>'
+                          if ch != ' ' else ' ' for j, ch in enumerate(w))
+            out.append(f'<span class="lab">{lts}</span>')
         else:
             out.append(f'<span class="wd" style="animation-delay:{d:.3f}s">{H.escape(w)}</span>')
     s = ' '.join(out)

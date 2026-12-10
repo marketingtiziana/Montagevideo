@@ -358,7 +358,7 @@ def chunks(ws, kws):
         c['e'] = min(nxt, max(end, c['ws'][-1]['e'] + .05)) if nxt is not None and nxt - c['ws'][-1]['e'] < .6 else end
         txt = ' '.join(x['t'] for x in c['ws'])
         txt = re.sub(r'[,.;:]+$', '', txt).replace(' ?', ' ?').replace(' !', ' !')
-        c['txt'] = txt.upper() if c['kw'] else txt
+        c['txt'] = txt
     return out
 
 from functools import lru_cache
@@ -387,9 +387,9 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: C,Playfair Italic,84,&H00E4EDF3,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,0,0,1,0,3,5,70,70,0,1
-Style: K,Inter Black,84,&H0019191A,&H00FFFFFF,&H008CA8E0,&H008CA8E0,0,0,0,0,100,100,2,0,3,14,0,5,60,60,0,1
+Style: K,Playfair Italic,100,&H008CA8E0,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,1,0,1,0,3,5,60,60,0,1
 Style: P,Playfair Italic,80,&H0019191A,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,70,70,0,1
-Style: Q,Inter Black,80,&H0019191A,&H00FFFFFF,&H008CA8E0,&H008CA8E0,0,0,0,0,100,100,2,0,3,14,0,5,60,60,0,1
+Style: Q,Playfair Italic,96,&H0019191A,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,1,0,1,0,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -416,8 +416,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             on_paper = cd is not None and not cd.get('dark')
             st = ('Q' if c['kw'] else 'P') if on_paper else ('K' if c['kw'] else 'C')
             y = SUB_Y_CARD if cd is not None else SUB_Y_CAM
-            pop = ((r'\frz-2\fscx60\fscy60\t(0,120,\fscx114\fscy114)\t(120,240,\fscx100\fscy100)' if c['kw']
-                   else r'\fscx92\fscy92\t(0,100,\fscx100\fscy100)') if k == 0 else '')
+            if c['kw']:
+                # mot clé : italique, révélé lettre par lettre (fondu + flou qui se dissipe), espacement qui se resserre,
+                # légère montée — sans gras ni surlignage
+                body = ''.join((ch if ch == ' ' else
+                                (r'{\alpha&HFF&\blur6\t(%d,%d,\alpha&H00&\blur0)}' % (i * 32, i * 32 + 320) if k == 0 else '') + ch)
+                               for i, ch in enumerate(c['txt']))
+                head_ = (r'\an5\move(540,%d,540,%d,0,420)\fsp9\t(0,650,0.6,\fsp1)' % (y + 16, y)) if k == 0 else r'\an5\pos(540,%d)\fsp1' % y
+                lines.append(f"Dialogue: 1,{SB.ts_ass(a_)},{SB.ts_ass(b_)},{st},,0,0,0,,{{{head_}}}{body}")
+                continue
+            pop = r'\fscx92\fscy92\t(0,100,\fscx100\fscy100)' if k == 0 else ''
             lines.append(f"Dialogue: 1,{SB.ts_ass(a_)},{SB.ts_ass(b_)},{st},,0,0,0,,{{\\an5\\pos(540,{y}){pop}}}{c['txt']}")
     d = os.path.join(BUILD, sh['id'])
     open(os.path.join(d, 'subs.ass'), 'w').write(head + '\n'.join(lines) + '\n')
