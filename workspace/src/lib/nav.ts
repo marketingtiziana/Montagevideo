@@ -18,6 +18,7 @@ export const NAV: NavGroup[] = [
     items: [
       { path: '/setter', label: 'Espace setter' },
       { path: '/a-tourner', label: 'À tourner' },
+      { path: '/questions-videos', label: 'Questions pour vidéos académiques' },
     ],
   },
   {
@@ -38,14 +39,6 @@ export const NAV: NavGroup[] = [
       { path: '/brand-book/tz', label: 'ADN' },
       { path: '/da/tz-palettes', label: 'Branding', vote: true },
       { path: '/formats-tournage', label: 'Formats à tourner' },
-    ],
-  },
-  {
-    label: 'Problèmes prospects',
-    items: [
-      { path: '/insights', label: 'Problématiques prospects' },
-      { path: '/longform', label: 'Long formats YouTube' },
-      { path: '/questions-videos', label: 'Questions pour vidéos académiques' },
     ],
   },
   {

@@ -231,7 +231,7 @@ export default function VideoQuestions() {
         title="Questions pour les grandes vidéos académiques"
         description={
           <>
-            {videoQuestions.length} questions classées par thème puis par sous-thème (chaque <Link to="/insights" className="underline">problématique prospect</Link>). Pour chaque question : les sous-thèmes à aborder dans la vidéo et le <Link to="/formats-tournage" className="underline">format de tournage</Link> proposé. Ce sont des propositions : les réponses fiscales et juridiques restent à valider par un expert, et les sujets sur le cabinet ne s’alimentent qu’avec des informations réelles.
+            {videoQuestions.length} questions classées par thème puis par sous-thème (chaque problématique prospect). Pour chaque question : les sous-thèmes à aborder dans la vidéo et le <Link to="/formats-tournage" className="underline">format de tournage</Link> proposé. Ce sont des propositions : les réponses fiscales et juridiques restent à valider par un expert, et les sujets sur le cabinet ne s’alimentent qu’avec des informations réelles.
           </>
         }
       />
