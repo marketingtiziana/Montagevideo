@@ -15,9 +15,9 @@ CSS = """
  --spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;-webkit-font-smoothing:antialiased;font-family:Inter,sans-serif;color:var(--navy)}
-body{background:#ECEAF2}
-.paper{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,#F6F5FA 0%,#E9E7F0 70%,#DEDBE8 100%)}
-.grain{position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='540' height='540'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .05  0 0 0 0 .03  0 0 0 0 .18  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body{background:#F2F2F2}
+.paper{position:absolute;inset:0;background:url('file:///home/user/Montagevideo/youtube/shorts_pays/assets/paper_crumple.png') center/cover}
+.grain{position:absolute;inset:0;opacity:.08;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='540' height='540'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .05  0 0 0 0 .03  0 0 0 0 .18  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .fibers{position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><filter id='f'><feTurbulence type='turbulence' baseFrequency='.004 .03' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .25  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>")}
 .dark .paper{background:radial-gradient(120% 80% at 50% 40%,#1A1540 0%,#0D082E 70%,#08051E 100%)}
 .dark .grain{mix-blend-mode:screen;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='540' height='540'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .8  0 0 0 0 .78  0 0 0 0 1  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
@@ -33,8 +33,9 @@ body{background:#ECEAF2}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
 @keyframes stamp{0%{opacity:0;transform:rotate(-12deg) scale(2.2)}70%{opacity:1;transform:rotate(-12deg) scale(.94)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
 @keyframes drift{from{transform:translateY(0) rotate(var(--r,0deg))}to{transform:translateY(-26px) rotate(var(--r,0deg))}}
-.em{color:var(--violet);font-style:normal}
-.dark .em,.screen .em,.note .em,.box.dk .em,.col.dk .em{color:var(--lav)}
+.em{font-family:FrauncesI;font-weight:400;font-style:normal;text-transform:none;letter-spacing:0;color:inherit;padding:0 .1em;margin:0 -.04em;background:linear-gradient(transparent 54%,rgba(169,159,255,.8) 54%,rgba(169,159,255,.8) 90%,transparent 90%) no-repeat 0 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@keyframes hl{from{background-size:0% 100%}to{background-size:100% 100%}}
+.screen .em,.note .em,.box.dk .em,.col.dk .em{color:#fff;background-image:linear-gradient(transparent 50%,rgba(91,75,255,.95) 50%,rgba(91,75,255,.95) 92%,transparent 92%)}
 /* --- téléphone --- */
 .phone{position:absolute;left:50%;top:0;width:580px;height:1120px;margin-left:-290px;border-radius:78px;background:#0F0A13;
  box-shadow:0 40px 80px rgba(13,8,46,.35),0 0 0 3px #2A2540 inset;padding:18px}
@@ -109,11 +110,46 @@ body{background:#ECEAF2}
 .ttl{position:absolute;left:80px;right:80px;top:0;text-align:center;font:600 66px/1.1 FrauncesS}
 .dark .ttl{color:#F4F3F8}
 /* --- CTA --- */
-.cta{position:absolute;left:80px;right:80px;top:560px;text-align:center;color:#F4F3F8}
-.cta .k{font:700 30px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--lav)}
+.cta{position:absolute;left:80px;right:80px;top:640px;text-align:center;color:var(--navy)}
+.cta .k{font:700 30px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--violet)}
 .cta .t{font:500 74px/1.12 FrauncesI;margin:40px 0 70px}
-.cta .btn{display:inline-flex;align-items:center;gap:20px;padding:30px 54px;border-radius:999px;background:var(--violet);font:800 36px Inter;letter-spacing:.06em;text-transform:uppercase}
+.cta .btn{display:inline-flex;align-items:center;gap:20px;padding:30px 54px;border-radius:999px;background:var(--violet);color:#fff;font:800 36px Inter;letter-spacing:.06em;text-transform:uppercase}
 .cta img{height:70px;margin-top:120px}
+"""
+
+
+REF_CSS = """
+@font-face{font-family:PFI;src:url('file:///root/.fonts/PlayfairI.ttf')}
+@font-face{font-family:PFR;src:url('file:///root/.fonts/PlayfairR.ttf')}
+:root{--navy:#111111;--violet:#111111;--lav:#FFFFFF;--pop:cubic-bezier(.3,1.5,.5,1)}
+body{background:#DFDFDF;color:#111}
+.paper{background:url('file:///home/user/Montagevideo/youtube/shorts_pays/assets/paper_grey.png') center/cover}
+.dark .paper{background:url('file:///home/user/Montagevideo/youtube/shorts_pays/assets/paper_dark.png') center/cover}
+.grain,.fibers,.dots,.mark{display:none}
+@keyframes pop{0%{opacity:0;transform:scale(.9)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+.em{font-family:Inter;font-weight:900;font-style:normal;text-transform:uppercase;letter-spacing:.02em;background:none!important;padding:0;margin:0;color:inherit}
+.screen .em,.note .em,.box.dk .em,.col.dk .em{color:#fff}
+.phone{background:#0B0B0B;box-shadow:0 40px 80px rgba(0,0,0,.35),0 0 0 3px #2b2b2b inset}
+.screen{background:#121212;color:#F2F2F2}
+.avatar{background:linear-gradient(135deg,#555,#999)}
+.bub.l{background:#2A2A2A}.bub.r{background:#F2F2F2;color:#111}
+.typing{background:#2A2A2A}
+.note{background:#121212 url('file:///home/user/Montagevideo/youtube/shorts_pays/assets/paper_dark.png') center/cover;color:#F2F2F2;box-shadow:0 36px 70px rgba(0,0,0,.35);transform:rotate(0)}
+.note:before{background:repeating-linear-gradient(90deg,#2a2a2a 0 22px,transparent 22px 44px)}
+.note h2{color:#F2F2F2}
+.pix i{background:#F2F2F2}
+.li{font-family:PFR;font-weight:500}
+.li .b{border:3px solid #F2F2F2;background:transparent!important;color:#F2F2F2}
+.li .b.dot:after{content:"";width:14px;height:14px;border-radius:50%;background:#F2F2F2}
+.box{box-shadow:0 26px 60px rgba(0,0,0,.18)}.box .h,.col .h{font-family:PFR}.box .k,.col .k{color:#666}
+.box.dk,.col.dk{background:#121212}.box.dk .k,.col.dk .k{color:#BBB}
+.chip{background:#111!important;border:4px solid #fff}
+.neq{color:#111}.vsb{background:#111;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.col .r i{background:#111!important}.col.dk .r i{background:#F2F2F2!important;color:#111}
+.word .k,.foot b,.ev .d{color:#111}.dark .word .k,.dark .foot b{color:#F2F2F2}
+.word .sub{font-family:PFI}.ev .x{font-family:PFR}.ttl{font-family:PFR}
+.ev:before{background:#111;box-shadow:0 0 0 10px rgba(0,0,0,.08)}.tl:before{background:#111}
+.dark .word,.dark .ttl{color:#F2F2F2}.dark .foot{color:#AAA}
 """
 
 ICONS = {   # pictos au trait (viewBox 0 0 120 120), navy
@@ -137,6 +173,14 @@ ICONS = {   # pictos au trait (viewBox 0 0 120 120), navy
  'walk': '<circle cx="64" cy="18" r="9"/><path d="M60 32 48 64l20 14 6 28M52 50l-14 12M62 38l18 16 16 2M48 64l-10 42"/>',
  'receipt': '<path d="M26 10h68v100l-11-8-11 8-11-8-12 8-11-8-12 8z"/><path d="M40 34h40M40 50h40M40 66h24"/>',
  'person': '<circle cx="60" cy="38" r="20"/><path d="M20 108a40 40 0 0 1 80 0"/>',
+ 'sun': '<circle cx="60" cy="60" r="22"/><path d="M60 14v14M60 92v14M14 60h14M92 60h14M28 28l10 10M82 82l10 10M92 28 82 38M38 82 28 92"/>',
+ 'bag': '<path d="M44 30h32l-8-16H52z"/><path d="M44 30C18 52 16 106 60 106s42-54 16-76z"/><path d="M68 58c-4-6-18-6-18 3s18 5 18 15-14 10-19 3M59 50v44"/>',
+ 'cage': '<path d="M20 30a40 16 0 0 1 80 0v76H20z"/><path d="M36 22v84M52 16v90M68 16v90M84 22v84M20 60h80"/>',
+ 'flag': '<path d="M26 110V12"/><path d="M26 16c20-10 34 10 54 0s20 0 20 0v40c-20 10-34-10-54 0s-20 0-20 0"/>',
+ 'clock': '<circle cx="60" cy="60" r="46"/><path d="M60 32v28l18 12"/>',
+ 'island': '<path d="M10 100q50-22 100 0"/><path d="M58 92c2-24-2-44-10-60"/><path d="M48 32c-10-8-26-6-32 4M48 32c4-12 18-16 28-10M48 32c12-2 24 6 26 16M48 32c-8 2-16 12-14 22"/>',
+ 'euro': '<circle cx="60" cy="60" r="46"/><path d="M76 40a24 24 0 1 0 0 40M34 54h32M34 66h28"/>',
+ 'plant': '<path d="M60 108V50"/><path d="M60 70c-26 0-36-18-36-30 18 0 36 10 36 30zM60 56c0-22 14-36 34-36 0 22-14 36-34 36z"/><path d="M36 108h48"/>',
  'sand': '<path d="M30 14h60M30 106h60M36 14c0 30 48 34 48 46S36 76 36 106M84 14c0 30-48 34-48 46s48 16 48 46"/><path d="M48 98c4-10 20-10 24 0z"/>',
 }
 
@@ -152,9 +196,10 @@ PIX = {'star': ['...##...', '...##...', '.######.', '########', '.######.', '..#
 def pix(name):
     return '<div class="pix">' + ''.join('<i></i>' if c == '#' else '<s></s>' for row in PIX[name] for c in row) + '</div>'
 
-def rich(s):
+def rich(s, t=None):
     s = H.escape(s)
-    return re.sub(r'\*(.+?)\*', r'<span class="em">\1</span>', s)
+    st = '' if t is None else f' style="animation:hl .38s cubic-bezier(.6,0,.2,1) {max(0, t) + .28:.3f}s both"'
+    return re.sub(r'\*(.+?)\*', lambda m: f'<span class="em"{st}>{m.group(1)}</span>', s)
 
 def A(name, t, dur=.45, ease='var(--spring)'):
     return f'animation:{name} {dur}s {ease} {max(0, t):.3f}s both'
@@ -167,7 +212,7 @@ def typed(text, t, cps=34):
         p = part[1:-1] if em else part
         sp = ''.join(f'<span style="{A("ch", t + (k + i) / cps, .01, "linear")}">{H.escape(c)}</span>' for i, c in enumerate(p))
         k += len(p)
-        out.append(f'<span class="em">{sp}</span>' if em else sp)
+        out.append(f'<span class="em" style="animation:hl .3s ease {t + k / cps:.3f}s both">{sp}</span>' if em else sp)
     return ''.join(out), t + k / cps
 
 # ------------------------------------------------------------------ gabarits
@@ -177,7 +222,7 @@ def t_phone_chat(c):
         txt, t, side = m[0], m[1], (m[2] if len(m) > 2 else 'l')
         if side == 'l' and t > .5:
             rows.append(f'<div class="typing" style="animation:ch .01s linear {max(0, t - .6):.3f}s both,cardOff .01s linear {t:.3f}s forwards"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i></div>')
-        rows.append(f'<div class="bub {side}" style="{A("pop", t, .42)}">{rich(txt)}</div>')
+        rows.append(f'<div class="bub {side}" style="{A("pop", t, .42)}">{rich(txt, t)}</div>')
     ini = H.escape(c.get('initial', 'A'))
     return f'''<div class="stage"><div class="phone" style="{A('up', 0, .5, 'var(--ease)')}"><div class="screen">
 <div class="island"></div><div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
@@ -191,7 +236,7 @@ def t_phone_notifs(c):
         col = {'no': '#E5484D', 'ok': '#2F9E6B', 'info': '#5B4BFF'}[tone]
         ic = {'no': '!', 'ok': '✓', 'info': 'i'}[tone]
         rows.append(f'<div class="notif" style="{A("pop", t, .45)}"><div class="ic" style="background:{col};font:800 34px Inter;color:#fff">{ic}</div>'
-                    f'<div class="tx"><b>{H.escape(app)}<span>maintenant</span></b><div style="font-weight:600;color:#fff">{rich(title)}</div>{rich(body)}</div></div>')
+                    f'<div class="tx"><b>{H.escape(app)}<span>maintenant</span></b><div style="font-weight:600;color:#fff">{rich(title, t)}</div>{rich(body, t)}</div></div>')
     return f'''<div class="stage"><div class="phone" style="{A('up', 0, .5, 'var(--ease)')}"><div class="screen">
 <div class="island"></div><div class="sbar"><span></span><span>●●● ▮</span></div>
 <div class="lock"><div class="date">{H.escape(c.get('date', 'mardi 14 mars'))}</div><div class="time">{H.escape(c.get('time', '9:41'))}</div></div>
@@ -218,54 +263,68 @@ def t_contrast(c):
     (k1, h1, t1, ok1), (k2, h2, t2, ok2) = c['a'], c['b']
     chip = lambda ok, t: (f'<div class="chip" style="background:{"#2F9E6B" if ok else "#E5484D"};{A("pop", t + .25, .4)}">{"✓" if ok else "✕"}</div>')
     return f'''<div class="stage">
-<div class="box" style="top:30px;{A('inL', t1, .5, 'var(--ease)')}"><div class="k">{H.escape(k1)}</div><div class="h">{rich(h1)}</div>{chip(ok1, t1)}</div>
+<div class="box" style="top:30px;{A('inL', t1, .5, 'var(--ease)')}"><div class="k">{H.escape(k1)}</div><div class="h">{rich(h1, t1)}</div>{chip(ok1, t1)}</div>
 <div class="neq" style="top:420px;{A('pop', t2 - .15, .4)}">≠</div>
-<div class="box dk" style="top:600px;{A('inR', t2, .5, 'var(--ease)')}"><div class="k">{H.escape(k2)}</div><div class="h">{rich(h2)}</div>{chip(ok2, t2)}</div>
+<div class="box dk" style="top:600px;{A('inR', t2, .5, 'var(--ease)')}"><div class="k">{H.escape(k2)}</div><div class="h">{rich(h2, t2)}</div>{chip(ok2, t2)}</div>
 {foot(c, 940)}</div>'''
 
 def t_word(c):
-    ic = icon(c['icon'], 200, LAV if c.get('dark') else NAVY) if c.get('icon') else ''
-    sub = f'<div class="sub" style="{A("up", c["t_sub"], .5, "var(--ease)")}">{rich(c["sub"])}</div>' if c.get('sub') else ''
+    ic = icon(c['icon'], 200, NAVY) if c.get('icon') else ''
+    sub = f'<div class="sub" style="{A("up", c["t_sub"], .5, "var(--ease)")}">{rich(c["sub"], c["t_sub"])}</div>' if c.get('sub') else ''
     t = c.get('t', 0)
     return f'''<div class="stage"><div class="word" style="top:{c.get('y', 60)}px">
-<div style="{A('pop', t, .45)}">{ic}</div><div class="k" style="{A('up', t + .1, .45, 'var(--ease)')}">{rich(c.get('kicker', ''))}</div>
-<div class="big" style="font-size:{c.get('size', 118)}px;{A('pop', t + .15, .5)}">{rich(c['big'])}</div>{sub}</div>{foot(c, 1000)}</div>'''
+<div style="{A('pop', t, .45)}">{ic}</div><div class="k" style="{A('up', t + .1, .45, 'var(--ease)')}">{rich(c.get('kicker', ''), t)}</div>
+<div class="big" style="font-size:{c.get('size', 118)}px;{A('pop', t + .15, .5)}">{rich(c['big'], t + .15)}</div>{sub}</div>{foot(c, 1000)}</div>'''
 
 def t_vs(c):
     def col(d, side, dk):
-        rows = ''.join(f'<div class="r" style="{A("up", t, .4, "var(--ease)")}"><i style="background:{"#2F9E6B" if k == "ok" else "#E5484D"}">{"✓" if k == "ok" else "✕"}</i><span>{rich(x)}</span></div>'
+        rows = ''.join(f'<div class="r" style="{A("up", t, .4, "var(--ease)")}"><i style="background:{"#2F9E6B" if k == "ok" else "#E5484D"}">{"✓" if k == "ok" else "✕"}</i><span>{rich(x, t)}</span></div>'
                        for x, t, k in d['rows'])
         return (f'<div class="col{" dk" if dk else ""}" style="{A("inL" if side == "l" else "inR", d["t"], .5, "var(--ease)")}">'
-                f'<div class="k">{H.escape(d["k"])}</div><div class="h">{rich(d["h"])}</div>{rows}</div>')
+                f'<div class="k">{H.escape(d["k"])}</div><div class="h">{rich(d["h"], d["t"])}</div>{rows}</div>')
     tv = min(c['l']['t'], c['r']['t']) + .2
-    title = f'<div class="ttl" style="{A("up", 0, .45, "var(--ease)")}">{rich(c["title"])}</div>' if c.get('title') else ''
+    title = f'<div class="ttl" style="{A("up", 0, .45, "var(--ease)")}">{rich(c["title"], .1)}</div>' if c.get('title') else ''
     top = 190 if c.get('title') else 40
     return f'''<div class="stage">{title}<div class="vs" style="top:{top}px">{col(c['l'], 'l', False)}{col(c['r'], 'r', True)}
 <div class="vsb" style="{A('pop', tv, .4)}">VS</div></div>{foot(c, 1010)}</div>'''
 
 def t_timeline(c):
-    evs = ''.join(f'<div class="ev" style="{A("inL", t, .45, "var(--ease)")}"><div class="d">{H.escape(d)}</div><div class="x">{rich(x)}</div></div>'
+    evs = ''.join(f'<div class="ev" style="{A("inL", t, .45, "var(--ease)")}"><div class="d">{H.escape(d)}</div><div class="x">{rich(x, t)}</div></div>'
                   for d, x, t in c['events'])
-    title = f'<div class="ttl" style="{A("up", 0, .45, "var(--ease)")}">{rich(c["title"])}</div>'
+    title = f'<div class="ttl" style="{A("up", 0, .45, "var(--ease)")}">{rich(c["title"], .1)}</div>'
     return f'<div class="stage">{title}<div class="tl" style="top:200px">{evs}</div>{foot(c, 1010)}</div>'
 
 def t_cta(c):
     return f'''<div class="cta"><div class="k" style="{A('up', .05, .45, 'var(--ease)')}">La vidéo complète</div>
-<div class="t" style="{A('up', .2, .5, 'var(--ease)')}">{rich(c['title'])}</div>
-<div class="btn" style="{A('pop', .55, .45)}">Sur la chaîne ▸</div><br>
-<img src="file://{BRAND}/wordmark_white.png" style="{A('ch', .8, .4, 'linear')}"></div>'''
+<div class="t" style="{A('up', .2, .5, 'var(--ease)')}">{rich(c['title'], .6)}</div>
+<div class="btn" style="{A('pop', .55, .45)}">Sur la chaîne ▸</div></div>'''
 
 def foot(c, y):
     if not c.get('note'): return ''
     tag, txt, t = c['note']
     return f'<div class="foot" style="top:{y}px;{A("ch", t, .4, "linear")}"><b>{H.escape(tag)}</b>{rich(txt)}</div>'
 
-TPL = {'chat': t_phone_chat, 'notifs': t_phone_notifs, 'note': t_note, 'contrast': t_contrast, 'word': t_word,
+def t_search(c):
+    q, tq = typed(c['query'], c['t_q'], 22)
+    res = ''.join(f'<div style="margin:0 26px 26px;{A("up", t, .4, "var(--ease)")}"><div style="height:250px;border-radius:24px;background:linear-gradient(135deg,#3a3550,#24202f);display:flex;align-items:center;justify-content:center">'
+                  f'<div style="width:86px;height:60px;border-radius:16px;background:#E5484D;display:flex;align-items:center;justify-content:center;font:900 30px Inter;color:#fff">▶</div></div>'
+                  f'<div style="font:600 27px/1.3 Inter;margin-top:12px">{H.escape(x)}</div></div>' for x, t in c['results'])
+    return f'''<div class="stage"><div class="phone" style="{A('up', 0, .5, 'var(--ease)')}"><div class="screen">
+<div class="island"></div><div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+<div style="position:absolute;top:100px;left:26px;right:26px;height:76px;border-radius:38px;background:#2A2638;display:flex;align-items:center;padding:0 30px;gap:16px;font:500 30px Inter">
+<span style="opacity:.6">⌕</span><span>{q}</span></div>
+<div style="position:absolute;top:210px;left:0;right:0">{res}</div></div></div></div>'''
+
+def t_sketch(c):
+    import sketch
+    return sketch.scene(c)
+
+TPL = {'sketch': t_sketch, 'search': t_search, 'chat': t_phone_chat, 'notifs': t_phone_notifs, 'note': t_note, 'contrast': t_contrast, 'word': t_word,
        'vs': t_vs, 'timeline': t_timeline, 'cta': t_cta}
 
 def page(c):
-    dark = c.get('dark') or c['tpl'] == 'cta'
-    mark = '' if c['tpl'] == 'cta' else f'<img class="mark" src="file://{BRAND}/{"wordmark_white" if dark else "wordmark_navy"}.png">'
-    deco = '<div class="dots"></div>' if dark else '<div class="fibers"></div>'
+    dark, mark, deco = bool(c.get('dark')), '', '<style>' + REF_CSS + '</style>'
+    if c['tpl'] == 'sketch':
+        import sketch; deco += '<style>' + sketch.CSS + '</style>'
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}@keyframes cardOff{{to{{opacity:0;height:0;padding:0;margin:0}}}}</style></head>'
             f'<body class="{"dark" if dark else ""}"><div class="paper"></div>{deco}<div class="grain"></div>{mark}{TPL[c["tpl"]](c)}</body></html>')

@@ -1,0 +1,138 @@
+"""Scènes « collage » au style du short de référence : fond papier gris à grain fin (ou noir #121212),
+objets monochromes découpés façon autocollant (contour blanc + ombre portée), apparition en pop (0,9 → 1,05 → 1),
+textes en serif italique (Playfair) avec mots-clés en sans-serif gras en capitales, traits fins noirs.
+Éléments (coordonnées page 1080x1920, temps en secondes de sortie relatives à la carte, convertis par engine) :
+  ('icon', nom, x, y, taille, t)            objet découpé
+  ('person', x, y, taille, t, humeur)      silhouette découpée ; 'sad' / 'tired' : nuage sur les yeux (comme la référence)
+  ('text', texte, x, y, taille, t[, opts]) serif italique ; *mot* = CAPITALES grasses ; opts : {'font':'marker'} = titre en capitales grasses, {'align':'left'}
+  ('arrow', x1, y1, x2, y2, t[, courbure]) flèche fine tracée
+  ('cross'|'check', x, y, taille, t)       pastille noire ✕ / ✓
+  ('circle', x, y, rx, ry, t)              ellipse fine tracée
+  ('underline', x1, x2, y, t)  ('strike', x1, x2, y, t)
+  ('box', x, y, l, h, t)                   carte blanche
+  ('bubble', x, y, l, h, t)                bulle de dialogue blanche
+"""
+import html as H, re, math
+from cards import ICONS
+
+CSS = """
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes popr{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.9)}60%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1.05)}100%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}}
+@keyframes popl{0%{opacity:0;transform:translate(0,-50%) scale(.9)}60%{opacity:1;transform:translate(0,-50%) scale(1.05)}100%{opacity:1;transform:translate(0,-50%) scale(1)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sk{position:absolute;inset:0}
+.sk svg.ln{position:absolute;left:0;top:0;overflow:visible}
+.ob{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.st{filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 16px 18px rgba(0,0,0,.28))}
+.dark .st{filter:drop-shadow(0 16px 22px rgba(0,0,0,.6))}
+.tx{position:absolute;white-space:nowrap;font-family:PFI;font-weight:500;color:#111;line-height:1.05;transform:translate(-50%,-50%)}
+.tx.mk{font-family:Inter;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+.tx .em{font-family:Inter;font-weight:900;text-transform:uppercase;font-style:normal}
+.dark .tx{color:#F2F2F2}
+.bdg{position:absolute;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Inter;font-weight:900;border:4px solid #fff;box-shadow:0 10px 18px rgba(0,0,0,.25)}
+.dark .bdg{background:#F2F2F2;color:#111;border-color:#121212}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 22px 40px rgba(0,0,0,.18)}
+.dark .card{background:#1E1E1E}
+.hr{position:absolute;height:5px;background:#111;border-radius:3px;transform-origin:left center}
+.dark .hr{background:#F2F2F2}
+.cloud{position:absolute;left:50%;top:8%;width:78%;margin-left:-39%;height:26%}
+"""
+DARK = [False]
+def ink(): return '#F2F2F2' if DARK[0] else '#111111'
+
+def _pop(t, rot=0, cls='ob', extra=''):
+    return f'class="{cls}" style="--r:{rot}deg;animation:popr .42s cubic-bezier(.3,1.5,.5,1) {t:.3f}s both;{extra}"'
+
+def _rot(x, y): return ((int(x) * 7 + int(y) * 3) % 9 - 4) * .8          # légère inclinaison « collée à la main », stable
+
+def icon(name, x, y, s, t, color=None):
+    c = ink()
+    svg = (f'<svg width="{s}" height="{s}" viewBox="0 0 120 120" fill="none" stroke="{c}" stroke-width="7" stroke-linecap="round" '
+           f'stroke-linejoin="round">{ICONS[name]}</svg>')
+    return f'<div {_pop(t, _rot(x, y), "ob st", f"left:{x}px;top:{y}px")}>{svg}</div>'
+
+CLOUD = ('<svg class="cloud" viewBox="0 0 120 40"><path d="M14 34a12 12 0 0 1 4-23 16 16 0 0 1 30-5 14 14 0 0 1 26 2 13 13 0 0 1 24 6 11 11 0 0 1 8 20z" '
+         'fill="#F4F4F4" stroke="#111" stroke-width="2"/></svg>')
+
+def person(x, y, s, t, mood='neutral'):
+    c = '#2B2B2B' if not DARK[0] else '#D9D9D9'
+    w, h = s, s * 1.25
+    body = (f'<svg width="{w}" height="{h}" viewBox="0 0 120 150"><circle cx="60" cy="42" r="30" fill="{c}"/>'
+            f'<path d="M8 150c0-46 22-70 52-70s52 24 52 70z" fill="{c}"/></svg>')
+    cloud = CLOUD if mood in ('sad', 'tired', 'think') else ''
+    return f'<div {_pop(t, _rot(x, y), "ob st", f"left:{x}px;top:{y}px;width:{w}px;height:{h:.0f}px")}>{body}{cloud}</div>'
+
+def text(txt, x, y, size, t, opts=None):
+    o = opts or {}; s = H.escape(txt)
+    s = re.sub(r'\*(.+?)\*', r'<span class="em">\1</span>', s)
+    cls = 'tx mk' if o.get('font') == 'marker' else 'tx'
+    if o.get('align') == 'left':
+        return f'<div class="{cls}" style="left:{x}px;top:{y}px;font-size:{size}px;transform:translate(0,-50%);animation:popl .4s cubic-bezier(.3,1.5,.5,1) {t:.3f}s both">{s}</div>', .4
+    return f'<div class="{cls}" style="left:{x}px;top:{y}px;font-size:{size}px;--r:0deg;animation:popr .4s cubic-bezier(.3,1.5,.5,1) {t:.3f}s both">{s}</div>', .4
+
+def _line(d, t, dur=.45, sw=4):
+    return (f'<svg class="ln" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="{ink()}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">'
+            + ''.join(f'<path d="{p}" pathLength="1" style="stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw {dur:.2f}s cubic-bezier(.4,0,.2,1) {t + i * dur * .8:.3f}s both"/>' for i, p in enumerate(d)) + '</svg>')
+
+def arrow(x1, y1, x2, y2, t, bend=.18):
+    mx, my = (x1 + x2) / 2, (y1 + y2) / 2; dx, dy = x2 - x1, y2 - y1
+    cx, cy = mx - dy * bend, my + dx * bend
+    a = math.atan2(y2 - cy, x2 - cx); L = 26
+    h1 = (x2 - L * math.cos(a - .5), y2 - L * math.sin(a - .5)); h2 = (x2 - L * math.cos(a + .5), y2 - L * math.sin(a + .5))
+    return _line([f'M{x1} {y1} Q{cx:.0f} {cy:.0f} {x2} {y2}', f'M{h1[0]:.0f} {h1[1]:.0f} L{x2} {y2} L{h2[0]:.0f} {h2[1]:.0f}'], t, .4)
+
+def badge(x, y, s, t, ch):
+    return f'<div {_pop(t, 0, "bdg", f"left:{x - s / 2:.0f}px;top:{y - s / 2:.0f}px;width:{s}px;height:{s}px;font-size:{s * .5:.0f}px;transform:none")}>{ch}</div>'.replace('class="bdg" style="--r:0deg;animation:popr', 'class="bdg" style="--r:0deg;animation:popb')
+
+def circle(x, y, rx, ry, t):
+    return _line([f'M{x - rx} {y} a{rx} {ry} 0 1 0 {2 * rx} 0 a{rx} {ry} 0 1 0 {-2 * rx} 0'], t, .5, 3)
+
+def hr(x1, x2, y, t):
+    return f'<div class="hr" style="left:{x1}px;top:{y}px;width:{x2 - x1}px;animation:grow .3s ease {t:.3f}s both"></div>'
+
+def card(x, y, w, h, t):
+    return f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;animation:popb .4s cubic-bezier(.3,1.5,.5,1) {t:.3f}s both"></div>'
+
+def bubble(x, y, w, h, t):
+    l, tp = x - w / 2, y - h / 2
+    return (f'<div style="position:absolute;left:{l:.0f}px;top:{tp:.0f}px;width:{w}px;height:{h}px;animation:popb .4s cubic-bezier(.3,1.5,.5,1) {t:.3f}s both;transform-origin:15% 100%">'
+            f'<div class="card" style="inset:0"></div><svg style="position:absolute;left:{w * .12:.0f}px;top:{h - 2}px" width="70" height="60"><path d="M0 0h60L8 56z" fill="{"#1E1E1E" if DARK[0] else "#fff"}"/></svg></div>')
+
+def scene(c):
+    DARK[0] = bool(c.get('dark')); out = []
+    for e in c['els']:
+        k = e[0]
+        if k == 'icon': out.append(icon(*e[1:6]))
+        elif k == 'person': out.append(person(*e[1:]))
+        elif k == 'text': out.append(text(*e[1:])[0])
+        elif k == 'arrow': out.append(arrow(*e[1:]))
+        elif k == 'cross': out.append(badge(e[1], e[2], max(70, e[3] * .8), e[4], '✕'))
+        elif k == 'check': out.append(badge(e[1], e[2], max(70, e[3] * .8), e[4], '✓'))
+        elif k == 'circle': out.append(circle(*e[1:]))
+        elif k == 'underline': out.append(hr(e[1], e[2], e[3], e[4]))
+        elif k == 'strike': out.append(hr(e[1], e[2], e[3], e[4]))
+        elif k == 'box': out.append(card(*e[1:]))
+        elif k == 'bubble': out.append(bubble(*e[1:]))
+    # cartes / bulles derrière les objets et textes
+    out.sort(key=lambda h: 0 if ('class="card"' in h[:60] or h.startswith('<div style="position:absolute;left') ) else 1)
+    note = ''
+    if c.get('note'):
+        tag, txt, t = c['note']; col = '#9A9A9A' if DARK[0] else '#555'
+        note = (f'<div style="position:absolute;left:70px;right:70px;top:{c.get("note_y", 1775)}px;text-align:center;font:400 25px/1.35 Inter;color:{col};'
+                f'animation:ch .01s linear {t:.3f}s both"><b style="font-weight:800;color:{ink()};letter-spacing:.12em;text-transform:uppercase;font-size:20px;margin-right:10px">{H.escape(tag)}</b>{H.escape(txt)}</div>')
+    return ('<style>@keyframes popb{0%{opacity:0;transform:scale(.9)}60%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}</style>'
+            '<div class="sk">' + ''.join(out) + '</div>' + note)
+
+def events(c, t0):
+    """Instants des apparitions (pop UI) pour le bruitage."""
+    ev = []
+    for e in c['els']:
+        k = e[0]; t = None
+        if k in ('icon', 'text', 'arrow', 'circle', 'box', 'bubble'): t = e[5]
+        elif k in ('person', 'cross', 'check'): t = e[4]
+        elif k in ('underline', 'strike'): t = e[4]
+        if t is not None: ev.append((t0 + t, 'pop'))
+    ev.sort(); out = []
+    for t, k in ev:
+        if not out or t - out[-1][0] > .12: out.append((t, k))
+    return out

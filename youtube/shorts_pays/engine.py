@@ -16,14 +16,14 @@ MEZZ, VOICE = os.environ.get('SP_MEZZ', S + '/mezz.mp4'), os.environ.get('SP_VOI
 RENDER = os.path.join(V8, 'assets', 'render.js')
 BUILD, OUT = os.path.join(HERE, 'build'), os.path.join(HERE, 'output')
 FPS, W, Hh, SR = 25, 1080, 1920, 48000
-CTA_DUR = 2.4
+CTA_DUR = 0.0          # la référence se termine sur la caméra (pas de carton final)
 GRADE = ("curves=master='0/0.015 0.2/0.19 0.5/0.505 0.8/0.81 0.93/0.905 1/0.94',"
          "colorbalance=rs=-0.01:bs=0.01:rh=-0.012:bh=0.008,eq=saturation=1.03:contrast=1.02")
 # recadrages verticaux dans l'image 1920x1080 (visage x≈960) : (largeur, x, y), hauteur = largeur·16/9
 FRAMES = {'A': (606, 657, 0), 'B': (520, 700, 0), 'C': (450, 735, 14)}
 ORDER = ['A', 'C', 'B', 'A', 'B', 'C']
-PIP = (780, 110, 260, 346)          # x, y, l, h de l'incrustation caméra pendant les cartes
-SUB_Y_CAM, SUB_Y_CARD = 1310, 572
+PIP = (788, 58, 238, 317)          # x, y, l, h : ≈ 22 % de la largeur, 3 % du haut, 5 % du bord droit (référence)          # x, y, l, h de l'incrustation caméra pendant les cartes
+SUB_Y_CAM, SUB_Y_CARD = 1520, 560
 
 # ------------------------------------------------------------------ découpage
 def segments(a, b, skip=()):
@@ -99,6 +99,7 @@ def stage_cards(sh, o, total):
     allc = list(sh['cards']) + [dict(tpl='cta', title=TITLE)]
     spans = card_spans(sh, o) + [(total, total + round(CTA_DUR * FPS))]
     for k, (c, (a, b)) in enumerate(zip(allc, spans)):
+        if b <= a: continue
         cd = os.path.join(d, f'card{k:02d}'); os.makedirs(cd, exist_ok=True)
         for f in os.listdir(cd):
             if f.endswith('.png'): os.remove(os.path.join(cd, f))
@@ -179,6 +180,16 @@ def click(seed):
     x = rng.standard_normal(k).astype(np.float32); x = np.diff(x, prepend=0)
     return (x * np.exp(-np.arange(k) / SR * 260) * .10).astype(np.float32)
 
+def scribble(dur, seed):
+    """Bruit de feutre sur papier : bruit filtré, modulé par des traits irréguliers (8–14 Hz)."""
+    rng = np.random.default_rng(seed); n = int(dur * SR); t = np.arange(n) / SR
+    x = rng.standard_normal(n).astype(np.float32)
+    x = x - np.convolve(x, np.ones(6) / 6, 'same')                    # passe-haut
+    x = np.convolve(x, np.ones(3) / 3, 'same')
+    f = rng.uniform(8, 14); am = (.55 + .45 * np.abs(np.sin(np.pi * f * t + rng.uniform(0, 3)))) ** 2
+    env = np.minimum(1, t / .03) * np.minimum(1, (dur - t) / .06)
+    return (x * am * env * .045).astype(np.float32)
+
 def stage_audio(sh, segs, psegs, o, total, spans, events):
     import mix as M
     d = os.path.join(BUILD, sh['id']); n = int((total / FPS + CTA_DUR) * SR)
@@ -199,10 +210,13 @@ def stage_audio(sh, segs, psegs, o, total, spans, events):
     for i, t in enumerate(cuts[:-1]):
         if not in_card(t): put(M.whoosh(.28, seed=50 + i), t - .14, .22)          # whoosh discret sur chaque coupe caméra
     for i, (a, b) in enumerate(spans):
+        if b <= a: continue
         put(M.whoosh(.42, seed=i), a / FPS - .2, .55)                                # entrée de carte
         if i < len(spans) - 1: put(M.whoosh(.32, seed=90 + i), b / FPS - .16, .3)   # sortie
-    for t, kind in events:
-        if kind == 'pop': put(M.blip(1500, .09, .5), t, 1.0); put(M.blip(2250, .06, .3), t + .02, 1.0)
+    for ev in events:
+        t, kind = ev[0], ev[1]
+        if kind == 'draw': put(scribble(ev[2], int(t * 100)), t, 1.0)
+        elif kind == 'pop': put(M.blip(1500, .09, .5), t, 1.0); put(M.blip(2250, .06, .3), t + .02, 1.0)
         elif kind == 'key': put(click(int(t * 1000)), t, 1.0)
     write_wav(os.path.join(d, 'music.wav'), mus); write_wav(os.path.join(d, 'sfx.wav'), sfx[:n])
     fc = ("[0:a]asplit=2[v][vk];[1:a][vk]sidechaincompress=threshold=0.012:ratio=6:attack=25:release=500[md];"
@@ -215,7 +229,10 @@ def card_events(sh, o, spans):
     ev = []
     for c, (a, b) in zip(sh['cards'], spans):
         loc = to_local(copy.deepcopy(c), o, a / FPS); t0 = a / FPS
-        if c['tpl'] == 'note':
+        if c['tpl'] == 'sketch':
+            import sketch
+            ev += sketch.events(loc, t0)
+        elif c['tpl'] == 'note':
             for it in loc['items']:
                 ev.append((t0 + it[1], 'pop'))
                 txt = re.sub(r'\*', '', it[0])
@@ -233,11 +250,11 @@ def card_events(sh, o, spans):
             ev += [(t0 + r[1], 'pop') for side in ('l', 'r') for r in loc[side]['rows']]
         elif c['tpl'] == 'timeline':
             ev += [(t0 + e[2], 'pop') for e in loc['events']]
-    ev.append((spans[-1][0] / FPS + .55, 'pop'))
     return ev
 
 # ------------------------------------------------------------------ sous-titres
-EXTRA_FIX = [(r"aujourd on", "aujourd'hui, on")]
+EXTRA_FIX = [(r"aujourd on", "aujourd'hui, on"), (r"s'expatrier C'est", "s'expatrier ? C'est"),
+             (r"parce que meilleur pays", "parce que le meilleur pays"), (r"vraie vie\?", "vraie vie.")]
 def norm(w): return re.sub(r"[«»,.?!:;…\"]", '', w).lower().replace('’', "'")
 
 def chunks(ws, kws):
@@ -272,6 +289,12 @@ def chunks(ws, kws):
         c['txt'] = txt.upper() if c['kw'] else txt
     return out
 
+from functools import lru_cache
+@lru_cache(None)
+def FONT_I(sz):
+    from PIL import ImageFont
+    return ImageFont.truetype('/root/.fonts/Fraunces-Italic-Medium.ttf', sz)
+
 def ass_col(hexc, a='00'):
     h = hexc.lstrip('#'); return f'&H{a}{h[4:6]}{h[2:4]}{h[0:2]}'.upper()
 
@@ -291,10 +314,10 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: C,Fraunces Italic,86,&H00FFFFFF,&H00FFFFFF,&H64000000,&H8C000000,0,0,0,0,100,100,0,0,1,2.4,3,5,70,70,0,1
-Style: K,Inter ExtraBold,92,{ass_col('#A99FFF')},&H00FFFFFF,&H64000000,&H8C000000,0,0,0,0,100,100,1,0,1,2.6,3,5,60,60,0,1
-Style: P,Fraunces Italic,78,{ass_col('#0D082E')},&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,70,70,0,1
-Style: Q,Inter ExtraBold,84,{ass_col('#5B4BFF')},&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,1,0,1,0,0,5,60,60,0,1
+Style: C,Playfair Italic,84,&H00FFFFFF,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,0,0,1,0,3,5,70,70,0,1
+Style: K,Inter Black,86,&H00FFFFFF,&H00FFFFFF,&H50000000,&H80000000,0,0,0,0,100,100,2,0,1,0,3,5,60,60,0,1
+Style: P,Playfair Italic,80,&H00111111,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,70,70,0,1
+Style: Q,Inter Black,82,&H00111111,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,2,0,1,0,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -311,8 +334,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         on_paper = cd is not None and not cd.get('dark')
         st = ('Q' if c['kw'] else 'P') if on_paper else ('K' if c['kw'] else 'C')
         y = SUB_Y_CARD if cd is not None else SUB_Y_CAM
-        pop = r'\fscx72\fscy72\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)' if c['kw'] else r'\fscx88\fscy88\t(0,110,\fscx100\fscy100)'
-        lines.append(f"Dialogue: 0,{SB.ts_ass(max(0, c['s']))},{SB.ts_ass(e)},{st},,0,0,0,,{{\\an5\\pos(540,{y}){pop}}}{c['txt']}")
+        t0, t1 = SB.ts_ass(max(0, c['s'])), SB.ts_ass(e)
+        pop = (r'\fscx80\fscy80\t(0,110,\fscx115\fscy115)\t(110,220,\fscx100\fscy100)' if c['kw']
+               else r'\fscx92\fscy92\t(0,100,\fscx100\fscy100)')
+        lines.append(f"Dialogue: 1,{t0},{t1},{st},,0,0,0,,{{\\an5\\pos(540,{y}){pop}}}{c['txt']}")
         srt.append((c['s'], e, ' '.join(x['t'] for x in c['ws'])))
     d = os.path.join(BUILD, sh['id'])
     open(os.path.join(d, 'subs.ass'), 'w').write(head + '\n'.join(lines) + '\n')
@@ -337,8 +362,8 @@ def stage_compose(sh, psegs, total, spans, preview=False):
                             '-i', os.path.join(d, 'mix.wav'), '-vf', f"ass='{os.path.join(d, 'subs.ass')}'", '-map', '0:v', '-map', '1:a',
                             '-c:v', 'libx264', '-preset', 'faster' if preview else 'medium', '-crf', '22' if preview else '18', '-pix_fmt', 'yuv420p',
                             '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', outf], stdin=subprocess.PIPE)
-    px, py, pw, ph = PIP; mask = rounded_mask(pw, ph, 30); bmask = rounded_mask(pw + 12, ph + 12, 36)
-    shadow = cv2.GaussianBlur(np.pad(bmask[:, :, 0], 40), (0, 0), 16)[:, :, None] * .35
+    px, py, pw, ph = PIP; mask = rounded_mask(pw, ph, 22); bmask = rounded_mask(pw + 6, ph + 6, 24)
+    shadow = cv2.GaussianBlur(np.pad(bmask[:, :, 0], 40), (0, 0), 12)[:, :, None] * .2
     n_total = total + round(CTA_DUR * FPS); last = None; fsz = W * Hh * 3
     for f in range(n_total):
         if f < total:
@@ -358,19 +383,18 @@ def stage_compose(sh, psegs, total, spans, preview=False):
             png = os.path.join(d, f'card{ci:02d}', f'f{min(f - a, b - a - 1):04d}.png')
             card = cv2.imread(png, cv2.IMREAD_COLOR)
             if ci < len(spans) - 1:                       # incrustation caméra (sauf sur le carton final)
-                ta = (f - a) / FPS; sc = min(1.0, .6 + .4 * ta / .22) if ta < .22 else 1.0
-                sc = sc * (1.06 if .12 < ta < .22 else 1)
+                sc = 1.0
                 pip = cv2.resize(frame[0:1440, :], (pw, ph), interpolation=cv2.INTER_AREA).astype(np.float32)
-                bw, bh = pw + 12, ph + 12
-                full = np.full((bh, bw, 3), 255, np.float32); full[6:6 + ph, 6:6 + pw] = pip * mask + 255 * (1 - mask)
+                bw, bh = pw + 6, ph + 6
+                full = np.full((bh, bw, 3), 255, np.float32); full[3:3 + ph, 3:3 + pw] = pip * mask + 255 * (1 - mask)
                 if sc != 1.0:
                     nw, nh = max(2, int(bw * sc)), max(2, int(bh * sc))
                     full = cv2.resize(full, (nw, nh)); bm = cv2.resize(bmask, (nw, nh))[:, :, None]
                 else: nw, nh, bm = bw, bh, bmask
-                cx, cy = px - 6 + (bw - nw) // 2, py - 6 + (bh - nh) // 2
+                cx, cy = px - 3 + (bw - nw) // 2, py - 3 + (bh - nh) // 2
                 cf = card.astype(np.float32)
                 sh_ = cv2.resize(shadow, (nw + 80, nh + 80))[:, :, None]
-                y0, x0 = cy - 40 + 14, cx - 40
+                y0, x0 = cy - 40 + 8, cx - 40
                 ys, xs = slice(max(0, y0), min(Hh, y0 + nh + 80)), slice(max(0, x0), min(W, x0 + nw + 80))
                 cf[ys, xs] *= (1 - sh_[ys.start - y0:ys.stop - y0, xs.start - x0:xs.stop - x0])
                 cf[cy:cy + nh, cx:cx + nw] = full * bm + cf[cy:cy + nh, cx:cx + nw] * (1 - bm)
@@ -390,7 +414,7 @@ def run(sid, stages, preview=False):
     if 'cam' in stages: stage_cam(sh, psegs)
     if 'cards' in stages: stage_cards(sh, o, total)
     if 'audio' in stages: stage_audio(sh, segs, psegs, o, total, spans, card_events(sh, o, spans))
-    if 'subs' in stages: stage_subs(sh, o, kept, total, spans, sh['cards'] + [dict(tpl='cta', dark=True)])
+    if 'subs' in stages: stage_subs(sh, o, kept, total, spans, sh['cards'] + [dict(tpl='cta')])
     if 'compose' in stages: print('OK', stage_compose(sh, psegs, total, spans, preview), flush=True)
 
 if __name__ == '__main__':
