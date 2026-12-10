@@ -1,6 +1,6 @@
-import { Check, Clapperboard, RefreshCw, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Clapperboard, RefreshCw, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Page } from '../components/AppShell'
 import { PageHeader } from '../components/ui'
 import { inspirationVideos } from '../lib/seed/inspirationVideos'
@@ -24,6 +24,9 @@ export default function InspirationVideos() {
   const [filter, setFilter] = useState<Filter>('all')
   /* vidéos présentes dans « À tourner » : id → tournée ou non */
   const [shoot, setShoot] = useState<Map<string, boolean>>(new Map())
+  /* smartphone : une vidéo à la fois */
+  const [idx, setIdx] = useState(0)
+  const sx = useRef<number | null>(null)
 
   const load = useCallback(async () => {
     try {
@@ -79,24 +82,84 @@ export default function InspirationVideos() {
   }, [st])
   const list = inspirationVideos.filter((v) => filter === 'all' || (st[v.id] ?? 'todo') === filter)
   const FILTERS: [Filter, string][] = [['all', 'Toutes'], ['todo', 'À trier'], ['a_tourner', 'À tourner'], ['pas_pertinent', 'Pas pertinent']]
+  const cur = Math.min(idx, Math.max(list.length - 1, 0))
+  const go = (d: number) => setIdx(Math.max(0, Math.min(list.length - 1, cur + d)))
+
+  const buttons = (id: string, big = false) => {
+    const s = st[id]
+    const sz = big ? 'rounded-xl py-3 text-[14px] font-semibold gap-1.5' : 'rounded-md py-1.5 text-[12px] gap-1'
+    return (
+      <div className={`grid grid-cols-2 ${big ? 'gap-2' : 'mt-2.5 gap-1.5'}`}>
+        <button type="button" disabled={busy === id} onClick={() => set(id, 'pas_pertinent')} aria-pressed={s === 'pas_pertinent'} className={`flex items-center justify-center whitespace-nowrap border px-1.5 ${sz} ${s === 'pas_pertinent' ? 'border-[var(--v-expert)] bg-[var(--v-expert)] text-white' : 'border-line bg-surface hover:border-line-strong'}`}>
+          <X size={big ? 16 : 13} /> Pas pertinent
+        </button>
+        <button type="button" disabled={busy === id} onClick={() => set(id, 'a_tourner')} aria-pressed={s === 'a_tourner'} className={`flex items-center justify-center whitespace-nowrap border px-1.5 ${sz} ${s === 'a_tourner' ? 'border-ink bg-ink text-surface' : big ? 'border-[#8f1d1d] bg-[#8f1d1d] text-white' : 'border-line hover:border-line-strong'}`}>
+          {s === 'a_tourner' ? <Check size={big ? 16 : 13} /> : <Clapperboard size={big ? 16 : 13} />} {s === 'a_tourner' ? 'Dans À tourner' : 'Ajouter à À tourner'}
+        </button>
+      </div>
+    )
+  }
+  const inShoot = (id: string) =>
+    shoot.has(id) && (
+      <Link to="/a-tourner" className="mt-2 flex items-center gap-1 text-[11.5px] text-ink-2 underline-offset-2 hover:underline" data-inshoot={id}>
+        <Check size={12} /> {shoot.get(id) ? 'Tournée' : 'Voir dans « À tourner »'}
+      </Link>
+    )
+  const mv = list[cur]
 
   return (
     <Page wide>
-      <PageHeader eyebrow="À réagir" title="Les vidéos" description="Vidéos repérées sur les réseaux sociaux et ailleurs. Pour chacune : « Pas pertinent » ou « Ajouter à À tourner » (elle s’ajoute alors à la liste « À tourner »). Les coches sont partagées avec toute l’équipe." />
+      <div className="hidden lg:block">
+        <PageHeader eyebrow="À réagir" title="Les vidéos" description="Vidéos repérées sur les réseaux sociaux et ailleurs. Pour chacune : « Pas pertinent » ou « Ajouter à À tourner » (elle s’ajoute alors à la liste « À tourner »). Les coches sont partagées avec toute l’équipe." />
+      </div>
 
-      <div className="mb-6 flex flex-wrap items-center gap-1.5">
+      <div className="-mx-4 mb-4 flex items-center gap-1.5 overflow-x-auto px-4 lg:mx-0 lg:mb-6 lg:flex-wrap lg:px-0">
         {FILTERS.map(([k, l]) => (
-          <button key={k} type="button" onClick={() => setFilter(k)} className={`rounded-full border px-3 py-1 text-[12.5px] ${filter === k ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2 hover:border-line-strong'}`}>
+          <button key={k} type="button" onClick={() => { setFilter(k); setIdx(0) }} className={`shrink-0 rounded-full border px-3 py-1 text-[12.5px] ${filter === k ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink-2 hover:border-line-strong'}`}>
             {l} <span className="opacity-60">{counts[k]}</span>
           </button>
         ))}
-        <button type="button" onClick={load} className="ml-auto flex items-center gap-1 text-[12px] text-ink-3 hover:text-ink"><RefreshCw size={12} /> Actualiser</button>
+        <button type="button" onClick={load} className="ml-auto flex shrink-0 items-center gap-1 text-[12px] text-ink-3 hover:text-ink"><RefreshCw size={12} /> <span className="max-lg:hidden">Actualiser</span></button>
       </div>
       {err && <p className="mb-4 text-[12.5px] text-[var(--v-expert)]">{err}</p>}
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {/* smartphone : une vidéo à la fois, glisser ou flèches pour passer à la suivante */}
+      {mv && (
+        <div className="lg:hidden" data-viewer>
+          <div className="mb-2 flex items-center justify-between text-[12.5px]">
+            <span className="font-semibold">Vidéo {cur + 1} / {list.length}</span>
+            <span className="text-ink-3">{mv.source} · {mv.format}</span>
+          </div>
+          <div
+            className="relative overflow-hidden rounded-2xl bg-black"
+            onTouchStart={(e) => { sx.current = e.touches[0].clientX }}
+            onTouchEnd={(e) => {
+              if (sx.current == null) return
+              const dx = e.changedTouches[0].clientX - sx.current
+              sx.current = null
+              if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1)
+            }}
+          >
+            <video key={mv.id} src={BASE + mv.file} poster={mv.poster ? BASE + mv.poster : undefined} controls playsInline preload="metadata" className="mx-auto max-h-[62vh] w-full bg-black object-contain" />
+            {cur > 0 && (
+              <button type="button" onClick={() => go(-1)} aria-label="Vidéo précédente" className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow" data-prev>
+                <ChevronLeft size={18} />
+              </button>
+            )}
+            {cur < list.length - 1 && (
+              <button type="button" onClick={() => go(1)} aria-label="Vidéo suivante" className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow" data-next>
+                <ChevronRight size={18} />
+              </button>
+            )}
+          </div>
+          <div className="mt-1.5 mb-3 text-[11px] text-ink-3">Ajoutée le {new Date(mv.added).toLocaleDateString('fr-FR')}</div>
+          {buttons(mv.id, true)}
+          {inShoot(mv.id)}
+        </div>
+      )}
+
+      <div className="hidden gap-5 sm:grid-cols-2 lg:grid lg:grid-cols-3 xl:grid-cols-4">
         {list.map((v) => {
-          const s = st[v.id]
           return (
             <article key={v.id} id={v.id} className="card scroll-mt-6 overflow-hidden" data-video={v.id}>
               <video src={BASE + v.file} poster={v.poster ? BASE + v.poster : undefined} controls playsInline preload="metadata" className="aspect-[9/16] w-full bg-black object-contain" />
@@ -105,19 +168,8 @@ export default function InspirationVideos() {
                   <span className="font-medium text-ink-2">{v.source}</span>
                   <span>{v.format}</span>
                 </div>
-                <div className="mt-2.5 grid grid-cols-2 gap-1.5">
-                  <button type="button" disabled={busy === v.id} onClick={() => set(v.id, 'pas_pertinent')} aria-pressed={s === 'pas_pertinent'} className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-1.5 text-[12px] ${s === 'pas_pertinent' ? 'border-[var(--v-expert)] bg-[var(--v-expert)] text-white' : 'border-line hover:border-line-strong'}`}>
-                    <X size={13} /> Pas pertinent
-                  </button>
-                  <button type="button" disabled={busy === v.id} onClick={() => set(v.id, 'a_tourner')} aria-pressed={s === 'a_tourner'} className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-1.5 text-[12px] ${s === 'a_tourner' ? 'border-ink bg-ink text-surface' : 'border-line hover:border-line-strong'}`}>
-                    {s === 'a_tourner' ? <Check size={13} /> : <Clapperboard size={13} />} {s === 'a_tourner' ? 'Dans À tourner' : 'Ajouter à À tourner'}
-                  </button>
-                </div>
-                {shoot.has(v.id) && (
-                  <Link to="/a-tourner" className="mt-2 flex items-center gap-1 text-[11.5px] text-ink-2 underline-offset-2 hover:underline" data-inshoot={v.id}>
-                    <Check size={12} /> {shoot.get(v.id) ? 'Tournée' : 'Voir dans « À tourner »'}
-                  </Link>
-                )}
+                {buttons(v.id)}
+                {inShoot(v.id)}
                 <div className="mt-2 text-[11px] text-ink-3">Ajoutée le {new Date(v.added).toLocaleDateString('fr-FR')}</div>
               </div>
             </article>

@@ -15,6 +15,7 @@ import BrandBook from './views/BrandBook'
 import RhythmView from './views/Rhythm'
 import InspirationVideos from './views/InspirationVideos'
 import FormatsTournage from './views/FormatsTournage'
+import { Home } from './views/MobileHome'
 
 const LinkedinFn = lazy(() => import('./views/plaquette/LinkedinFn'))
 const YoutubeBranding = lazy(() => import('./views/plaquette/YoutubeBranding'))
@@ -71,7 +72,7 @@ export default function App() {
           <ErrorBoundary>
             <Suspense fallback={<Loading />}>
               <Routes>
-                <Route path="/" element={<Navigate to="/setter" replace />} />
+                <Route path="/" element={<Home />} />
                 <Route path="/setter" element={<Setter />} />
                 <Route path="/funnels" element={<Funnels />} />
                 <Route path="/a-tourner" element={<ShootTodo />} />

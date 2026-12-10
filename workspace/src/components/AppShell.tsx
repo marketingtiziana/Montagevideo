@@ -1,7 +1,7 @@
 import clsx from 'clsx'
-import { ChevronRight, Clapperboard, Mail, Menu, Moon, Search, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Clapperboard, Mail, Moon, Search, X } from 'lucide-react'
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { findNav, NAV } from '../lib/nav'
 import { CommandPalette } from './CommandPalette'
 import { IdeaSheet, ImageSheet, LongFormSheet, ProblemSheet } from './Sheets'
@@ -49,6 +49,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const here = findNav(loc.pathname)
   const isCanvas = loc.pathname === '/map'
+  const isHome = loc.pathname === '/'
 
   return (
     <div className="flex h-full">
@@ -135,18 +136,23 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Main */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-bg/90 px-4 backdrop-blur md:px-6">
-          <IconButton label="Ouvrir le menu" className="lg:hidden" onClick={() => setMobileNav(true)}>
-            <Menu size={16} />
-          </IconButton>
-          <nav aria-label="Fil d’Ariane" className="flex min-w-0 items-center gap-1.5 text-[12.5px] text-ink-3">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-bg/90 px-3 backdrop-blur md:px-6">
+          {/* Smartphone : accueil en tuiles, chaque page s’ouvre avec une flèche retour */}
+          {isHome ? (
+            <span className="text-[11px] font-semibold tracking-[0.28em] text-ink lg:hidden">FYNOVATES</span>
+          ) : (
+            <Link to="/" aria-label="Retour à l’accueil" data-back className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-lg text-ink hover:bg-surface-2 lg:hidden">
+              <ChevronLeft size={22} />
+            </Link>
+          )}
+          <nav aria-label="Fil d’Ariane" className={clsx('flex min-w-0 items-center gap-1.5 text-[12.5px] text-ink-3', isHome && 'max-lg:hidden')}>
             <span className="hidden sm:inline">Guide</span>
             {here && (
               <>
                 <ChevronRight size={12} className="hidden sm:inline" />
                 <span className="hidden sm:inline">{here.group.label}</span>
                 <ChevronRight size={12} className="hidden sm:inline" />
-                <span className="truncate font-medium text-ink">{here.item.label}</span>
+                <span className="truncate font-medium text-ink max-lg:text-[15px] max-lg:font-semibold">{here.item.label}</span>
               </>
             )}
           </nav>
@@ -169,5 +175,5 @@ export function AppShell({ children }: { children: ReactNode }) {
 }
 
 export function Page({ children, wide }: { children: ReactNode; wide?: boolean }) {
-  return <div className={clsx('mx-auto w-full px-4 py-8 md:px-8', wide ? 'max-w-[1480px]' : 'max-w-[1240px]')}>{children}</div>
+  return <div className={clsx('mx-auto w-full px-4 py-5 md:px-8 lg:py-8', wide ? 'max-w-[1480px]' : 'max-w-[1240px]')}>{children}</div>
 }

@@ -1,5 +1,5 @@
 import { Check, ChevronDown, ChevronUp, Plus, RefreshCw, Trash2 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page } from '../components/AppShell'
 import { formatsTournage } from '../lib/seed/formatsTournage'
@@ -38,6 +38,10 @@ export default function ShootTodo() {
   const [filter, setFilter] = useState<'all' | 'fn' | 'tz'>('all')
   const [showDone, setShowDone] = useState(true)
   const [open, setOpen] = useState<Set<string>>(new Set())
+  /* smartphone : glisser une ligne vers la droite pour la cocher */
+  const [drag, setDrag] = useState<{ id: string; x: number } | null>(null)
+  const touch = useRef<{ id: string; x0: number; y0: number; lock?: 'h' | 'v' } | null>(null)
+  const [addOpen, setAddOpen] = useState(false)
   const flip = (id: string) => setOpen((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n })
 
   const load = useCallback(async () => {
@@ -78,15 +82,44 @@ export default function ShootTodo() {
   const todo = visible.filter((x) => !x.done)
   const done = visible.filter((x) => x.done).sort((a, b) => (b.done_at ?? '').localeCompare(a.done_at ?? ''))
 
-  const Row = ({ t }: { t: Todo }) => {
+  const toggleDone = (t: Todo) => patch(t.id, { done: !t.done, done_at: t.done ? null : new Date().toISOString() })
+  const onStart = (t: Todo, e: React.TouchEvent) => {
+    touch.current = { id: t.id, x0: e.touches[0].clientX, y0: e.touches[0].clientY }
+  }
+  const onMove = (e: React.TouchEvent) => {
+    const c = touch.current
+    if (!c) return
+    const dx = e.touches[0].clientX - c.x0
+    const dy = e.touches[0].clientY - c.y0
+    if (!c.lock && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) c.lock = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v'
+    if (c.lock === 'h') setDrag({ id: c.id, x: Math.max(0, Math.min(dx, 140)) })
+  }
+  const onEnd = (t: Todo) => {
+    if (drag && drag.id === t.id && drag.x > 90) toggleDone(t)
+    setDrag(null)
+    touch.current = null
+  }
+
+  const row = (t: Todo) => {
     const p = PRIO.find((x) => x.id === t.priority) ?? PRIO[1]
+    const dx = drag?.id === t.id ? drag.x : 0
     return (
-      <li className="group flex items-start gap-3 border-b border-line px-1 py-2.5 last:border-b-0" data-todo>
+      <li key={t.id} className="relative overflow-hidden border-b border-line last:border-b-0" data-todo>
+        <div className={`absolute inset-y-0 left-0 flex items-center gap-1.5 px-4 text-[13px] font-semibold text-white lg:hidden ${t.done ? 'bg-[#6b5a14]' : 'bg-[#1f6b3a]'}`} style={{ width: Math.max(dx, 0), opacity: dx ? 1 : 0 }} aria-hidden>
+          {dx > 60 && (t.done ? '↺ À tourner' : '✓ Tourné')}
+        </div>
+      <div
+        className="group relative flex items-start gap-3 bg-surface px-1 py-2.5 max-lg:py-3"
+        style={{ transform: dx ? `translateX(${dx}px)` : undefined, transition: dx ? 'none' : 'transform .2s' }}
+        onTouchStart={(e) => onStart(t, e)}
+        onTouchMove={onMove}
+        onTouchEnd={() => onEnd(t)}
+      >
         <button
           type="button"
-          onClick={() => patch(t.id, { done: !t.done, done_at: t.done ? null : new Date().toISOString() })}
+          onClick={() => toggleDone(t)}
           aria-label={t.done ? 'Marquer comme à tourner' : 'Marquer comme tourné'}
-          className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border transition-colors ${t.done ? 'border-ink bg-ink text-surface' : 'border-line-strong bg-surface hover:border-ink'}`}
+          className={`mt-0.5 flex h-[18px] w-[18px] max-lg:h-[22px] max-lg:w-[22px] shrink-0 items-center justify-center rounded-[5px] border transition-colors ${t.done ? 'border-ink bg-ink text-surface' : 'border-line-strong bg-surface hover:border-ink'}`}
         >
           {t.done && <Check size={12} strokeWidth={3} />}
         </button>
@@ -159,19 +192,23 @@ export default function ShootTodo() {
             </button>
           </div>
         )}
-        <button type="button" onClick={() => del(t.id)} aria-label="Supprimer" className="flex h-7 w-7 items-center justify-center rounded text-ink-3 opacity-0 hover:text-red-600 group-hover:opacity-100">
+        <button type="button" onClick={() => del(t.id)} aria-label="Supprimer" className="flex h-7 w-7 items-center justify-center rounded text-ink-3 opacity-0 hover:text-red-600 group-hover:opacity-100 max-lg:opacity-50">
           <Trash2 size={13} />
         </button>
+      </div>
       </li>
     )
   }
 
   return (
     <Page>
-      <PageHeader eyebrow="Prioritaire" title="À tourner" description="Les contenus à tourner, du plus urgent au moins urgent. Coche un contenu quand il est tourné : il passe barré en bas de la liste. Liste partagée avec toute l’équipe." />
+      <div className="hidden lg:block">
+        <PageHeader eyebrow="Prioritaire" title="À tourner" description="Les contenus à tourner, du plus urgent au moins urgent. Coche un contenu quand il est tourné : il passe barré en bas de la liste. Liste partagée avec toute l’équipe." />
+      </div>
+      <p className="mb-3 text-[12px] text-ink-3 lg:hidden">Glisse un contenu vers la droite (ou touche la case) quand il est tourné.</p>
       {err && <p className="mb-3 text-[13px] text-red-600">{err}</p>}
 
-      <div className="card mb-6 p-3">
+      <div className="card mb-6 hidden p-3 lg:block">
         <div className="flex gap-2">
           <input
             className="h-9 min-w-0 flex-1 rounded-md border border-line bg-surface px-3 text-[13.5px]"
@@ -221,7 +258,7 @@ export default function ShootTodo() {
 
       <div className="card px-3 py-1">
         {todo.length === 0 ? (
-          <p className="py-4 text-center text-[13px] text-ink-3">{items.length ? 'Tout est tourné.' : 'Rien à tourner pour l’instant. Ajoute le premier contenu au-dessus.'}</p>
+          <p className="py-4 text-center text-[13px] text-ink-3">{items.length ? 'Tout est tourné.' : 'Rien à tourner pour l’instant. Ajoute le premier contenu.'}</p>
         ) : (
           PRIO.map((p) => {
             const group = todo.filter((t) => t.priority === p.id)
@@ -232,7 +269,7 @@ export default function ShootTodo() {
                   <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.dot }} />
                   {p.label} <span className="font-normal">({group.length})</span>
                 </div>
-                <ul>{group.map((t) => <Row key={t.id} t={t} />)}</ul>
+                <ul>{group.map(row)}</ul>
               </section>
             )
           })
@@ -246,11 +283,49 @@ export default function ShootTodo() {
           </button>
           {showDone && (
             <div className="card px-3 py-1">
-              <ul>{done.map((t) => <Row key={t.id} t={t} />)}</ul>
+              <ul>{done.map(row)}</ul>
             </div>
           )}
         </div>
       )}
+
+      {/* smartphone : ajout en bas de l’écran */}
+      <div className="h-24 lg:hidden" />
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 lg:hidden" data-addbar>
+        {addOpen && (
+          <div className="mb-2.5 space-y-2 text-[12.5px]">
+            <div className="flex rounded-lg bg-surface-3 p-0.5">
+              {PRIO.map((p) => (
+                <button key={p.id} type="button" onClick={() => setPrio(p.id)} className={`flex flex-1 items-center justify-center gap-1.5 rounded-md py-1.5 ${prio === p.id ? 'bg-surface font-semibold text-ink shadow-sm' : 'text-ink-3'}`}>
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.dot }} />
+                  {p.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex rounded-lg bg-surface-3 p-0.5">
+              {(['fn', 'tz'] as const).map((b) => (
+                <button key={b} type="button" onClick={() => setBrand(b)} className={`flex-1 rounded-md py-1.5 ${brand === b ? 'bg-surface font-semibold text-ink shadow-sm' : 'text-ink-3'}`}>
+                  {BRAND[b]}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="flex gap-2">
+          <input
+            className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 text-[15px]"
+            placeholder="Ajouter un contenu…"
+            value={title}
+            onFocus={() => setAddOpen(true)}
+            onChange={(e) => setTitle(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && add()}
+            maxLength={200}
+          />
+          <button type="button" onClick={() => (title.trim() ? add() : setAddOpen((o) => !o))} aria-label="Ajouter" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ink text-surface">
+            <Plus size={20} />
+          </button>
+        </div>
+      </div>
     </Page>
   )
 }
