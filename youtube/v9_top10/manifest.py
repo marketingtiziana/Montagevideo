@@ -83,7 +83,9 @@ FIX_FULL = FIX + [
     (r"3 fois", "trois fois"), (r"(\d)%", r"\1 %"), (r"numéro un de", "numéro 1 de"), (r"Thaïlande\. La reine", "Thaïlande, la reine"),
 ]
 SKIP_FULL = [
+    (84.05, 86.52),     # « le numéro un ne sera probl… » (reprise)
     (150.88, 151.25),   # « euh »
+    (154.20, 154.80),   # « hein »
     (152.60, 152.94),   # « encore à, en pleine » -> « encore en pleine »
     (288.20, 288.72),   # « euh »
     (289.70, 290.04),   # « à devenir, à venir » -> « à devenir »
@@ -98,6 +100,7 @@ SKIP_FULL = [
     (511.36, 511.84),   # « les les »
     (565.50, 568.70),   # « numéro 3, » ×2
     (573.90, 576.10),   # « le principe fiscal est territorial » (trompeur depuis 2024)
+    (651.62, 653.36),   # « 0 % sur les… » avant « 9 % sur les bénéfices »
     (668.95, 670.75),   # « à 6 heures de vol de Paris » (≈ 7 h)
     (708.75, 710.65),   # « et… » (hésitation)
     (714.55, 715.80),   # « en 2026 » (titre 2027)
@@ -147,9 +150,9 @@ CARDS_FULL = [
     sk((502.0, 521.6), [('text', 'Impôt sur les sociétés', 780, 210, 58, 502.1), ('text', '35 %', 460, 450, 150, 502.6, M), ('strike', 340, 580, 455, 506.4),
         ('arrow', 640, 450, 880, 450, 507.0), ('text', '≈ 5 %', 1100, 450, 160, 516.0, MV), ('text', 'jusqu\'à 6/7 remboursés', 780, 670, 50, 512.2), ('text', 'taux effectif', 1100, 580, 44, 516.6, VI)],
        note=('Source', "Deloitte Malta 2026 : remboursement jusqu'aux 6/7 sur les bénéfices d'exploitation, ouvert à tout actionnaire (5/7 pour les revenus passifs).", 508.0)),
-    sk((529.8, 543.2), dark=True, els=[('text', 'une vraie *architecture*', 780, 220, 76, 529.9, M), ('icon', 'brief', 360, 500, 160, 530.0), ('text', 'exploitation', 360, 670, 40, 530.2),
-        ('icon', 'bank', 640, 500, 160, 531.6), ('text', 'holding', 640, 670, 40, 531.8), ('icon', 'doc', 920, 500, 160, 533.0), ('text', 'audits', 920, 670, 40, 533.2),
-        ('icon', 'scale', 1200, 500, 160, 535.0), ('text', 'secrétariat · substance', 1200, 670, 40, 535.4), ('text', 'coûts réels et permanents', 780, 790, 44, 540.0, VI)]),
+    sk((529.8, 543.2), dark=True, els=[('text', 'une vraie *architecture*', 780, 220, 76, 529.9, M), ('icon', 'brief', 300, 500, 160, 530.0), ('text', 'exploitation', 300, 670, 40, 530.2),
+        ('icon', 'bank', 580, 500, 160, 531.6), ('text', 'holding', 580, 670, 40, 531.8), ('icon', 'doc', 860, 500, 160, 533.0), ('text', 'audits', 860, 670, 40, 533.2),
+        ('icon', 'scale', 1180, 500, 160, 535.0), ('text', 'secrétariat', 1180, 670, 40, 535.4), ('text', 'substance', 1180, 722, 40, 535.6), ('text', 'coûts réels et permanents', 780, 790, 44, 540.0, VI)]),
     # N°3 Thaïlande
     sk((568.7, 573.8), bg='th_palm', els=[('num', 'N°3', 700, 290, 220, 568.8), ('text', 'Thaïlande', 700, 610, 120, 569.8, M), ('text', 'la reine du pouvoir d\'achat', 700, 730, 52, 571.9, VI)]),
     sk((576.1, 581.9), [('icon', 'globe', 450, 430, 220, 576.2), ('text', 'revenus étrangers', 450, 660, 48, 576.4), ('arrow', 650, 430, 880, 430, 578.3),
