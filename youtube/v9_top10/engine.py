@@ -227,8 +227,20 @@ def scrap_lines(SB, a_, b_, x, y, txt, first, seed):
 def stage_subs(ep, o, kept, total, spans):
     import subs as SB
     SB.FIX = ep.get('fix', [])
-    W_ = [w for w in load_words() if not any(x <= (w['s'] + w['e']) / 2 < y for x, y in ep.get('skip', ()))]
-    ws = SB.words_of(SB.apply_fixes(SB.stream(W_, ep['src'][0], ep['src'][1], kept)))
+    sw = ep.get('subwords')
+    if sw and os.path.exists(os.path.join(BUILD, sw)):
+        # mots transcrits sur la voix MONTÉE : déjà en temps de sortie, aucun mot perdu autour des coupes
+        chars = []
+        for w in json.load(open(os.path.join(BUILD, sw))):
+            raw = w['w'] if (w['w'].startswith(' ') or w['w'][:1] in "'-,.?!") else ' ' + w['w']
+            if not chars: raw = raw.lstrip()
+            if not raw.strip(): continue
+            ts, te = w['s'], w['s'] + max(.05, min(w['e'] - w['s'], .8)); n = len(raw)
+            chars += [[ch, ts + (te - ts) * i / n, ts + (te - ts) * (i + 1) / n] for i, ch in enumerate(raw)]
+        ws = SB.words_of(SB.apply_fixes(chars))
+    else:
+        W_ = [w for w in load_words() if not any(x <= (w['s'] + w['e']) / 2 < y for x, y in ep.get('skip', ()))]
+        ws = SB.words_of(SB.apply_fixes(SB.stream(W_, ep['src'][0], ep['src'][1], kept)))
     if ws: ws[0]['t'] = ws[0]['t'][:1].upper() + ws[0]['t'][1:]
     for p_, w_ in zip(ws, ws[1:]):
         if w_['s'] < p_['e']: w_['s'] = p_['e']; w_['e'] = max(w_['e'], w_['s'] + .05)
