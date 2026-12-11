@@ -141,11 +141,19 @@ def stage_cam(ep, psegs):
     lst = os.path.join(d, 'cam_list.txt'); open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', os.path.join(d, 'cam.mp4')], check=True)
     for p in parts: os.remove(p)
-    # incrustation : toujours le cadre large (A), pour un visage stable dans la vignette
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y'] + sum([['-ss', f'{s / FPS:.4f}', '-t', f'{(e - s) / FPS:.4f}', '-i', MEZZ] for s, e in psegs], []) +
-                   ['-filter_complex', ''.join(f'[{i}:v]' for i in range(len(psegs))) + f'concat=n={len(psegs)}:v=1:a=0,'
-                    f'crop={PIP_SRC[2]}:{PIP_SRC[3]}:{PIP_SRC[0]}:{PIP_SRC[1]},scale={PIP[2]}:{PIP[3]}:flags=lanczos,{GRADE},fps={FPS},format=yuv420p',
-                    '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', os.path.join(d, 'pip.mp4')], check=True)
+    stage_pip(ep, psegs)
+
+def stage_pip(ep, psegs):
+    """Incrustation : toujours le cadre large (A), visage stable ; morceau par morceau (pas de filtre à 300 entrées)."""
+    d = os.path.join(BUILD, ep['id']); parts = []
+    for i, (s, e) in enumerate(psegs):
+        out = os.path.join(d, f'p{i:03d}.mp4'); parts.append(out)
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{s / FPS:.4f}', '-i', MEZZ, '-frames:v', str(e - s), '-an',
+                        '-vf', f'crop={PIP_SRC[2]}:{PIP_SRC[3]}:{PIP_SRC[0]}:{PIP_SRC[1]},scale={PIP[2]}:{PIP[3]}:flags=lanczos,{GRADE},format=yuv420p',
+                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-r', str(FPS), out], check=True)
+    lst = os.path.join(d, 'pip_list.txt'); open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', os.path.join(d, 'pip.mp4')], check=True)
+    for p in parts: os.remove(p)
 
 # ------------------------------------------------------------------ son : voix montée + fond discret ~17 dB sous la voix
 def stage_audio(ep, segs, total):
@@ -444,6 +452,7 @@ def run(eid, stages, preview=False):
     json.dump(dict(segs=segs, spans=spans, total=total), open(os.path.join(BUILD, eid, 'timeline.json'), 'w'))
     check_rhythm(ep, o, psegs, total, spans)
     if 'cam' in stages: stage_cam(ep, psegs)
+    if 'pip' in stages: stage_pip(ep, psegs)
     if 'cards' in stages: stage_cards(ep, o, total)
     if 'audio' in stages: stage_audio(ep, segs, total)
     if 'subs' in stages: stage_subs(ep, o, kept, total, spans)

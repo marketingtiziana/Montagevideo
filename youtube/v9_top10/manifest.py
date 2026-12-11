@@ -73,6 +73,14 @@ FIX_FULL = FIX + [
     (r"Le dossier impressionnant", "Le dossier est impressionnant"), (r"0 impôts", "0 impôt"), (r"Union Européenne", "Union européenne"),
     (r"rédibitoire", "rédhibitoire"), (r"fouite", "fuite"), (r"l'ère de la boîte", "l'ère de la boîte"), (r"dans le bon pour", "dans le bon ordre pour"),
     (r"Ce n'est pas un ton itinéraire", "Ce n'est pas ton itinéraire"), (r"actuelles structure", "actuelles, une structure"),
+    (r"encore pleines de modernisation", "encore en pleine modernisation"), (r"juridiction table\. Et prouver pourquoi seulement 9ème place alors, la distance\.", "juridiction stable, éprouvée. Pourquoi seulement neuvième place, alors ? La distance."),
+    (r"et les géographies", "et elle est géographique"), (r"aller-retour fréquents", "allers-retours fréquents"), (r"statut small business", "statut Small Business"),
+    (r"Ce qui manque,", "Ce qui lui manque :"), (r"Andorrane", "andorrane"), (r"final, 5%\. En Union européenne avec libre circulation, alors", "final : 5 %, en Union européenne, avec libre circulation. Alors"),
+    (r"le revenu de source", "les revenus de source"), (r"de prêt\.", "de près."), (r"soyons juste\.", "soyons justes."), (r"(?<=\. )2, le climat", "Deux : le climat"),
+    (r"Le régime Nondom qui", "Le régime non-dom, qui"), (r"tu s'installes", "tu t'installes"), (r"le tout le plus bas", "le taux le plus bas"),
+    (r"aucun point faible\. Ré-di-bi-toire\.", "aucun point faible rédhibitoire."), (r"l'air de la boîte aux lettres est mort ", "l'ère de la boîte aux lettres est morte "),
+    (r"sans supriels, sans bureaux", "sans substance réelle, sans bureau"), (r"fouille", "fuite"), (r"Lamborghini en arrière, plantes ou cools\.", "Lamborghini en arrière-plan ou presque."),
+    (r"3 fois", "trois fois"), (r"(\d)%", r"\1 %"), (r"numéro un de", "numéro 1 de"), (r"Thaïlande\. La reine", "Thaïlande, la reine"),
 ]
 SKIP_FULL = [
     (150.88, 151.25),   # « euh »
