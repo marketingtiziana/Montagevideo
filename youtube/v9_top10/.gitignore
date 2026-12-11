@@ -1,0 +1,3 @@
+build/*
+!build/words_A.json
+!build/words_test.json
