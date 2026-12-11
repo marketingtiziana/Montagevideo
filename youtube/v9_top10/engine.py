@@ -35,6 +35,7 @@ SUB_Y_CAM, SUB_Y_CARD, SUB_X_CARD = 968, 930, 800
 NAVY_BGR = np.array([46, 8, 13], np.float32)
 WORDS_A = os.environ.get('V9_WORDS', os.path.join(BUILD, 'words_A.json'))
 ease5, rounded_mask = SPE.ease5, SPE.rounded_mask
+GAP_MIN = 3 * FPS                            # fenêtre caméra minimale entre deux habillages plein écran
 
 # ------------------------------------------------------------------ découpage (règles de la vidéo longue v8 : silences ramenés à 0,18–0,24 s)
 def load_words():
@@ -55,6 +56,8 @@ def card_spans(ep, o):
         a, b = round(o(c['src'][0]) * FPS), round(o(c['src'][1]) * FPS)
         if ep.get('hook'): a = max(a, round(ep['hook_dur'] * FPS))
         sp.append((a, b))
+    for k in range(len(sp) - 1):              # pas de « flash » caméra < 3 s entre deux cartes : elles s'enchaînent en fondu
+        if 0 < sp[k + 1][0] - sp[k][1] < GAP_MIN: sp[k] = (sp[k][0], sp[k + 1][0])
     return sp
 
 def to_local(x, o, t0):
@@ -109,12 +112,28 @@ def overlays(ep, o):
     return out
 
 # ------------------------------------------------------------------ caméra
+MIN_SHOT = 5.0 * FPS                          # un cadrage tient au moins 5 s : pas de plan d'une seconde qui change de valeur
+
+def shot_starts(psegs):
+    """Indices des segments qui ouvrent un nouveau plan (changement de cadrage)."""
+    out, acc = [0], 0
+    for i, (s, e) in enumerate(psegs):
+        if i and acc >= MIN_SHOT: out.append(i); acc = 0
+        acc += e - s
+    if len(out) > 1:                          # dernier plan trop court : on le fusionne avec le précédent
+        tail = sum(e - s for s, e in psegs[out[-1]:])
+        if tail < MIN_SHOT * .6: out.pop()
+    return out
+
 def stage_cam(ep, psegs):
     d = os.path.join(BUILD, ep['id']); os.makedirs(d, exist_ok=True); parts = []; prev = None
+    ss = set(shot_starts(psegs)); n = -1
     for i, (s, e) in enumerate(psegs):
-        fr = ORDER[i % len(ORDER)]
-        if fr == prev: fr = ORDER[(i + 1) % len(ORDER)]
-        prev = fr; w, x, y = FRAMES[fr]; h = round(w * 9 / 16)
+        if i in ss:
+            n += 1; fr = ORDER[n % len(ORDER)]
+            if fr == prev: n += 1; fr = ORDER[n % len(ORDER)]
+            prev = fr
+        w, x, y = FRAMES[prev]; h = round(w * 9 / 16)
         out = os.path.join(d, f'c{i:03d}.mp4'); parts.append(out)
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{s / FPS:.4f}', '-i', MEZZ, '-frames:v', str(e - s), '-an',
                         '-vf', f'crop={w}:{h}:{x}:{y},scale=1920:1080:flags=lanczos,{GRADE},format=yuv420p',
@@ -282,13 +301,13 @@ class Broll:
         self.items = []
         for t0, t1, name, mode in ep.get('broll', ()):
             a, b = round(o(t0) * FPS), round(o(t1) * FPS)
-            for ca, cb in spans:
-                if a < ca <= b + 12: b = min(b, ca - 12)
-                if ca <= a < cb + 12: a = max(a, cb + 12)
+            for ca, cb in spans:                # B-roll collé à une carte : il passe dessous (aucun retour caméra éclair)
+                if a < ca and ca - GAP_MIN < b: b = ca + 14
+                if ca <= a < cb + GAP_MIN: a = cb - 14
             if ep.get('hook'): a = max(a, round(ep['hook_dur'] * FPS))
             if b - a >= 62: self.items.append([a, b, name, mode, None, False])
         for p_, n_ in zip(self.items, self.items[1:]):
-            if n_[0] - p_[1] <= 8 and p_[3] == n_[3] == 'full': p_[1] = n_[0] + self.TB; p_[5] = True
+            if n_[0] - p_[1] < GAP_MIN and p_[3] == n_[3] == 'full': p_[1] = n_[0] + self.TB; p_[5] = True
     def apply(self, f, frame):
         for k, it in enumerate(self.items):
             a, b, name, mode, cap, hold = it
@@ -328,6 +347,7 @@ def stage_compose(ep, o, psegs, total, spans, preview=False):
     d = os.path.join(BUILD, ep['id'])
     starts, acc = [], 0
     for s, e in psegs: starts.append(acc); acc += e - s
+    starts = [starts[i] for i in shot_starts(psegs)]
     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', os.path.join(d, 'cam.mp4'), '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
     pdec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', os.path.join(d, 'pip.mp4'), '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
     os.makedirs(OUT, exist_ok=True)
@@ -384,6 +404,24 @@ def stage_compose(ep, o, psegs, total, spans, preview=False):
     enc.stdin.close(); enc.wait(); dec.kill(); pdec.kill()
     return outf
 
+def check_rhythm(ep, o, psegs, total, spans, min_cam=3.0, min_item=3.0):
+    """Contrôle des transitions : aucune carte / B-roll / fenêtre caméra entre deux habillages plus courte que ~3 s."""
+    items = [(a, b, f'carte {k}') for k, (a, b) in enumerate(spans)]
+    br = Broll(ep, o, spans)
+    items += [(a, b, f'broll {n} {m}') for a, b, n, m, _, _ in br.items if m == 'full']
+    for t0, t1, n, m in ep.get('broll', ()):
+        if not any(it[2] == n for it in br.items): print(f'  ! broll {n} ({t0}) supprimé (chevauche une carte ou trop court)')
+    items.sort(); bad = 0
+    for a, b, nm in items:
+        if (b - a) / FPS < min_item: print(f'  ! {nm} trop court : {(b - a) / FPS:.1f}s à {a / FPS:.1f}s'); bad += 1
+    for (a1, b1, n1), (a2, b2, n2) in zip(items, items[1:]):
+        g = (a2 - b1) / FPS
+        if 0 < g < min_cam: print(f'  ! caméra seulement {g:.1f}s entre {n1} et {n2} ({b1 / FPS:.1f}s)'); bad += 1
+        if g < -20 / FPS and not (n1.startswith('carte') and n2.startswith('carte')): print(f'  ! chevauchement {n1} / {n2} à {a2 / FPS:.1f}s')
+    ss = shot_starts(psegs); st = [sum(e - s for s, e in psegs[:i]) for i in ss]
+    print(f'  rythme : {len(ss)} plans caméra, plus court {min(b - a for a, b in zip(st, st[1:] + [total])) / FPS:.1f}s, {bad} alerte(s)', flush=True)
+    return bad
+
 def run(eid, stages, preview=False):
     ep = next(e for e in EPISODES if e['id'] == eid)
     segs = segments(*ep['src'], ep.get('skip', ())); o, kept, total = mapper(segs)
@@ -392,6 +430,7 @@ def run(eid, stages, preview=False):
     spans = card_spans(ep, o)
     print(eid, f'{total / FPS:.1f}s', len(psegs), 'plans', len(ep['cards']), 'cartes', flush=True)
     json.dump(dict(segs=segs, spans=spans, total=total), open(os.path.join(BUILD, eid, 'timeline.json'), 'w'))
+    check_rhythm(ep, o, psegs, total, spans)
     if 'cam' in stages: stage_cam(ep, psegs)
     if 'cards' in stages: stage_cards(ep, o, total)
     if 'audio' in stages: stage_audio(ep, segs, total)
