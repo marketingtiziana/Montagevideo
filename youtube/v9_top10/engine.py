@@ -67,11 +67,15 @@ def to_local(x, o, t0):
     if isinstance(x, float): return round(o(x) - t0, 3)
     return x
 
+HERE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 def html_jobs(jobs):
     env = dict(os.environ, VW='1920', VH='1080'); run = []
     for j in jobs:
+        if j[0] == 'node':                    # chaque séquence est compressée en WebP dès qu'elle est rendue (disque)
+            j = ['sh', '-c', subprocess.list2cmdline(j) + ' && python3 ' + os.path.join(HERE_DIR, 'squash.py') + ' ' + j[3]]
         run.append(subprocess.Popen(j, env=env))
-        while sum(p.poll() is None for p in run) >= 4:
+        while sum(p.poll() is None for p in run) >= 3:
             run[[p.poll() is None for p in run].index(True)].wait()
     for p in run: p.wait()
 
@@ -82,7 +86,7 @@ def stage_cards(ep, o, total):
         if b <= a: continue
         cd = os.path.join(d, f'card{k:02d}'); os.makedirs(cd, exist_ok=True)
         for f in os.listdir(cd):
-            if f.endswith('.png'): os.remove(os.path.join(cd, f))
+            if f.endswith(('.png', '.webp')): os.remove(os.path.join(cd, f))
         loc = to_local(copy.deepcopy(c), o, a / FPS); loc['dur'] = (b - a) / FPS
         lim = max(.3, min(loc['dur'] - 2.0, loc['dur'] * .6)); els = []
         for e in loc['els']:                  # tout apparaît dans la première partie de la carte et reste
@@ -96,7 +100,7 @@ def stage_cards(ep, o, total):
     for name, (t0, dur, html) in overlays(ep, o).items():
         od = os.path.join(d, name); os.makedirs(od, exist_ok=True)
         for f in os.listdir(od):
-            if f.endswith('.png'): os.remove(os.path.join(od, f))
+            if f.endswith(('.png', '.webp')): os.remove(os.path.join(od, f))
         open(os.path.join(od, 'index.html'), 'w').write(html)
         jobs.append(['node', RENDER, os.path.join(od, 'index.html'), od, f'{dur:.3f}', str(FPS)])
     html_jobs(jobs)
@@ -355,8 +359,12 @@ class Broll:
 
 # ------------------------------------------------------------------ assemblage
 def read_overlay(d, name, f):
-    p = os.path.join(d, name, f'f{f:04d}.png')
-    return cv2.imread(p, cv2.IMREAD_UNCHANGED) if os.path.exists(p) else None
+    return read_frame(os.path.join(d, name, f'f{f:04d}.png'))
+
+def read_frame(p):
+    for q in (p, p[:-4] + '.webp'):
+        if os.path.exists(q): return cv2.imread(q, cv2.IMREAD_UNCHANGED)
+    return None
 
 def over(frame, ov):
     if ov is None or ov.shape[2] != 4: return frame
@@ -393,7 +401,7 @@ def stage_compose(ep, o, psegs, total, spans, preview=False):
         ci = next((i for i, (a, b) in enumerate(spans) if a <= f < b), None)
         if ci is not None:
             a, b = spans[ci]; cdef = ep['cards'][ci]
-            card = cv2.imread(os.path.join(d, f'card{ci:02d}', f'f{min(f - a, b - a - 1):04d}.png'), cv2.IMREAD_UNCHANGED)
+            card = read_frame(os.path.join(d, f'card{ci:02d}', f'f{min(f - a, b - a - 1):04d}.png'))
             if card.shape[2] == 4:
                 if cdef.get('bg'):
                     if ci not in bgcap: bgcap[ci] = Clip(cdef['bg'])
