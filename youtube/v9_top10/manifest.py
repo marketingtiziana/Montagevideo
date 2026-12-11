@@ -61,3 +61,24 @@ EPISODES = [
       broll=[(45.3, 49.1, 'sportscar', 'full'), (84.3, 90.8, 'globe', 'pipl'), (106.8, 111.9, 'me_rocky', 'full'),
              (164.0, 169.6, 'coast_clear', 'full'), (189.4, 196.2, 'map_finger', 'full'), (230.9, 236.2, 'airport_walk', 'pip')]),
 ]
+
+# ------------------------------------------------------------------ vidéo complète : intro + Monténégro + Panama repris de l'extrait test, puis N°8 → N°1, conclusion, appel
+_T = EPISODES[0]
+FIX_FULL = FIX + [
+    (r"faire des seins", "faire un dessin"), (r"exantés|exemptés", "exemptés"), (r"Georgie", "Géorgie"), (r"status small business", "statut Small Business"),
+    (r"Sophia", "Sofia"), (r"Ce qui le prestige", "Ce qui lui manque : le prestige"), (r"Landor", "l'Andorre"), (r"en Dorane", "andorrane"),
+    (r"et la proximité avec la France", "Et la proximité avec la France"), (r"résidences actives", "résidence active"),
+    (r"existe une vraie", "exige une vraie"), (r"situé à la carrure", "si t'as la carrure"), (r"coût d'avis", "coût de la vie"),
+    (r"sources étrangères", "source étrangère"), (r"travail trois fois", "travaille trois fois"), (r"textes de prêts", "textes de près"),
+    (r"Le dossier impressionnant", "Le dossier est impressionnant"), (r"0 impôts", "0 impôt"), (r"Union Européenne", "Union européenne"),
+    (r"rédibitoire", "rédhibitoire"), (r"fouite", "fuite"), (r"l'ère de la boîte", "l'ère de la boîte"), (r"dans le bon pour", "dans le bon ordre pour"),
+    (r"Ce n'est pas un ton itinéraire", "Ce n'est pas ton itinéraire"), (r"actuelles structure", "actuelles, une structure"),
+]
+TOP10 = dict(_T, id='top10_full', src=(34.9, 923.9), fix=FIX_FULL,
+    kw=_T['kw'] + ['choix de vie assumé', 'simplicité administrative', 'géopolitique', 'Union européenne', 'touristes fiscaux',
+                   'vraie architecture', 'machine redoutable', 'pouvoir d\'achat', 'outil', 'meilleur équilibre', 'nulle part',
+                   'boîte aux lettres', 'requalifier', 'une carte', 'construction'],
+    skip=_T['skip'] + [],      # complété après la passe fine (voir SKIP_FULL)
+    cards=_T['cards'] + [],
+    broll=_T['broll'] + [])
+EPISODES.append(TOP10)
