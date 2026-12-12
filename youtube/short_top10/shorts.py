@@ -190,7 +190,6 @@ SHORTS = [
       hook_layer=dict(clip='ae_skyline', top=.5, bottom=.75, y0=660),
       hook_disc=dict(clip='ae_burj', cx=186, cy=1170, r=134, t0=.3),
       pops=[dict(kind='slam', t=661.45, t1=666.5, text="infrastructures *niveau mondial*", size=92),
-            dict(kind='chips', t=676.8, t1=682.2, chips=[('doc', 'licences', 679.0), ('passport', 'visas', 679.9), ('bank', 'structure', 680.6)]),
             dict(kind='slam', t=697.2, t1=701.3, text="un *outil*, pas un mode de vie", size=88)],
       end=(701.3, END), skip=[(651.62, 653.36), (668.95, 670.75)], fix=FX, kw=['outil'],
       cards=[
@@ -204,7 +203,7 @@ SHORTS = [
         sk((685.0, 696.9), [('text', '② le climat', 540, 400, 86, 685.2, M), ('icon', 'sun', 540, 680, 230, 687.6),
             ('text', '≈ 4 mois de chaleur extrême', 540, 950, 58, 688.0, VI), ('text', 'vie nomade tout l\'été', 540, 1050, 54, 694.1)]),
       ],
-      broll=[(661.4, 666.5, 'globe')]),
+      broll=[(661.4, 666.5, 'ae_burj2')]),
  # ---------------------------------------------------------------- N°1 Chypre
  dict(id='sh10_chypre', src=(705.05, 784.8), hook_dur=3.2,
       hook=("N°1 · Top 10 pays 2027", "CHYPRE", "le meilleur équilibre global"),
