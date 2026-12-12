@@ -82,11 +82,17 @@ def main(sid, speed):
     wr(os.path.join(tmp, 'v_cut.wav'), np.concatenate(vv))
     subprocess.run(['rubberband', '-3', '-q', '-T', str(speed), os.path.join(tmp, 'v_cut.wav'), os.path.join(tmp, 'v_st.wav')], check=True)
     dur = kept / FPS / speed; n = int(dur * SR)
+    inputs = ['-i', os.path.join(tmp, 'v_st.wav'), '-i', os.path.join(tmp, 'm.wav')]; mixin = '[v][md]'; ni = 2
+    sf = os.path.join(b, 'sfx.wav')
+    if os.path.exists(sf):                                 # bruitages : mêmes coupes, même accélération
+        x = rd(sf); wr(os.path.join(tmp, 'sfx_cut.wav'), np.concatenate([x[a * hop:e * hop] for a, e in ks]))
+        subprocess.run(['rubberband', '-3', '-q', '-T', str(speed), os.path.join(tmp, 'sfx_cut.wav'), os.path.join(tmp, 'sfx_st.wav')], check=True)
+        inputs += ['-i', os.path.join(tmp, 'sfx_st.wav')]; mixin = '[v][md][2:a]'; ni = 3
     m = music[:n].copy(); m[-2 * SR:] *= np.linspace(1, 0, 2 * SR); wr(os.path.join(tmp, 'm.wav'), m)
     fc = (f"[0:a]apad,atrim=0:{dur:.3f},asplit=2[v][vk];"
           "[1:a][vk]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=600[md];"
-          "[v][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=9")
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', os.path.join(tmp, 'v_st.wav'), '-i', os.path.join(tmp, 'm.wav'),
+          f"{mixin}amix=inputs={ni}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=9")
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *inputs,
                     '-filter_complex', fc, '-ar', str(SR), os.path.join(tmp, 'mix.wav')], check=True)
     # image : on garde les mêmes intervalles, puis accélération et rééchantillonnage à 25 i/s
     sel = '+'.join(f'between(n,{a},{e - 1})' for a, e in ks)

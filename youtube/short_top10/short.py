@@ -127,6 +127,76 @@ def hook_html(h, dur):
 <div class="sub">{words(sub, .75, .12)}</div></div><i id="m"></i><script>document.fonts.ready.then(()=>{{const b=document.querySelector('.big'),s=document.querySelector('.sheet');
 if(s.offsetWidth>980)b.style.fontSize=(150*870/(s.offsetWidth-108)).toFixed(0)+'px';window.READY=true}});</script></body></html>"""
 
+def hook2_html(h, dur):
+    """Accroche v2 : voile sombre, tag, 3 lignes qui claquent mot à mot (ligne 2 géante sur papier déchiré), relance en pastille."""
+    l1, l2, l3 = h['lines']; kick = h.get('kicker', '')
+    w1 = ' '.join(f'<span class="sl" style="animation-delay:{.12 + i * .09:.2f}s">{w}</span>' for i, w in enumerate(l1.split()))
+    t2 = .12 + len(l1.split()) * .09 + .05
+    w3 = ' '.join(f'<span class="sl s3" style="animation-delay:{t2 + .45 + i * .07:.2f}s">{w}</span>' for i, w in enumerate(l3.split()))
+    tk = max(1.55, t2 + .45 + len(l3.split()) * .07 + .25)
+    return HEAD + f"""
+.veil{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,8,46,0) 30%,rgba(13,8,46,.55) 52%,rgba(13,8,46,.82) 100%);
+  animation:fi .25s ease both, out2 .3s ease {dur - .3:.2f}s forwards}}
+.wrap{{position:absolute;left:50%;top:1110px;transform:translate(-50%,-50%);width:1000px;text-align:center;animation:out .3s ease {dur - .3:.2f}s forwards}}
+.tag{{display:inline-block;padding:10px 24px;border-radius:40px;background:{SK.V};color:#fff;font-size:30px;font-weight:650;letter-spacing:.06em;
+  text-transform:uppercase;box-shadow:0 10px 24px rgba(13,8,46,.35);animation:pop .4s cubic-bezier(.3,1.5,.5,1) 0s both}}
+.l1{{margin-top:26px;font-size:76px;font-weight:750;color:#fff;line-height:1.05;letter-spacing:-.02em;text-shadow:0 6px 30px rgba(0,0,0,.55)}}
+.sheet{{margin-top:18px;padding:6px 60px 22px;transform:rotate(-3deg);animation:slap .5s cubic-bezier(.16,1,.3,1) {t2:.2f}s both}}
+.big{{position:relative;font-size:230px;font-weight:800;letter-spacing:-.04em;color:{SK.INK};line-height:1}}
+.big:after{{content:'';position:absolute;left:4%;right:4%;bottom:-6px;height:16px;border-radius:8px;background:{SK.V};transform-origin:left;
+  animation:ul .45s cubic-bezier(.16,1,.3,1) {t2 + .35:.2f}s both}}
+.l3{{margin-top:22px;font-size:62px;font-weight:700;color:#fff;line-height:1.12;text-shadow:0 6px 30px rgba(0,0,0,.55)}}
+.kick{{display:inline-block;margin-top:34px;padding:16px 30px;border-radius:22px;background:#fff;color:{SK.INK};font-size:48px;font-weight:700;
+  box-shadow:0 16px 36px rgba(0,0,0,.35);animation:kin .55s cubic-bezier(.3,1.4,.5,1) {tk:.2f}s both, wig 1.2s ease-in-out {tk + .6:.2f}s infinite}}
+.kick b{{color:{SK.V}}}
+.sl{{display:inline-block;animation:sl .38s cubic-bezier(.2,1.6,.4,1) both}}
+@keyframes sl{{from{{opacity:0;transform:scale(1.9) rotate(-4deg)}}to{{opacity:1;transform:none}}}}
+@keyframes pop{{from{{opacity:0;transform:scale(.7)}}}}
+@keyframes fi{{from{{opacity:0}}}}
+@keyframes slap{{from{{opacity:0;transform:rotate(-9deg) scale(1.6)}}}}
+@keyframes ul{{from{{transform:scaleX(0)}}}}
+@keyframes kin{{from{{opacity:0;transform:translateY(60px) scale(.85)}}}}
+@keyframes wig{{0%,100%{{transform:rotate(0)}}50%{{transform:rotate(-1.6deg) scale(1.03)}}}}
+@keyframes out{{to{{opacity:0;transform:translate(-50%,-50%) scale(.94)}}}}
+@keyframes out2{{to{{opacity:0}}}}
+</style></head><body><div class="veil"></div><div class="wrap"><div class="tag">{h['tag']}</div><div class="l1">{w1}</div>
+<div class="sheet"><div class="big">{l2}</div></div><div class="l3">{w3}</div>{f'<div class="kick">{kick}</div>' if kick else ''}</div>
+<i id="m"></i><script>document.fonts.ready.then(()=>{{const b=document.querySelector('.big'),s=document.querySelector('.sheet');
+if(s.offsetWidth>990)b.style.fontSize=(230*870/(s.offsetWidth-120)).toFixed(0)+'px';window.READY=true}});</script></body></html>"""
+
+def pop_html(p, dur):
+    """Habillage caméra : 'slam' (mots qui claquent, *mot* sur papier déchiré) ou 'chips' (pastilles icône + légende en cascade)."""
+    y = p.get('y', 1020); css = f"""
+.wrap{{position:absolute;left:50%;top:{y}px;transform:translate(-50%,-50%);width:1000px;text-align:center;animation:out .25s ease {dur - .25:.2f}s forwards}}
+.sl{{display:inline-block;animation:sl .38s cubic-bezier(.2,1.6,.4,1) both}}
+.t{{font-size:{p.get('size', 110)}px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.05;text-shadow:0 8px 34px rgba(0,0,0,.6)}}
+.sheet{{padding:4px 34px 14px;margin:0 6px;transform:rotate(-2.5deg)}} .sheet .in{{position:relative;color:{SK.INK}}}
+.sub{{margin-top:18px;font-size:50px;font-weight:650;color:#fff;text-shadow:0 6px 26px rgba(0,0,0,.6)}} .sub b{{color:#C9C2FF}}
+.chips{{display:flex;justify-content:center;gap:26px}}
+.chip{{width:280px;padding:24px 10px 20px;border-radius:30px;background:rgba(255,255,255,.97);box-shadow:0 18px 40px rgba(13,8,46,.4);
+  animation:cin .5s cubic-bezier(.3,1.5,.5,1) both}}
+.chip img{{width:130px;height:130px;object-fit:contain}} .chip div{{margin-top:8px;font-size:36px;font-weight:700;color:{SK.INK};line-height:1.1}}
+.chip.no{{background:{SK.INK}}} .chip.no div{{color:#fff}}
+@keyframes sl{{from{{opacity:0;transform:scale(1.9) rotate(-4deg)}}to{{opacity:1;transform:none}}}}
+@keyframes cin{{from{{opacity:0;transform:translateY(80px) scale(.6) rotate(-6deg)}}}}
+@keyframes out{{to{{opacity:0;transform:translate(-50%,-50%) scale(.92)}}}}
+"""
+    if p['kind'] == 'slam':
+        parts = re.split(r'(\*.+?\*)', p['text']); out, i = [], 0
+        for q in parts:
+            if not q.strip(): continue
+            if q.startswith('*'):
+                out.append(f'<span class="sl" style="animation-delay:{.05 + i * .1:.2f}s"><span class="sheet"><span class="in">{q[1:-1]}</span></span></span>'); i += 1
+            else:
+                for w in q.split(): out.append(f'<span class="sl" style="animation-delay:{.05 + i * .1:.2f}s">{w}</span>'); i += 1
+        sub = f'<div class="sub">{words(p["sub"], .1 + i * .1 + .2, .08)}</div>' if p.get('sub') else ''
+        body = f'<div class="t">{" ".join(out)}</div>{sub}'
+    else:
+        body = '<div class="chips">' + ''.join(
+            f'<div class="chip{" no" if c[0].startswith("!") else ""}" style="animation-delay:{c[2]:.2f}s"><img src="file://{SK.PHOTOS}/{c[0].lstrip("!")}.png"><div>{c[1]}</div></div>'
+            for c in p['chips']) + '</div>'
+    return HEAD + css + f'</style></head><body><div class="wrap">{body}</div>' + TAIL
+
 def end_html(txt, dur):
     return HEAD + f"""
 .pill{{position:absolute;left:50%;top:1040px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:20px;padding:20px 34px 20px 22px;border-radius:28px;
@@ -138,7 +208,12 @@ def end_html(txt, dur):
 
 def overlays(ep, o, total):
     out = {}
-    if ep.get('hook'): out['hook'] = (0.0, ep['hook_dur'], hook_html(ep['hook'], ep['hook_dur']))
+    if ep.get('hook2'): out['hook'] = (0.0, ep['hook_dur'], hook2_html(ep['hook2'], ep['hook_dur']))
+    elif ep.get('hook'): out['hook'] = (0.0, ep['hook_dur'], hook_html(ep['hook'], ep['hook_dur']))
+    for i, p in enumerate(ep.get('pops', ())):
+        t0 = o(p['t']); t1 = o(p['t1'])
+        if p['kind'] == 'chips': p = dict(p, chips=[(c[0], c[1], round(o(c[2]) - t0, 3)) for c in p['chips']])
+        out[f'pop{i:02d}'] = (t0, t1 - t0, pop_html(p, t1 - t0))
     last_end = max((b for a, b, *_ in items(ep, o)), default=0)
     if ep.get('end') and last_end < total - FPS:
         t0 = o(ep['end'][0]); out['end'] = (t0, total / FPS - t0, end_html(ep['end'][1], total / FPS - t0))
@@ -176,7 +251,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             if (a + TF) / FPS - .02 <= t < (b - TF) / FPS: return True, c
         return False, None
     bounds = sorted({(a + TF) / FPS for a, b, _ in cov} | {(b - TF) / FPS for a, b, _ in cov})
-    h0 = ep['hook_dur'] if ep.get('hook') else 0.0
+    h0 = ep['hook_dur'] if (ep.get('hook') or ep.get('hook2')) else 0.0
     lines, srt = [], []
     for c in cs:
         e = min(c['e'], total / FPS - .02)
@@ -243,6 +318,19 @@ def scrap(SB, a_, b_, x, y, txt, first, seed):
             f"Dialogue: 5,{T0},{T1},KP,,0,0,0,,{{\\an5\\pos({x},{y + 2}){an}\\fs{fs}}}{body}"]
 
 # ------------------------------------------------------------------ assemblage
+MOTION = True                                                       # transitions poussées + zooms + respiration des cartes
+
+def push(a, b, t, way):
+    """Transition « poussée » avec flou de bougé : b entre et chasse a (up : b monte du bas ; down : b descend ; left : b arrive de droite)."""
+    blur = int(70 * (1 - abs(2 * t - 1))) | 1
+    if way in ('up', 'down'):
+        off = int(round(t * Hh)); out = np.empty_like(a)
+        if way == 'up': out[:Hh - off] = a[off:]; out[Hh - off:] = b[:off]
+        else: out[off:] = a[:Hh - off]; out[:off] = b[Hh - off:]
+        return cv2.blur(out, (1, blur)) if blur > 1 else out
+    off = int(round(t * W)); out = np.empty_like(a)
+    out[:, :W - off] = a[:, off:]; out[:, W - off:] = b[:, :off]
+    return cv2.blur(out, (blur, 1)) if blur > 1 else out
 def broll_frame(cap, n, length):
     img = E.grade(cap.read()); h, w = img.shape[:2]
     cw = round(h * 9 / 16); x0 = (w - cw) // 2                      # recadrage vertical au centre
@@ -268,13 +356,20 @@ def stage_compose(ep, o, segs, total, its, preview=False):
         k = max(i for i, s_ in enumerate(starts) if s_ <= f)
         L = (starts[k + 1] if k + 1 < len(starts) else total) - starts[k]
         z = 1.0 + 0.035 * (f - starts[k]) / max(12, L)
+        if MOTION:                                                    # coup de zoom à chaque changement de plan (plus fort à l'ouverture)
+            q = f - starts[k]; amp = .16 if k == 0 else .07; n_ = 10 if k == 0 else 5
+            if q < n_: z += amp * (1 - ease5((q + 1) / (n_ + 1)))
         frame = cv2.warpAffine(cam, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, 700 * (1 - z)]]), (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         ii = next((i for i, (a, b, _, _) in enumerate(its) if a <= f < b), None)
         if ii is not None:
             a, b, kind, key = its[ii]
             if kind == 'card':
                 card = E.read_frame(os.path.join(d, f'card{key:02d}', f'f{min(f - a, b - a - 1):04d}.png'))
-                layer = card[:, :, :3].astype(np.float32)
+                layer = card[:, :, :3]
+                if MOTION:                                            # la carte respire : lente poussée
+                    zz = 1.0 + .03 * (f - a) / max(1, b - a)
+                    layer = cv2.warpAffine(layer, np.float32([[zz, 0, W / 2 * (1 - zz)], [0, zz, Hh / 2 * (1 - zz)]]), (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+                layer = layer.astype(np.float32)
             else:
                 if ii not in caps: caps[ii] = E.Clip(key)
                 layer = broll_frame(caps[ii], f - a, b - a).astype(np.float32)
@@ -283,9 +378,10 @@ def stage_compose(ep, o, segs, total, its, preview=False):
             k_in, k_out = f - a, b - 1 - f; comp = layer
             if k_in < TF and a > 0:
                 t_ = ease5((k_in + 1) / (TF + 1)); src = prev_layer if (adj_prev and prev_layer is not None) else frame.astype(np.float32)
-                comp = layer * t_ + src * (1 - t_)
+                comp = push(src, layer, t_, 'left' if adj_prev else 'up') if MOTION else layer * t_ + src * (1 - t_)
             elif k_out < TF and b < total and not adj_next:
-                t_ = ease5((k_out + 1) / (TF + 1)); comp = layer * t_ + frame.astype(np.float32) * (1 - t_)
+                t_ = ease5((k_out + 1) / (TF + 1))
+                comp = push(layer, frame.astype(np.float32), 1 - t_, 'down') if MOTION else layer * t_ + frame.astype(np.float32) * (1 - t_)
             prev_layer = layer
             frame = comp.clip(0, 255).astype(np.uint8)
         for name, (oa, ob) in ovs.items():
@@ -296,6 +392,47 @@ def stage_compose(ep, o, segs, total, its, preview=False):
         enc.stdin.write(np.ascontiguousarray(frame).tobytes())
     enc.stdin.close(); enc.wait(); dec.kill()
     return outf
+
+# ------------------------------------------------------------------ bruitages (whoosh sur les transitions, « pop » sur les apparitions)
+SFX_DEF = {'whoosh': ('anoisesrc=c=brown:a=0.65:d=0.62', 'highpass=f=140,lowpass=f=1700,afade=t=in:d=0.12:curve=qsin,afade=t=out:st=0.28:d=0.32:curve=qsin,aecho=0.8:0.85:70:0.35'),
+           'pop': ("aevalsrc='0.6*sin(2*PI*(560-170*t/0.15)*t)*exp(-t*15)':d=0.18", 'lowpass=f=3500'),
+           'slap': ("aevalsrc='0.7*sin(2*PI*(180-60*t/0.2)*t)*exp(-t*12)':d=0.3", 'lowpass=f=1800')}
+
+def sfx_events(ep, o, total, its):
+    ev = []
+    for a, b, *_ in its:
+        if a > 0: ev.append((a / FPS - .12, 'whoosh'))
+        if b < total and not any(x == b for x, *_ in its): ev.append(((b - TF) / FPS - .05, 'whoosh'))
+    if ep.get('hook2'):
+        h = ep['hook2']; t2 = .12 + len(h['lines'][0].split()) * .09 + .05
+        ev += [(0.0, 'whoosh'), (t2 + .05, 'slap')]
+        if h.get('kicker'): ev.append((max(1.55, t2 + .45 + len(h['lines'][2].split()) * .07 + .25), 'pop'))
+    for p in ep.get('pops', ()):
+        if p['kind'] == 'chips': ev += [(o(c[2]), 'pop') for c in p['chips']]
+        else: ev.append((o(p['t']) + .05, 'slap'))
+    return sorted(ev)
+
+def stage_sfx(ep, o, total, its):
+    d = os.path.join(BUILD, ep['id']); sd = os.path.join(BUILD, 'sfx'); os.makedirs(sd, exist_ok=True); SR = E.SR
+    def rd(p_):
+        raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', p_, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+        return np.frombuffer(raw, np.float32).copy()
+    lib = {}
+    for k, (src, af) in SFX_DEF.items():
+        f_ = os.path.join(sd, k + '.wav')
+        if not os.path.exists(f_): subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', src, '-af', af, '-ar', str(SR), '-ac', '1', f_], check=True)
+        x = rd(f_); lib[k] = x / max(1e-6, np.abs(x).max())
+    v = rd(os.path.join(d, 'voice.wav')); n = len(v)
+    vb = v[:n // 4800 * 4800].reshape(-1, 4800); vr = np.sqrt((vb ** 2).mean(1)); vs = vr[vr > np.percentile(vr, 40)].mean() * 1.41
+    gain = {'whoosh': 10 ** (-9 / 20), 'pop': 10 ** (-8 / 20), 'slap': 10 ** (-9 / 20)}
+    out = np.zeros(n + SR, np.float32)
+    for t, k in sfx_events(ep, o, total, its):
+        i = max(0, int(t * SR)); x = lib[k] * vs * gain[k]; out[i:i + len(x)] += x[:len(out) - i]
+    E.SPE.write_wav(os.path.join(d, 'sfx.wav'), out[:n])
+    fc = ("[0:a]asplit=2[v][vk];[1:a][vk]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=600[md];"
+          "[v][md][2:a]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=9")
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', os.path.join(d, 'voice.wav'), '-i', os.path.join(d, 'music.wav'),
+                    '-i', os.path.join(d, 'sfx.wav'), '-filter_complex', fc, '-ar', str(SR), os.path.join(d, 'mix.wav')], check=True)
 
 def check(ep, segs, total, its):
     bad = 0
@@ -319,7 +456,9 @@ def run(sid, stages, preview=False):
     check(ep, segs, total, its)
     if 'cam' in stages: stage_cam(ep, segs)
     if 'cards' in stages: stage_cards(ep, o, total)
-    if 'audio' in stages: E.stage_audio(ep, segs, total)
+    if 'audio' in stages:
+        E.stage_audio(ep, segs, total)
+        if MOTION: stage_sfx(ep, o, total, its)
     if 'subs' in stages: stage_subs(ep, o, kept, total, its)
     if 'compose' in stages: print('OK', stage_compose(ep, o, segs, total, its, preview), flush=True)
 

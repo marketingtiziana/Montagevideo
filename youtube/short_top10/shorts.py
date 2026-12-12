@@ -12,13 +12,18 @@ END = "Le <b>top 10 complet</b> est sur la chaîne"
 FX = _m.FIX_FULL
 
 SHORTS = [
- dict(id='sh01_malte', src=(499.75, 565.2), hook_dur=3.2, longwords=False,
+ dict(id='sh01_malte', src=(499.75, 565.2), hook_dur=3.8, longwords=False,
       hook=("N°4 · Top 10 pays 2027", "MALTE", "35 % d'impôt… ou 5 % ?"),
+      hook2=dict(tag="N°4 · Top 10 pays 2027", lines=("Ce pays de l'UE rend", "6/7", "de l'impôt de ta société"),
+                 kicker="…alors pourquoi il n'est que <b>N°4</b> ?"),
+      pops=[dict(kind='slam', t=522.74, t1=525.3, text="Pourquoi pas *N°1* ?"),
+            dict(kind='chips', t=526.3, t1=529.8, chips=[('brief', 'exploitation', 526.4), ('bank', 'holding', 527.0), ('doc', 'audits', 527.6)]),
+            dict(kind='slam', t=557.5, t1=561.85, text="un costume *sur mesure*", size=96)],
       end=(561.9, "Le <b>top 10 complet</b> est sur la chaîne"),
       skip=[(511.36, 511.84)],                                   # « les les »
       fix=_m.FIX_FULL + [(r"6 septièmes", "six septièmes"),
                          (r"Taux effectif final 5 ?% en UE avec libre circulation", "Taux effectif final : 5 %, en UE, avec libre circulation")],
-      kw=['vraie architecture', 'réels et permanents', 'machine redoutable', 'costume sur mesure'],
+      kw=['vraie architecture', 'réels et permanents', 'machine redoutable'],
       cards=[
         # 35 % sur le papier -> remboursement des 6/7
         sk((504.2, 515.7), [('text', 'Impôt sur les sociétés', 540, 360, 60, 504.3), ('text', '35 %', 540, 560, 210, 504.5, M),
