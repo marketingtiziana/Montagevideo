@@ -197,6 +197,74 @@ document.querySelectorAll('.big').forEach(e=>e.style.fontSize=(400*1000/b.scroll
 const l=document.querySelector('.l3 .hl');if(l.offsetWidth>1020)document.querySelector('.l3').style.fontSize=(64*1000/l.offsetWidth).toFixed(0)+'px';
 window.READY=true}});</script></body></html>"""
 
+def hook3_t(h): return dict(coins=1.0, step=.24, kick=2.55)
+
+def hook3_html(h, dur):
+    """Accroche « pays » : titre éditorial sobre + animation : l'impôt payé à Malte (7 pièces) — 6 pièces reviennent vers l'actionnaire."""
+    T = hook3_t(h); title, kick = h['title'], h.get('kicker', '')
+    stars = ''.join(f'<i class="st" style="transform:rotate({k * 30}deg) translateY(-124px) rotate({-k * 30}deg)">★</i>' for k in range(12))
+    coins = ''
+    for k in range(7):
+        x0, y0 = 392 + (k % 2) * 5, 1262 - k * 15                     # pile au pied du drapeau
+        if k < 6:
+            t0 = T['coins'] + k * T['step']
+            coins += (f'<div class="coin fly" style="left:{x0}px;top:{y0}px;--dx:{830 - x0}px;--ey:{1170 - y0}px;--my:{(1170 - y0) / 2 - 110:.0f}px;'
+                      f'animation:cin .3s ease {.35 + k * .05:.2f}s both, arc .62s cubic-bezier(.45,0,.25,1) {t0:.2f}s both">€</div>')
+        else:
+            coins += f'<div class="coin" style="left:{x0}px;top:{y0}px;animation:cin .3s ease {.35 + k * .05:.2f}s both">€</div>'
+    cnt = ''.join(f'<span class="cn" style="animation-delay:{T["coins"] + k * T["step"] + .6:.2f}s">+{k + 1}/7</span>' for k in range(6))
+    return HEAD + f"""
+.veil{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,8,46,0) 34%,rgba(13,8,46,.55) 50%,rgba(13,8,46,.72) 100%);
+  animation:fi .4s ease both, o2 .3s ease {dur - .3:.2f}s forwards}}
+.all{{position:absolute;inset:0;animation:o2 .3s ease {dur - .3:.2f}s forwards}}
+.pnl{{position:absolute;inset:0;transform-origin:540px 1170px;transform:scale(1.22)}}
+.ttl{{position:absolute;left:0;right:0;top:730px;text-align:center;color:#fff}}
+.ey{{font-size:30px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:#E6E1FF;animation:up .6s cubic-bezier(.16,1,.3,1) .05s both}}
+.ey:after{{content:'';display:block;width:120px;height:2px;margin:16px auto 0;background:#C9C2FF;transform-origin:center;animation:ln .6s ease .3s both}}
+.h1{{margin-top:18px;font-size:74px;font-weight:600;letter-spacing:-.015em;line-height:1.12;text-shadow:0 4px 24px rgba(0,0,0,.45);
+  animation:up .7s cubic-bezier(.16,1,.3,1) .2s both}}
+.h1 em{{font-style:normal;color:#C9C2FF}}
+.node{{position:absolute;top:1060px;width:220px;height:220px;margin-left:-110px;border-radius:50%;animation:pop .5s cubic-bezier(.3,1.4,.5,1) .3s both}}
+.flag{{left:250px;overflow:hidden;box-shadow:0 0 0 6px rgba(255,255,255,.9),0 20px 40px rgba(0,0,0,.4);
+  background:linear-gradient(90deg,#F7F7F7 0 50%,#CF142B 50% 100%)}}
+.flag b{{position:absolute;left:30px;top:38px;width:46px;height:46px;background:
+  linear-gradient(#9A9A9A,#9A9A9A) center/14px 46px no-repeat,linear-gradient(#9A9A9A,#9A9A9A) center/46px 14px no-repeat;outline:3px solid #CF142B;outline-offset:-1px}}
+.ring{{position:absolute;left:250px;top:1170px;width:0;height:0;animation:spin 12s linear infinite}}
+.st{{position:absolute;left:-14px;top:-16px;font-size:28px;color:#FFCC00;text-shadow:0 0 10px rgba(255,204,0,.6);opacity:0;animation:fi .3s ease both}}
+.me{{left:830px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}}
+.me img{{width:150px;height:150px;object-fit:contain}}
+.lab{{position:absolute;top:1300px;width:340px;margin-left:-170px;text-align:center;color:#fff;font-size:34px;font-weight:500;animation:up .5s ease .5s both}}
+.lab small{{display:block;font-size:26px;color:#C9C2FF;margin-top:4px}}
+.coin{{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3B0,#F2C230 55%,#B8860B);
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.35);color:#7A5A00;font-size:34px;font-weight:700;line-height:64px;text-align:center}}
+.path{{position:absolute;left:250px;top:1000px;width:580px;height:120px;border-top:4px dashed rgba(201,194,255,.55);border-radius:50% 50% 0 0;
+  clip-path:inset(0 100% 0 0);animation:draw .8s ease .7s both}}
+.cnt{{position:absolute;left:830px;top:985px;width:240px;margin-left:-120px;height:60px;text-align:center}}
+.cn{{position:absolute;left:0;right:0;font-size:46px;font-weight:700;color:#FFE27A;opacity:0;animation:cnt .32s ease both}}
+.cn:last-child{{animation:cntl .4s ease both}}
+.kick{{position:absolute;left:0;right:0;top:1475px;text-align:center;font-size:54px;font-weight:500;color:#fff;animation:up .6s cubic-bezier(.16,1,.3,1) {T['kick']:.2f}s both}}
+.kick b{{font-weight:700;color:#fff;border-bottom:5px solid {SK.V};padding-bottom:2px}}
+@keyframes fi{{from{{opacity:0}}to{{opacity:1}}}} @keyframes o2{{to{{opacity:0}}}}
+@keyframes up{{from{{opacity:0;transform:translateY(34px)}}}}
+@keyframes ln{{from{{transform:scaleX(0)}}}}
+@keyframes pop{{from{{opacity:0;transform:scale(.6)}}}}
+@keyframes spin{{to{{transform:rotate(360deg)}}}}
+@keyframes cin{{from{{opacity:0;transform:translateY(-30px)}}}}
+@keyframes arc{{0%{{transform:translate(0,0)}}50%{{transform:translate(calc(var(--dx)*.5),var(--my)) scale(1.25)}}100%{{transform:translate(var(--dx),var(--ey)) scale(.6);opacity:0}}}}
+@keyframes draw{{to{{clip-path:inset(0 0 0 0)}}}}
+@keyframes cnt{{0%{{opacity:0;transform:translateY(16px)}}30%{{opacity:1;transform:none}}80%{{opacity:1}}100%{{opacity:0;transform:translateY(-14px)}}}}
+@keyframes cntl{{from{{opacity:0;transform:scale(1.4)}}to{{opacity:1;transform:none}}}}
+@keyframes bump{{0%,100%{{transform:scale(1)}}40%{{transform:scale(1.08)}}}}
+</style></head><body><div class="veil"></div><div class="all">
+<div class="ttl"><div class="ey">{h.get('eyebrow', 'Malte')}</div><div class="h1">{title}</div></div>
+<div class="pnl"><div class="path"></div>
+<div class="node flag"><b></b></div><div class="ring">{stars}</div>
+<div class="node me" style="animation:pop .5s cubic-bezier(.3,1.4,.5,1) .45s both{''.join(f', bump .25s ease {T["coins"] + k * T["step"] + .55:.2f}s' for k in range(6))}"><img src="file://{SK.PHOTOS}/{h.get('icon', 'brief')}.png"></div>
+<div class="lab" style="left:250px">{h['left']}</div><div class="lab" style="left:830px">{h['right']}</div>
+{coins}<div class="cnt">{cnt}</div></div>
+{f'<div class="kick">{kick}</div>' if kick else ''}
+</div>""" + TAIL.replace('<i id="m"></i>', '<i id="m"></i><style>.st{animation-delay:.5s}</style>')
+
 def pop_html(p, dur):
     """Habillage caméra : 'slam' (mots qui claquent, *mot* sur papier déchiré) ou 'chips' (pastilles icône + légende en cascade)."""
     y = p.get('y', 1020); css = f"""
@@ -241,7 +309,8 @@ def end_html(txt, dur):
 
 def overlays(ep, o, total):
     out = {}
-    if ep.get('hook2'): out['hook'] = (0.0, ep['hook_dur'], hook2_html(ep['hook2'], ep['hook_dur']))
+    if ep.get('hook3'): out['hook'] = (0.0, ep['hook_dur'], hook3_html(ep['hook3'], ep['hook_dur']))
+    elif ep.get('hook2'): out['hook'] = (0.0, ep['hook_dur'], hook2_html(ep['hook2'], ep['hook_dur']))
     elif ep.get('hook'): out['hook'] = (0.0, ep['hook_dur'], hook_html(ep['hook'], ep['hook_dur']))
     for i, p in enumerate(ep.get('pops', ())):
         t0 = o(p['t']); t1 = o(p['t1'])
@@ -284,7 +353,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             if (a + TF) / FPS - .02 <= t < (b - TF) / FPS: return True, c
         return False, None
     bounds = sorted({(a + TF) / FPS for a, b, _ in cov} | {(b - TF) / FPS for a, b, _ in cov})
-    h0 = ep['hook_dur'] if (ep.get('hook') or ep.get('hook2')) else 0.0
+    h0 = ep['hook_dur'] if (ep.get('hook') or ep.get('hook2') or ep.get('hook3')) else 0.0
     lines, srt = [], []
     for c in cs:
         e = min(c['e'], total / FPS - .02)
@@ -397,6 +466,12 @@ def stage_compose(ep, o, segs, total, its, preview=False):
                 qi = f - round((hook2_t(ep['hook2'])[0] + .02) * FPS)
                 if 0 <= qi < 6: z += .06 * (1 - qi / 6)
         frame = cv2.warpAffine(cam, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, 700 * (1 - z)]]), (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        hl = ep.get('hook_layer')
+        if MOTION and hl and f < round(ep['hook_dur'] * FPS):
+            if 'hl' not in caps: caps['hl'] = E.Clip(hl['clip']); caps['hl_a'] = np.linspace(hl['top'], hl['bottom'], Hh, dtype=np.float32)[:, None, None]
+            n_h = round(ep['hook_dur'] * FPS); env = min(1, (f + 1) / 4, (n_h - f) / 8)
+            fl = broll_frame(caps['hl'], f, n_h).astype(np.float32); al = caps['hl_a'] * env
+            frame = (frame.astype(np.float32) * (1 - al) + fl * al).astype(np.uint8)
         ii = next((i for i, (a, b, _, _) in enumerate(its) if a <= f < b), None)
         if ii is not None:
             a, b, kind, key = its[ii]
@@ -434,6 +509,7 @@ def stage_compose(ep, o, segs, total, its, preview=False):
 SFX_DEF = {'whoosh': ('anoisesrc=c=brown:a=0.65:d=0.62', 'highpass=f=140,lowpass=f=1700,afade=t=in:d=0.12:curve=qsin,afade=t=out:st=0.28:d=0.32:curve=qsin,aecho=0.8:0.85:70:0.35'),
            'pop': ("aevalsrc='0.6*sin(2*PI*(560-170*t/0.15)*t)*exp(-t*15)':d=0.18", 'lowpass=f=3500'),
            'boom': ("aevalsrc='0.9*sin(2*PI*(95-45*t/0.6)*t)*exp(-t*5)':d=0.7", 'lowpass=f=900,aecho=0.6:0.5:40:0.25'),
+           'coin': ("aevalsrc='0.5*sin(2*PI*2400*t)*exp(-t*28)+0.35*sin(2*PI*3600*t)*exp(-t*35)':d=0.22", 'highpass=f=900'),
            'slap': ("aevalsrc='0.7*sin(2*PI*(180-60*t/0.2)*t)*exp(-t*12)':d=0.3", 'lowpass=f=1800')}
 
 def sfx_events(ep, o, total, its):
@@ -445,6 +521,8 @@ def sfx_events(ep, o, total, its):
         h = ep['hook2']; t2, tk = hook2_t(h)
         ev += [(0.0, 'whoosh'), (t2 + .03, 'boom'), (t2 + .45, 'whoosh')]
         if h.get('kicker'): ev.append((tk, 'pop'))
+    if ep.get('hook3'):
+        T = hook3_t(ep['hook3']); ev += [(0.0, 'whoosh')] + [(T['coins'] + k * T['step'] + .55, 'coin') for k in range(6)] + [(T['kick'], 'pop')]
     for p in ep.get('pops', ()):
         if p['kind'] == 'chips': ev += [(o(c[2]), 'pop') for c in p['chips']]
         else: ev.append((o(p['t']) + .05, 'slap'))
@@ -462,7 +540,7 @@ def stage_sfx(ep, o, total, its):
         x = rd(f_); lib[k] = x / max(1e-6, np.abs(x).max())
     v = rd(os.path.join(d, 'voice.wav')); n = len(v)
     vb = v[:n // 4800 * 4800].reshape(-1, 4800); vr = np.sqrt((vb ** 2).mean(1)); vs = vr[vr > np.percentile(vr, 40)].mean() * 1.41
-    gain = {'boom': 10 ** (-6 / 20), 'whoosh': 10 ** (-9 / 20), 'pop': 10 ** (-8 / 20), 'slap': 10 ** (-9 / 20)}
+    gain = {'coin': 10 ** (-14 / 20), 'boom': 10 ** (-6 / 20), 'whoosh': 10 ** (-9 / 20), 'pop': 10 ** (-8 / 20), 'slap': 10 ** (-9 / 20)}
     out = np.zeros(n + SR, np.float32)
     for t, k in sfx_events(ep, o, total, its):
         i = max(0, int(t * SR)); x = lib[k] * vs * gain[k]; out[i:i + len(x)] += x[:len(out) - i]
