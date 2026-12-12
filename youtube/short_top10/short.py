@@ -118,13 +118,14 @@ def hook_html(h, dur):
   box-shadow:0 10px 24px rgba(13,8,46,.35);animation:pop .45s cubic-bezier(.3,1.5,.5,1) .05s both}}
 .sheet{{margin-top:22px;padding:18px 54px 26px;transform:rotate(-2deg);animation:slap .5s cubic-bezier(.16,1,.3,1) .2s both}}
 .big{{position:relative;font-size:150px;font-weight:750;letter-spacing:-.03em;color:{SK.INK};line-height:1}}
-.sub{{margin-top:26px;font-size:62px;font-weight:650;color:#fff;text-shadow:0 4px 26px rgba(0,0,0,.6);white-space:nowrap}}
+.sub{{margin:26px auto 0;width:960px;font-size:60px;line-height:1.2;font-weight:650;color:#fff;text-shadow:0 4px 26px rgba(0,0,0,.6)}}
 .sub b{{color:#C9C2FF}}
 @keyframes pop{{from{{opacity:0;transform:scale(.8)}}}}
 @keyframes slap{{from{{opacity:0;transform:rotate(-6deg) scale(1.25)}}}}
 @keyframes out{{to{{opacity:0;transform:translate(-50%,-50%) scale(.96)}}}}
 </style></head><body><div class="wrap"><div class="tag">{tag}</div><br><div class="sheet"><div class="big">{big}</div></div>
-<div class="sub">{words(sub, .75, .12)}</div></div>""" + TAIL
+<div class="sub">{words(sub, .75, .12)}</div></div><i id="m"></i><script>document.fonts.ready.then(()=>{{const b=document.querySelector('.big'),s=document.querySelector('.sheet');
+if(s.offsetWidth>980)b.style.fontSize=(150*870/(s.offsetWidth-108)).toFixed(0)+'px';window.READY=true}});</script></body></html>"""
 
 def end_html(txt, dur):
     return HEAD + f"""
@@ -138,7 +139,8 @@ def end_html(txt, dur):
 def overlays(ep, o, total):
     out = {}
     if ep.get('hook'): out['hook'] = (0.0, ep['hook_dur'], hook_html(ep['hook'], ep['hook_dur']))
-    if ep.get('end'):
+    last_end = max((b for a, b, *_ in items(ep, o)), default=0)
+    if ep.get('end') and last_end < total - FPS:
         t0 = o(ep['end'][0]); out['end'] = (t0, total / FPS - t0, end_html(ep['end'][1], total / FPS - t0))
     return out
 
@@ -146,7 +148,7 @@ def overlays(ep, o, total):
 def stage_subs(ep, o, kept, total, its):
     SB = E.SB if hasattr(E, 'SB') else __import__('subs')
     SB.FIX = ep.get('fix', [])
-    W_ = [w for w in E.load_words() if not any(x <= (w['s'] + w['e']) / 2 < y for x, y in ep.get('skip', ()))]
+    W_ = [w for w in (long_words() if ep.get('longwords', True) else E.load_words()) if not any(x <= (w['s'] + w['e']) / 2 < y for x, y in ep.get('skip', ()))]
     ws = SB.words_of(SB.apply_fixes(SB.stream(W_, ep['src'][0], ep['src'][1], kept)))
     if ws: ws[0]['t'] = ws[0]['t'][:1].upper() + ws[0]['t'][1:]
     for p_, w_ in zip(ws, ws[1:]):
@@ -199,6 +201,24 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     os.makedirs(os.path.join(OUT, 'subtitles'), exist_ok=True)
     with open(os.path.join(OUT, 'subtitles', ep['id'] + '.srt'), 'w') as f:
         for k, (a, b, t) in enumerate(srt, 1): f.write(f"{k}\n{SB.ts_srt(a)} --> {SB.ts_srt(b)}\n{t}\n\n")
+
+def long_words():
+    """Mots de la vidéo longue (transcrits sur la voix montée, reprises insérées à la main) ramenés en temps source."""
+    tl = json.load(open(os.path.join(V9, 'build', 'top10_full', 'timeline.json')))
+    starts, acc = [], 0
+    for a, b in tl['segs']: starts.append(acc); acc += b - a
+    def src(t):
+        f = t * FPS
+        for (a, b), st in zip(tl['segs'], starts):
+            if f < st + (b - a): return (a + f - st) / FPS
+        return None
+    out = []
+    for w in json.load(open(os.path.join(V9, 'build', 'words_full_out.json'))):
+        s_, e_ = src(w['s']), src(w['e'])
+        if s_ is None: continue
+        if e_ is None or e_ < s_ or e_ - s_ > 2: e_ = s_ + (w['e'] - w['s'])
+        out.append(dict(w=w['w'], s=s_, e=e_))
+    return out
 
 def scrap(SB, a_, b_, x, y, txt, first, seed):
     """Mot-clé sur bout de papier déchiré (repris de la vidéo longue, largeur limitée au format vertical)."""
