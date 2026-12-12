@@ -290,6 +290,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         e = min(c['e'], total / FPS - .02)
         if e <= c['s']: continue
         srt.append((max(0, c['s']), e, ' '.join(x['t'] for x in c['ws'])))
+        if c['s'] < h0 - .15: continue                         # pas de bout de phrase orphelin juste après l'accroche
         s0 = max(c['s'], h0)
         if e - s0 < .12: continue
         cutp = [s0] + [x for x in bounds if s0 < x < e] + [e]
