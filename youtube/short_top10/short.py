@@ -221,7 +221,7 @@ def hook3_html(h, dur):
     lf = h.get('lflag', 'mt'); rf = h.get('rflag')
     lnode = ('<div class="node flag vid"></div>' if h.get('disc') else
              '<div class="node flag"><b></b></div>' if lf == 'mt' else f'<div class="node flag" style="background:{FLAGS[lf]}"></div>')
-    rin = f'<i class="rf" style="background:{FLAGS[rf]}"></i>' if rf else f'<img src="file://{SK.PHOTOS}/{h.get("icon", "brief")}.png">'
+    rin = '' if rf == 'vid' else f'<i class="rf" style="background:{FLAGS[rf]}"></i>' if rf else f'<img src="file://{SK.PHOTOS}/{h.get("icon", "brief")}.png">'
     return HEAD + f"""
 .veil{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,8,46,0) 36%,rgba(13,8,46,.38) 50%,rgba(13,8,46,.55) 100%);
   animation:fi .4s ease both, o2 .3s ease {dur - .3:.2f}s forwards}}
@@ -270,7 +270,7 @@ def hook3_html(h, dur):
 <div class="ttl"><div class="ey">{h.get('eyebrow', 'Malte')}</div><div class="h1">{title}</div></div>
 <div class="pnl"><div class="path"></div>
 {lnode}{'<div class="ring">' + stars + '</div>' if h.get('ring', True) else ''}
-<div class="node me" style="animation:pop .5s cubic-bezier(.3,1.4,.5,1) .45s both{''.join(f', bump .25s ease {T["coins"] + k * T["step"] + .55:.2f}s' for k in range(T['fly']))}">{rin}</div>
+<div class="node me" style="{'background:transparent;' if rf == 'vid' else ''}animation:pop .5s cubic-bezier(.3,1.4,.5,1) .45s both{''.join(f', bump .25s ease {T["coins"] + k * T["step"] + .55:.2f}s' for k in range(T['fly']))}">{rin}</div>
 <div class="lab" style="left:250px">{h['left']}</div><div class="lab" style="left:830px">{h['right']}</div>
 {coins}<div class="cnt">{cnt}</div></div>
 {f'<div class="kick">{kick}</div>' if kick else ''}
