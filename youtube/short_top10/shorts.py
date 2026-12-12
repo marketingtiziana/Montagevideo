@@ -181,8 +181,17 @@ SHORTS = [
       ],
       broll=[(582.1, 588.2, 'th_padthai'), (592.5, 598.0, 'th_money'), (616.6, 620.7, 'th_bangkok'), (630.0, 634.0, 'laptop_close')]),
  # ---------------------------------------------------------------- N°2 Dubaï
- dict(id='sh09_dubai', src=(638.3, 703.4), hook_dur=3.2,
+ dict(id='sh09_dubai', src=(638.3, 703.4), hook_dur=4.4,
       hook=("N°2 · Top 10 pays 2027", "DUBAÏ", "seulement deuxième ?"),
+      hook3=dict(eyebrow='Dubaï · Émirats', title="<em>0 %</em> d'impôt<br>sur ton revenu", n=4, fly=4, step=.3, kick_t=3.3, ring=False, disc=True,
+                 counts=['25 %', '50 %', '75 %', '100 %'], icon='bag',
+                 left="Ton salaire<small>gagné à Dubaï</small>", right="Dans ta poche<small>impôt sur le revenu : 0</small>",
+                 kicker="…et pourtant seulement <b>N°2</b> ?"),
+      hook_layer=dict(clip='ae_skyline', top=.5, bottom=.75, y0=660),
+      hook_disc=dict(clip='ae_burj', cx=186, cy=1170, r=134, t0=.3),
+      pops=[dict(kind='slam', t=661.45, t1=666.5, text="infrastructures *niveau mondial*", size=92),
+            dict(kind='chips', t=676.8, t1=682.2, chips=[('doc', 'licences', 679.0), ('passport', 'visas', 679.9), ('bank', 'structure', 680.6)]),
+            dict(kind='slam', t=697.2, t1=701.3, text="un *outil*, pas un mode de vie", size=88)],
       end=(701.3, END), skip=[(651.62, 653.36), (668.95, 670.75)], fix=FX, kw=['outil'],
       cards=[
         sk((645.9, 661.4), [('text', 'Impôt sur le revenu', 540, 400, 58, 648.2), ('text', '0 %', 540, 570, 180, 648.6, MV),
