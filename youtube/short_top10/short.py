@@ -197,22 +197,31 @@ document.querySelectorAll('.big').forEach(e=>e.style.fontSize=(400*1000/b.scroll
 const l=document.querySelector('.l3 .hl');if(l.offsetWidth>1020)document.querySelector('.l3').style.fontSize=(64*1000/l.offsetWidth).toFixed(0)+'px';
 window.READY=true}});</script></body></html>"""
 
-def hook3_t(h): return dict(coins=1.0, step=.24, kick=2.55)
+def hook3_t(h):
+    n = h.get('n', 7); fly = h.get('fly', n - 1)
+    return dict(coins=1.0, step=h.get('step', .24), kick=h.get('kick_t', 2.55), n=n, fly=fly)
 
 def hook3_html(h, dur):
     """Accroche « pays » : titre éditorial sobre + animation : l'impôt payé à Malte (7 pièces) — 6 pièces reviennent vers l'actionnaire."""
     T = hook3_t(h); title, kick = h['title'], h.get('kicker', '')
     stars = ''.join(f'<i class="st" style="transform:rotate({k * 30}deg) translateY(-124px) rotate({-k * 30}deg)">★</i>' for k in range(12))
     coins = ''
-    for k in range(7):
+    for k in range(T['n']):
         x0, y0 = 392 + (k % 2) * 5, 1262 - k * 15                     # pile au pied du drapeau
-        if k < 6:
+        if k < T['fly']:
             t0 = T['coins'] + k * T['step']
             coins += (f'<div class="coin fly" style="left:{x0}px;top:{y0}px;--dx:{830 - x0}px;--ey:{1170 - y0}px;--my:{(1170 - y0) / 2 - 110:.0f}px;'
                       f'animation:cin .3s ease {.35 + k * .05:.2f}s both, arc .62s cubic-bezier(.45,0,.25,1) {t0:.2f}s both">€</div>')
         else:
             coins += f'<div class="coin" style="left:{x0}px;top:{y0}px;animation:cin .3s ease {.35 + k * .05:.2f}s both">€</div>'
-    cnt = ''.join(f'<span class="cn" style="animation-delay:{T["coins"] + k * T["step"] + .6:.2f}s">+{k + 1}/7</span>' for k in range(6))
+    labs = h.get('counts') or [f'+{k + 1}/7' for k in range(T['fly'])]
+    cnt = ''.join(f'<span class="cn" style="animation-delay:{T["coins"] + k * T["step"] + .6:.2f}s">{labs[k]}</span>' for k in range(T['fly']))
+    FLAGS = dict(fr='linear-gradient(90deg,#002395 0 33.4%,#F7F7F7 33.4% 66.6%,#ED2939 66.6%)',
+                 th='linear-gradient(180deg,#A51931 0 16.7%,#F4F5F8 16.7% 33.3%,#2D2A4A 33.3% 66.7%,#F4F5F8 66.7% 83.3%,#A51931 83.3%)')
+    lf = h.get('lflag', 'mt'); rf = h.get('rflag')
+    lnode = ('<div class="node flag vid"></div>' if h.get('disc') else
+             '<div class="node flag"><b></b></div>' if lf == 'mt' else f'<div class="node flag" style="background:{FLAGS[lf]}"></div>')
+    rin = f'<i class="rf" style="background:{FLAGS[rf]}"></i>' if rf else f'<img src="file://{SK.PHOTOS}/{h.get("icon", "brief")}.png">'
     return HEAD + f"""
 .veil{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,8,46,0) 36%,rgba(13,8,46,.38) 50%,rgba(13,8,46,.55) 100%);
   animation:fi .4s ease both, o2 .3s ease {dur - .3:.2f}s forwards}}
@@ -234,6 +243,7 @@ def hook3_html(h, dur):
 .st{{position:absolute;left:-14px;top:-16px;font-size:28px;color:#FFCC00;text-shadow:0 0 10px rgba(255,204,0,.6);opacity:0;animation:fi .3s ease both}}
 .me{{left:830px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}}
 .me img{{width:150px;height:150px;object-fit:contain}}
+.me .rf{{position:absolute;inset:0;border-radius:50%;overflow:hidden}}
 .lab{{position:absolute;top:1300px;width:340px;margin-left:-170px;text-align:center;color:#fff;font-size:34px;font-weight:500;animation:up .5s ease .5s both}}
 .lab small{{display:block;font-size:26px;color:#C9C2FF;margin-top:4px}}
 .coin{{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3B0,#F2C230 55%,#B8860B);
@@ -259,8 +269,8 @@ def hook3_html(h, dur):
 </style></head><body><div class="veil"></div><div class="all">
 <div class="ttl"><div class="ey">{h.get('eyebrow', 'Malte')}</div><div class="h1">{title}</div></div>
 <div class="pnl"><div class="path"></div>
-{'<div class="node flag vid"></div>' if h.get('disc') else '<div class="node flag"><b></b></div>'}<div class="ring">{stars}</div>
-<div class="node me" style="animation:pop .5s cubic-bezier(.3,1.4,.5,1) .45s both{''.join(f', bump .25s ease {T["coins"] + k * T["step"] + .55:.2f}s' for k in range(6))}"><img src="file://{SK.PHOTOS}/{h.get('icon', 'brief')}.png"></div>
+{lnode}{'<div class="ring">' + stars + '</div>' if h.get('ring', True) else ''}
+<div class="node me" style="animation:pop .5s cubic-bezier(.3,1.4,.5,1) .45s both{''.join(f', bump .25s ease {T["coins"] + k * T["step"] + .55:.2f}s' for k in range(T['fly']))}">{rin}</div>
 <div class="lab" style="left:250px">{h['left']}</div><div class="lab" style="left:830px">{h['right']}</div>
 {coins}<div class="cnt">{cnt}</div></div>
 {f'<div class="kick">{kick}</div>' if kick else ''}
@@ -534,7 +544,7 @@ def sfx_events(ep, o, total, its):
         ev += [(0.0, 'whoosh'), (t2 + .03, 'boom'), (t2 + .45, 'whoosh')]
         if h.get('kicker'): ev.append((tk, 'pop'))
     if ep.get('hook3'):
-        T = hook3_t(ep['hook3']); ev += [(0.0, 'whoosh')] + [(T['coins'] + k * T['step'] + .55, 'coin') for k in range(6)] + [(T['kick'], 'pop')]
+        T = hook3_t(ep['hook3']); ev += [(0.0, 'whoosh')] + [(T['coins'] + k * T['step'] + .55, 'coin') for k in range(T['fly'])] + [(T['kick'], 'pop')]
     for p in ep.get('pops', ()):
         if p['kind'] == 'chips': ev += [(o(c[2]), 'pop') for c in p['chips']]
         else: ev.append((o(p['t']) + .05, 'slap'))

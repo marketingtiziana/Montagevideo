@@ -157,8 +157,17 @@ SHORTS = [
       ],
       broll=[(449.4, 455.0, 'ad_forest')]),
  # ---------------------------------------------------------------- N°3 Thaïlande
- dict(id='sh08_thailande', src=(568.7, 637.9), hook_dur=3.2,
+ dict(id='sh08_thailande', src=(568.7, 637.9), hook_dur=3.6,
       hook=("N°3 · Top 10 pays 2027", "THAÏLANDE", "la reine du pouvoir d'achat"),
+      hook3=dict(eyebrow='Thaïlande', title="ton euro peut valoir<br><em>jusqu'à 3 fois plus</em>", n=3, fly=3, step=.42, ring=False,
+                 lflag='fr', rflag='th', counts=['×1', '×2', '×3'],
+                 left="1 €<small>en France</small>", right="Thaïlande<small>pouvoir d'achat</small>",
+                 kicker="…mais une règle a changé en <b>2024</b>"),
+      hook_layer=dict(clip='th_bangkok', top=.40, bottom=.68),
+      pops=[dict(kind='slam', t=589.9, t1=592.45, text="ton euro travaille *3× plus*", size=96),
+            dict(kind='slam', t=607.75, t1=610.5, text="point de *vigilance*"),
+            dict(kind='chips', t=610.6, t1=616.55, chips=[('doc', 'règles', 611.0), ('coins', 'rapatriement', 612.4), ('scale', 'textes à suivre', 614.4)]),
+            dict(kind='slam', t=621.3, t1=625.9, text="plus de *prévisibilité*", size=96)],
       end=(635.8, END), skip=[(573.90, 576.10)], fix=FX, kw=["pouvoir d'achat", 'vidéo YouTube de 2023'],
       cards=[
         sk((576.1, 582.0), [('icon', 'globe', 540, 560, 210, 576.2), ('text', 'revenus étrangers', 540, 770, 60, 576.4),
