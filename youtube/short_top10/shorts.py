@@ -16,11 +16,10 @@ SHORTS = [
       hook=("N°4 · Top 10 pays 2027", "MALTE", "35 % d'impôt… ou 5 % ?"),
       hook4=dict(text="Malte te rembourse jusqu'à *6/7*<br>de l'impôt de ta société", size=58),
       hook_layer=dict(clip='mt_valletta', top=.5, bottom=.75, y0=660),
-      pops=[dict(kind='slam', t=522.74, t1=525.3, text="Pourquoi pas *N°1* ?"),
-            dict(kind='chips', t=526.3, t1=529.8, chips=[('brief', 'exploitation', 526.4), ('bank', 'holding', 527.0), ('doc', 'audits', 527.6)]),
+      pops=[dict(kind='chips', t=526.55, t1=529.8, chips=[('brief', 'exploitation', 526.4), ('bank', 'holding', 527.0), ('doc', 'audits', 527.6)]),
             dict(kind='slam', t=557.5, t1=561.85, text="un costume *sur mesure*", size=96)],
       end=(561.9, "Le <b>top 10 complet</b> est sur la chaîne"),
-      skip=[(511.36, 511.84)],                                   # « les les »
+      skip=[(511.36, 511.84), (522.55, 526.42)],                                   # « les les »
       fix=_m.FIX_FULL + [(r"6 septièmes", "six septièmes"),
                          (r"Taux effectif final 5 ?% en UE avec libre circulation", "Taux effectif final : 5 %, en UE, avec libre circulation")],
       kw=['vraie architecture', 'réels et permanents', 'machine redoutable'],
@@ -154,7 +153,7 @@ SHORTS = [
       ],
       broll=[(449.4, 455.0, 'ad_forest')]),
  # ---------------------------------------------------------------- N°3 Thaïlande
- dict(id='sh08_thailande', src=(568.7, 637.9), hook_dur=3.6,
+ dict(id='sh08_thailande', src=(569.62, 637.9), hook_dur=3.6,
       hook=("N°3 · Top 10 pays 2027", "THAÏLANDE", "la reine du pouvoir d'achat"),
       hook4=dict(text="En Thaïlande, ton euro<br>vaut *jusqu'à 3× plus*"),
       hook_layer=dict(clip='th_morning', top=.5, bottom=.75, y0=660),
@@ -174,13 +173,13 @@ SHORTS = [
       ],
       broll=[(582.1, 588.2, 'th_padthai'), (592.5, 598.0, 'th_money'), (616.6, 620.7, 'th_bangkok'), (630.0, 634.0, 'laptop_close')]),
  # ---------------------------------------------------------------- N°2 Dubaï
- dict(id='sh09_dubai', src=(638.3, 703.4), hook_dur=4.4,
+ dict(id='sh09_dubai', src=(639.95, 703.4), hook_dur=3.6,
       hook=("N°2 · Top 10 pays 2027", "DUBAÏ", "seulement deuxième ?"),
-      hook4=dict(text="*0 %* d'impôt sur le revenu…<br>et seulement N°2 ?", size=62),
+      hook4=dict(text="*0 %* d'impôt sur ton revenu…<br>mais à quel prix ?", size=62),
       hook_layer=dict(clip='ae_skyline', top=.5, bottom=.75, y0=660),
       pops=[dict(kind='slam', t=661.45, t1=666.5, text="infrastructures *niveau mondial*", size=92),
             dict(kind='slam', t=697.2, t1=701.3, text="un *outil*, pas un mode de vie", size=88)],
-      end=(701.3, END), skip=[(651.62, 653.36), (668.95, 670.75)], fix=FX, kw=['outil'],
+      end=(701.3, END), skip=[(642.75, 645.75), (651.62, 653.36), (668.95, 670.75)], fix=FX, kw=['outil'],
       cards=[
         sk((645.9, 661.4), [('text', 'Impôt sur le revenu', 540, 400, 58, 648.2), ('text', '0 %', 540, 570, 180, 648.6, MV),
             ('text', 'Impôt sur les sociétés', 540, 810, 58, 654.6), ('text', '9 %', 540, 980, 180, 655.0, M),
