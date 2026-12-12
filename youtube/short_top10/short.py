@@ -214,7 +214,7 @@ def hook3_html(h, dur):
             coins += f'<div class="coin" style="left:{x0}px;top:{y0}px;animation:cin .3s ease {.35 + k * .05:.2f}s both">€</div>'
     cnt = ''.join(f'<span class="cn" style="animation-delay:{T["coins"] + k * T["step"] + .6:.2f}s">+{k + 1}/7</span>' for k in range(6))
     return HEAD + f"""
-.veil{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,8,46,0) 34%,rgba(13,8,46,.55) 50%,rgba(13,8,46,.72) 100%);
+.veil{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,8,46,0) 36%,rgba(13,8,46,.38) 50%,rgba(13,8,46,.55) 100%);
   animation:fi .4s ease both, o2 .3s ease {dur - .3:.2f}s forwards}}
 .all{{position:absolute;inset:0;animation:o2 .3s ease {dur - .3:.2f}s forwards}}
 .pnl{{position:absolute;inset:0;transform-origin:540px 1170px;transform:scale(1.22)}}
@@ -229,6 +229,7 @@ def hook3_html(h, dur):
   background:linear-gradient(90deg,#F7F7F7 0 50%,#CF142B 50% 100%)}}
 .flag b{{position:absolute;left:30px;top:38px;width:46px;height:46px;background:
   linear-gradient(#9A9A9A,#9A9A9A) center/14px 46px no-repeat,linear-gradient(#9A9A9A,#9A9A9A) center/46px 14px no-repeat;outline:3px solid #CF142B;outline-offset:-1px}}
+.flag.vid{{background:transparent}}
 .ring{{position:absolute;left:250px;top:1170px;width:0;height:0;animation:spin 12s linear infinite}}
 .st{{position:absolute;left:-14px;top:-16px;font-size:28px;color:#FFCC00;text-shadow:0 0 10px rgba(255,204,0,.6);opacity:0;animation:fi .3s ease both}}
 .me{{left:830px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}}
@@ -258,7 +259,7 @@ def hook3_html(h, dur):
 </style></head><body><div class="veil"></div><div class="all">
 <div class="ttl"><div class="ey">{h.get('eyebrow', 'Malte')}</div><div class="h1">{title}</div></div>
 <div class="pnl"><div class="path"></div>
-<div class="node flag"><b></b></div><div class="ring">{stars}</div>
+{'<div class="node flag vid"></div>' if h.get('disc') else '<div class="node flag"><b></b></div>'}<div class="ring">{stars}</div>
 <div class="node me" style="animation:pop .5s cubic-bezier(.3,1.4,.5,1) .45s both{''.join(f', bump .25s ease {T["coins"] + k * T["step"] + .55:.2f}s' for k in range(6))}"><img src="file://{SK.PHOTOS}/{h.get('icon', 'brief')}.png"></div>
 <div class="lab" style="left:250px">{h['left']}</div><div class="lab" style="left:830px">{h['right']}</div>
 {coins}<div class="cnt">{cnt}</div></div>
@@ -466,12 +467,23 @@ def stage_compose(ep, o, segs, total, its, preview=False):
                 qi = f - round((hook2_t(ep['hook2'])[0] + .02) * FPS)
                 if 0 <= qi < 6: z += .06 * (1 - qi / 6)
         frame = cv2.warpAffine(cam, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, 700 * (1 - z)]]), (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-        hl = ep.get('hook_layer')
-        if MOTION and hl and f < round(ep['hook_dur'] * FPS):
+        hl = ep.get('hook_layer'); n_h = round(ep.get('hook_dur', 0) * FPS)
+        if MOTION and hl and f < n_h:
             if 'hl' not in caps: caps['hl'] = E.Clip(hl['clip']); caps['hl_a'] = np.linspace(hl['top'], hl['bottom'], Hh, dtype=np.float32)[:, None, None]
-            n_h = round(ep['hook_dur'] * FPS); env = min(1, (f + 1) / 4, (n_h - f) / 8)
+            env = min(1, (f + 1) / 4, (n_h - f) / 8)
             fl = broll_frame(caps['hl'], f, n_h).astype(np.float32); al = caps['hl_a'] * env
             frame = (frame.astype(np.float32) * (1 - al) + fl * al).astype(np.uint8)
+        hd = ep.get('hook_disc')
+        if MOTION and hd and f < n_h:                                   # vraie vidéo (drapeau) dans le médaillon de l'animation
+            if 'hd' not in caps:
+                caps['hd'] = E.Clip(hd['clip']); r = hd['r']; yy, xx = np.mgrid[-r:r, -r:r]
+                caps['hd_m'] = np.clip(r - np.sqrt(xx ** 2 + yy ** 2) + .5, 0, 1).astype(np.float32)[:, :, None]
+            r = hd['r']; img = E.grade(caps['hd'].read()); h_, w_ = img.shape[:2]
+            img = cv2.resize(img[:, (w_ - h_) // 2:(w_ + h_) // 2], (2 * r, 2 * r), interpolation=cv2.INTER_AREA).astype(np.float32)
+            t = f / FPS; env = min(1, max(0, (t - hd['t0']) / .35), (n_h - f) / 8)
+            m = caps['hd_m'] * env; y0, x0 = hd['cy'] - r, hd['cx'] - r
+            reg = frame[y0:y0 + 2 * r, x0:x0 + 2 * r].astype(np.float32)
+            frame = frame.copy(); frame[y0:y0 + 2 * r, x0:x0 + 2 * r] = (img * m + reg * (1 - m)).astype(np.uint8)
         ii = next((i for i, (a, b, _, _) in enumerate(its) if a <= f < b), None)
         if ii is not None:
             a, b, kind, key = its[ii]
