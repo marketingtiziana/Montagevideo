@@ -14,7 +14,7 @@ FX = _m.FIX_FULL
 SHORTS = [
  dict(id='sh01_malte', src=(499.75, 565.2), hook_dur=3.8, longwords=False,
       hook=("N°4 · Top 10 pays 2027", "MALTE", "35 % d'impôt… ou 5 % ?"),
-      hook2=dict(tag="N°4 · Top 10 pays 2027", lines=("Ce pays de l'UE rend", "6/7", "de l'impôt de ta société"),
+      hook2=dict(lines=("Ce pays de l'UE rend", "6/7", "de l'impôt de ta société"),
                  kicker="…alors pourquoi il n'est que <b>N°4</b> ?"),
       pops=[dict(kind='slam', t=522.74, t1=525.3, text="Pourquoi pas *N°1* ?"),
             dict(kind='chips', t=526.3, t1=529.8, chips=[('brief', 'exploitation', 526.4), ('bank', 'holding', 527.0), ('doc', 'audits', 527.6)]),

@@ -127,42 +127,75 @@ def hook_html(h, dur):
 <div class="sub">{words(sub, .75, .12)}</div></div><i id="m"></i><script>document.fonts.ready.then(()=>{{const b=document.querySelector('.big'),s=document.querySelector('.sheet');
 if(s.offsetWidth>980)b.style.fontSize=(150*870/(s.offsetWidth-108)).toFixed(0)+'px';window.READY=true}});</script></body></html>"""
 
+def hook2_t(h):
+    """Instants clés de l'accroche v2 : (claque du chiffre géant, relance)."""
+    t2 = .1 + len(h['lines'][0].split()) * .1 + .1
+    return t2, t2 + .75 + len(h['lines'][2].split()) * .06 + .2
+
 def hook2_html(h, dur):
-    """Accroche v2 : voile sombre, tag, 3 lignes qui claquent mot à mot (ligne 2 géante sur papier déchiré), relance en pastille."""
-    l1, l2, l3 = h['lines']; kick = h.get('kicker', '')
-    w1 = ' '.join(f'<span class="sl" style="animation-delay:{.12 + i * .09:.2f}s">{w}</span>' for i, w in enumerate(l1.split()))
-    t2 = .12 + len(l1.split()) * .09 + .05
-    w3 = ' '.join(f'<span class="sl s3" style="animation-delay:{t2 + .45 + i * .07:.2f}s">{w}</span>' for i, w in enumerate(l3.split()))
-    tk = max(1.55, t2 + .45 + len(l3.split()) * .07 + .25)
+    """Accroche v2 « qui en jette » : typo XXL en capitales révélée ligne à ligne, chiffre géant en dégradé lumineux avec échos,
+    onde de choc + étincelles + secousse à l'impact, reflet qui balaie, surligneur violet, relance en verre dépoli avec curseur."""
+    l1, l2, l3 = h['lines']; kick = h.get('kicker', ''); t2, tk = hook2_t(h)
+    w1 = ' '.join(f'<span class="m"><span class="r" style="animation-delay:{.1 + i * .1:.2f}s">{w}</span></span>' for i, w in enumerate(l1.split()))
+    w3 = ' '.join(f'<span class="m"><span class="r" style="animation-delay:{t2 + .55 + i * .06:.2f}s">{w}</span></span>' for i, w in enumerate(l3.split()))
+    sparks = ''.join(f'<i class="sp" style="--a:{k * 30 + 8}deg;--d:{230 + (k * 37) % 90}px"></i>' for k in range(12))
     return HEAD + f"""
-.veil{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,8,46,0) 30%,rgba(13,8,46,.55) 52%,rgba(13,8,46,.82) 100%);
-  animation:fi .25s ease both, out2 .3s ease {dur - .3:.2f}s forwards}}
-.wrap{{position:absolute;left:50%;top:1110px;transform:translate(-50%,-50%);width:1000px;text-align:center;animation:out .3s ease {dur - .3:.2f}s forwards}}
-.tag{{display:inline-block;padding:10px 24px;border-radius:40px;background:{SK.V};color:#fff;font-size:30px;font-weight:650;letter-spacing:.06em;
-  text-transform:uppercase;box-shadow:0 10px 24px rgba(13,8,46,.35);animation:pop .4s cubic-bezier(.3,1.5,.5,1) 0s both}}
-.l1{{margin-top:26px;font-size:76px;font-weight:750;color:#fff;line-height:1.05;letter-spacing:-.02em;text-shadow:0 6px 30px rgba(0,0,0,.55)}}
-.sheet{{margin-top:18px;padding:6px 60px 22px;transform:rotate(-3deg);animation:slap .5s cubic-bezier(.16,1,.3,1) {t2:.2f}s both}}
-.big{{position:relative;font-size:230px;font-weight:800;letter-spacing:-.04em;color:{SK.INK};line-height:1}}
-.big:after{{content:'';position:absolute;left:4%;right:4%;bottom:-6px;height:16px;border-radius:8px;background:{SK.V};transform-origin:left;
-  animation:ul .45s cubic-bezier(.16,1,.3,1) {t2 + .35:.2f}s both}}
-.l3{{margin-top:22px;font-size:62px;font-weight:700;color:#fff;line-height:1.12;text-shadow:0 6px 30px rgba(0,0,0,.55)}}
-.kick{{display:inline-block;margin-top:34px;padding:16px 30px;border-radius:22px;background:#fff;color:{SK.INK};font-size:48px;font-weight:700;
-  box-shadow:0 16px 36px rgba(0,0,0,.35);animation:kin .55s cubic-bezier(.3,1.4,.5,1) {tk:.2f}s both, wig 1.2s ease-in-out {tk + .6:.2f}s infinite}}
-.kick b{{color:{SK.V}}}
-.sl{{display:inline-block;animation:sl .38s cubic-bezier(.2,1.6,.4,1) both}}
-@keyframes sl{{from{{opacity:0;transform:scale(1.9) rotate(-4deg)}}to{{opacity:1;transform:none}}}}
-@keyframes pop{{from{{opacity:0;transform:scale(.7)}}}}
-@keyframes fi{{from{{opacity:0}}}}
-@keyframes slap{{from{{opacity:0;transform:rotate(-9deg) scale(1.6)}}}}
-@keyframes ul{{from{{transform:scaleX(0)}}}}
-@keyframes kin{{from{{opacity:0;transform:translateY(60px) scale(.85)}}}}
-@keyframes wig{{0%,100%{{transform:rotate(0)}}50%{{transform:rotate(-1.6deg) scale(1.03)}}}}
-@keyframes out{{to{{opacity:0;transform:translate(-50%,-50%) scale(.94)}}}}
-@keyframes out2{{to{{opacity:0}}}}
-</style></head><body><div class="veil"></div><div class="wrap"><div class="tag">{h['tag']}</div><div class="l1">{w1}</div>
-<div class="sheet"><div class="big">{l2}</div></div><div class="l3">{w3}</div>{f'<div class="kick">{kick}</div>' if kick else ''}</div>
-<i id="m"></i><script>document.fonts.ready.then(()=>{{const b=document.querySelector('.big'),s=document.querySelector('.sheet');
-if(s.offsetWidth>990)b.style.fontSize=(230*870/(s.offsetWidth-120)).toFixed(0)+'px';window.READY=true}});</script></body></html>"""
+.veil{{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 62%,rgba(13,8,46,.92) 0%,rgba(13,8,46,.78) 45%,rgba(13,8,46,.05) 85%);
+  animation:fi .3s ease both, o2 .3s ease {dur - .3:.2f}s forwards}}
+.glow{{position:absolute;left:50%;top:1080px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;
+  background:radial-gradient(circle,rgba(91,75,255,.55),rgba(91,75,255,0) 65%);animation:gl .8s ease {t2:.2f}s both}}
+.wrap{{position:absolute;left:50%;top:1090px;transform:translate(-50%,-50%);width:1040px;text-align:center;animation:out .3s ease {dur - .3:.2f}s forwards}}
+.shk{{animation:shk .34s linear {t2 + .02:.2f}s both}}
+.m{{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .06em}}
+.r{{display:inline-block;animation:rv .5s cubic-bezier(.16,1,.3,1) both}}
+.l1{{font-size:80px;font-weight:800;color:#fff;letter-spacing:-.01em;text-transform:uppercase;line-height:1.02}}
+.bw{{position:relative;height:390px;margin:10px 0 4px}}
+.big{{position:absolute;left:0;right:0;top:0;font-size:400px;font-weight:900;letter-spacing:-.05em;line-height:1;white-space:nowrap}}
+.big.f{{background:linear-gradient(100deg,#fff 0%,#fff 38%,#E6E1FF 45%,#ffffff 50%,#C9C2FF 56%,#fff 64%,#fff 100%);background-size:300% 100%;
+  background-position:100% 0;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 34px rgba(91,75,255,.95)) drop-shadow(0 12px 30px rgba(0,0,0,.5));
+  animation:sm .55s cubic-bezier(.2,1.5,.35,1) {t2:.2f}s both, sh 1.1s ease {t2 + .55:.2f}s both}}
+.big.e{{color:transparent;-webkit-text-stroke:3px rgba(169,159,255,.9);animation:ec .9s cubic-bezier(.16,1,.3,1) both}}
+.ring{{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:14px solid {SK.LAV};
+  opacity:0;animation:rg .7s cubic-bezier(.16,1,.3,1) {t2 + .05:.2f}s both}}
+.sp{{position:absolute;left:50%;top:50%;width:46px;height:8px;margin:-4px 0 0 -23px;border-radius:4px;background:#fff;opacity:0;
+  transform:rotate(var(--a)) translateX(0);animation:spk .55s cubic-bezier(.16,1,.3,1) {t2 + .05:.2f}s both}}
+.l3{{margin-top:10px;font-size:64px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:-.005em}}
+.hl{{position:relative;display:inline-block;padding:6px 22px 12px}}
+.hl:before{{content:'';position:absolute;inset:0;background:{SK.V};border-radius:14px;transform:skew(-6deg) scaleX(0);transform-origin:left;
+  box-shadow:0 14px 34px rgba(91,75,255,.55);animation:hl .45s cubic-bezier(.16,1,.3,1) {t2 + .45:.2f}s both}}
+.hl span.m{{position:relative}}
+.kick{{display:inline-flex;align-items:center;gap:6px;margin-top:40px;padding:18px 30px;border-radius:24px;background:rgba(255,255,255,.14);
+  border:2px solid rgba(255,255,255,.35);backdrop-filter:blur(14px);font-size:52px;font-weight:650;color:#fff;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);animation:kin .5s cubic-bezier(.3,1.4,.5,1) {tk:.2f}s both}}
+.kick b{{color:#C9C2FF;font-weight:800}}
+.cur{{display:inline-block;width:5px;height:48px;background:#fff;margin-left:4px;animation:bl .8s steps(1) {tk:.2f}s infinite}}
+@keyframes fi{{from{{opacity:0}}}} @keyframes o2{{to{{opacity:0}}}}
+@keyframes rv{{from{{transform:translateY(110%)}}}}
+@keyframes sm{{0%{{opacity:0;transform:scale(2.6)}}55%{{opacity:1}}100%{{transform:scale(1)}}}}
+@keyframes sh{{to{{background-position:0% 0}}}}
+@keyframes ec{{0%{{opacity:0;transform:scale(1)}}25%{{opacity:.9}}100%{{opacity:0;transform:scale(var(--s))}}}}
+@keyframes rg{{0%{{opacity:0;transform:scale(.3)}}8%{{opacity:1;transform:scale(.4)}}100%{{opacity:0;transform:scale(3.4);border-width:2px}}}}
+@keyframes spk{{0%{{opacity:0;transform:rotate(var(--a)) translateX(60px)}}8%{{opacity:1;transform:rotate(var(--a)) translateX(80px)}}100%{{opacity:0;transform:rotate(var(--a)) translateX(var(--d))}}}}
+@keyframes gl{{from{{opacity:0;transform:scale(.4)}}}}
+@keyframes shk{{0%,100%{{transform:none}}15%{{transform:translate(-14px,8px) rotate(-.8deg)}}35%{{transform:translate(12px,-6px) rotate(.6deg)}}
+  55%{{transform:translate(-8px,4px)}}75%{{transform:translate(5px,-2px)}}}}
+@keyframes hl{{to{{transform:skew(-6deg) scaleX(1)}}}}
+@keyframes kin{{from{{opacity:0;transform:translateY(50px) scale(.9)}}}}
+@keyframes bl{{50%{{opacity:0}}}}
+@keyframes out{{to{{opacity:0;transform:translate(-50%,-50%) scale(1.06)}}}}
+</style></head><body><div class="veil"></div><div class="glow"></div>
+<div class="wrap"><div class="shk">
+<div class="l1">{w1}</div>
+<div class="bw"><div class="ring"></div>{sparks}
+<div class="big e" style="--s:1.35;animation-delay:{t2 + .08:.2f}s">{l2}</div><div class="big e" style="--s:1.7;animation-delay:{t2 + .16:.2f}s">{l2}</div>
+<div class="big f">{l2}</div></div>
+<div class="l3"><span class="hl">{w3}</span></div>
+{f'<div class="kick">{kick}<span class="cur"></span></div>' if kick else ''}
+</div></div>
+<i id="m"></i><script>document.fonts.ready.then(()=>{{const b=document.querySelector('.big.f');if(b.scrollWidth>1000)
+document.querySelectorAll('.big').forEach(e=>e.style.fontSize=(400*1000/b.scrollWidth).toFixed(0)+'px');
+const l=document.querySelector('.l3 .hl');if(l.offsetWidth>1020)document.querySelector('.l3').style.fontSize=(64*1000/l.offsetWidth).toFixed(0)+'px';
+window.READY=true}});</script></body></html>"""
 
 def pop_html(p, dur):
     """Habillage caméra : 'slam' (mots qui claquent, *mot* sur papier déchiré) ou 'chips' (pastilles icône + légende en cascade)."""
@@ -359,6 +392,9 @@ def stage_compose(ep, o, segs, total, its, preview=False):
         if MOTION:                                                    # coup de zoom à chaque changement de plan (plus fort à l'ouverture)
             q = f - starts[k]; amp = .16 if k == 0 else .07; n_ = 10 if k == 0 else 5
             if q < n_: z += amp * (1 - ease5((q + 1) / (n_ + 1)))
+            if ep.get('hook2'):
+                qi = f - round((hook2_t(ep['hook2'])[0] + .02) * FPS)
+                if 0 <= qi < 6: z += .06 * (1 - qi / 6)
         frame = cv2.warpAffine(cam, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, 700 * (1 - z)]]), (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         ii = next((i for i, (a, b, _, _) in enumerate(its) if a <= f < b), None)
         if ii is not None:
@@ -396,6 +432,7 @@ def stage_compose(ep, o, segs, total, its, preview=False):
 # ------------------------------------------------------------------ bruitages (whoosh sur les transitions, « pop » sur les apparitions)
 SFX_DEF = {'whoosh': ('anoisesrc=c=brown:a=0.65:d=0.62', 'highpass=f=140,lowpass=f=1700,afade=t=in:d=0.12:curve=qsin,afade=t=out:st=0.28:d=0.32:curve=qsin,aecho=0.8:0.85:70:0.35'),
            'pop': ("aevalsrc='0.6*sin(2*PI*(560-170*t/0.15)*t)*exp(-t*15)':d=0.18", 'lowpass=f=3500'),
+           'boom': ("aevalsrc='0.9*sin(2*PI*(95-45*t/0.6)*t)*exp(-t*5)':d=0.7", 'lowpass=f=900,aecho=0.6:0.5:40:0.25'),
            'slap': ("aevalsrc='0.7*sin(2*PI*(180-60*t/0.2)*t)*exp(-t*12)':d=0.3", 'lowpass=f=1800')}
 
 def sfx_events(ep, o, total, its):
@@ -404,9 +441,9 @@ def sfx_events(ep, o, total, its):
         if a > 0: ev.append((a / FPS - .12, 'whoosh'))
         if b < total and not any(x == b for x, *_ in its): ev.append(((b - TF) / FPS - .05, 'whoosh'))
     if ep.get('hook2'):
-        h = ep['hook2']; t2 = .12 + len(h['lines'][0].split()) * .09 + .05
-        ev += [(0.0, 'whoosh'), (t2 + .05, 'slap')]
-        if h.get('kicker'): ev.append((max(1.55, t2 + .45 + len(h['lines'][2].split()) * .07 + .25), 'pop'))
+        h = ep['hook2']; t2, tk = hook2_t(h)
+        ev += [(0.0, 'whoosh'), (t2 + .03, 'boom'), (t2 + .45, 'whoosh')]
+        if h.get('kicker'): ev.append((tk, 'pop'))
     for p in ep.get('pops', ()):
         if p['kind'] == 'chips': ev += [(o(c[2]), 'pop') for c in p['chips']]
         else: ev.append((o(p['t']) + .05, 'slap'))
@@ -424,7 +461,7 @@ def stage_sfx(ep, o, total, its):
         x = rd(f_); lib[k] = x / max(1e-6, np.abs(x).max())
     v = rd(os.path.join(d, 'voice.wav')); n = len(v)
     vb = v[:n // 4800 * 4800].reshape(-1, 4800); vr = np.sqrt((vb ** 2).mean(1)); vs = vr[vr > np.percentile(vr, 40)].mean() * 1.41
-    gain = {'whoosh': 10 ** (-9 / 20), 'pop': 10 ** (-8 / 20), 'slap': 10 ** (-9 / 20)}
+    gain = {'boom': 10 ** (-6 / 20), 'whoosh': 10 ** (-9 / 20), 'pop': 10 ** (-8 / 20), 'slap': 10 ** (-9 / 20)}
     out = np.zeros(n + SR, np.float32)
     for t, k in sfx_events(ep, o, total, its):
         i = max(0, int(t * SR)); x = lib[k] * vs * gain[k]; out[i:i + len(x)] += x[:len(out) - i]
