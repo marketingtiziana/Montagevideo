@@ -14,7 +14,7 @@ FX = _m.FIX_FULL
 SHORTS = [
  dict(id='sh01_malte', src=(499.75, 565.2), hook_dur=3.8, longwords=False,
       hook=("N°4 · Top 10 pays 2027", "MALTE", "35 % d'impôt… ou 5 % ?"),
-      hook4=dict(text="Malte te rembourse jusqu'à *6/7*<br>de l'impôt de ta société"),
+      hook4=dict(text="Malte te rembourse jusqu'à *6/7*<br>de l'impôt de ta société", size=58),
       hook_layer=dict(clip='mt_valletta', top=.5, bottom=.75, y0=660),
       pops=[dict(kind='slam', t=522.74, t1=525.3, text="Pourquoi pas *N°1* ?"),
             dict(kind='chips', t=526.3, t1=529.8, chips=[('brief', 'exploitation', 526.4), ('bank', 'holding', 527.0), ('doc', 'audits', 527.6)]),
@@ -176,7 +176,7 @@ SHORTS = [
  # ---------------------------------------------------------------- N°2 Dubaï
  dict(id='sh09_dubai', src=(638.3, 703.4), hook_dur=4.4,
       hook=("N°2 · Top 10 pays 2027", "DUBAÏ", "seulement deuxième ?"),
-      hook4=dict(text="*0 %* d'impôt sur le revenu…<br>et seulement N°2 ?"),
+      hook4=dict(text="*0 %* d'impôt sur le revenu…<br>et seulement N°2 ?", size=62),
       hook_layer=dict(clip='ae_skyline', top=.5, bottom=.75, y0=660),
       pops=[dict(kind='slam', t=661.45, t1=666.5, text="infrastructures *niveau mondial*", size=92),
             dict(kind='slam', t=697.2, t1=701.3, text="un *outil*, pas un mode de vie", size=88)],

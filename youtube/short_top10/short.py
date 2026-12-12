@@ -206,10 +206,10 @@ def hook4_html(h, dur):
     import re
     txt = re.sub(r'\*(.+?)\*', r'<em>\1</em>', h['text'])
     return HEAD + f"""
-.box{{position:absolute;left:50%;top:{h.get('y', 1060)}px;transform:translate(-50%,-50%);width:900px;padding:44px 52px;border-radius:30px;
+.box{{position:absolute;left:50%;top:{h.get('y', 1060)}px;transform:translate(-50%,-50%);width:max-content;max-width:1010px;padding:40px 50px;border-radius:30px;
   background:rgba(255,255,255,.97);box-shadow:0 24px 60px rgba(13,8,46,.35);text-align:center;
   animation:inn .6s cubic-bezier(.16,1,.3,1) .1s both, out .3s ease {dur - .3:.2f}s forwards}}
-.box p{{margin:0;font-size:{h.get('size', 68)}px;font-weight:650;line-height:1.16;letter-spacing:-.015em;color:{SK.INK}}}
+.box p{{margin:0;white-space:nowrap;font-size:{h.get('size', 64)}px;font-weight:650;line-height:1.16;letter-spacing:-.015em;color:{SK.INK}}}
 .box em{{font-style:normal;color:{SK.V}}}
 @keyframes inn{{from{{opacity:0;transform:translate(-50%,-50%) translateY(40px) scale(.96)}}}}
 @keyframes out{{to{{opacity:0}}}}
