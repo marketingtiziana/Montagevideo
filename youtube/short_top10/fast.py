@@ -2,7 +2,7 @@
 """Version « rythme rapide » d'un short déjà rendu.
 
 1. raccourcit les respirations restantes dans la voix (pauses > MAXP ramenées à KEEP) ;
-2. accélère l'ensemble (voix en time-stretch Rubber Band : hauteur conservée) ;
+2. accélère l'ensemble (voix en time-stretch Rubber Band R3 : hauteur et timbre conservés) ;
 3. la musique n'est pas accélérée : elle est simplement recalée sur la nouvelle durée.
 Usage : python3 fast.py sh01_malte [vitesse=1.2]
 """
@@ -11,7 +11,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS, SR = 25, 48000
-MAXP, KEEP = 0.12, 0.08            # pause max tolérée / pause conservée (s)
+MAXP, KEEP = 0.10, 0.06            # pause max tolérée / pause conservée (s)
 
 def rd(p):
     raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
@@ -28,7 +28,7 @@ def keeps(voice, nframes):
     n = min(nframes, len(voice) // hop)
     rms = np.sqrt((voice[:n * hop].reshape(n, hop) ** 2).mean(1))
     db = 20 * np.log10(rms + 1e-9)
-    thr = np.percentile(db[db > -80], 70) - 20          # 20 dB sous le niveau de parole
+    thr = np.percentile(db[db > -80], 70) - 18          # 18 dB sous le niveau de parole
     sil = db < thr
     cut, i = [], 0
     while i < n:
@@ -72,20 +72,21 @@ def main(sid, speed):
     ks = keeps(voice, nfr)
     kept = sum(e - a for a, e in ks)
     print(f'{sid}: {nfr / FPS:.1f}s -> pauses resserrées {kept / FPS:.1f}s ({len(ks) - 1} coupes) -> x{speed} = {kept / FPS / speed:.1f}s')
-    # voix recoupée (fondus 6 ms), puis time-stretch
-    hop = SR // FPS; f = int(.006 * SR); r = np.linspace(0, 1, f, dtype=np.float32); vv = []
+    # voix recoupée (fondus 15 ms), puis time-stretch Rubber Band R3 (moteur « fine », le plus propre sur la voix)
+    hop = SR // FPS; f = int(.015 * SR); r = np.linspace(0, 1, f, dtype=np.float32); vv = []
     for a, e in ks:
         s = voice[a * hop:e * hop].copy()
         if len(s) > 2 * f: s[:f] *= r; s[-f:] *= r[::-1]
         vv.append(s)
     tmp = os.path.join(b, 'fast'); os.makedirs(tmp, exist_ok=True)
     wr(os.path.join(tmp, 'v_cut.wav'), np.concatenate(vv))
+    subprocess.run(['rubberband', '-3', '-q', '-T', str(speed), os.path.join(tmp, 'v_cut.wav'), os.path.join(tmp, 'v_st.wav')], check=True)
     dur = kept / FPS / speed; n = int(dur * SR)
     m = music[:n].copy(); m[-2 * SR:] *= np.linspace(1, 0, 2 * SR); wr(os.path.join(tmp, 'm.wav'), m)
-    fc = (f"[0:a]rubberband=tempo={speed}:transients=crisp:pitchq=quality,apad,atrim=0:{dur:.3f},asplit=2[v][vk];"
+    fc = (f"[0:a]apad,atrim=0:{dur:.3f},asplit=2[v][vk];"
           "[1:a][vk]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=600[md];"
           "[v][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.0:LRA=9")
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', os.path.join(tmp, 'v_cut.wav'), '-i', os.path.join(tmp, 'm.wav'),
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', os.path.join(tmp, 'v_st.wav'), '-i', os.path.join(tmp, 'm.wav'),
                     '-filter_complex', fc, '-ar', str(SR), os.path.join(tmp, 'mix.wav')], check=True)
     # image : on garde les mêmes intervalles, puis accélération et rééchantillonnage à 25 i/s
     sel = '+'.join(f'between(n,{a},{e - 1})' for a, e in ks)
