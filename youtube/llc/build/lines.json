@@ -1,0 +1,441 @@
+{
+ "voice": "kael",
+ "lines": [
+  {
+   "id": "S01",
+   "ch": 0,
+   "text": "Tout le monde parle de LLC.",
+   "s": 0.6,
+   "e": 1.852
+  },
+  {
+   "id": "S02",
+   "ch": 0,
+   "text": "Les entrepreneurs en parlent. Les influenceurs la recommandent. Les vidéos YouTube la présentent comme une solution miracle.",
+   "s": 2.272,
+   "e": 8.538
+  },
+  {
+   "id": "S03",
+   "ch": 0,
+   "text": "Mais combien savent réellement pourquoi ils en ont une ?",
+   "s": 8.958,
+   "e": 11.125
+  },
+  {
+   "id": "S04",
+   "ch": 0,
+   "text": "Aujourd'hui, on déconstruit le réflexe le plus répandu chez les entrepreneurs francophones : « tout le monde a une LLC, donc j'en veux une ».",
+   "s": 15.545,
+   "e": 22.879
+  },
+  {
+   "id": "S05",
+   "ch": 0,
+   "text": "Et on va voir comment choisir une structure selon ta résidence, et pas selon la mode.",
+   "s": 23.299,
+   "e": 27.85
+  },
+  {
+   "id": "S06",
+   "ch": 0,
+   "text": "Petite précision avant de commencer : cette vidéo est informative. Elle ne remplace pas un conseil juridique ou fiscal adapté à ta situation.",
+   "s": 28.27,
+   "e": 37.405
+  },
+  {
+   "id": "S07",
+   "ch": 1,
+   "text": "Chapitre un. Le piège de la mode.",
+   "s": 38.555,
+   "e": 40.279
+  },
+  {
+   "id": "S08",
+   "ch": 1,
+   "text": "Le scénario est presque toujours le même.",
+   "s": 40.699,
+   "e": 42.255
+  },
+  {
+   "id": "S09",
+   "ch": 1,
+   "text": "Un entrepreneur voit passer une vidéo. Puis une deuxième. Puis un ami lui dit qu'il a ouvert sa LLC en quelques jours, en ligne.",
+   "s": 42.675,
+   "e": 49.376
+  },
+  {
+   "id": "S10",
+   "ch": 1,
+   "text": "Et très vite, la question n'est plus « est-ce que c'est adapté à ma situation ? », mais « dans quel État américain je l'ouvre ? ».",
+   "s": 49.796,
+   "e": 55.632
+  },
+  {
+   "id": "S11",
+   "ch": 1,
+   "text": "C'est du mimétisme entrepreneurial. On copie la structure de quelqu'un d'autre, sans copier sa situation.",
+   "s": 56.052,
+   "e": 61.333
+  },
+  {
+   "id": "S12",
+   "ch": 1,
+   "text": "Or une structure juridique, ce n'est pas un vêtement à la mode. C'est un choix qui engage ta fiscalité, tes obligations déclaratives et parfois ta responsabilité pendant des années.",
+   "s": 61.753,
+   "e": 71.243
+  },
+  {
+   "id": "S13",
+   "ch": 1,
+   "text": "Et le problème, c'est que la personne que tu copies n'a peut-être ni ta résidence, ni ton activité, ni tes clients.",
+   "s": 71.663,
+   "e": 78.688
+  },
+  {
+   "id": "S14",
+   "ch": 2,
+   "text": "Chapitre deux. Ce qu'une LLC est réellement.",
+   "s": 79.838,
+   "e": 82.82
+  },
+  {
+   "id": "S15",
+   "ch": 2,
+   "text": "LLC, c'est l'abréviation de Limited Liability Company : une société à responsabilité limitée, créée selon le droit d'un État américain.",
+   "s": 83.24,
+   "e": 91.04
+  },
+  {
+   "id": "S16",
+   "ch": 2,
+   "text": "Pas selon un droit fédéral unique : chaque État a sa propre loi, ses propres frais et ses propres formalités.",
+   "s": 91.46,
+   "e": 97.395
+  },
+  {
+   "id": "S17",
+   "ch": 2,
+   "text": "Côté fiscal américain, une LLC n'a pas de statut figé. Par défaut, une LLC à associé unique est traitée comme une entité dite « disregarded » : l'administration américaine ne la voit pas, elle regarde directement son propriétaire.",
+   "s": 97.815,
+   "e": 113.278
+  },
+  {
+   "id": "S18",
+   "ch": 2,
+   "text": "Avec plusieurs associés, elle est traitée par défaut comme une société de personnes. Et elle peut aussi choisir d'être imposée comme une société de capitaux.",
+   "s": 113.698,
+   "e": 122.781
+  },
+  {
+   "id": "S19",
+   "ch": 2,
+   "text": "Retiens bien cette idée : la LLC est une coquille juridique. Ce qui se passe fiscalement dépend de la façon dont chaque pays la regarde.",
+   "s": 123.201,
+   "e": 131.017
+  },
+  {
+   "id": "S20",
+   "ch": 2,
+   "text": "Et c'est là que naît la confusion la plus coûteuse : confondre la structure juridique et la résidence fiscale.",
+   "s": 131.437,
+   "e": 136.696
+  },
+  {
+   "id": "S21",
+   "ch": 2,
+   "text": "Créer une société dans un pays, ce n'est pas déménager fiscalement dans ce pays. Ta société peut être immatriculée au Wyoming, toi, tu restes résident là où tu vis réellement.",
+   "s": 137.116,
+   "e": 148.15
+  },
+  {
+   "id": "S22",
+   "ch": 2,
+   "text": "Donc non : une LLC ne rend pas tes revenus automatiquement non imposables. Même quand une LLC détenue par un non-résident ne paie pas d'impôt fédéral américain, faute d'activité et de revenus imposables aux États-Unis, ça ne dit rien de ce que ton propre pays va te réclamer.",
+   "s": 148.57,
+   "e": 164.485
+  },
+  {
+   "id": "S23",
+   "ch": 3,
+   "text": "Chapitre trois. Le facteur que tout le monde oublie : ta résidence.",
+   "s": 165.635,
+   "e": 169.834
+  },
+  {
+   "id": "S24",
+   "ch": 3,
+   "text": "C'est le cœur du sujet. La même LLC peut produire des résultats radicalement différents selon l'endroit où tu es résident fiscal.",
+   "s": 170.254,
+   "e": 177.727
+  },
+  {
+   "id": "S25",
+   "ch": 3,
+   "text": "Premier cas : tu es résident fiscal français.",
+   "s": 178.147,
+   "e": 180.124
+  },
+  {
+   "id": "S26",
+   "ch": 3,
+   "text": "La France impose ses résidents sur leurs revenus mondiaux. Ta LLC ne te fait pas sortir de ce cadre.",
+   "s": 180.544,
+   "e": 185.831
+  },
+  {
+   "id": "S27",
+   "ch": 3,
+   "text": "Et surtout, la France applique sa propre analyse : elle compare la LLC aux formes de sociétés françaises pour décider comment l'imposer. Et sa conclusion n'est pas forcément la même que celle des États-Unis.",
+   "s": 186.251,
+   "e": 197.93
+  },
+  {
+   "id": "S28",
+   "ch": 3,
+   "text": "Et si tu diriges ta LLC depuis ton salon à Lyon, la question de la direction effective, et même d'un établissement en France, peut se poser très concrètement.",
+   "s": 198.35,
+   "e": 208.027
+  },
+  {
+   "id": "S29",
+   "ch": 3,
+   "text": "Deuxième cas : tu es résident dans un autre pays européen.",
+   "s": 208.447,
+   "e": 212.33
+  },
+  {
+   "id": "S30",
+   "ch": 3,
+   "text": "Chaque pays a ses propres règles de classification et ses propres dispositifs anti-abus. Ce qui fonctionne pour un résident d'un pays peut être requalifié dans un autre.",
+   "s": 212.75,
+   "e": 221.875
+  },
+  {
+   "id": "S31",
+   "ch": 3,
+   "text": "Troisième cas : tu es réellement résident fiscal aux Émirats arabes unis.",
+   "s": 222.295,
+   "e": 227.099
+  },
+  {
+   "id": "S32",
+   "ch": 3,
+   "text": "Réellement, ça veut dire avec des critères vérifiables : du temps passé sur place, un logement, le centre de tes intérêts. Pas une adresse de façade.",
+   "s": 227.519,
+   "e": 235.843
+  },
+  {
+   "id": "S33",
+   "ch": 3,
+   "text": "Les Émirats n'imposent pas les salaires ni les revenus d'investissement personnels. Mais ils appliquent un impôt sur les sociétés depuis 2023. Et la question devient alors : est-ce qu'une LLC américaine t'apporte quoi que ce soit, ou est-ce qu'elle ajoute juste une couche de complexité ?",
+   "s": 236.263,
+   "e": 252.498
+  },
+  {
+   "id": "S34",
+   "ch": 3,
+   "text": "Quatrième cas : tu changes vraiment de résidence.",
+   "s": 252.918,
+   "e": 255.799
+  },
+  {
+   "id": "S35",
+   "ch": 3,
+   "text": "Là, l'ordre des opérations compte autant que la destination : la date du départ, ce que tu détiens au moment où tu pars, l'endroit où ton activité est réellement pilotée.",
+   "s": 256.219,
+   "e": 265.819
+  },
+  {
+   "id": "S36",
+   "ch": 3,
+   "text": "Quatre situations, une même LLC, et quatre conséquences fiscales différentes. Aucune juridiction n'est avantageuse par magie. Tout dépend de ta situation réelle.",
+   "s": 266.239,
+   "e": 275.979
+  },
+  {
+   "id": "S37",
+   "ch": 4,
+   "text": "Chapitre quatre. Les erreurs qui peuvent coûter cher.",
+   "s": 277.129,
+   "e": 279.739
+  },
+  {
+   "id": "S38",
+   "ch": 4,
+   "text": "Erreur numéro un : créer la LLC avant d'avoir étudié les conséquences dans ton pays de résidence.",
+   "s": 280.159,
+   "e": 285.721
+  },
+  {
+   "id": "S39",
+   "ch": 4,
+   "text": "Erreur numéro deux : confondre le lieu d'incorporation et ta résidence fiscale. L'adresse de ta société au Delaware ne dit rien de l'endroit où tu vis.",
+   "s": 286.141,
+   "e": 294.125
+  },
+  {
+   "id": "S40",
+   "ch": 4,
+   "text": "Erreur numéro trois : ignorer la direction effective. Là où se prennent réellement les décisions, là peut se trouver l'imposition.",
+   "s": 294.545,
+   "e": 301.884
+  },
+  {
+   "id": "S41",
+   "ch": 4,
+   "text": "Erreur numéro quatre : négliger les obligations déclaratives. Aux États-Unis, une LLC à associé unique détenue par un étranger doit déposer chaque année une déclaration spécifique, le formulaire 5472. Et l'oubli peut coûter vingt-cinq mille dollars par formulaire.",
+   "s": 302.304,
+   "e": 318.641
+  },
+  {
+   "id": "S42",
+   "ch": 4,
+   "text": "Et dans ton pays aussi : en France, par exemple, un compte bancaire ouvert à l'étranger doit être déclaré chaque année, sous peine d'amende.",
+   "s": 319.061,
+   "e": 325.727
+  },
+  {
+   "id": "S43",
+   "ch": 4,
+   "text": "Erreur numéro cinq : oublier les règles de transparence et de classification des entités. Ta LLC peut être transparente pour un pays et opaque pour l'autre, avec des conséquences très différentes.",
+   "s": 326.147,
+   "e": 337.899
+  },
+  {
+   "id": "S44",
+   "ch": 4,
+   "text": "Erreur numéro six : sous-estimer le coût de conformité. Frais annuels de l'État, agent enregistré, comptabilité, déclarations, banque : une LLC a un coût récurrent, chaque année.",
+   "s": 338.319,
+   "e": 350.027
+  },
+  {
+   "id": "S45",
+   "ch": 4,
+   "text": "Et l'erreur numéro sept, celle qui résume toutes les autres : croire qu'une LLC permet automatiquement d'éviter l'impôt. Ce n'est pas le cas.",
+   "s": 350.447,
+   "e": 359.26
+  },
+  {
+   "id": "S46",
+   "ch": 5,
+   "text": "Chapitre cinq. Comment choisir intelligemment.",
+   "s": 360.41,
+   "e": 363.304
+  },
+  {
+   "id": "S47",
+   "ch": 5,
+   "text": "Avant de créer quoi que ce soit, pose-toi sept questions, dans cet ordre.",
+   "s": 363.724,
+   "e": 367.462
+  },
+  {
+   "id": "S48",
+   "ch": 5,
+   "text": "Un : où suis-je réellement résident fiscal ?",
+   "s": 367.882,
+   "e": 371.133
+  },
+  {
+   "id": "S49",
+   "ch": 5,
+   "text": "Deux : où mon entreprise est-elle effectivement dirigée ?",
+   "s": 371.553,
+   "e": 374.39
+  },
+  {
+   "id": "S50",
+   "ch": 5,
+   "text": "Trois : où se trouvent mes clients ?",
+   "s": 374.81,
+   "e": 376.339
+  },
+  {
+   "id": "S51",
+   "ch": 5,
+   "text": "Quatre : quelle est la nature exacte de mon activité ?",
+   "s": 376.759,
+   "e": 380.1
+  },
+  {
+   "id": "S52",
+   "ch": 5,
+   "text": "Cinq : dans quels pays mes revenus sont-ils imposables ?",
+   "s": 380.52,
+   "e": 383.816
+  },
+  {
+   "id": "S53",
+   "ch": 5,
+   "text": "Six : quelles obligations déclaratives vais-je devoir respecter, dans chaque pays ?",
+   "s": 384.236,
+   "e": 389.075
+  },
+  {
+   "id": "S54",
+   "ch": 5,
+   "text": "Et sept : quel est le coût réel de cette structure, non pas la première année, mais sur plusieurs années ?",
+   "s": 389.495,
+   "e": 395.253
+  },
+  {
+   "id": "S55",
+   "ch": 5,
+   "text": "Si tu ne sais pas répondre à l'une de ces questions, ce n'est pas le moment de créer une structure. C'est le moment de faire analyser ta situation.",
+   "s": 395.673,
+   "e": 402.538
+  },
+  {
+   "id": "S56",
+   "ch": 5,
+   "text": "La meilleure structure n'est pas la plus populaire. C'est celle qui correspond à ta réalité juridique, fiscale et opérationnelle.",
+   "s": 402.958,
+   "e": 409.974
+  },
+  {
+   "id": "S57",
+   "ch": 6,
+   "text": "Pour conclure.",
+   "s": 411.124,
+   "e": 411.551
+  },
+  {
+   "id": "S58",
+   "ch": 6,
+   "text": "Ne choisis pas une LLC parce que tout le monde en possède une.",
+   "s": 411.971,
+   "e": 414.832
+  },
+  {
+   "id": "S59",
+   "ch": 6,
+   "text": "Choisis une structure parce qu'elle correspond à ta résidence, à ton activité et à ta stratégie.",
+   "s": 415.252,
+   "e": 420.545
+  },
+  {
+   "id": "S60",
+   "ch": 6,
+   "text": "Une bonne optimisation commence par comprendre sa situation, pas par copier celle des autres.",
+   "s": 420.965,
+   "e": 425.446
+  },
+  {
+   "id": "S61",
+   "ch": 6,
+   "text": "Si tu veux faire le point sur ta situation, résidence, activité, structure, réserve un appel avec l'équipe Fynovates. Le lien est dans la description.",
+   "s": 425.866,
+   "e": 434.382
+  }
+ ],
+ "title": [
+  12.045437499999998,
+  15.245437499999998
+ ],
+ "end": [
+  435.40218750000014,
+  444.40218750000014
+ ],
+ "total": 444.40218750000014
+}
