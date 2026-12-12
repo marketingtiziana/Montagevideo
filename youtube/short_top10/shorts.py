@@ -14,8 +14,8 @@ FX = _m.FIX_FULL
 SHORTS = [
  dict(id='sh01_malte', src=(499.75, 565.2), hook_dur=3.8, longwords=False,
       hook=("N°4 · Top 10 pays 2027", "MALTE", "35 % d'impôt… ou 5 % ?"),
-      hook4=dict(text="Malte te rembourse jusqu'à *6/7*<br>de l'impôt de ta société", size=58),
-      hook_layer=dict(clip='mt_valletta', top=.5, bottom=.75, y0=660),
+      hook4=dict(text="Malte te rembourse jusqu'à *6/7*<br>de l'impôt de ta société", size=58, y=960),
+      hook_layer=dict(clip='mt_valletta', split=960),
       pops=[dict(kind='chips', t=526.55, t1=529.8, chips=[('brief', 'exploitation', 526.4), ('bank', 'holding', 527.0), ('doc', 'audits', 527.6)]),
             dict(kind='slam', t=557.5, t1=561.85, text="un costume *sur mesure*", size=96)],
       end=(561.9, "Le <b>top 10 complet</b> est sur la chaîne"),
@@ -155,8 +155,8 @@ SHORTS = [
  # ---------------------------------------------------------------- N°3 Thaïlande
  dict(id='sh08_thailande', src=(569.62, 637.9), hook_dur=3.6,
       hook=("N°3 · Top 10 pays 2027", "THAÏLANDE", "la reine du pouvoir d'achat"),
-      hook4=dict(text="En Thaïlande, ton euro<br>vaut *jusqu'à 3× plus*"),
-      hook_layer=dict(clip='th_morning', top=.5, bottom=.75, y0=660),
+      hook4=dict(text="En Thaïlande, ton euro<br>vaut *jusqu'à 3× plus*", y=960),
+      hook_layer=dict(clip='th_morning', split=960),
       pops=[dict(kind='slam', t=589.9, t1=592.45, text="ton euro travaille *3× plus*", size=96),
             dict(kind='slam', t=607.75, t1=610.5, text="point de *vigilance*"),
             dict(kind='chips', t=610.6, t1=616.55, chips=[('doc', 'règles', 611.0), ('coins', 'rapatriement', 612.4), ('scale', 'textes à suivre', 614.4)]),
@@ -175,8 +175,8 @@ SHORTS = [
  # ---------------------------------------------------------------- N°2 Dubaï
  dict(id='sh09_dubai', src=(639.95, 703.4), hook_dur=3.6,
       hook=("N°2 · Top 10 pays 2027", "DUBAÏ", "seulement deuxième ?"),
-      hook4=dict(text="*0 %* d'impôt sur ton revenu…<br>mais à quel prix ?", size=62),
-      hook_layer=dict(clip='ae_skyline', top=.5, bottom=.75, y0=660),
+      hook4=dict(text="*0 %* d'impôt sur ton revenu…<br>mais à quel prix ?", size=62, y=960),
+      hook_layer=dict(clip='ae_skyline', split=960),
       pops=[dict(kind='slam', t=661.45, t1=666.5, text="infrastructures *niveau mondial*", size=92),
             dict(kind='slam', t=697.2, t1=701.3, text="un *outil*, pas un mode de vie", size=88)],
       end=(701.3, END), skip=[(642.75, 645.75), (651.62, 653.36), (668.95, 670.75)], fix=FX, kw=['outil'],

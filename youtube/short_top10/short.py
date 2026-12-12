@@ -493,7 +493,21 @@ def stage_compose(ep, o, segs, total, its, preview=False):
                 if 0 <= qi < 6: z += .06 * (1 - qi / 6)
         frame = cv2.warpAffine(cam, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, 700 * (1 - z)]]), (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         hl = ep.get('hook_layer'); n_h = round(ep.get('hook_dur', 0) * FPS)
-        if MOTION and hl and f < n_h:
+        if MOTION and hl and hl.get('split') and f < n_h:            # écran partagé : visage en haut, destination en bas
+            if 'hl' not in caps: caps['hl'] = E.Clip(hl['clip'])
+            sp = hl['split']; ph = Hh - sp
+            img = E.grade(caps['hl'].read()); h_, w_ = img.shape[:2]; cw = round(h_ * W / ph); x0 = (w_ - cw) // 2
+            zz = 1.0 + .06 * f / max(1, n_h)
+            pan = cv2.resize(img[:, x0:x0 + cw], (W, ph), interpolation=cv2.INTER_CUBIC)
+            pan = cv2.warpAffine(pan, np.float32([[zz, 0, W / 2 * (1 - zz)], [0, zz, ph / 2 * (1 - zz)]]), (W, ph), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            k_out = n_h - 1 - f; t_ = ease5(min(1, (f + 1) / 7)) if f < 7 else (ease5((k_out + 1) / 10) if k_out < 9 else 1)
+            off = int(round((1 - t_) * ph)); frame = frame.copy()
+            if off < ph:
+                frame[sp + off:] = pan[:ph - off]
+                sh = np.linspace(.45, 0, 40, dtype=np.float32)[:, None, None]      # ombre douce sur le visage au-dessus du panneau
+                y_ = sp + off - 40; frame[y_:y_ + 40] = (frame[y_:y_ + 40].astype(np.float32) * (1 - sh[::-1])).astype(np.uint8)
+                frame[sp + off:sp + off + 6] = (255, 75, 91)                  # filet de couleur à la jointure
+        elif MOTION and hl and f < n_h:
             if 'hl' not in caps: caps['hl'] = E.Clip(hl['clip']); y0 = hl.get('y0', 0); caps['hl_a'] = np.interp(np.arange(Hh), [0, y0, y0 + 220 if y0 else 0, Hh], [0 if y0 else hl['top'], 0 if y0 else hl['top'], hl['top'], hl['bottom']]).astype(np.float32)[:, None, None]
             env = min(1, (f + 1) / 4, (n_h - f) / 8)
             fl = broll_frame(caps['hl'], f, n_h).astype(np.float32); al = caps['hl_a'] * env
