@@ -201,6 +201,20 @@ def hook3_t(h):
     n = h.get('n', 7); fly = h.get('fly', n - 1)
     return dict(coins=1.0, step=h.get('step', .24), kick=h.get('kick_t', 2.55), n=n, fly=fly)
 
+def hook4_html(h, dur):
+    """Accroche sobre : un seul encadré blanc, une phrase (*mot* surligné)."""
+    import re
+    txt = re.sub(r'\*(.+?)\*', r'<em>\1</em>', h['text'])
+    return HEAD + f"""
+.box{{position:absolute;left:50%;top:{h.get('y', 1060)}px;transform:translate(-50%,-50%);width:900px;padding:44px 52px;border-radius:30px;
+  background:rgba(255,255,255,.97);box-shadow:0 24px 60px rgba(13,8,46,.35);text-align:center;
+  animation:inn .6s cubic-bezier(.16,1,.3,1) .1s both, out .3s ease {dur - .3:.2f}s forwards}}
+.box p{{margin:0;font-size:{h.get('size', 68)}px;font-weight:650;line-height:1.16;letter-spacing:-.015em;color:{SK.INK}}}
+.box em{{font-style:normal;color:{SK.V}}}
+@keyframes inn{{from{{opacity:0;transform:translate(-50%,-50%) translateY(40px) scale(.96)}}}}
+@keyframes out{{to{{opacity:0}}}}
+</style></head><body><div class="box"><p>{txt}</p></div>""" + TAIL
+
 def hook3_html(h, dur):
     """Accroche « pays » : titre éditorial sobre + animation : l'impôt payé à Malte (7 pièces) — 6 pièces reviennent vers l'actionnaire."""
     T = hook3_t(h); title, kick = h['title'], h.get('kicker', '')
@@ -320,7 +334,8 @@ def end_html(txt, dur):
 
 def overlays(ep, o, total):
     out = {}
-    if ep.get('hook3'): out['hook'] = (0.0, ep['hook_dur'], hook3_html(ep['hook3'], ep['hook_dur']))
+    if ep.get('hook4'): out['hook'] = (0.0, ep['hook_dur'], hook4_html(ep['hook4'], ep['hook_dur']))
+    elif ep.get('hook3'): out['hook'] = (0.0, ep['hook_dur'], hook3_html(ep['hook3'], ep['hook_dur']))
     elif ep.get('hook2'): out['hook'] = (0.0, ep['hook_dur'], hook2_html(ep['hook2'], ep['hook_dur']))
     elif ep.get('hook'): out['hook'] = (0.0, ep['hook_dur'], hook_html(ep['hook'], ep['hook_dur']))
     for i, p in enumerate(ep.get('pops', ())):
@@ -364,7 +379,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             if (a + TF) / FPS - .02 <= t < (b - TF) / FPS: return True, c
         return False, None
     bounds = sorted({(a + TF) / FPS for a, b, _ in cov} | {(b - TF) / FPS for a, b, _ in cov})
-    h0 = ep['hook_dur'] if (ep.get('hook') or ep.get('hook2') or ep.get('hook3')) else 0.0
+    h0 = ep['hook_dur'] if (ep.get('hook') or ep.get('hook2') or ep.get('hook3') or ep.get('hook4')) else 0.0
     lines, srt = [], []
     for c in cs:
         e = min(c['e'], total / FPS - .02)
@@ -543,7 +558,8 @@ def sfx_events(ep, o, total, its):
         h = ep['hook2']; t2, tk = hook2_t(h)
         ev += [(0.0, 'whoosh'), (t2 + .03, 'boom'), (t2 + .45, 'whoosh')]
         if h.get('kicker'): ev.append((tk, 'pop'))
-    if ep.get('hook3'):
+    if ep.get('hook4'): ev += [(0.0, 'whoosh'), (.12, 'pop')]
+    elif ep.get('hook3'):
         T = hook3_t(ep['hook3']); ev += [(0.0, 'whoosh')] + [(T['coins'] + k * T['step'] + .55, 'coin') for k in range(T['fly'])] + [(T['kick'], 'pop')]
     for p in ep.get('pops', ()):
         if p['kind'] == 'chips': ev += [(o(c[2]), 'pop') for c in p['chips']]
