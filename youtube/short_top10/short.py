@@ -479,7 +479,7 @@ def stage_compose(ep, o, segs, total, its, preview=False):
         frame = cv2.warpAffine(cam, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, 700 * (1 - z)]]), (W, Hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         hl = ep.get('hook_layer'); n_h = round(ep.get('hook_dur', 0) * FPS)
         if MOTION and hl and f < n_h:
-            if 'hl' not in caps: caps['hl'] = E.Clip(hl['clip']); caps['hl_a'] = np.linspace(hl['top'], hl['bottom'], Hh, dtype=np.float32)[:, None, None]
+            if 'hl' not in caps: caps['hl'] = E.Clip(hl['clip']); y0 = hl.get('y0', 0); caps['hl_a'] = np.interp(np.arange(Hh), [0, y0, y0 + 220 if y0 else 0, Hh], [0 if y0 else hl['top'], 0 if y0 else hl['top'], hl['top'], hl['bottom']]).astype(np.float32)[:, None, None]
             env = min(1, (f + 1) / 4, (n_h - f) / 8)
             fl = broll_frame(caps['hl'], f, n_h).astype(np.float32); al = caps['hl_a'] * env
             frame = (frame.astype(np.float32) * (1 - al) + fl * al).astype(np.uint8)

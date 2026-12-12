@@ -163,7 +163,7 @@ SHORTS = [
                  lflag='fr', rflag='vid', counts=['×1', '×2', '×3'],
                  left="1 €<small>en France</small>", right="Thaïlande<small>pouvoir d'achat</small>",
                  kicker="…mais une règle a changé en <b>2024</b>"),
-      hook_layer=dict(clip='th_morning', top=.42, bottom=.70),
+      hook_layer=dict(clip='th_morning', top=.5, bottom=.75, y0=660),
       hook_disc=dict(clip='th_flag', cx=894, cy=1170, r=134, t0=.5),
       pops=[dict(kind='slam', t=589.9, t1=592.45, text="ton euro travaille *3× plus*", size=96),
             dict(kind='slam', t=607.75, t1=610.5, text="point de *vigilance*"),
