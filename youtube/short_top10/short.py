@@ -161,9 +161,9 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: C,Lexend SemiBold,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90100820,0,0,0,0,100,100,0,0,1,0,3,5,60,60,0,1
-Style: P,Lexend SemiBold,64,&H002E080D,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1
-Style: KP,Lexend SemiBold,68,&H002E080D,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1
+Style: C,Lexend SemiBold,98,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90100820,0,0,0,0,100,100,0,0,1,0,3,5,60,60,0,1
+Style: P,Lexend SemiBold,92,&H002E080D,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1
+Style: KP,Lexend SemiBold,96,&H002E080D,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -203,9 +203,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def scrap(SB, a_, b_, x, y, txt, first, seed):
     """Mot-clé sur bout de papier déchiré (repris de la vidéo longue, largeur limitée au format vertical)."""
     from PIL import ImageFont
-    fs = 70; tw = ImageFont.truetype('/root/.fonts/LexendSemiBold.ttf', fs).getlength(txt)
+    fs = 96; K = .66                                              # libass rend Lexend ≈ 0,66 × la taille PIL
+    tw = ImageFont.truetype('/root/.fonts/LexendSemiBold.ttf', round(fs * K)).getlength(txt)
     if tw > 860: fs = int(fs * 860 / tw); tw = 860
-    w, h = tw + 64, fs * 1.45
+    w, h = tw + 56, fs * K * 1.5
     rng = np.random.default_rng(seed * 7 + len(txt))
     top = [(x_, rng.uniform(0, 6)) for x_ in np.arange(0, w + 1, 22)]
     bot = [(x_, h - rng.uniform(0, 6)) for x_ in np.arange(w, -1, -22)]
@@ -218,7 +219,7 @@ def scrap(SB, a_, b_, x, y, txt, first, seed):
     body = ''.join((ch if ch == ' ' else (r'{\alpha&HFF&\t(%d,%d,\alpha&H00&)}' % (90 + i * 14, 210 + i * 14) if first else '') + ch) for i, ch in enumerate(txt))
     return [f"Dialogue: 2,{T0},{T1},C,,0,0,0,,{{\\an5\\pos({x + 6},{y + 9}){an}\\bord0\\shad0\\1c&H2E080D&\\1a&HA8&\\blur5\\p1}}{path}",
             f"Dialogue: 3,{T0},{T1},C,,0,0,0,,{{\\an5\\pos({x},{y}){an}\\bord0\\shad0\\1c&HFFFFFF&\\p1}}{path}",
-            f"Dialogue: 4,{T0},{T1},C,,0,0,0,,{{\\an5\\pos({x},{y + fs * .52:.0f}){ul_an}\\frz{rt:.1f}\\bord0\\shad0\\1c&HFF4B5B&\\p1}}{ul}",
+            f"Dialogue: 4,{T0},{T1},C,,0,0,0,,{{\\an5\\pos({x},{y + fs * K * .55:.0f}){ul_an}\\frz{rt:.1f}\\bord0\\shad0\\1c&HFF4B5B&\\p1}}{ul}",
             f"Dialogue: 5,{T0},{T1},KP,,0,0,0,,{{\\an5\\pos({x},{y + 2}){an}\\fs{fs}}}{body}"]
 
 # ------------------------------------------------------------------ assemblage
