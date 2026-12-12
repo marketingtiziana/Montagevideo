@@ -209,8 +209,8 @@ def count(a, b, x, y, size, t0, t1, suf='', opts=None):
     """Compteur : affiche a, puis défile jusqu'à b entre t0 et t1 (piloté par window.onT)."""
     o = opts or {}; i = len(CNT); CNT.append((a, b, t0, t1))
     cls = 'num' + (' cv' if o.get('color') == 'v' else '')
-    return (f'<div class="{cls}" style="left:{x}px;top:{y}px;font-size:{size}px;animation:popb .5s cubic-bezier(.3,1.5,.5,1) {max(0, t0 - .6):.3f}s both">'
-            f'<span id="cnt{i}">{a}</span>{H.escape(suf)}</div>')
+    return (f'<div class="{cls}" style="left:{x}px;top:{y}px;font-size:{size}px;white-space:nowrap">'
+            f'<div style="animation:popb .5s cubic-bezier(.3,1.5,.5,1) {max(0, t0 - .6):.3f}s both"><span id="cnt{i}">{a}</span>{H.escape(suf.replace(' ', '\u202f'))}</div></div>')
 
 def scene(c):
     DARK[0] = bool(c.get('dark')) or bool(c.get('bg')); out = []; CNT.clear()

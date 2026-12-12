@@ -11,7 +11,7 @@ M = {'font': 'marker'}; VI = {'color': 'v'}; MV = {'font': 'marker', 'color': 'v
 SHORTS = [
  dict(id='sh01_malte', src=(499.75, 565.2), hook_dur=3.2,
       hook=("N°4 · Top 10 pays 2027", "MALTE", "35 % d'impôt… ou 5 % ?"),
-      end=(563.0, "Le <b>top 10 complet</b> est sur la chaîne"),
+      end=(561.9, "Le <b>top 10 complet</b> est sur la chaîne"),
       skip=[(511.36, 511.84)],                                   # « les les »
       fix=_m.FIX_FULL + [(r"6 septièmes", "six septièmes"),
                          (r"Taux effectif final 5 ?% en UE avec libre circulation", "Taux effectif final : 5 %, en UE, avec libre circulation")],
