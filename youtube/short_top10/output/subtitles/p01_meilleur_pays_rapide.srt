@@ -95,22 +95,6 @@ fiscale qui avait
 changé du jour au
 
 25
-00:00:20,256 --> 00:00:20,854
+00:00:20,256 --> 00:00:20,656
 lendemain.
-
-26
-00:00:20,854 --> 00:00:22,128
-Alors aujourd'hui,
-
-27
-00:00:22,128 --> 00:00:22,602
-on ne va pas
-
-28
-00:00:22,602 --> 00:00:23,616
-faire un classement,
-
-29
-00:00:23,616 --> 00:00:24,080
-on va faire mieux.
 
