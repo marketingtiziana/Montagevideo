@@ -57,7 +57,8 @@ def items(ep, o):
     """[(a, b, 'card', k) | (a, b, 'broll', nom)] en images de sortie, triés ; deux habillages séparés de < 3 s s'enchaînent."""
     it = [(round(o(c['src'][0]) * FPS), round(o(c['src'][1]) * FPS), 'card', k) for k, c in enumerate(ep['cards'])]
     it += [(round(o(t0) * FPS), round(o(t1) * FPS), 'broll', n) for t0, t1, n in ep.get('broll', ())]
-    it.sort()
+    nh = round(ep.get('hook_dur', 0) * FPS) + (4 if ep.get('hook_layer', {}).get('split') else 0)   # rien ne recouvre l'accroche
+    it = sorted((max(a, nh), b, *r) for a, b, *r in it if b > nh)
     for k in range(len(it) - 1):
         if 0 < it[k + 1][0] - it[k][1] < 3 * FPS: it[k] = (it[k][0], it[k + 1][0]) + it[k][2:]
     return it
