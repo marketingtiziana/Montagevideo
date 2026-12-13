@@ -15,6 +15,8 @@ E = _load('v9e', os.path.join(V9, 'engine.py'))          # découpage, son, sous
 sys.path.insert(0, HERE)
 import sk9 as SK
 from shorts import SHORTS
+from pays12 import PAYS
+SHORTS = SHORTS + PAYS
 
 BUILD, OUT = os.path.join(HERE, 'build'), os.path.join(HERE, 'output')
 E.BUILD, E.OUT = BUILD, OUT
@@ -26,6 +28,11 @@ MIN_SHOT = int(2.6 * FPS)
 SUB_Y_CAM, SUB_Y_CARD = 1330, 1500
 TF = 6                                                     # fondu d'entrée / sortie des habillages (images)
 ease5 = E.ease5
+class _Clip(E.Clip):                                               # B-roll : banque v9, sinon banque des shorts « pays 2027 »
+    def __init__(self, name):
+        p = os.path.join(E.BROLL_DIR, name + '.mp4')
+        self.cap = cv2.VideoCapture(p if os.path.exists(p) else os.path.join(YT, 'shorts_pays', 'assets', 'broll', name + '.mp4'))
+E.Clip = _Clip
 
 # ------------------------------------------------------------------ caméra
 def shot_starts(segs):
@@ -351,7 +358,7 @@ def overlays(ep, o, total):
 # ------------------------------------------------------------------ sous-titres (même typographie que la vidéo longue, gabarit vertical)
 def stage_subs(ep, o, kept, total, its):
     SB = E.SB if hasattr(E, 'SB') else __import__('subs')
-    SB.FIX = ep.get('fix', [])
+    if ep.get('fix') != 'v8': SB.FIX = ep.get('fix', [])         # 'v8' : corrections propres à la vidéo « pays 2027 »
     W_ = [w for w in (long_words() if ep.get('longwords', True) else E.load_words()) if not any(x <= (w['s'] + w['e']) / 2 < y for x, y in ep.get('skip', ()))]
     ws = SB.words_of(SB.apply_fixes(SB.stream(W_, ep['src'][0], ep['src'][1], kept)))
     if ws: ws[0]['t'] = ws[0]['t'][:1].upper() + ws[0]['t'][1:]
@@ -497,9 +504,11 @@ def stage_compose(ep, o, segs, total, its, preview=False):
         if MOTION and hl and hl.get('split') and f < n_h:            # écran partagé : visage en haut, destination en bas
             if 'hl' not in caps: caps['hl'] = E.Clip(hl['clip'])
             sp = hl['split']; ph = Hh - sp
-            img = E.grade(caps['hl'].read()); h_, w_ = img.shape[:2]; cw = round(h_ * W / ph); x0 = (w_ - cw) // 2
+            img = E.grade(caps['hl'].read()); h_, w_ = img.shape[:2]
+            if w_ * ph >= h_ * W: cw = round(h_ * W / ph); x0 = (w_ - cw) // 2; img = img[:, x0:x0 + cw]
+            else: ch = round(w_ * ph / W); y0_ = (h_ - ch) // 2; img = img[y0_:y0_ + ch]
             zz = 1.0 + .06 * f / max(1, n_h)
-            pan = cv2.resize(img[:, x0:x0 + cw], (W, ph), interpolation=cv2.INTER_CUBIC)
+            pan = cv2.resize(img, (W, ph), interpolation=cv2.INTER_CUBIC)
             pan = cv2.warpAffine(pan, np.float32([[zz, 0, W / 2 * (1 - zz)], [0, zz, ph / 2 * (1 - zz)]]), (W, ph), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
             k_out = n_h - 1 - f; t_ = ease5(min(1, (f + 1) / 7)) if f < 7 else (ease5((k_out + 1) / 10) if k_out < 9 else 1)
             off = int(round((1 - t_) * ph)); frame = frame.copy()
@@ -617,6 +626,7 @@ def check(ep, segs, total, its):
 
 def run(sid, stages, preview=False):
     ep = next(s for s in SHORTS if s['id'] == sid)
+    if ep.get('words'): E.WORDS_A = ep['words']                  # transcription de la vidéo source (ex. « pays 2027 »)
     segs = E.segments(*ep['src'], ep.get('skip', ())); o, kept, total = E.mapper(segs)
     os.makedirs(os.path.join(BUILD, sid), exist_ok=True)
     its = items(ep, o)
