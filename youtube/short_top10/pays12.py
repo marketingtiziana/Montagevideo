@@ -49,8 +49,8 @@ HOOK4 = {
  's03_stabilite_juridique': ("Avant de partir, vérifie<br>si les *lois changent* souvent", 'writing_paper'),
  's04_perennite_fiscale': ("Un impôt bas ne suffit pas :<br>il doit *durer*", 'beach_coast'),
  's05_trois_questions': ("Fiscalité à l'étranger :<br>les *3 questions* à te poser", 'cash_plan'),
- 's06_prison_doree': ("Banques et capitaux :<br>le piège de la *prison dorée*", 'cash_desk'),
- 's07_taxe_cachee': ("Monnaie instable :<br>la *taxe cachée*", 'cash_count'),
+ 's06_prison_doree': ("Banques et capitaux :<br>le piège de la *prison dorée*", 'eu_bills'),
+ 's07_taxe_cachee': ("Monnaie instable :<br>la *taxe cachée*", 'cash_plan'),
  's08_statut_resident': ("Ton visa : toléré<br>ou vraiment *installé* ?", 'sign_docs'),
  's09_passeport': ("Ce pays peut-il<br>devenir *le tien* ?", 'airport_bridge'),
  's10_ratio_cout': ("Coût de la vie :<br>regarde le *ratio*, pas le prix", 'grocery_timelapse'),
@@ -62,11 +62,15 @@ def _size(txt):
     n = max(len(l.replace('*', '')) for l in txt.split('<br>'))
     return 64 if n <= 24 else max(52, int(64 * 24 / n))
 
+SRC_END = {'s01_meilleur_pays': 986.4}                              # coupe « aujourd'hui on ne va pas faire un classement… » (renvoi à la vidéo longue)
+NO_USD = {'cash_count': 'cash_plan', 'cash_desk': 'eu_bills'}       # plans de billets en dollars -> billets en euros
+def _txt(els): return [tuple(x.replace('le classement dépend de', 'le meilleur pays dépend de') if isinstance(x, str) else x for x in e) for e in els]
 PAYS = []
 for s in _man.SHORTS:
-    a, b = s['src']; segs = _segments(a, b)
+    a, b = s['src']; b = SRC_END.get(s['id'], b); segs = _segments(a, b)
     txt, clip = HOOK4[s['id']]
-    br = [(round(_out2src(segs, t0), 2), round(_out2src(segs, t1), 2), name) for t0, t1, name, _mode in s.get('broll', ()) if name != clip]   # pas deux fois le plan de l'accroche
+    br = [(round(_out2src(segs, t0), 2), round(_out2src(segs, t1), 2), name) for t0, t1, name, _mode in s.get('broll', ()) if name != clip]
+    br = [(t0, min(t1, b), NO_USD.get(n, n)) for t0, t1, n in br if t0 < b - 1]   # pas deux fois le plan de l'accroche
     PAYS.append(dict(id='p' + s['id'][1:], src=(a, b), hook_dur=3.4, longwords=False, words=WORDS_V8,
                      hook4=dict(text=txt, y=960, size=_size(txt)), hook_layer=dict(clip=clip, split=960),
-                     kw=s.get('kw', []), fix='v8', cards=[_card(c) for c in s['cards']], broll=br, pops=[]))
+                     kw=s.get('kw', []), fix='v8', cards=[dict(_card(c), els=_txt(_card(c)['els'])) for c in s['cards'] if c['src'][0] < b - 1], broll=br, pops=[]))
