@@ -209,7 +209,7 @@ SHORTS = [
       hook4=dict(text="Chypre : le meilleur *équilibre*<br>pour un entrepreneur", y=960),
       hook_layer=dict(clip='cy_flag', split=960),
       hook=("N°1 · Top 10 pays 2027", "CHYPRE", "le meilleur équilibre global"),
-      end=(782.8, END), skip=[(714.55, 715.80), (718.10, 725.75), (738.60, 740.30), (749.95, 753.70), (757.15, 758.15)], fix=FX,
+      end=(782.8, END), skip=[(708.45, 710.85), (714.55, 715.80), (718.10, 725.75), (738.60, 740.30), (749.95, 753.70), (757.15, 758.15)], fix=FX,
       kw=['meilleur équilibre', 'nulle part'],
       cards=[
         sk((716.0, 731.5), [('text', 'le tableau complet', 540, 380, 70, 716.1, M),
