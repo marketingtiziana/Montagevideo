@@ -52,10 +52,12 @@ SHORTS = [
       broll=[(539.2, 544.8, 'bg_coins')]),                        # « les coûts de conformité sont réels et permanents »
 
  # ---------------------------------------------------------------- N°10 Monténégro
- dict(id='sh02_montenegro', src=(96.9, 173.0), hook_dur=3.2,
+ dict(id='sh02_montenegro', src=(101.9, 173.0), hook_dur=3.2,
+      hook4=dict(text="Monténégro : impôt sur les sociétés<br>*à partir de 9 %*", y=960, size=60),
+      hook_layer=dict(clip='me_flag', split=960),
       hook=("N°10 · Top 10 pays 2027", "MONTÉNÉGRO", "l'outsider que personne ne regarde"),
-      end=(171.0, END), skip=[(122.9, 147.55), (150.88, 151.25), (152.60, 152.94), (154.20, 154.80)], fix=FX,
-      kw=['outsider', 'profils pionniers'],
+      end=(171.1, END), skip=[(122.9, 147.55), (150.88, 151.25), (152.60, 152.94), (154.20, 154.80), (169.8, 171.1)], fix=FX,
+      kw=['profils pionniers'],
       cards=[
         sk((104.1, 112.2), [('text', 'Monténégro', 540, 380, 92, 104.2, M),
             ('icon', 'flag', 250, 620, 130, 104.3), ('text', 'hors Union européenne', 360, 620, 54, 104.8, L),
@@ -71,16 +73,18 @@ SHORTS = [
             ('icon', 'bank', 250, 800, 130, 155.9), ('text', 'banque', 360, 800, 56, 156.0, L),
             ('icon', 'plant', 250, 980, 130, 156.4), ('text', 'santé', 360, 980, 56, 156.5, L)]),
       ],
-      broll=[(164.0, 169.6, 'coast_clear')]),
+      broll=[(164.0, 169.6, 'me_flag')]),
  # ---------------------------------------------------------------- N°9 Panama
- dict(id='sh03_panama', src=(176.7, 236.0), hook_dur=3.2,
+ dict(id='sh03_panama', src=(177.4, 236.0), hook_dur=3.2,
+      hook4=dict(text="Panama : tes revenus étrangers<br>imposés à *0 %* ?", y=960),
+      hook_layer=dict(clip='pa_flag', split=960),
       hook=("N°9 · Top 10 pays 2027", "PANAMA", "le vétéran de la fiscalité territoriale"),
-      end=(234.0, END), skip=[(203.7, 217.8)], fix=FX, kw=['fiscalité territoriale', 'la distance'],
+      end=(234.0, END), skip=[(202.0, 219.6)], fix=FX, kw=['fiscalité territoriale', 'la distance'],
       cards=[
         sk((182.4, 189.4), [('icon', 'globe', 540, 600, 220, 182.6), ('text', 'revenus hors du Panama', 540, 830, 58, 184.0),
             ('arrow', 540, 900, 540, 1020, 186.6, 0), ('text', '0 %', 540, 1160, 210, 187.6, MV)],
            note=('Source', "PwC Tax Summaries : imposition territoriale. Depuis la loi de 2026 sur la substance, une société sans substance peut perdre ce régime.", 183.5)),
-        sk((197.2, 203.7), dark=True, els=[('text', 'Liste noire UE', 540, 420, 70, 197.4, M), ('text', 'retiré le 9 oct. 2026 (liste grise)', 540, 520, 44, 199.2, VI),
+        sk((197.2, 202.0), dark=True, els=[('text', 'Liste noire UE', 540, 420, 70, 197.4, M), ('text', 'retiré le 9 oct. 2026 (liste grise)', 540, 520, 44, 199.2, VI),
             ('check', 540, 650, 90, 199.0),
             ('text', 'Liste française ETNC', 540, 850, 70, 200.4, M), ('text', 'encore inscrit (arrêté du 15/04/2026)', 540, 950, 44, 201.6, VI),
             ('cross', 540, 1080, 90, 201.4)],
@@ -92,9 +96,11 @@ SHORTS = [
       ],
       broll=[(189.4, 196.2, 'map_finger')]),
  # ---------------------------------------------------------------- N°8 Île Maurice
- dict(id='sh04_maurice', src=(237.1, 296.4), hook_dur=3.2,
+ dict(id='sh04_maurice', src=(238.45, 296.4), hook_dur=3.2,
+      hook4=dict(text="Île Maurice : *15 %* d'impôt<br>et la vie en français", y=960),
+      hook_layer=dict(clip='mu_mountains', split=960),
       hook=("N°8 · Top 10 pays 2027", "ÎLE MAURICE", "un cadre francophone d'exception"),
-      end=(294.5, END), skip=[(288.20, 288.72), (289.70, 290.04)], fix=FX, kw=['choix de vie assumé'],
+      end=(294.5, END), skip=[(239.6, 242.45), (288.20, 288.72), (289.70, 290.04)], fix=FX, kw=['choix de vie assumé'],
       cards=[
         sk((249.8, 260.8), [('text', 'Fiscalité', 540, 380, 80, 249.9, M), ('text', 'IS 15 %', 540, 580, 150, 252.6, M),
             ('icon', 'globe', 540, 830, 170, 255.5), ('text', 'revenus étrangers', 540, 1010, 58, 256.0),
@@ -107,11 +113,13 @@ SHORTS = [
         sk((278.4, 283.0), dark=True, els=[('text', 'la contrainte', 540, 480, 66, 278.5), ('icon', 'plane', 540, 760, 220, 279.6),
             ('text', '≈ 11 h de vol', 540, 1040, 96, 280.4, M)]),
       ],
-      broll=[(242.5, 249.6, 'mu_tropical'), (261.0, 265.3, 'mu_beach')]),
+      broll=[(242.5, 249.6, 'mu_harbor'), (261.0, 265.3, 'mu_emerald')]),
  # ---------------------------------------------------------------- N°7 Géorgie
- dict(id='sh05_georgie', src=(296.6, 362.0), hook_dur=3.2,
+ dict(id='sh05_georgie', src=(298.2, 362.0), hook_dur=3.2,
+      hook4=dict(text="Géorgie : *1 %* d'impôt<br>sur ton chiffre d'affaires ?", y=960),
+      hook_layer=dict(clip='ge_flag', split=960),
       hook=("N°7 · Top 10 pays 2027", "GÉORGIE", "1 % sur ton chiffre d'affaires ?"),
-      end=(359.8, END), skip=[(323.42, 324.70), (336.15, 340.52), (345.84, 346.40)], fix=FX,
+      end=(359.8, END), skip=[(299.4, 302.5), (323.42, 324.70), (335.7, 342.25), (345.84, 346.40)], fix=FX,
       kw=['simplicité administrative', 'paradis opérationnel'],
       cards=[
         sk((305.8, 319.4), [('text', 'statut Small Business', 540, 380, 62, 305.9), ('text', '1 %', 540, 600, 220, 308.4, MV),
@@ -123,9 +131,11 @@ SHORTS = [
       ],
       broll=[(324.7, 329.2, 'ge_whatsapp'), (329.2, 333.6, 'ge_laptop')]),
  # ---------------------------------------------------------------- N°6 Bulgarie
- dict(id='sh06_bulgarie', src=(363.9, 418.9), hook_dur=3.2,
+ dict(id='sh06_bulgarie', src=(365.1, 418.9), hook_dur=3.2,
+      hook4=dict(text="*10 %* d'impôt,<br>en pleine Union européenne", y=960),
+      hook_layer=dict(clip='bg_flag', split=960),
       hook=("N°6 · Top 10 pays 2027", "BULGARIE", "10 % d'impôt, en pleine UE"),
-      end=(416.6, END), fix=FX, kw=['flat tax', 'très solide'],
+      end=(416.6, END), skip=[(366.4, 372.05), (407.72, 408.7)], fix=FX, kw=['flat tax', 'très solide'],
       cards=[
         sk((371.9, 381.3), [('text', 'Impôt sur les sociétés', 540, 400, 56, 372.0), ('text', '10 %', 540, 560, 170, 372.8, M),
             ('text', 'Impôt sur le revenu', 540, 790, 56, 375.4), ('text', '10 %', 540, 950, 170, 375.8, MV),
@@ -136,9 +146,11 @@ SHORTS = [
       ],
       broll=[(396.9, 402.9, 'plane_window'), (408.8, 415.2, 'bg_office')]),
  # ---------------------------------------------------------------- N°5 Andorre
- dict(id='sh07_andorre', src=(420.0, 474.2), hook_dur=3.2,
+ dict(id='sh07_andorre', src=(421.35, 474.2), hook_dur=3.2,
+      hook4=dict(text="Andorre : un impôt<br>plafonné à *10 %*", y=960),
+      hook_layer=dict(clip='ad_flag', split=960),
       hook=("N°5 · Top 10 pays 2027", "ANDORRE", "la sécurité avant tout"),
-      end=(472.0, END), skip=[(427.95, 429.70), (437.10, 446.10), (465.20, 466.90)], fix=FX,
+      end=(472.0, END), skip=[(422.4, 426.8), (427.95, 429.70), (437.10, 446.10), (465.20, 466.90)], fix=FX,
       kw=['touristes fiscaux', 'boîte aux lettres'],
       cards=[
         sk((429.9, 437.0), [('text', 'plafond fiscal', 540, 420, 66, 430.0), ('text', '10 %', 540, 650, 230, 431.6, MV),
@@ -151,7 +163,7 @@ SHORTS = [
             ('text', 'non remboursable', 250, 990, 44, 464.6, dict(VI, align='left'))],
            note=('Loi 2/2026', "Versement de 50 000 € à l'AFA (non remboursable) et quotas de permis limités. Source : BDO Andorre.", 464.6)),
       ],
-      broll=[(449.4, 455.0, 'ad_forest')]),
+      broll=[(449.4, 455.0, 'handshake')]),
  # ---------------------------------------------------------------- N°3 Thaïlande
  dict(id='sh08_thailande', src=(569.62, 637.9), hook_dur=3.6,
       hook=("N°3 · Top 10 pays 2027", "THAÏLANDE", "la reine du pouvoir d'achat"),
@@ -171,7 +183,7 @@ SHORTS = [
             ('text', 'lancé en 2024', 540, 960, 56, 603.4), ('text', 'conditions durcies en 2026', 540, 1060, 50, 604.4, VI)],
            note=('Source', "Depuis le 31/08/2026 : justificatif de résidence et casier judiciaire, demande depuis le pays de résidence (ambassades de Thaïlande).", 603.0)),
       ],
-      broll=[(582.1, 588.2, 'th_padthai'), (592.5, 598.0, 'th_money'), (616.6, 620.7, 'th_bangkok'), (630.0, 634.0, 'laptop_close')]),
+      broll=[(582.1, 588.2, 'th_padthai'), (592.5, 598.0, 'eu_bills'), (616.6, 620.7, 'th_bangkok'), (630.0, 634.0, 'laptop_close')]),
  # ---------------------------------------------------------------- N°2 Dubaï
  dict(id='sh09_dubai', src=(639.95, 703.4), hook_dur=3.6,
       hook=("N°2 · Top 10 pays 2027", "DUBAÏ", "seulement deuxième ?"),
@@ -193,9 +205,11 @@ SHORTS = [
       ],
       broll=[(661.4, 666.5, 'ae_burj2')]),
  # ---------------------------------------------------------------- N°1 Chypre
- dict(id='sh10_chypre', src=(705.05, 784.8), hook_dur=3.2,
+ dict(id='sh10_chypre', src=(707.3, 784.8), hook_dur=3.2,
+      hook4=dict(text="Chypre : le meilleur *équilibre*<br>pour un entrepreneur", y=960),
+      hook_layer=dict(clip='cy_flag', split=960),
       hook=("N°1 · Top 10 pays 2027", "CHYPRE", "le meilleur équilibre global"),
-      end=(782.8, END), skip=[(714.55, 715.80), (718.10, 725.75), (738.60, 740.30), (749.95, 753.70)], fix=FX,
+      end=(782.8, END), skip=[(714.55, 715.80), (718.10, 725.75), (738.60, 740.30), (749.95, 753.70), (757.15, 758.15)], fix=FX,
       kw=['meilleur équilibre', 'nulle part'],
       cards=[
         sk((716.0, 731.5), [('text', 'le tableau complet', 540, 380, 70, 716.1, M),
@@ -214,11 +228,13 @@ SHORTS = [
             ('check', 160, 920, 80, 767.0), ('text', 'flexibilité de présence', 250, 920, 58, 767.1, L),
             ('check', 160, 1070, 80, 769.6), ('text', 'écosystème digital', 250, 1070, 58, 769.7, L)]),
       ],
-      broll=[(753.8, 758.3, 'cy_waves')]),
+      broll=[(753.8, 758.3, 'handshake')]),
  # ---------------------------------------------------------------- la partie que personne ne dit
- dict(id='sh11_boite_aux_lettres', src=(789.4, 856.6), hook_dur=3.2,
+ dict(id='sh11_boite_aux_lettres', src=(798.4, 856.6), hook_dur=3.2,
+      hook4=dict(text="Avant de réserver ton billet,<br>*écoute ça*", y=960),
+      hook_layer=dict(clip='passport_stamps', split=960),
       hook=("Avant de réserver ton billet", "STOP", "la partie que personne ne te dit"),
-      end=(854.6, END), skip=[(852.45, 854.40)], fix=FX, kw=['requalifier', 'une carte'],
+      end=(854.6, END), skip=[(849.8, 850.9), (852.45, 854.40)], fix=FX, kw=['requalifier', 'une carte'],
       cards=[
         sk((798.3, 802.4), dark=True, els=[('text', 'boîte aux lettres', 540, 700, 90, 798.4, M), ('strike', 200, 880, 705, 799.6),
             ('text', 'morte', 540, 860, 84, 800.0, VI)]),
