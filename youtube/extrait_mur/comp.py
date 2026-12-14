@@ -11,12 +11,15 @@ if os.path.exists(S + 'yt/decor.png'):                     # wall + books + logo
 reg = cv2.imread(S + ('yt/region_decor.png' if os.path.exists(S + 'yt/region_decor.png') else 'yt/region.png'), 0).astype(np.float32) / 255
 bold = cv2.imread(S + 'yt/bold.png').astype(np.float32)
 med = cv2.imread(S + 'yt/med.png').astype(np.float32)
+bold_ch = bold                                              # old plate: only used to locate the chair blob
+if os.path.exists(S + 'yt/bold2.png'):                      # clean window plate (plate2.py): no body remnants behind shoulders/hair
+    bold = cv2.imread(S + 'yt/bold2.png').astype(np.float32)
 H, W = reg.shape
 probe = np.zeros((H, W), bool); probe[650:880, 1400:1900] = True     # unchanged dark wall: exposure probe
 # chair box (only matters above the sill, where it stands against the bright window)
 CH = np.zeros((H, W), np.float32); CH[120:612, 690:1335] = 1
 # keep only the chair itself (largest dark blob of the window plate), not stray dark slat/frame lines
-_d = ((bold.mean(-1) < 165) * CH).astype(np.uint8)
+_d = ((bold_ch.mean(-1) < 165) * CH).astype(np.uint8)
 _n, _lab, _st, _ = cv2.connectedComponentsWithStats(_d)
 _k = 1 + int(np.argmax(_st[1:, cv2.CC_STAT_AREA])) if _n > 1 else 0
 CH = cv2.dilate((_lab == _k).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32) * CH if _k else CH
@@ -44,7 +47,7 @@ rng = np.random.default_rng(7); prev = None
 CA = np.load(S + 'yt/chair_a.npy')                         # static matte: pixels where the window is (almost) never seen = chair (+ her core)
 CHAIRZ = cv2.dilate((CA > .02).astype(np.uint8), np.ones((25, 25), np.uint8)) > 0     # no edge re-matting near the chair outline
 CHAIRZ &= (cv2.erode((CA > .98).astype(np.uint8), np.ones((41, 41), np.uint8)) == 0)
-KB = np.ones((31, 31), np.uint8); KS = np.ones((7, 7), np.uint8)
+KB = np.ones((31, 31), np.uint8); KG = np.ones((61, 61), np.uint8); KS = np.ones((7, 7), np.uint8)
 ABOVE = np.zeros((H, W), bool); ABOVE[:620] = True
 for i in range(i0, n if not STILL else i0 + 1):
     ok, f = cap.read()
@@ -65,6 +68,10 @@ for i in range(i0, n if not STILL else i0 + 1):
     band = (cv2.dilate(m8, KB) > 0) & (cv2.erode(m8, KS) == 0) & (den > 60) & (Fl < 170) & (wsum > .02) & ABOVE & ~CHAIRZ
     al = np.clip((al - .12) / .88, 0, 1)
     a = np.where(band, al, a).astype(np.float32)
+    # guard: whatever clearly differs from the clean window plate near her is her (fingers, hair, motion blur) -> never erased
+    dd = np.abs(ff - Bf).mean(-1)
+    near = (cv2.dilate(m8, KG) > 0) & ABOVE
+    a = np.maximum(a, np.clip((dd - 22) / 45, 0, 1) * near).astype(np.float32)
     a = cv2.GaussianBlur(a, (0, 0), .6)
     # chair = dark against the bright window, soft
     ka = CA
