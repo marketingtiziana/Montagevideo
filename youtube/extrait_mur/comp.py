@@ -1,0 +1,60 @@
+"""Composite the 15 s extract: new wall (+ books, + gold logo frame) behind her and the chair.
+usage: python3 comp.py OUT(.mp4|.png) [T]"""
+import sys, os, subprocess, cv2, numpy as np, onnxruntime as ort
+S = '/tmp/claude-0/-home-user-Montagevideo/c23a969a-4b44-5e26-b3c0-97a3dc6e6851/scratchpad/'
+SRC = S + 'yt/raw15.mov'
+OUT = sys.argv[1]; T = float(sys.argv[2]) if len(sys.argv) > 2 else 0.
+STILL = OUT.endswith('.png')
+newbg = cv2.imread(S + 'yt/wall.png').astype(np.float32)
+if os.path.exists(S + 'yt/decor.png'):                     # wall + books + logo frame (decor.py)
+    newbg = cv2.imread(S + 'yt/decor.png').astype(np.float32)
+reg = cv2.imread(S + 'yt/region.png', 0).astype(np.float32) / 255
+bold = cv2.imread(S + 'yt/bold.png').astype(np.float32)
+med = cv2.imread(S + 'yt/med.png').astype(np.float32)
+H, W = reg.shape
+probe = np.zeros((H, W), bool); probe[650:880, 1400:1900] = True     # unchanged dark wall: exposure probe
+# chair box (only matters above the sill, where it stands against the bright window)
+CH = np.zeros((H, W), np.float32); CH[120:612, 690:1335] = 1
+sess = ort.InferenceSession(S + 'bg/rvm.onnx', providers=['CPUExecutionProvider'])
+rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4; dr = np.array([.25], np.float32)
+def matte(fr):
+    global rec
+    src = (fr[..., ::-1].astype(np.float32) / 255).transpose(2, 0, 1)[None]
+    o = sess.run(None, {'src': src, 'r1i': rec[0], 'r2i': rec[1], 'r3i': rec[2], 'r4i': rec[3], 'downsample_ratio': dr})
+    rec = o[2:6]; return o[1][0, 0]
+cap = cv2.VideoCapture(SRC); fps = cap.get(5); n = int(cap.get(7))
+i0 = int(round(T * fps))
+for _ in range(10):                                         # warm the recurrent matte
+    ok, f = cap.read(); matte(f)
+cap.set(1, i0)
+if not STILL:
+    enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}',
+                            '-r', str(fps), '-i', '-', '-i', S + 'yt/voix_seg.wav', '-ss', '0.37', '-map', '0:v', '-map', '1:a',
+                            '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k',
+                            '-shortest', OUT], stdin=subprocess.PIPE)
+rng = np.random.default_rng(7); prev = None
+for i in range(i0, n if not STILL else i0 + 1):
+    ok, f = cap.read()
+    if not ok: break
+    ff = f.astype(np.float32)
+    a = matte(f)
+    a = a if prev is None else .15 * prev + .85 * a; prev = a
+    gain = np.median(ff[probe].mean(-1) / np.maximum(med[probe].mean(-1), 1))
+    lum = ff.mean(-1)
+    # chair = dark against the bright window, soft
+    ka = np.clip((165 - lum) / 80, 0, 1) * CH
+    ka = cv2.GaussianBlur(ka, (0, 0), .7)
+    fgA = np.maximum(a, ka)                                   # what stays in front: her + chair
+    A3 = fgA[..., None]
+    B = bold * gain
+    aF = np.clip(ff - (1 - A3) * B, 0, 255 * A3)                # remove the window light from soft edges
+    chaironly = (ka * np.clip(1 - a * 2, 0, 1))[..., None]          # chair, not her: neutral black/grey (no window blue)
+    aF = aF * (1 - chaironly) + aF.mean(-1, keepdims=True) * np.array([1.0, 1.0, 1.04], np.float32) * chaironly
+    bg = newbg * gain + rng.normal(0, 1.4, (H, W, 1)).astype(np.float32)
+    comp = aF + bg * (1 - A3)
+    o = ff * (1 - reg[..., None]) + comp * reg[..., None]
+    o = np.clip(o, 0, 255).astype(np.uint8)
+    if STILL: cv2.imwrite(OUT, o); break
+    enc.stdin.write(o.tobytes())
+if not STILL: enc.stdin.close(); enc.wait()
+print('DONE', OUT)

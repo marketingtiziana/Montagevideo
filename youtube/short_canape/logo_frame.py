@@ -5,9 +5,9 @@ B = '/home/user/Montagevideo/youtube/v8_pays/assets/brand/'
 # The panel behind her (x 90..355) is the left wall of the room corner at x 355, perpendicular to the
 # painting's wall: the frame is a true rectangle on that plane (camera model in persp.py).
 import persp
-TLI = (102., 168.)            # top-left corner in the image
-RW, RH = .15, .20             # real size in units of the corner's depth (3:4 portrait)
-X0, Y0, FW, FH = 102., 100., 110., 250.   # rough bbox, for the light reference
+TLI = (136., 38.)            # top-left corner in the image
+RW, RH = .20, .2667            # real size in units of the corner's depth (3:4 portrait)
+X0, Y0, FW, FH = 130., 40., 170., 340.   # rough bbox, for the light reference
 DW, DH = 96., 128.                         # design canvas (3:4)
 SC = 8                                     # design supersampling
 
@@ -38,7 +38,7 @@ def design():
 def build(med):
     sh, sw = med.shape[:2]
     d = design(); H, W = d.shape[:2]
-    quad = persp.wall_rect(TLI, persp.D2, RW, RH)
+    quad = persp.wall_rect(TLI, persp.D1, RW, RH)   # same wall direction as the map (user)
     print('logo quad', quad.round(1).tolist())
     K = 4                                                # warp on a 4x canvas, then area-downscale = clean edges
     q4 = quad * K
