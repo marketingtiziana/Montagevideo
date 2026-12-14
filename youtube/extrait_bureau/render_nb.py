@@ -92,6 +92,7 @@ for i in range(n):
     core = cv2.erode((person > .8).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32)
     core = cv2.GaussianBlur(core, (0, 0), 2)
     a = np.maximum(a, core)
+    a = np.maximum(a, slf[..., 0])        # the old mic sat in front of her body: no hole behind it
     # old-mic slivers: inpaint, soften, stabilise over time, feather
     fill = cv2.inpaint(f, sliver, 9, cv2.INPAINT_NS).astype(np.float32)
     fill = cv2.GaussianBlur(fill, (0, 0), 2)
