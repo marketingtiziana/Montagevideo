@@ -16,10 +16,10 @@ setimg = cv2.imread(BG + '/nb1_aligned.png').astype(np.float32)
 micm = np.load(BG + '/micmask_nb.npy').astype(np.float32)
 mica = cv2.GaussianBlur(micm, (0, 0), 1.0)
 P = cv2.imread(BG + '/plate.png').astype(np.float32)      # clean plate of the real room (edge unmixing)
-old_mic = comp.mic_mask()
-old_mic[DESK - 4:] = 0
-sliver = ((old_mic > 0) & (micm < .5)).astype(np.uint8) * 255
-sliver = cv2.dilate(sliver, np.ones((5, 5), np.uint8))
+# old-mic parts the new mic leaves visible: precise static mask built from the clip median
+sliver = cv2.imread(BG + '/sliver2.png', 0)
+slf = cv2.GaussianBlur((sliver > 0).astype(np.float32), (0, 0), 2.5)[..., None]
+slf = np.maximum(slf, (sliver > 0)[..., None] * 1.0)
 
 sess = ort.InferenceSession(BG + '/rvm.onnx', providers=['CPUExecutionProvider'])
 rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4
@@ -53,19 +53,46 @@ enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvid
                         '-af', 'highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000',
                         '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
                         '-shortest', OUT], stdin=subprocess.PIPE)
+prev = dict()
+def ema(key, x, k):
+    p = prev.get(key)
+    y = x if p is None else p * k + x * (1 - k)
+    prev[key] = y
+    return y
 for i in range(n):
     ok, f = cap.read()
     if not ok: break
+    g = cv2.GaussianBlur(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 2)
+    mot = np.abs(g - prev['g']) if 'g' in prev else np.full(g.shape, 99, np.float32)
+    prev['g'] = g
+    still = np.clip(1 - (mot - 2.5) / 5, 0, 1)            # 1 where the source pixel does not move
+    still = cv2.GaussianBlur(still, (0, 0), 3)
     a = matte(f)
     r = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(f[..., ::-1])))
     person = 1 - r.confidence_masks[0].numpy_view()
     if person.ndim == 3: person = person[..., 0]
-    a = comp.remove_old_chair(f, a, person)
-    f2 = cv2.inpaint(f, sliver, 5, cv2.INPAINT_TELEA)   # old-mic edges the new mic does not hide
+    person = ema('person', person, .7)
+    # old gaming-chair residue: temporally stable removal
+    hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
+    cand = ((hsv[..., 2] < 70) & (hsv[..., 1] < 90) & (a > .3) & (person < .6)).astype(np.float32)
+    cand[DESK - 4:] = 0; cand[:, 850:1050] = 0
+    c = cv2.GaussianBlur(cv2.dilate(cand, np.ones((9, 9), np.uint8)), (0, 0), 3)
+    c = ema('chair', c, .8)
+    a = a * (1 - np.clip(c * 1.3, 0, 1))
+    # motion-adaptive temporal smoothing of the matte (kills edge boiling where nothing moves)
+    if 'a' in prev:
+        k = .75 * still
+        a = prev['a'] * k + a * (1 - k)
+    prev['a'] = a
+    # old-mic slivers: inpaint, soften, stabilise over time, feather
+    fill = cv2.inpaint(f, sliver, 9, cv2.INPAINT_NS).astype(np.float32)
+    fill = cv2.GaussianBlur(fill, (0, 0), 2)
+    fill = ema('fill', fill, .8)
+    f2 = (f.astype(np.float32) * (1 - slf) + fill * slf).astype(np.uint8)
     a = a * cut[:, 0][:, None]
     # speaker over the empty set (no desk keep: the set has its own desk)
     comp.DESK_Y = 2000
-    o = comp.composite(f2, a, P, plate, rng, grain=2.2, wrap=.3).astype(np.float32)
+    o = comp.composite(f2, a, P, plate, rng, grain=1.2, wrap=.3).astype(np.float32)
     # live reflection of the speaker in the glossy desk
     fl = cv2.flip(o * a[..., None], 0); fa = cv2.flip(a, 0)
     sh = 2 * DESK - H
