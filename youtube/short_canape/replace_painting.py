@@ -13,7 +13,7 @@ med = cv2.imread(S + '/sofa/med_full.png').astype(np.float32)        # clip medi
 sh, sw = med.shape[:2]
 
 # --- painting geometry (measured on the clip): left edge, top edge slope, vanishing point on the wall
-TL, BL = (582., 124.), (591., 625.)
+TL, BL = (582., 124.), (594., 705.)          # canvas taken lower: it now hides the decor shelf
 VP = (950., 400.)
 xr = 775.                                                            # right edge, just outside the frame (Americas visible)
 def on_line(p, q, x): return (x, p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]))
@@ -36,13 +36,15 @@ artw = artw * .9 + 18                                                # behind gl
 artw = cv2.GaussianBlur(artw, (0, 0), 1.1)                           # same softness as the wall (focus on her)
 lum = artw.mean(-1, keepdims=True); artw = lum + (artw - lum) * .9
 
-# decor objects standing in front of the lower part of the painting (plant, red piece, white vase): keep them
-mh = cv2.cvtColor(med.astype(np.uint8), cv2.COLOR_BGR2HSV)
-obj = ((mh[..., 1] > 45) | (mh[..., 2] > 175)).astype(np.uint8)
-obj[:515] = 0
-obj = cv2.morphologyEx(obj, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
-obj = cv2.dilate(obj, np.ones((3, 3), np.uint8)).astype(np.float32)
-paint = cv2.GaussianBlur(pm * (1 - obj), (0, 0), .8)
+# nothing in front of the canvas any more: the shelf objects (plant, red piece, vase, leaves) under/next to it
+# become plain white wall, rebuilt from the surrounding wall of the clip median
+zone = np.zeros((sh, sw), np.uint8)
+zone[470:790, 586:] = 1
+zone[pm > .5] = 0
+wall = cv2.inpaint(med.astype(np.uint8), zone * 255, 25, cv2.INPAINT_TELEA).astype(np.float32)
+wall = cv2.GaussianBlur(wall, (0, 0), 6)                                # a smooth, softly lit wall
+newstatic = artw * pm[..., None] + wall * (1 - pm[..., None])
+paint = cv2.GaussianBlur(np.maximum(pm, zone.astype(np.float32)), (0, 0), .8)
 ref_pts = np.zeros((sh, sw), bool); ref_pts[:300, :40] = True; ref_pts[:120, 640:] = True   # bare wall: exposure probe
 
 sess = ort.InferenceSession(S + '/bg/rvm.onnx', providers=['CPUExecutionProvider'])
@@ -79,7 +81,7 @@ for i in range(n):
     if 'a' in prev: a = .3 * prev['a'] + .7 * a
     prev['a'] = a
     gain = np.median(ff[ref_pts].mean(-1) / np.maximum(med[ref_pts].mean(-1), 1))   # follow the phone's auto-exposure
-    newbg = artw * gain + rng.normal(0, 1.8, (sh, sw, 1)).astype(np.float32)          # sensor grain like the real wall
+    newbg = newstatic * gain + rng.normal(0, 1.8, (sh, sw, 1)).astype(np.float32)          # sensor grain like the real wall
     # in front: her (matte) -> where she is semi-transparent use the matte's clean foreground colour
     k = np.clip((a - .02) / .9, 0, 1)[..., None] ** 2
     fg = ff * k + np.clip(fgr, 0, 255) * (1 - k)
