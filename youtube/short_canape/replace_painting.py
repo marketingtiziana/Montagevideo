@@ -45,6 +45,12 @@ wall = cv2.inpaint(med.astype(np.uint8), zone * 255, 25, cv2.INPAINT_TELEA).asty
 wall = cv2.GaussianBlur(wall, (0, 0), 6)                                # a smooth, softly lit wall
 newstatic = artw * pm[..., None] + wall * (1 - pm[..., None])
 paint = cv2.GaussianBlur(np.maximum(pm, zone.astype(np.float32)), (0, 0), .8)
+# small Fynovates frame on the left wall behind her (see logo_frame.py)
+import logo_frame
+lrgb, lm, lshadow = logo_frame.build(med)
+lzone = np.clip(np.maximum(lm, (1 - lshadow) * 40), 0, 1)
+newstatic = newstatic * (1 - lzone[..., None]) + (med * lshadow[..., None] * (1 - lm[..., None]) + lrgb * lm[..., None]) * lzone[..., None]
+paint = np.maximum(paint, lzone)
 ref_pts = np.zeros((sh, sw), bool); ref_pts[:300, :40] = True; ref_pts[:120, 640:] = True   # bare wall: exposure probe
 
 sess = ort.InferenceSession(S + '/bg/rvm.onnx', providers=['CPUExecutionProvider'])
