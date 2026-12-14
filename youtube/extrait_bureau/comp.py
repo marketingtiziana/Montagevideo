@@ -4,7 +4,7 @@ import cv2, numpy as np
 
 DESK_Y = 893  # real desk kept below this line (mezz coords)
 
-def prep_bg(bg, cam_ref, size=(1920, 1080), blur=2.2):
+def prep_bg(bg, cam_ref, size=(1920, 1080), blur=5.0):
     """Resize, soften (depth of field) and colour-match the bg to the camera image stats."""
     bg = cv2.resize(bg, size, interpolation=cv2.INTER_AREA)
     bg = cv2.GaussianBlur(bg, (0, 0), blur)
@@ -104,7 +104,7 @@ def chair_shading(chair, subj_a, B):
     crgb = crgb * ys
     cs = cv2.warpAffine(ca, np.float32([[1, 0, 22], [0, 1, 26]]), (ca.shape[1], ca.shape[0]))
     wall = cv2.GaussianBlur(cs, (0, 0), 35)
-    B = B * (1 - .45 * wall[..., None])
+    B = B * (1 - .10 * wall[..., None])  # wall is ~2 m behind: barely any shadow
     return (crgb, ca), B
 
 def remove_old_chair(img, a, person, mic_box=(850, 1050), desk_y=DESK_Y):
@@ -117,3 +117,68 @@ def remove_old_chair(img, a, person, mic_box=(850, 1050), desk_y=DESK_Y):
     c = cv2.dilate(cand.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32)
     c = cv2.GaussianBlur(c, (0, 0), 3)
     return a * (1 - c)
+
+# ---------------------------------------------------------------- object removal
+MIC_SHAPES = dict(
+    rects=[(886, 498, 1014, 778), (866, 606, 1034, 654), (998, 664, 1072, 704), (918, 770, 990, 900)],
+)
+REMOTE_BOX = (526, 966, 646, 1056)
+
+def mic_mask(h=1080, w=1920):
+    m = np.zeros((h, w), np.uint8)
+    for x0, y0, x1, y1 in MIC_SHAPES['rects']:
+        m[y0:y1, x0:x1] = 255
+    cv2.ellipse(m, (898 + 52, 496 + 14), (62, 30), 0, 0, 360, 255, -1)  # rounded mic top
+    return m
+
+def desk_objects_mask(img):
+    """Dark objects on the desk (mic base, cable, remote) — static, from one frame."""
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    dark = (hsv[..., 2] < 95).astype(np.uint8) * 255
+    m = np.zeros(dark.shape, np.uint8)
+    m[890:, 800:1060] = dark[890:, 800:1060]
+    x0, y0, x1, y1 = REMOTE_BOX
+    m[y0:y1, x0:x1] = 255
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    return cv2.dilate(m, np.ones((11, 11), np.uint8))
+
+def desk_clean(img, dm):
+    """Rebuild the desk under removed objects by copying wood from the same rows sideways."""
+    out = img.astype(np.float32).copy()
+    for (x0, x1, dx) in [(780, 1080, 300), (500, 680, 190)]:
+        sub = dm[:, x0:x1] > 0
+        ys, xs = np.nonzero(sub)
+        if not len(ys):
+            continue
+        src = img[:, x0 + dx:x1 + dx].astype(np.float32)
+        # match brightness of the source strip to the hole surroundings, row by row
+        ring = cv2.dilate(dm[:, x0:x1], np.ones((25, 25), np.uint8)) > 0
+        ring &= ~sub
+        tgt = img[:, x0:x1].astype(np.float32)
+        gain = np.ones((img.shape[0], 1, 3), np.float32)
+        for y in np.unique(ys):
+            r = ring[y]
+            if r.any():
+                gain[y, 0] = (tgt[y][r].mean(0) + 1) / (src[y][r].mean(0) + 1)
+        gain = cv2.GaussianBlur(gain, (1, 0), 0, sigmaY=6) if False else cv2.blur(gain, (1, 15))
+        fill = src * gain
+        f = cv2.GaussianBlur(sub.astype(np.float32), (0, 0), 3)[..., None]
+        out[:, x0:x1] = out[:, x0:x1] * (1 - f) + fill * f
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+def remove_mic(frame, mm, desk_plate, dm):
+    """Per-frame: inpaint the mic body over her top, paste the static cleaned desk."""
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    skin = ((hsv[..., 0] < 25) & (hsv[..., 1] > 45) & (hsv[..., 2] > 110)).astype(np.uint8)
+    m = mm.copy()
+    m[skin > 0] = 0                      # a hand passing in front stays
+    m[DESK_Y:] = 0
+    small = frame[440:920, 820:1100]
+    fill = cv2.inpaint(small, m[440:920, 820:1100], 9, cv2.INPAINT_TELEA)
+    out = frame.copy()
+    f = cv2.GaussianBlur(m[440:920, 820:1100].astype(np.float32) / 255, (0, 0), 2)[..., None]
+    out[440:920, 820:1100] = (small * (1 - f) + fill * f).astype(np.uint8)
+    d = cv2.GaussianBlur((dm > 0).astype(np.float32), (0, 0), 2)[..., None]
+    d[:DESK_Y - 4] = 0
+    out = (out * (1 - d) + desk_plate * d).astype(np.uint8)
+    return out
