@@ -60,3 +60,23 @@ def composite(I, a, P, B, rng, chair=None, grain=3.0, wrap=.35):
     BBn = BB + n
     out = F * a2[..., None] + BBn * (1 - a2[..., None])
     return np.clip(out, 0, 255).astype(np.uint8)
+
+def prep_chair(path, size=(1920, 1080), cx=905, top=170, back_w=650, blur=1.0, dim=.82):
+    """Place a transparent chair cut-out (RGBA) on a frame-size layer behind the subject."""
+    im = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+    al = im[..., 3]
+    cols = np.where((al[:im.shape[0] // 3] > 128).any(0))[0]  # backrest extent in top third
+    rows = np.where((al > 128).any(1))[0]
+    bw = cols[-1] - cols[0]
+    s = back_w / bw
+    im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    bx = int((cols[0] + cols[-1]) / 2 * s); by = int(rows[0] * s)
+    W, H = size
+    rgb = np.zeros((H, W, 3), np.float32); a = np.zeros((H, W), np.float32)
+    x0, y0 = cx - bx, top - by
+    xs, ys = max(0, x0), max(0, y0)
+    xe, ye = min(W, x0 + im.shape[1]), min(H, y0 + im.shape[0])
+    rgb[ys:ye, xs:xe] = im[ys - y0:ye - y0, xs - x0:xe - x0, :3]
+    a[ys:ye, xs:xe] = im[ys - y0:ye - y0, xs - x0:xe - x0, 3] / 255.
+    rgb = cv2.GaussianBlur(rgb * dim, (0, 0), blur); a = cv2.GaussianBlur(a, (0, 0), blur)
+    return rgb, a
