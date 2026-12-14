@@ -38,14 +38,28 @@ if not STILL:
                             '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k',
                             '-shortest', OUT], stdin=subprocess.PIPE)
 rng = np.random.default_rng(7); prev = None
+KB = np.ones((31, 31), np.uint8); KS = np.ones((7, 7), np.uint8)
+ABOVE = np.zeros((H, W), bool); ABOVE[:620] = True
 for i in range(i0, n if not STILL else i0 + 1):
     ok, f = cap.read()
     if not ok: break
     ff = f.astype(np.float32)
     a = matte(f)
-    a = a if prev is None else .15 * prev + .85 * a; prev = a
     gain = np.median(ff[probe].mean(-1) / np.maximum(med[probe].mean(-1), 1))
     lum = ff.mean(-1)
+    # --- luminance re-matting of the soft/motion-blurred edges against the known bright window
+    Bf = bold * gain; Bl = Bf.mean(-1)
+    core = (a > .97).astype(np.float32)
+    wsum = cv2.GaussianBlur(core, (0, 0), 14)
+    Floc = cv2.GaussianBlur(ff * core[..., None], (0, 0), 14) / np.maximum(wsum, 1e-3)[..., None]
+    Fl = Floc.mean(-1)
+    den = Bl - Fl
+    al = np.clip((Bl - lum) / np.maximum(den, 1), 0, 1)
+    m8 = (a > .5).astype(np.uint8)
+    band = (cv2.dilate(m8, KB) > 0) & (cv2.erode(m8, KS) == 0) & (den > 35) & (wsum > .02) & ABOVE
+    al = np.clip((al - .12) / .88, 0, 1)
+    a = np.where(band, al, a).astype(np.float32)
+    a = cv2.GaussianBlur(a, (0, 0), .6)
     # chair = dark against the bright window, soft
     ka = np.clip((165 - lum) / 80, 0, 1) * CH
     ka = cv2.GaussianBlur(ka, (0, 0), .7)
@@ -53,6 +67,11 @@ for i in range(i0, n if not STILL else i0 + 1):
     A3 = fgA[..., None]
     B = bold * gain
     aF = np.clip(ff - (1 - A3) * B, 0, 255 * A3)                # remove the window light from soft edges
+    # edge colour: in the re-matted band trust the local solid foreground colour more as alpha drops (kills blue/white smears)
+    bw = (band & (a < .95)).astype(np.float32)[..., None]
+    Fest = aF / np.maximum(A3, 1e-3)
+    w = A3
+    aF = aF * (1 - bw) + A3 * (w * Fest + (1 - w) * Floc) * bw
     chaironly = (ka * np.clip(1 - a * 2, 0, 1))[..., None]          # chair, not her: neutral black/grey (no window blue)
     aF = aF * (1 - chaironly) + aF.mean(-1, keepdims=True) * np.array([1.0, 1.0, 1.04], np.float32) * chaironly
     bg = newbg * gain + rng.normal(0, 1.4, (H, W, 1)).astype(np.float32)
