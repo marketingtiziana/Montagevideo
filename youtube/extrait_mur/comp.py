@@ -8,7 +8,7 @@ STILL = OUT.endswith('.png')
 newbg = cv2.imread(S + 'yt/wall.png').astype(np.float32)
 if os.path.exists(S + 'yt/decor.png'):                     # wall + books + logo frame (decor.py)
     newbg = cv2.imread(S + 'yt/decor.png').astype(np.float32)
-reg = cv2.imread(S + 'yt/region.png', 0).astype(np.float32) / 255
+reg = cv2.imread(S + ('yt/region_decor.png' if os.path.exists(S + 'yt/region_decor.png') else 'yt/region.png'), 0).astype(np.float32) / 255
 bold = cv2.imread(S + 'yt/bold.png').astype(np.float32)
 med = cv2.imread(S + 'yt/med.png').astype(np.float32)
 H, W = reg.shape
