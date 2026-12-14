@@ -79,7 +79,14 @@ for i in range(n):
         k = .5 * still
         a = prev['a'] * k + a * (1 - k)
     prev['a'] = a
+    a_blend = a.copy()
     # old chair revealed when she moves: matches the real-room clean plate, dark and neutral -> background
+    r = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(f[..., ::-1])))
+    hair = r.confidence_masks[1].numpy_view()
+    if hair.ndim == 3: hair = hair[..., 0]
+    hair = cv2.GaussianBlur(hair.astype(np.float32), (0, 0), 1.5)
+    if 'hair' in prev: hair = prev['hair'] * (.4 * still) + hair * (1 - .4 * still)
+    prev['hair'] = hair
     hsv0 = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
     dP = cv2.GaussianBlur(np.abs(f.astype(np.float32) - P).max(-1), (0, 0), 2)
     rev = ((dP < 22) & (hsv0[..., 2] < 70) & (hsv0[..., 1] < 70)).astype(np.float32)
@@ -87,9 +94,10 @@ for i in range(n):
     rev = cv2.GaussianBlur(cv2.morphologyEx(rev, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), (0, 0), 2)
     if 'rev' in prev: rev = np.maximum(rev, prev['rev'] * .6 * still)
     prev['rev'] = rev
-    a = a * (1 - rev)
+    a = a * (1 - rev * (1 - np.clip((hair - .55) / .25, 0, 1)))   # never remove her hair
+    hcore = cv2.erode((hair > .8).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
+    a = np.maximum(a, cv2.GaussianBlur(hcore, (0, 0), 1.5) * np.clip(al * 2, 0, 1))   # sure hair stays opaque (only where the matte also sees her)
     # skin the person segmenter is sure about stays opaque (never dark pixels: the old chair is black)
-    r = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(f[..., ::-1])))
     person = 1 - r.confidence_masks[0].numpy_view()
     if person.ndim == 3: person = person[..., 0]
     bright = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)[..., 2] > 85
@@ -105,6 +113,8 @@ for i in range(n):
     prev['fill'] = fill
     f2 = (f.astype(np.float32) * (1 - slf) + fill * slf).astype(np.uint8)
     a = a * cut[:, 0][:, None]
+    if os.environ.get('DUMP') and i % 25 == 0:
+        np.savez_compressed(f"{os.environ['DUMP']}/d{i:03d}.npz", al=al, ab=a_blend, rev=rev, a=a, f=f)
     # speaker over the empty set (no desk keep: the set has its own desk)
     comp.DESK_Y = 2000
     o = comp.composite(f2, a, P, plate, rng, grain=1.2, wrap=.3).astype(np.float32)
