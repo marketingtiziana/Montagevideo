@@ -21,7 +21,7 @@ _n, _lab, _st, _ = cv2.connectedComponentsWithStats(_d)
 _k = 1 + int(np.argmax(_st[1:, cv2.CC_STAT_AREA])) if _n > 1 else 0
 CH = cv2.dilate((_lab == _k).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32) * CH if _k else CH
 sess = ort.InferenceSession(S + 'bg/rvm.onnx', providers=['CPUExecutionProvider'])
-rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4; dr = np.array([.25], np.float32)
+rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4; dr = np.array([.375], np.float32)
 def matte(fr):
     global rec
     src = (fr[..., ::-1].astype(np.float32) / 255).transpose(2, 0, 1)[None]
@@ -38,6 +38,11 @@ if not STILL:
                             '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k',
                             '-shortest', OUT], stdin=subprocess.PIPE)
 rng = np.random.default_rng(7); prev = None
+KA_S = cv2.GaussianBlur(np.clip((165 - bold.mean(-1)) / 80, 0, 1) * CH, (0, 0), .8)       # static chair matte
+_cm = cv2.dilate((KA_S > .02).astype(np.uint8), np.ones((15, 15), np.uint8))
+BWIN = cv2.inpaint(np.clip(bold, 0, 255).astype(np.uint8), _cm, 9, cv2.INPAINT_TELEA).astype(np.float32)
+BWIN = bold * (1 - _cm[..., None]) + BWIN * _cm[..., None]
+CHAIRZ = cv2.dilate((KA_S > .02).astype(np.uint8), np.ones((21, 21), np.uint8)) > 0
 KB = np.ones((31, 31), np.uint8); KS = np.ones((7, 7), np.uint8)
 ABOVE = np.zeros((H, W), bool); ABOVE[:620] = True
 for i in range(i0, n if not STILL else i0 + 1):
@@ -48,7 +53,7 @@ for i in range(i0, n if not STILL else i0 + 1):
     gain = np.median(ff[probe].mean(-1) / np.maximum(med[probe].mean(-1), 1))
     lum = ff.mean(-1)
     # --- luminance re-matting of the soft/motion-blurred edges against the known bright window
-    Bf = bold * gain; Bl = Bf.mean(-1)
+    Bf = BWIN * gain; Bl = Bf.mean(-1)
     core = (a > .97).astype(np.float32)
     wsum = cv2.GaussianBlur(core, (0, 0), 14)
     Floc = cv2.GaussianBlur(ff * core[..., None], (0, 0), 14) / np.maximum(wsum, 1e-3)[..., None]
@@ -56,16 +61,15 @@ for i in range(i0, n if not STILL else i0 + 1):
     den = Bl - Fl
     al = np.clip((Bl - lum) / np.maximum(den, 1), 0, 1)
     m8 = (a > .5).astype(np.uint8)
-    band = (cv2.dilate(m8, KB) > 0) & (cv2.erode(m8, KS) == 0) & (den > 35) & (wsum > .02) & ABOVE
+    band = (cv2.dilate(m8, KB) > 0) & (cv2.erode(m8, KS) == 0) & (den > 60) & (Fl < 170) & (wsum > .02) & ABOVE & ~CHAIRZ
     al = np.clip((al - .12) / .88, 0, 1)
     a = np.where(band, al, a).astype(np.float32)
     a = cv2.GaussianBlur(a, (0, 0), .6)
     # chair = dark against the bright window, soft
-    ka = np.clip((165 - lum) / 80, 0, 1) * CH
-    ka = cv2.GaussianBlur(ka, (0, 0), .7)
+    ka = KA_S
     fgA = np.maximum(a, ka)                                   # what stays in front: her + chair
     A3 = fgA[..., None]
-    B = bold * gain
+    B = BWIN * gain
     aF = np.clip(ff - (1 - A3) * B, 0, 255 * A3)                # remove the window light from soft edges
     # edge colour: in the re-matted band trust the local solid foreground colour more as alpha drops (kills blue/white smears)
     bw = (band & (a < .95)).astype(np.float32)[..., None]
