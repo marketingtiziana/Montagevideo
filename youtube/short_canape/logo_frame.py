@@ -2,8 +2,13 @@
 build(med) -> (rgb, mask, shadow_mult) at source size, to merge into the static background."""
 import cv2, numpy as np
 B = '/home/user/Montagevideo/youtube/v8_pays/assets/brand/'
-X0, Y0, FW, FH = 102., 140., 88., 118.     # wall spot left of her head (almost never covered)
-LEAN = .02                                 # verticals lean like the painting's edge (phone tilt)
+# The panel behind her (x 90..355) is the left wall of the room corner at x 355, perpendicular to the
+# painting's wall: the frame is a true rectangle on that plane (camera model in persp.py).
+import persp
+TLI = (102., 168.)            # top-left corner in the image
+RW, RH = .15, .20             # real size in units of the corner's depth (3:4 portrait)
+X0, Y0, FW, FH = 102., 100., 110., 250.   # rough bbox, for the light reference
+DW, DH = 96., 128.                         # design canvas (3:4)
 SC = 8                                     # design supersampling
 
 def _over(dst, png, x, y, w):
@@ -15,7 +20,7 @@ def _over(dst, png, x, y, w):
     return h
 
 def design():
-    W, H = int(FW * SC), int(FH * SC)
+    W, H = int(DW * SC), int(DH * SC)
     d = np.zeros((H, W, 3), np.float32)
     fr = int(3.2 * SC)                                   # thin black wood moulding
     d[:] = (34, 32, 30)
@@ -33,7 +38,8 @@ def design():
 def build(med):
     sh, sw = med.shape[:2]
     d = design(); H, W = d.shape[:2]
-    quad = np.float32([[X0, Y0], [X0 + FW, Y0], [X0 + FW + LEAN * FH, Y0 + FH], [X0 + LEAN * FH, Y0 + FH]])
+    quad = persp.wall_rect(TLI, persp.D2, RW, RH)
+    print('logo quad', quad.round(1).tolist())
     K = 4                                                # warp on a 4x canvas, then area-downscale = clean edges
     q4 = quad * K
     M = cv2.getPerspectiveTransform(np.float32([[0, 0], [W, 0], [W, H], [0, H]]), q4)

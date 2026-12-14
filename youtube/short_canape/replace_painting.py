@@ -12,16 +12,17 @@ STILL = OUT.endswith('.png')
 med = cv2.imread(S + '/sofa/med_full.png').astype(np.float32)        # clip median = the empty room (phone never moves)
 sh, sw = med.shape[:2]
 
-# --- painting geometry (measured on the clip): left edge, top edge slope, vanishing point on the wall
-TL, BL = (582., 124.), (594., 705.)          # canvas taken lower: it now hides the decor shelf
-VP = (950., 400.)
-xr = 775.                                                            # right edge, just outside the frame (Americas visible)
-def on_line(p, q, x): return (x, p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]))
-TR, BR = on_line(TL, VP, xr), on_line(BL, VP, xr)
-quad = np.float32([TL, TR, BR, BL])
-
+# --- painting geometry: real camera model (persp.py), canvas = a true rectangle on the right wall
+import persp
+TL = (577., 120.)
 art = cv2.imread('salon_canape.png')[361:573, 182:494].astype(np.float32)   # framed world map
 ah, aw = art.shape[:2]
+_h = 1.
+for _ in range(60):                     # canvas height so that its bottom-left lands at y 705 (hides the shelf)
+    q = persp.wall_rect(TL, persp.D1, _h * aw / ah, _h)
+    _h *= (706. - TL[1]) / (q[3][1] - TL[1])
+quad = persp.wall_rect(TL, persp.D1, _h * aw / ah, _h)
+print('painting quad', quad.round(1).tolist())
 Hm = cv2.getPerspectiveTransform(np.float32([[0, 0], [aw, 0], [aw, ah], [0, ah]]), quad)
 artw = cv2.warpPerspective(art, Hm, (sw, sh), flags=cv2.INTER_CUBIC)
 pm = cv2.warpPerspective(np.ones((ah, aw), np.float32), Hm, (sw, sh))
