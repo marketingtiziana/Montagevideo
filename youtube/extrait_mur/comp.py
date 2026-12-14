@@ -31,18 +31,17 @@ cap = cv2.VideoCapture(SRC); fps = cap.get(5); n = int(cap.get(7))
 i0 = int(round(T * fps))
 for _ in range(10):                                         # warm the recurrent matte
     ok, f = cap.read(); matte(f)
-cap.set(1, i0)
+cap.set(1, 0)
+for j in range(i0):                                         # exact seek: decode sequentially (set() is inexact on this file)
+    ok, f = cap.read()
+    if j >= i0 - 6: matte(f)
 if not STILL:
     enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}',
                             '-r', str(fps), '-i', '-', '-i', S + 'yt/voix_seg.wav', '-ss', '0.37', '-map', '0:v', '-map', '1:a',
                             '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k',
                             '-shortest', OUT], stdin=subprocess.PIPE)
 rng = np.random.default_rng(7); prev = None
-KA_S = cv2.GaussianBlur(np.clip((165 - bold.mean(-1)) / 80, 0, 1) * CH, (0, 0), .8)       # static chair matte
-_cm = cv2.dilate((KA_S > .02).astype(np.uint8), np.ones((15, 15), np.uint8))
-BWIN = cv2.inpaint(np.clip(bold, 0, 255).astype(np.uint8), _cm, 9, cv2.INPAINT_TELEA).astype(np.float32)
-BWIN = bold * (1 - _cm[..., None]) + BWIN * _cm[..., None]
-CHAIRZ = cv2.dilate((KA_S > .02).astype(np.uint8), np.ones((21, 21), np.uint8)) > 0
+CHAIRZ = cv2.dilate((CH > 0).astype(np.uint8), np.ones((25, 25), np.uint8)) > 0     # chair zone: no edge re-matting there
 KB = np.ones((31, 31), np.uint8); KS = np.ones((7, 7), np.uint8)
 ABOVE = np.zeros((H, W), bool); ABOVE[:620] = True
 for i in range(i0, n if not STILL else i0 + 1):
@@ -53,7 +52,7 @@ for i in range(i0, n if not STILL else i0 + 1):
     gain = np.median(ff[probe].mean(-1) / np.maximum(med[probe].mean(-1), 1))
     lum = ff.mean(-1)
     # --- luminance re-matting of the soft/motion-blurred edges against the known bright window
-    Bf = BWIN * gain; Bl = Bf.mean(-1)
+    Bf = bold * gain; Bl = Bf.mean(-1)
     core = (a > .97).astype(np.float32)
     wsum = cv2.GaussianBlur(core, (0, 0), 14)
     Floc = cv2.GaussianBlur(ff * core[..., None], (0, 0), 14) / np.maximum(wsum, 1e-3)[..., None]
@@ -66,10 +65,10 @@ for i in range(i0, n if not STILL else i0 + 1):
     a = np.where(band, al, a).astype(np.float32)
     a = cv2.GaussianBlur(a, (0, 0), .6)
     # chair = dark against the bright window, soft
-    ka = KA_S
+    ka = cv2.GaussianBlur(np.clip((165 - lum) / 80, 0, 1) * CH, (0, 0), .7)   # live chair key (v2 behaviour)
     fgA = np.maximum(a, ka)                                   # what stays in front: her + chair
     A3 = fgA[..., None]
-    B = BWIN * gain
+    B = bold * gain
     aF = np.clip(ff - (1 - A3) * B, 0, 255 * A3)                # remove the window light from soft edges
     # edge colour: in the re-matted band trust the local solid foreground colour more as alpha drops (kills blue/white smears)
     bw = (band & (a < .95)).astype(np.float32)[..., None]
