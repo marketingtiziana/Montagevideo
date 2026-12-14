@@ -15,6 +15,11 @@ H, W = reg.shape
 probe = np.zeros((H, W), bool); probe[650:880, 1400:1900] = True     # unchanged dark wall: exposure probe
 # chair box (only matters above the sill, where it stands against the bright window)
 CH = np.zeros((H, W), np.float32); CH[120:612, 690:1335] = 1
+# keep only the chair itself (largest dark blob of the window plate), not stray dark slat/frame lines
+_d = ((bold.mean(-1) < 165) * CH).astype(np.uint8)
+_n, _lab, _st, _ = cv2.connectedComponentsWithStats(_d)
+_k = 1 + int(np.argmax(_st[1:, cv2.CC_STAT_AREA])) if _n > 1 else 0
+CH = cv2.dilate((_lab == _k).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32) * CH if _k else CH
 sess = ort.InferenceSession(S + 'bg/rvm.onnx', providers=['CPUExecutionProvider'])
 rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4; dr = np.array([.25], np.float32)
 def matte(fr):
