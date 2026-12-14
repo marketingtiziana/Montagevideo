@@ -74,7 +74,7 @@ for i in range(n):
     person = ema('person', person, .7)
     # old gaming-chair residue: temporally stable removal
     hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
-    cand = ((hsv[..., 2] < 70) & (hsv[..., 1] < 90) & (a > .3) & (person < .6)).astype(np.float32)
+    cand = ((hsv[..., 2] < 55) & (hsv[..., 1] < 60) & (a > .3) & (person < .35)).astype(np.float32)
     cand[DESK - 4:] = 0; cand[:, 850:1050] = 0
     c = cv2.GaussianBlur(cv2.dilate(cand, np.ones((9, 9), np.uint8)), (0, 0), 3)
     if 'chair' in prev:                                   # smooth only where nothing moves (no lag on hands)
@@ -84,9 +84,13 @@ for i in range(n):
     a = a * (1 - np.clip(c * 1.3, 0, 1))
     # motion-adaptive temporal smoothing of the matte (kills edge boiling where nothing moves)
     if 'a' in prev:
-        k = .75 * still
+        k = .6 * still
         a = prev['a'] * k + a * (1 - k)
     prev['a'] = a
+    # never lose the body: whatever the person segmenter is sure about stays fully opaque
+    core = cv2.erode((person > .8).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32)
+    core = cv2.GaussianBlur(core, (0, 0), 2)
+    a = np.maximum(a, core)
     # old-mic slivers: inpaint, soften, stabilise over time, feather
     fill = cv2.inpaint(f, sliver, 9, cv2.INPAINT_NS).astype(np.float32)
     fill = cv2.GaussianBlur(fill, (0, 0), 2)
