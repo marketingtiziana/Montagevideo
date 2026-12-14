@@ -40,12 +40,16 @@ lum = artw.mean(-1, keepdims=True); artw = lum + (artw - lum) * .9
 # nothing in front of the canvas any more: the shelf objects (plant, red piece, vase, leaves) under/next to it
 # become plain white wall, rebuilt from the surrounding wall of the clip median
 zone = np.zeros((sh, sw), np.uint8)
-zone[470:790, 586:] = 1
+zone[470:935, 586:] = 1                                                   # down to the wicker basket (bush, vase, lamp go)
 zone[pm > .5] = 0
-wall = cv2.inpaint(med.astype(np.uint8), zone * 255, 25, cv2.INPAINT_TELEA).astype(np.float32)
-wall = cv2.GaussianBlur(wall, (0, 0), 6)                                # a smooth, softly lit wall
+# plain wall: the real wall colour just left of the canvas, with a gentle light falloff downward
+wallc = np.median(med[200:500, 552:574].reshape(-1, 3), 0)
+yy = np.arange(sh, dtype=np.float32)[:, None, None]
+wall = np.broadcast_to(wallc * (1 - .07 * np.clip((yy - 470) / 465, 0, 1)), med.shape).astype(np.float32).copy()
+zf = cv2.GaussianBlur(zone.astype(np.float32), (0, 0), 3)[..., None]
+wall = wall * zf + med * (1 - zf)                                         # soft join with the basket below
 newstatic = artw * pm[..., None] + wall * (1 - pm[..., None])
-paint = cv2.GaussianBlur(np.maximum(pm, zone.astype(np.float32)), (0, 0), .8)
+paint = np.maximum(cv2.GaussianBlur(pm, (0, 0), .8), zf[..., 0])
 # small Fynovates frame on the left wall behind her (see logo_frame.py)
 import logo_frame
 lrgb, lm, lshadow = logo_frame.build(med)
