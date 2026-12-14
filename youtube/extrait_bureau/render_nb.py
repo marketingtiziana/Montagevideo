@@ -18,6 +18,7 @@ mica = cv2.GaussianBlur(micm, (0, 0), 1.0)
 P = cv2.imread(BG + '/plate.png').astype(np.float32)      # clean plate of the real room (edge unmixing)
 # old-mic parts the new mic leaves visible: precise static mask built from the clip median
 sliver = cv2.imread(BG + '/sliver2.png', 0)
+sliver = cv2.dilate(sliver, np.ones((9, 9), np.uint8)); sliver[micm > .5] = 0
 slf = cv2.GaussianBlur((sliver > 0).astype(np.float32), (0, 0), 2.5)[..., None]
 slf = np.maximum(slf, (sliver > 0)[..., None] * 1.0)
 
