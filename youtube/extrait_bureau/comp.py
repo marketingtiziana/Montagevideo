@@ -61,22 +61,59 @@ def composite(I, a, P, B, rng, chair=None, grain=3.0, wrap=.35):
     out = F * a2[..., None] + BBn * (1 - a2[..., None])
     return np.clip(out, 0, 255).astype(np.uint8)
 
-def prep_chair(path, size=(1920, 1080), cx=905, top=170, back_w=650, blur=1.0, dim=.82):
-    """Place a transparent chair cut-out (RGBA) on a frame-size layer behind the subject."""
-    im = cv2.imread(path, cv2.IMREAD_UNCHANGED)
-    al = im[..., 3]
-    cols = np.where((al[:im.shape[0] // 3] > 128).any(0))[0]  # backrest extent in top third
-    rows = np.where((al > 128).any(1))[0]
-    bw = cols[-1] - cols[0]
-    s = back_w / bw
+def prep_chair(path, size=(1920, 1080), cx=905, top=185, back_w=560, blur=1.2, dim=.7):
+    """Backrest-only chair layer (armrests removed: in a real seated shot they sit hidden
+    below desk level). Returns (rgb, alpha) on a frame-size canvas."""
+    im = cv2.imread(path, cv2.IMREAD_UNCHANGED).astype(np.float32)
+    al = im[..., 3] / 255.
+    h, w = al.shape
+    cols = np.where((al[:h // 4] > .5).any(0))[0]
+    c0, c1 = cols[0], cols[-1]
+    rows = np.where((al > .5).any(1))[0]
+    r0 = rows[0]
+    # keep only the backrest columns (feathered), down to the seat front
+    colmask = np.zeros(w, np.float32); colmask[c0 + 6:c1 - 6] = 1
+    colmask = cv2.GaussianBlur(colmask[None], (0, 0), 4)[0]
+    al = al * colmask[None]
+    s = back_w / (c1 - c0)
     im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
-    bx = int((cols[0] + cols[-1]) / 2 * s); by = int(rows[0] * s)
+    al = cv2.resize(al, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    bx = int((c0 + c1) / 2 * s); by = int(r0 * s)
     W, H = size
     rgb = np.zeros((H, W, 3), np.float32); a = np.zeros((H, W), np.float32)
     x0, y0 = cx - bx, top - by
     xs, ys = max(0, x0), max(0, y0)
     xe, ye = min(W, x0 + im.shape[1]), min(H, y0 + im.shape[0])
     rgb[ys:ye, xs:xe] = im[ys - y0:ye - y0, xs - x0:xe - x0, :3]
-    a[ys:ye, xs:xe] = im[ys - y0:ye - y0, xs - x0:xe - x0, 3] / 255.
-    rgb = cv2.GaussianBlur(rgb * dim, (0, 0), blur); a = cv2.GaussianBlur(a, (0, 0), blur)
+    a[ys:ye, xs:xe] = al[ys - y0:ye - y0, xs - x0:xe - x0]
+    # warm, lower-contrast grade to sit in the room light
+    rgb = (rgb - 40) * .85 + 40
+    rgb = rgb * np.array([.92, .97, 1.05], np.float32) * dim
+    rgb = cv2.GaussianBlur(rgb, (0, 0), blur); a = cv2.GaussianBlur(a, (0, 0), blur)
     return rgb, a
+
+def chair_shading(chair, subj_a, B):
+    """Contact shadows: subject darkens the backrest, chair darkens the wall."""
+    crgb, ca = chair
+    M = np.float32([[1, 0, 10], [0, 1, 18]])
+    sa = cv2.warpAffine(subj_a, M, (subj_a.shape[1], subj_a.shape[0]))
+    occ = cv2.GaussianBlur(sa, (0, 0), 28)
+    crgb = crgb * (1 - .55 * occ[..., None])
+    # top of backrest catches a little light (rim) — subtle gradient top->bottom
+    ys = np.linspace(1.08, .85, crgb.shape[0], dtype=np.float32)[:, None, None]
+    crgb = crgb * ys
+    cs = cv2.warpAffine(ca, np.float32([[1, 0, 22], [0, 1, 26]]), (ca.shape[1], ca.shape[0]))
+    wall = cv2.GaussianBlur(cs, (0, 0), 35)
+    B = B * (1 - .45 * wall[..., None])
+    return (crgb, ca), B
+
+def remove_old_chair(img, a, person, mic_box=(850, 1050), desk_y=DESK_Y):
+    """Drop dark, neutral pixels the matte kept but the person-segmenter rejects (old chair)."""
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    dark = (hsv[..., 2] < 70) & (hsv[..., 1] < 90)
+    cand = dark & (a > .3) & (person < .6)
+    cand[desk_y:] = False
+    cand[:, mic_box[0]:mic_box[1]] = False
+    c = cv2.dilate(cand.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32)
+    c = cv2.GaussianBlur(c, (0, 0), 3)
+    return a * (1 - c)
