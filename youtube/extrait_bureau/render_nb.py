@@ -77,7 +77,10 @@ for i in range(n):
     cand = ((hsv[..., 2] < 70) & (hsv[..., 1] < 90) & (a > .3) & (person < .6)).astype(np.float32)
     cand[DESK - 4:] = 0; cand[:, 850:1050] = 0
     c = cv2.GaussianBlur(cv2.dilate(cand, np.ones((9, 9), np.uint8)), (0, 0), 3)
-    c = ema('chair', c, .8)
+    if 'chair' in prev:                                   # smooth only where nothing moves (no lag on hands)
+        kc = .8 * still
+        c = prev['chair'] * kc + c * (1 - kc)
+    prev['chair'] = c
     a = a * (1 - np.clip(c * 1.3, 0, 1))
     # motion-adaptive temporal smoothing of the matte (kills edge boiling where nothing moves)
     if 'a' in prev:
@@ -87,7 +90,10 @@ for i in range(n):
     # old-mic slivers: inpaint, soften, stabilise over time, feather
     fill = cv2.inpaint(f, sliver, 9, cv2.INPAINT_NS).astype(np.float32)
     fill = cv2.GaussianBlur(fill, (0, 0), 2)
-    fill = ema('fill', fill, .8)
+    if 'fill' in prev:
+        kf = (.8 * still)[..., None]
+        fill = prev['fill'] * kf + fill * (1 - kf)
+    prev['fill'] = fill
     f2 = (f.astype(np.float32) * (1 - slf) + fill * slf).astype(np.uint8)
     a = a * cut[:, 0][:, None]
     # speaker over the empty set (no desk keep: the set has its own desk)
