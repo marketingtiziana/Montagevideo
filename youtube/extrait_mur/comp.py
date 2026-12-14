@@ -41,7 +41,9 @@ if not STILL:
                             '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k',
                             '-shortest', OUT], stdin=subprocess.PIPE)
 rng = np.random.default_rng(7); prev = None
-CHAIRZ = cv2.dilate((CH > 0).astype(np.uint8), np.ones((25, 25), np.uint8)) > 0     # chair zone: no edge re-matting there
+CA = np.load(S + 'yt/chair_a.npy')                         # static matte: pixels where the window is (almost) never seen = chair (+ her core)
+CHAIRZ = cv2.dilate((CA > .02).astype(np.uint8), np.ones((25, 25), np.uint8)) > 0     # no edge re-matting near the chair outline
+CHAIRZ &= (cv2.erode((CA > .98).astype(np.uint8), np.ones((41, 41), np.uint8)) == 0)
 KB = np.ones((31, 31), np.uint8); KS = np.ones((7, 7), np.uint8)
 ABOVE = np.zeros((H, W), bool); ABOVE[:620] = True
 for i in range(i0, n if not STILL else i0 + 1):
@@ -65,7 +67,7 @@ for i in range(i0, n if not STILL else i0 + 1):
     a = np.where(band, al, a).astype(np.float32)
     a = cv2.GaussianBlur(a, (0, 0), .6)
     # chair = dark against the bright window, soft
-    ka = cv2.GaussianBlur(np.clip((165 - lum) / 80, 0, 1) * CH, (0, 0), .7)   # live chair key (v2 behaviour)
+    ka = CA
     fgA = np.maximum(a, ka)                                   # what stays in front: her + chair
     A3 = fgA[..., None]
     B = bold * gain
