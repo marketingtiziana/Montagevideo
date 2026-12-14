@@ -12,14 +12,15 @@ FPS, W, H = 25, 1920, 1080
 DESK = 897           # desk edge in the set plate
 
 plate = cv2.imread(BG + '/empty_aligned.png').astype(np.float32)
-setimg = cv2.imread(BG + '/nb1_aligned.png').astype(np.float32)
-micm = np.load(BG + '/micmask_nb.npy').astype(np.float32)
+setimg = cv2.imread(BG + '/nb1_mic2.png').astype(np.float32)      # new mic, widened/shifted to cover the old one
+micm = np.load(BG + '/micmask2.npy').astype(np.float32)
+amed = np.load(BG + '/amed.npy').astype(np.float32)               # clip-median matte: stable silhouette
+clipmed = cv2.imread(BG + '/clipmed.png').astype(np.float32)      # clip-median frame
 mica = cv2.GaussianBlur(micm, (0, 0), 1.0)
 P = cv2.imread(BG + '/plate.png').astype(np.float32)      # clean plate of the real room (edge unmixing)
 # old-mic parts the new mic leaves visible: precise static mask built from the clip median
-sliver = cv2.imread(BG + '/sliver2.png', 0)
-sliver = cv2.dilate(sliver, np.ones((9, 9), np.uint8)); sliver[micm > .5] = 0
-slf = cv2.GaussianBlur((sliver > 0).astype(np.float32), (0, 0), 2.5)[..., None]
+sliver = cv2.imread(BG + '/sliver3.png', 0)
+slf = cv2.GaussianBlur((sliver > 0).astype(np.float32), (0, 0), 1.5)[..., None]
 slf = np.maximum(slf, (sliver > 0)[..., None] * 1.0)
 
 sess = ort.InferenceSession(BG + '/rvm.onnx', providers=['CPUExecutionProvider'])
@@ -68,34 +69,36 @@ for i in range(n):
     prev['g'] = g
     still = np.clip(1 - (mot - 2.5) / 5, 0, 1)            # 1 where the source pixel does not move
     still = cv2.GaussianBlur(still, (0, 0), 3)
-    a = matte(f)
+    al = matte(f)
+    # where the pixel still looks like its clip median, use the clip-median matte (rock stable, no old chair);
+    # where something moves (hands, head, hair), use the live matte
+    diff = cv2.GaussianBlur(np.abs(f.astype(np.float32) - clipmed).max(-1), (0, 0), 2)
+    match = np.clip(1 - (diff - 10) / 12, 0, 1)
+    a = amed * match + al * (1 - match)
+    if 'a' in prev:
+        k = .5 * still
+        a = prev['a'] * k + a * (1 - k)
+    prev['a'] = a
+    # old chair revealed when she moves: matches the real-room clean plate, dark and neutral -> background
+    hsv0 = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
+    dP = cv2.GaussianBlur(np.abs(f.astype(np.float32) - P).max(-1), (0, 0), 2)
+    rev = ((dP < 22) & (hsv0[..., 2] < 70) & (hsv0[..., 1] < 70)).astype(np.float32)
+    rev[:120] = 0; rev[400:] = 0; rev[:, :600] = 0; rev[:, 1320:] = 0
+    rev = cv2.GaussianBlur(cv2.morphologyEx(rev, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), (0, 0), 2)
+    if 'rev' in prev: rev = np.maximum(rev, prev['rev'] * .6 * still)
+    prev['rev'] = rev
+    a = a * (1 - rev)
+    # skin the person segmenter is sure about stays opaque (never dark pixels: the old chair is black)
     r = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(f[..., ::-1])))
     person = 1 - r.confidence_masks[0].numpy_view()
     if person.ndim == 3: person = person[..., 0]
-    person = ema('person', person, .7)
-    # old gaming-chair residue: temporally stable removal
-    hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
-    cand = ((hsv[..., 2] < 55) & (hsv[..., 1] < 60) & (a > .3) & (person < .35)).astype(np.float32)
-    cand[DESK - 4:] = 0; cand[:, 850:1050] = 0
-    c = cv2.GaussianBlur(cv2.dilate(cand, np.ones((9, 9), np.uint8)), (0, 0), 3)
-    if 'chair' in prev:                                   # smooth only where nothing moves (no lag on hands)
-        kc = .8 * still
-        c = prev['chair'] * kc + c * (1 - kc)
-    prev['chair'] = c
-    a = a * (1 - np.clip(c * 1.3, 0, 1))
-    # motion-adaptive temporal smoothing of the matte (kills edge boiling where nothing moves)
-    if 'a' in prev:
-        k = .6 * still
-        a = prev['a'] * k + a * (1 - k)
-    prev['a'] = a
-    # never lose the body: whatever the person segmenter is sure about stays fully opaque
-    core = cv2.erode((person > .8).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32)
-    core = cv2.GaussianBlur(core, (0, 0), 2)
-    a = np.maximum(a, core)
+    bright = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)[..., 2] > 85
+    core = cv2.erode(((person > .85) & bright).astype(np.uint8), np.ones((7, 7), np.uint8)).astype(np.float32)
+    a = np.maximum(a, cv2.GaussianBlur(core, (0, 0), 1.5))
     a = np.maximum(a, slf[..., 0])        # the old mic sat in front of her body: no hole behind it
     # old-mic slivers: inpaint, soften, stabilise over time, feather
     fill = cv2.inpaint(f, sliver, 9, cv2.INPAINT_NS).astype(np.float32)
-    fill = cv2.GaussianBlur(fill, (0, 0), 2)
+    fill = cv2.GaussianBlur(fill, (0, 0), 1)
     if 'fill' in prev:
         kf = (.8 * still)[..., None]
         fill = prev['fill'] * kf + fill * (1 - kf)
