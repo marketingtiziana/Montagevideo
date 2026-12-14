@@ -9,7 +9,7 @@ T0 = float(sys.argv[3]) if len(sys.argv) > 3 else 0.
 DUR = float(sys.argv[4]) if len(sys.argv) > 4 else None
 STILL = OUT.endswith('.png')
 
-med = cv2.imread(S + '/sofa/med_full.png').astype(np.float32)        # clip median = the empty room (phone never moves)
+med = cv2.imread(S + '/sofa/clean.png').astype(np.float32)           # clean plate = the empty room (cleanplate.py; phone never moves)
 sh, sw = med.shape[:2]
 
 # --- painting geometry: real camera model (persp.py), canvas = a true rectangle on the right wall
@@ -85,15 +85,15 @@ for i in range(n):
     if not ok: break
     ff = f.astype(np.float32)
     a, fgr = matte(f)
-    if 'a' in prev: a = .3 * prev['a'] + .7 * a
+    if 'a' in prev: a = .15 * prev['a'] + .85 * a
     prev['a'] = a
     gain = np.median(ff[ref_pts].mean(-1) / np.maximum(med[ref_pts].mean(-1), 1))   # follow the phone's auto-exposure
     newbg = newstatic * gain + rng.normal(0, 1.8, (sh, sw, 1)).astype(np.float32)          # sensor grain like the real wall
-    # in front: her (matte) -> where she is semi-transparent use the matte's clean foreground colour
-    k = np.clip((a - .02) / .9, 0, 1)[..., None] ** 2
-    fg = ff * k + np.clip(fgr, 0, 255) * (1 - k)
-    behind = paint[..., None] * (1 - a[..., None])
-    o = ff * (1 - paint[..., None]) + (fg * a[..., None] + newbg * (1 - a[..., None])) * paint[..., None]
+    # in front: her. Semi-transparent edges (hair) carry the OLD background: remove it exactly with the clean
+    # plate (I = aF + (1-a)B_old), then lay the new background under: o = aF + (1-a)B_new
+    a3 = a[..., None]
+    aF = np.clip(ff - (1 - a3) * (med * gain), 0, 255 * a3)
+    o = ff * (1 - paint[..., None]) + (aF + newbg * (1 - a3)) * paint[..., None]
     o = np.clip(o, 0, 255).astype(np.uint8)
     if STILL: cv2.imwrite(OUT, o); break
     enc.stdin.write(o.tobytes())

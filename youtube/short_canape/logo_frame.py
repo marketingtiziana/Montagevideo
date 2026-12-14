@@ -55,7 +55,7 @@ def build(med):
     rgb = rgb * (wl / np.maximum(ref, 1)) * (ref / 240.)[None, None] * 1.0
     lum = rgb.mean(-1, keepdims=True); rgb = lum + (rgb - lum) * .92 + 6   # daylight lift, like the canvas
     # soft cast shadow (light from the window, upper left) + tight contact shadow
-    sm = np.roll(np.roll(m, 4, 0), 3, 1)
-    sh_ = .30 * cv2.GaussianBlur(sm, (0, 0), 5) + .18 * cv2.GaussianBlur(np.roll(m, 1, 0), (0, 0), 1.2)
+    sm = np.roll(np.roll(m, 3, 0), 3, 1)
+    sh_ = .20 * cv2.GaussianBlur(sm, (0, 0), 5) + .12 * cv2.GaussianBlur(np.roll(m, 1, 0), (0, 0), 1.2)
     shadow = 1 - np.clip(sh_, 0, .45) * (1 - m)
     return rgb, m, shadow
