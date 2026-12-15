@@ -2,9 +2,11 @@
 
 Pour reprendre dans une nouvelle conversation Claude Code, colle ceci comme premier message :
 
-> Lis `PASSATION.md` et `CLAUDE.md` à la racine du dépôt marketingtiziana/Montagevideo (branche `claude/zen-allen-dc1vca`), puis reprends là où ça s'est arrêté.
+> Lis `PASSATION.md`, `INVENTAIRE.md` et `CLAUDE.md` à la racine du dépôt marketingtiziana/Montagevideo (branche `claude/zen-allen-dc1vca`), puis reprends là où ça s'est arrêté.
 
 Mis à jour le 15/12/2026.
+
+`INVENTAIRE.md` liste toutes les vidéos montées depuis le début, le branding de chaque type de vidéo et les préférences de Tiziana. Les liens Dropbox des rushs ne sont pas dans le dépôt (il est public) : Tiziana les a dans un fichier privé `LIENS_PRIVES.md`, à coller dans la nouvelle conversation.
 
 ---
 
