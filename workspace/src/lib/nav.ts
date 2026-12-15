@@ -3,6 +3,8 @@ export interface NavItem {
   label: string
   locked?: boolean
   vote?: boolean
+  /** symbole affiché à la place de l’icône (catégories minimalistes) */
+  symbol?: string
 }
 export interface NavGroup {
   label: string
@@ -26,10 +28,14 @@ export const NAV: NavGroup[] = [
     whiteLabel: true,
     bg: '#6b1414',
     items: [
-      { path: '/setter', label: 'Espace setter' },
       { path: '/a-tourner', label: 'À tourner' },
       { path: '/questions-videos', label: 'Questions pour vidéos académiques' },
     ],
+  },
+  {
+    label: 'Setter',
+    minimal: true,
+    items: [{ path: '/setter', label: 'Espace setter', symbol: '€' }],
   },
   {
     label: 'Calendrier',

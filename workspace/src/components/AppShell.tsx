@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <nav className="flex-1 overflow-y-auto px-3 py-3 scroll-thin" aria-label="Navigation principale">
           {NAV.map((g) =>
             g.minimal ? (
-              <div key={g.label} className="mb-4">
+              <div key={g.label} className={NAV[NAV.indexOf(g) + 1]?.minimal ? 'mb-1.5' : 'mb-4'}>
                 {g.items.map((it) => (
                   <NavLink
                     key={it.path}
@@ -97,7 +97,11 @@ export function AppShell({ children }: { children: ReactNode }) {
                       )
                     }
                   >
-                    <CalendarDays size={14} strokeWidth={1.75} className="shrink-0" />
+                    {it.symbol ? (
+                      <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border border-current text-[10.5px] font-semibold leading-none opacity-80">{it.symbol}</span>
+                    ) : (
+                      <CalendarDays size={14} strokeWidth={1.75} className="shrink-0" />
+                    )}
                     <span className="truncate">{it.label}</span>
                   </NavLink>
                 ))}

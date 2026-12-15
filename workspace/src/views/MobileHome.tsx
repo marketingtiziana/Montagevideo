@@ -67,7 +67,11 @@ export default function MobileHome() {
           if (g.minimal)
             return g.items.map((it) => (
               <Link key={it.path} to={it.path} data-minimal={it.path} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3.5 text-black active:scale-[0.99]">
-                <CalendarDays size={18} strokeWidth={1.75} className="shrink-0" />
+                {it.symbol ? (
+                  <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full border border-black/70 text-[12.5px] font-semibold leading-none">{it.symbol}</span>
+                ) : (
+                  <CalendarDays size={18} strokeWidth={1.75} className="shrink-0" />
+                )}
                 <span className="flex-1 text-[15px] font-semibold">{it.label}</span>
                 {n[it.path] && <span className="text-[12px] text-black/55">{n[it.path]}</span>}
                 <ChevronRight size={16} className="opacity-40" />
