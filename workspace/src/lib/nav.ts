@@ -35,7 +35,7 @@ export const NAV: NavGroup[] = [
   {
     label: 'Setter',
     minimal: true,
-    items: [{ path: '/setter', label: 'Espace setter', symbol: '€' }],
+    items: [{ path: '/setter', label: 'Espace Simon', symbol: '€' }],
   },
   {
     label: 'Calendrier',

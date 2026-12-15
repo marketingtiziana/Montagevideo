@@ -342,7 +342,7 @@ export default function Setter() {
     <Page wide>
       <div className="mb-8 rounded-xl p-6 text-white md:p-8" style={{ background: 'linear-gradient(135deg, #0d082e 0%, #26325c 100%)' }}>
         <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">Setter</div>
-        <h1 className="mt-2 font-serif text-[34px] leading-tight md:text-[40px]">Espace setter</h1>
+        <h1 className="mt-2 font-serif text-[34px] leading-tight md:text-[40px]">Espace Simon</h1>
         <p className="mt-2 max-w-2xl text-[14px] text-white/75">La routine du jour sur les 6 comptes, la bonne vidéo à envoyer selon la problématique du prospect, le journal partagé des messageries et les prescripteurs à contacter sur LinkedIn.</p>
         <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" data-jump>
           {[

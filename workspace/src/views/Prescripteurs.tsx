@@ -194,7 +194,7 @@ export default function Prescripteurs() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Espace setter"
+        eyebrow="Espace Simon"
         title="Prescripteurs LinkedIn"
         description="Les professions et profils à contacter sur LinkedIn pour collaborer, avec pour chacun ce qu’ils y gagnent concrètement et ce que Fynovates y gagne : audience, leads, réseau, crédibilité. Liste de travail proposée à partir de l’ADN Fynovates (section Clients) : priorités et formats à valider par Tiziana."
       />
