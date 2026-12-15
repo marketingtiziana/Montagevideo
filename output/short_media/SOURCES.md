@@ -58,11 +58,16 @@ Fynovates a déjà traité ces sujets : DAC7, DAC8, TVA/OSS, risques LLC et form
 
 | Plan | Image | Source et licence | Crédit à l'écran |
 |---|---|---|---|
-| P2 et P7 | Imagerie satellite Blue Marble Next Generation et Shaded Relief | NASA Earth Observatory, via NASA GIBS (domaine public) | « Imagerie : NASA Blue Marble » |
+| P2 et P7 | Imagerie satellite Blue Marble Next Generation et Shaded Relief | NASA Earth Observatory, via NASA GIBS (domaine public) | « Imagerie : NASA Blue Marble · Contours : Natural Earth » (P2) ; « Imagerie : NASA Blue Marble · Liste : OCDE, mise à jour du 14.12.2026 » (P7) |
 | P2 et P7 | Frontières des pays | Natural Earth 1:50m (domaine public) | inclus dans le crédit NASA |
-| P3 | Capture réelle de la directive 2023/2226 | EUR-Lex, Office des publications de l'UE, réutilisation autorisée (décision 2011/833/UE) | « Images : EUR-Lex » |
-| P6 | Capture réelle du cahier des charges CARF–DAC8 | DGFiP, impots.gouv.fr | « Images : DGFiP, impots.gouv.fr » |
-| P7 | Capture réelle de la liste CARF | OCDE, Forum mondial | « Images : OCDE » |
-| P10 | Capture réelle de la page « plus-values sur actifs numériques » | impots.gouv.fr | « Images : impots.gouv.fr » |
-| P12 | Photo du bâtiment Berlaymont (Commission européenne), Bruxelles | Wikimedia Commons, KenSwe72, CC BY 4.0, « Berlaymont building Brussels.jpg » | « Images : KenSwe72, CC BY 4.0, Wikimedia Commons » |
-| P1 et P9 | Plans d'ambiance générés (Higgsfield) | Générés, aucune personne réelle, aucun logo, aucun écran lisible | tag « Illustration » |
+| P3 | Capture réelle de la directive 2023/2226 | EUR-Lex, Office des publications de l'UE, réutilisation autorisée (décision 2011/833/UE) | « Image : EUR-Lex, Journal officiel de l'UE » |
+| P6 | Capture réelle du cahier des charges CARF–DAC8 | DGFiP, impots.gouv.fr | « Image : DGFiP, cahier des charges CARF-DAC8 v1.1, impots.gouv.fr » |
+| P7 | Capture réelle de la liste CARF | OCDE, Forum mondial | inclus dans le crédit P7 ci-dessus |
+| P10 | Capture réelle de la page « plus-values sur actifs numériques » | impots.gouv.fr | « Image : impots.gouv.fr, page actifs numériques » |
+| P12 | Photo du bâtiment Berlaymont (Commission européenne), Bruxelles | Wikimedia Commons, KenSwe72, CC BY 4.0, « Berlaymont building Brussels.jpg » | « Photo : KenSwe72, CC BY 4.0, Wikimedia Commons » |
+| P1 et P9 | Plans d'ambiance générés (Higgsfield, image puis vidéo 6 s) | Générés, aucune personne réelle, aucun logo, aucun écran lisible | tag « Illustration » |
+
+## Écarts entre la version de travail et le montage final
+
+- Le formulaire 3916-bis n'est pas sourcé dans ce tableau. Il a été retiré de la légende du plan P11.
+- Les plans P4, P5, P7a, P8, P8b et P11 sont des schémas en motion design. Ils portent le tag « Illustration ». Les barres de P5 portent la mention « Barres illustratives, sans valeur chiffrée ».
