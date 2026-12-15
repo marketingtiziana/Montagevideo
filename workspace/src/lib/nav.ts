@@ -69,7 +69,7 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: 'Organisation',
+    label: 'Espace Lupo',
     highlight: true,
     whiteLabel: true,
     bg: '#123d2a',

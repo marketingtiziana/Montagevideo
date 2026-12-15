@@ -143,7 +143,7 @@ export default function Funnels() {
 
   return (
     <Page wide>
-      <PageHeader eyebrow="Organisation" title="Liens des funnels" description="Tous les liens des funnels créés, au même endroit. Chacun peut ajouter, modifier, copier ou supprimer un lien. Tout le monde voit la même liste." />
+      <PageHeader eyebrow="Espace Lupo" title="Liens des funnels" description="Tous les liens des funnels créés, au même endroit. Chacun peut ajouter, modifier, copier ou supprimer un lien. Tout le monde voit la même liste." />
       {err && <p className="mb-4 text-[13px] text-red-600">{err}</p>}
       <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
         <div className="card h-fit space-y-3 p-4">
