@@ -62,6 +62,7 @@ export const NAV: NavGroup[] = [
     bg: '#123d2a',
     items: [
       { path: '/journeys', label: 'Parcours & CTA' },
+      { path: '/posts-planifies', label: 'Posts planifiés' },
       { path: '/rhythm', label: 'Rythme de publication' },
       { path: '/funnels', label: 'Liens des funnels' },
     ],

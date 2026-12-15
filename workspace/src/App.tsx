@@ -26,6 +26,7 @@ const LinkedinTzBranding = lazy(() => import('./views/plaquette/LinkedinTzBrandi
 const Setter = lazy(() => import('./views/Setter'))
 const Funnels = lazy(() => import('./views/Funnels'))
 const Prescripteurs = lazy(() => import('./views/Prescripteurs'))
+const PostsPlanifies = lazy(() => import('./views/PostsPlanifies'))
 const ShootTodo = lazy(() => import('./views/ShootTodo'))
 const LinkedinFnBranding = lazy(() => import('./views/plaquette/LinkedinFnBranding'))
 const PlaquetteAssets = lazy(() => import('./views/plaquette/Assets'))
@@ -82,6 +83,7 @@ export default function App() {
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/journeys" element={<Journeys />} />
                 <Route path="/rhythm" element={<RhythmView />} />
+                <Route path="/posts-planifies" element={<Suspense fallback={null}><PostsPlanifies /></Suspense>} />
                 <Route path="/channel/yt-fn" element={<YoutubeBranding />} />
                 <Route path="/channel/ig-tz" element={<InstagramTzBranding />} />
                 <Route path="/channel/ig-fn" element={<InstagramFnBranding />} />
