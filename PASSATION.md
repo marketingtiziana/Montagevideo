@@ -100,7 +100,7 @@ Mis à jour le 15/12/2026.
 
 ## 5. Livré
 
-- **Short DAC8** (68 s) : `output/short_media/` contient le MP4 (ignoré par git), la planche contact, SOURCES.md, STORYBOARD.md, QC.md et PROCHAINS_SUJETS.md.
+- **Short DAC8** (68 s, refait en violet le 15/12 : `short_DAC8_fynovates_violet.mp4`) : `output/short_media/` contient le MP4 (ignoré par git), la planche contact, SOURCES.md, STORYBOARD.md, QC.md et PROCHAINS_SUJETS.md.
   - Crédits Higgsfield utilisés : environ 14.
   - Points mineurs connus : la capture EUR-Lex est rognée en P3, et le fond est légèrement bicolore en P10.
 
