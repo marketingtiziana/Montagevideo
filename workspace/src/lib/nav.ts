@@ -60,6 +60,7 @@ export const NAV: NavGroup[] = [
       { path: '/journeys', label: 'Parcours & CTA' },
       { path: '/rhythm', label: 'Rythme de publication' },
       { path: '/funnels', label: 'Liens des funnels' },
+      { path: '/prescripteurs', label: 'Prescripteurs LinkedIn' },
     ],
   },
   {
