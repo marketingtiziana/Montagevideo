@@ -403,7 +403,7 @@ export default function ShootTodo() {
     <Page>
       {mobile()}
       <div className="hidden lg:block">
-        <PageHeader eyebrow="Prioritaire" title="À tourner" description="Les contenus à tourner, du plus urgent au moins urgent. Coche un contenu quand il est tourné : il passe barré en bas de la liste. Liste partagée avec toute l’équipe." />
+        <PageHeader eyebrow="Espace Tiziana" title="À tourner" description="Les contenus à tourner, du plus urgent au moins urgent. Coche un contenu quand il est tourné : il passe barré en bas de la liste. Liste partagée avec toute l’équipe." />
       {err && <p className="mb-3 text-[13px] text-red-600">{err}</p>}
 
       <div className="card mb-6 p-3">

@@ -23,7 +23,7 @@ export interface NavGroup {
 
 export const NAV: NavGroup[] = [
   {
-    label: 'Prioritaire',
+    label: 'Espace Tiziana',
     highlight: true,
     whiteLabel: true,
     bg: '#6b1414',
