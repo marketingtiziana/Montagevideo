@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page } from '../components/AppShell'
 import { formatsTournage } from '../lib/seed/formatsTournage'
+import ShootGuide from '../components/ShootGuide'
 import { inspirationVideos } from '../lib/seed/inspirationVideos'
 import { PageHeader } from '../components/ui'
 
@@ -145,6 +146,7 @@ export default function ShootTodo() {
                           ))}
                         </ul>
                       )}
+                      {!it.done && <ShootGuide it={it} />}
                     </div>
                   </li>
                 )
@@ -350,6 +352,7 @@ export default function ShootTodo() {
                               {it.subs.map((x, k) => <li key={k}>– {x}</li>)}
                             </ul>
                           )}
+                          {!it.done && <ShootGuide it={it} big />}
                         </div>
                       </li>
                     )
