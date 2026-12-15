@@ -6,11 +6,11 @@ SUF=[[16, 424, 928, 456]]
 LAV=BEIGE
 END=36.8
 
-def add(t0,t1,body,kind,n):
+def add(t0,t1,body,kind,n,fadein=True):
     # chaque plan entre en fondu rapide avec un léger dézoom (jamais de bord dur)
     wrap=(f'<frame x={{0}} y={{0}} width={{{W}}} height={{{H}}} layout="none" origin="center" '
           f'motion={{{{enter:{{from:{{opacity:0,scale:1.06}},duration:0.18,easing:"house"}}}}}}>{body}</frame>')
-    P.append((t0,t1,wrap,kind,n))
+    P.append((t0,t1,wrap if fadein else body,kind,n))
 
 def photo(img,dur,z=1.12,dark=0.55):
     return (f'<frame x={{0}} y={{0}} width={{{W}}} height={{{H}}} layout="none" origin="center" '
@@ -31,8 +31,8 @@ def hook_text(l1,l2,at,y=780,fs=118):
     out=''
     for i,(s,c) in enumerate([(l1,WHITE),(l2,LAV)]):
         f=fit(s,fs,900,960)
-        out+=(f'<frame x={{40}} y={{{y+i*int(fs*1.1)}}} width={{1000}} height={{{fs+24}}} layout="none" origin="center" at={{{at+i*0.08:.3f}}} '
-              f'motion={{{{enter:{{from:{{scale:1.35}},duration:0.22,easing:"ease-out"}}}}}}>'
+        out+=(f'<frame x={{40}} y={{{y+i*int(fs*1.1)}}} width={{1000}} height={{{fs+24}}} layout="none" origin="center" at={{{at+(i*0.08 if at>0.01 else 0):.3f}}} '
+              f'motion={{{{enter:{{from:{{scale:{1.12 if at<0.01 else 1.35}}},duration:{0.14 if at<0.01 else 0.22},easing:"ease-out"}}}}}}>'
               + txt(s,0,0,f,900,c,0,'center',1000) + '</frame>')
     return out
 
@@ -52,11 +52,11 @@ def blink(s,cx,cy,fs,a,b,color=WHITE):
 
 # ---------------- plans (temps absolus de la voix) ----------------
 def P1(t0,t1):  # HOOK : lisible dès la 1re image
-    return (photo('EIF',t1-t0,1.2,0.6)+tag('real')
+    return (photo('EIF',t1-t0,1.2,0.62)+tag('real')
             +chip('ENTREPRENEUR FRANÇAIS',540,600,0.0,40,'rgba(15,10,19,0.92)')
             +hook_text('CRÉER TA SOCIÉTÉ','AVANT DE PARTIR ?',0.0)
             +credit('Photo : Benh LIEU SONG, domaine public, Wikimedia Commons'))
-add(0.0,1.62,P1(0,1.62),'real','H1')
+add(0.0,1.62,P1(0,1.62),'real','H1',False)
 add(1.62,3.78,clip('V2',2.16)+tag('ill')+banners("C'EST POSSIBLE",'AVANT MÊME DE PARTIR',1.66-1.62,2.64-1.62)
     +chip('+ POSSIBLE',540,1200,2.06-1.62,40,GREEN,INK)+credit('Image générée par IA'),'ill','H2')
 def P3(t0,t1):
