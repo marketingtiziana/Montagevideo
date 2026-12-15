@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { CalendarDays, ChevronLeft, ChevronRight, Clapperboard, Mail, Moon, Search, X } from 'lucide-react'
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { findNav, NAV } from '../lib/nav'
 import { CommandPalette } from './CommandPalette'
@@ -116,7 +116,14 @@ export function AppShell({ children }: { children: ReactNode }) {
               ) : (
                 <div className={clsx('eyebrow px-2 pb-1.5', g.whiteBox && 'pt-1 !text-black', g.highlight && (g.whiteLabel ? 'pt-1 !text-white' : 'pt-1 !text-white/60'))}>{g.label}</div>
               )}
-              {g.items.map((it) => (
+              {g.items.map((it, ii) => (
+                <Fragment key={it.path}>
+                {it.section && it.section !== g.items[ii - 1]?.section && (
+                  <div className={clsx('mx-2 mb-1 mt-2.5 flex items-center gap-1.5 border-t pt-2.5 text-[10px] font-semibold uppercase tracking-[0.14em]', g.highlight ? 'border-white/15 text-white/70' : 'border-line text-ink-3')}>
+                    <Clapperboard size={11} strokeWidth={2} />
+                    {it.section}
+                  </div>
+                )}
                 <NavLink
                   key={it.path}
                   to={it.path}
@@ -147,6 +154,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   {it.vote && <Mail size={12} strokeWidth={1.75} className="ml-auto shrink-0 opacity-60" aria-label="Vote en cours" />}
                   {it.locked && <span className="ml-auto shrink-0 rounded border border-line px-1 text-[9.5px] uppercase tracking-[0.08em] text-ink-3">Indispo</span>}
                 </NavLink>
+                </Fragment>
               ))}
             </div>
             ),

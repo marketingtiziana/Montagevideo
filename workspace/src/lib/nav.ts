@@ -5,6 +5,8 @@ export interface NavItem {
   vote?: boolean
   /** symbole affiché à la place de l’icône (catégories minimalistes) */
   symbol?: string
+  /** sous-partie à l’intérieur d’un bloc (ex. « À réagir » dans Espace Tiziana) */
+  section?: string
 }
 export interface NavGroup {
   label: string
@@ -30,6 +32,9 @@ export const NAV: NavGroup[] = [
     items: [
       { path: '/a-tourner', label: 'À tourner' },
       { path: '/questions-videos', label: 'Questions pour vidéos académiques' },
+      { path: '/videos-inspiration', label: 'Les vidéos', section: 'À réagir' },
+      { path: '/a-reagir/extraits', label: 'Extraits', section: 'À réagir' },
+      { path: '/a-reagir/commentaires', label: 'Commentaires', section: 'À réagir' },
     ],
   },
   {
@@ -52,15 +57,6 @@ export const NAV: NavGroup[] = [
     label: 'Calendrier',
     minimal: true,
     items: [{ path: '/posts-planifies', label: 'Posts planifiés' }],
-  },
-  {
-    label: 'À réagir',
-    cinema: true,
-    items: [
-      { path: '/videos-inspiration', label: 'Les vidéos' },
-      { path: '/a-reagir/extraits', label: 'Extraits' },
-      { path: '/a-reagir/commentaires', label: 'Commentaires' },
-    ],
   },
   {
     label: 'Fynovates',

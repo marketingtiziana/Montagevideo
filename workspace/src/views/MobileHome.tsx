@@ -1,8 +1,19 @@
 import clsx from 'clsx'
-import { CalendarDays, ChevronRight, Mail } from 'lucide-react'
+import { CalendarDays, ChevronRight, Clapperboard, Mail } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { NAV, type NavGroup } from '../lib/nav'
+import { NAV, type NavGroup, type NavItem } from '../lib/nav'
+
+/* découpe les pages d’un bloc par sous-partie (ex. « À réagir » dans Espace Tiziana) */
+function chunks(items: NavItem[]) {
+  const out: { section?: string; items: NavItem[] }[] = []
+  for (const it of items) {
+    const last = out[out.length - 1]
+    if (last && last.section === it.section) last.items.push(it)
+    else out.push({ section: it.section, items: [it] })
+  }
+  return out
+}
 import { REACT_KINDS } from '../lib/seed/inspirationVideos'
 import { videoQuestions } from '../lib/seed/videoQuestions'
 
@@ -101,9 +112,17 @@ export default function MobileHome() {
                         )}
                       </Link>
                     ) : (
+                      chunks(grp.items).map((ch) => (
+                      <div key={ch.section ?? '-'}>
+                      {ch.section && (
+                        <div className={clsx('mb-2 mt-3.5 flex items-center gap-1.5 border-t pt-3 px-0.5 text-[10.5px] font-semibold uppercase tracking-[0.14em]', dark ? 'border-white/15 text-white/75' : 'border-black/10 text-black/60')}>
+                          <Clapperboard size={12} strokeWidth={2} />
+                          {ch.section}
+                        </div>
+                      )}
                       <div className="grid grid-cols-2 gap-2">
-                        {grp.items.map((it, i) => {
-                          const wide = grp.items.length % 2 === 1 && i === grp.items.length - 1
+                        {ch.items.map((it, i) => {
+                          const wide = ch.items.length % 2 === 1 && i === ch.items.length - 1
                           const sub = n[it.path] ?? (it.vote ? 'Vote en cours' : undefined)
                           return (
                             <Link
@@ -125,6 +144,8 @@ export default function MobileHome() {
                           )
                         })}
                       </div>
+                      </div>
+                      ))
                     )}
                   </div>
                 )
