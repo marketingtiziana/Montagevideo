@@ -38,6 +38,17 @@ export const NAV: NavGroup[] = [
     items: [{ path: '/setter', label: 'Espace Simon', symbol: '€' }],
   },
   {
+    label: 'Espace Lupo',
+    highlight: true,
+    whiteLabel: true,
+    bg: '#123d2a',
+    items: [
+      { path: '/journeys', label: 'Parcours & CTA' },
+      { path: '/rhythm', label: 'Rythme de publication' },
+      { path: '/funnels', label: 'Liens des funnels' },
+    ],
+  },
+  {
     label: 'Calendrier',
     minimal: true,
     items: [{ path: '/posts-planifies', label: 'Posts planifiés' }],
@@ -66,17 +77,6 @@ export const NAV: NavGroup[] = [
       { path: '/brand-book/tz', label: 'ADN' },
       { path: '/da/tz-palettes', label: 'Branding', vote: true },
       { path: '/formats-tournage', label: 'Formats à tourner' },
-    ],
-  },
-  {
-    label: 'Espace Lupo',
-    highlight: true,
-    whiteLabel: true,
-    bg: '#123d2a',
-    items: [
-      { path: '/journeys', label: 'Parcours & CTA' },
-      { path: '/rhythm', label: 'Rythme de publication' },
-      { path: '/funnels', label: 'Liens des funnels' },
     ],
   },
   {
