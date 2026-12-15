@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Page } from '../components/AppShell'
 import { formatsTournage } from '../lib/seed/formatsTournage'
-import ShootGuide from '../components/ShootGuide'
+import { GuideButton, GuidePanel, hasGuide } from '../components/ShootGuide'
 import { inspirationVideos } from '../lib/seed/inspirationVideos'
 import { PageHeader } from '../components/ui'
 
@@ -30,6 +30,7 @@ const BASE = import.meta.env.BASE_URL
 const fmt = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })
 
 export default function ShootTodo() {
+  const [guide, setGuide] = useState<string | null>(null)
   const [items, setItems] = useState<Todo[]>([])
   const [err, setErr] = useState('')
   const [title, setTitle] = useState('')
@@ -104,7 +105,10 @@ export default function ShootTodo() {
           </Link>
         )}
         <div className="min-w-0 flex-1">
-          <div className={`text-[14px] leading-snug ${t.done ? 'text-ink-3 line-through decoration-ink-3' : 'text-ink'}`}>{t.title}</div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+            <div className={`text-[14px] leading-snug ${t.done ? 'text-ink-3 line-through decoration-ink-3' : 'text-ink'}`}>{t.title}</div>
+            {hasGuide(t.items) && <GuideButton open={guide === t.id} onClick={() => setGuide(guide === t.id ? null : t.id)} />}
+          </div>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11.5px] text-ink-3">
             <span>{BRAND[t.brand]}</span>
             {t.note && <span>· {t.note}</span>}
@@ -116,6 +120,7 @@ export default function ShootTodo() {
               </button>
             )}
           </div>
+          {guide === t.id && hasGuide(t.items) && <GuidePanel title={t.title} items={t.items!} />}
           {!!t.items?.length && open.has(t.id) && (
             <ol className="mt-2 space-y-2.5 border-l border-line pl-3">
               {t.items.map((it, i) => {
@@ -146,7 +151,6 @@ export default function ShootTodo() {
                           ))}
                         </ul>
                       )}
-                      {!it.done && <ShootGuide it={it} />}
                     </div>
                   </li>
                 )
@@ -318,6 +322,12 @@ export default function ShootTodo() {
                 {cur.done ? <span className="rounded-full bg-[#e3f1e8] px-2.5 py-0.5 text-[#1f6b3a]">Tourné{cur.done_at ? ` le ${fmt(cur.done_at)}` : ''}</span> : <span className={`rounded-full px-2.5 py-0.5 ${PCHIP[cur.priority]}`}>{PRIO.find((x) => x.id === cur.priority)?.label}</span>}
               </div>
               <h2 className="text-[19px] font-bold leading-snug">{cur.title}</h2>
+              {hasGuide(cur.items) && (
+                <div className="mt-2.5">
+                  <GuideButton big open={guide === cur.id} onClick={() => setGuide(guide === cur.id ? null : cur.id)} />
+                  {guide === cur.id && <GuidePanel big title={cur.title} items={cur.items!} />}
+                </div>
+              )}
               {cur.note && <p className="mt-1 text-[12.5px] text-ink-3">{cur.note}</p>}
               {cur.source && VID.get(cur.source) && (
                 <Link to="/videos-inspiration" className="mt-3 flex items-center gap-3 rounded-xl border border-line p-2">
@@ -352,7 +362,6 @@ export default function ShootTodo() {
                               {it.subs.map((x, k) => <li key={k}>– {x}</li>)}
                             </ul>
                           )}
-                          {!it.done && <ShootGuide it={it} big />}
                         </div>
                       </li>
                     )

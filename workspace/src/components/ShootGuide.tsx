@@ -6,7 +6,7 @@ import { formatsTournage } from '../lib/seed/formatsTournage'
 /* Fiche de tournage horizontale (16:9, YouTube long format) générée à partir d’un sujet de vidéo académique :
    la question, son format de tournage et ses sous-thèmes. */
 
-interface Item { q: string; format: string | null; subs: string[] }
+interface Item { q: string; format: string | null; subs: string[]; done?: boolean }
 interface Guide { install: string[]; cadrage: string[]; support: string; chap: string }
 
 const FMT = new Map(formatsTournage.map((f) => [f.id, f]))
@@ -94,105 +94,118 @@ const AVANT = [
   'Le support du format est prêt (voir « À préparer »).',
 ]
 
-function asText(it: Item, g: Guide, name: string) {
-  const L: string[] = []
-  L.push(`FICHE DE TOURNAGE · Horizontal 16:9 · YouTube`, `Sujet : ${it.q}`, `Format : ${name}`, '')
+export const hasGuide = (items?: Item[] | null) => !!items?.some((it) => it.format && GUIDES[it.format])
+
+function asText(title: string, items: Item[]) {
+  const L: string[] = [`FICHE DE TOURNAGE · Horizontal 16:9 · YouTube`, title, '']
   L.push('RÉGLAGES', ...COMMUN.map((x) => `- ${x}`), '')
-  L.push('INSTALLATION', ...g.install.map((x) => `- ${x}`), '')
-  L.push('CADRAGE', ...g.cadrage.map((x) => `- ${x}`), '')
-  L.push('À PRÉPARER', `- ${g.support}`, '')
-  L.push('DÉROULÉ')
-  L.push(`0. Accroche (30 premières secondes) : poser directement la question « ${it.q} » comme le problème du spectateur, puis annoncer ce qu’il saura à la fin.`)
-  it.subs.forEach((s, i) => L.push(`${i + 1}. ${s} : ${g.chap}`))
-  L.push(`${it.subs.length + 1}. Récap en trois phrases, puis l’appel à l’action de fin (voir Parcours & CTA).`, '')
   L.push('AVANT DE TOURNER', ...AVANT.map((x) => `- ${x}`), '')
-  L.push('AU MONTAGE', '- Chapitres YouTube horodatés, avec les titres des chapitres ci-dessus.', '- Titre et miniature selon la charte YouTube Fynovates.')
+  items.forEach((it, n) => {
+    const g = it.format ? GUIDES[it.format] : undefined
+    const f = it.format ? FMT.get(it.format) : undefined
+    if (!g || !f) return
+    L.push(`———— VIDÉO ${n + 1} : ${it.q}`, `Format : ${f.name}`, '')
+    L.push('Installation', ...g.install.map((x) => `- ${x}`), '')
+    L.push('Cadrage', ...g.cadrage.map((x) => `- ${x}`), '')
+    L.push('À préparer', `- ${g.support}`, '')
+    L.push('Déroulé', `0. Accroche (30 premières secondes) : poser directement la question comme le problème du spectateur, puis annoncer ce qu’il saura à la fin.`)
+    it.subs.forEach((s, i) => L.push(`${i + 1}. ${s} : ${g.chap}`))
+    L.push(`${it.subs.length + 1}. Récap en trois phrases, puis l’appel à l’action de fin (voir Parcours & CTA).`, '')
+  })
+  L.push('AU MONTAGE', '- Chapitres YouTube horodatés, avec les titres des chapitres.', '- Titre et miniature selon la charte YouTube Fynovates.')
   return L.join('\n')
 }
 
-export default function ShootGuide({ it, big }: { it: Item; big?: boolean }) {
-  const [open, setOpen] = useState(false)
-  const [copied, setCopied] = useState(false)
-  const g = it.format ? GUIDES[it.format] : undefined
-  const f = it.format ? FMT.get(it.format) : undefined
-  if (!g || !f) return null
+export function GuideButton({ open, onClick, big }: { open: boolean; onClick: () => void; big?: boolean }) {
+  return (
+    <button
+      type="button"
+      data-guide-toggle
+      onClick={onClick}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border font-medium transition ${open ? 'border-[#0d082e] bg-[#0d082e] text-white' : 'border-[#0d082e]/25 bg-[#0d082e]/[0.05] text-[#0d082e] hover:bg-[#0d082e]/10'} ${big ? 'px-3 py-2 text-[13px]' : 'px-2 py-1 text-[11.5px]'}`}
+    >
+      <Clapperboard size={big ? 14 : 12} />
+      Fiche de tournage horizontale
+      <ChevronDown size={big ? 14 : 12} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+    </button>
+  )
+}
 
+export function GuidePanel({ title, items, big }: { title: string; items: Item[]; big?: boolean }) {
+  const [copied, setCopied] = useState(false)
   const h = `text-[10.5px] font-semibold uppercase tracking-[.08em] text-ink-3`
   const li = (x: string) => (
     <li key={x} className="flex gap-2"><span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-ink-3" />{x}</li>
   )
+  const list = items.filter((it) => it.format && GUIDES[it.format])
 
   return (
-    <div className="mt-2" data-guide>
-      <button
-        type="button"
-        data-guide-toggle
-        onClick={() => setOpen(!open)}
-        className={`inline-flex items-center gap-1.5 rounded-lg border border-[#0d082e]/20 bg-[#0d082e]/[0.04] font-medium text-[#0d082e] hover:bg-[#0d082e]/10 ${big ? 'px-3 py-2 text-[13px]' : 'px-2 py-1 text-[11.5px]'}`}
-      >
-        <Clapperboard size={big ? 14 : 12} />
-        Fiche de tournage horizontale 16:9
-        <ChevronDown size={big ? 14 : 12} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
+    <div className={`mt-2 space-y-3 rounded-xl border border-line bg-white p-3 leading-snug text-ink-2 ${big ? 'text-[13px]' : 'text-[12.5px]'}`} data-guide-body>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="rounded bg-[#0d082e] px-1.5 py-0.5 text-[10.5px] font-semibold text-white">Horizontal 16:9 · YouTube · {list.length} vidéo{list.length > 1 ? 's' : ''}</span>
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(asText(title, list))
+              setCopied(true)
+              setTimeout(() => setCopied(false), 1500)
+            } catch {
+              /* presse-papiers indisponible */
+            }
+          }}
+          className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] font-medium ${copied ? 'bg-emerald-600 text-white' : 'border border-line text-ink hover:bg-surface-2'}`}
+        >
+          {copied ? <Check size={12} /> : <Copy size={12} />}
+          {copied ? 'Copiée' : 'Copier la fiche'}
+        </button>
+      </div>
 
-      {open && (
-        <div className={`mt-2 space-y-3 rounded-xl border border-line bg-white p-3 leading-snug text-ink-2 ${big ? 'text-[13px]' : 'text-[12.5px]'}`} data-guide-body>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="rounded bg-[#0d082e] px-1.5 py-0.5 text-[10.5px] font-semibold text-white">16:9 · YouTube</span>
+      <div className="grid gap-3 md:grid-cols-2 [&>*]:min-w-0">
+        <div><div className={h}>Réglages, pour toutes les vidéos</div><ul className="mt-1 space-y-0.5">{COMMUN.map(li)}</ul></div>
+        <div className="rounded-lg bg-amber-50 p-2.5 text-amber-950"><div className="text-[10.5px] font-semibold uppercase tracking-[.08em] text-amber-800">Avant de tourner</div><ul className="mt-1 space-y-0.5">{AVANT.map(li)}</ul></div>
+      </div>
+
+      {list.map((it, n) => {
+        const g = GUIDES[it.format!]
+        const f = FMT.get(it.format!)!
+        return (
+          <section key={n} className="rounded-xl border border-line p-3" data-guide-video>
+            <div className="flex flex-wrap items-start gap-x-2 gap-y-1">
+              <span className="rounded bg-surface-2 px-1.5 py-0.5 text-[10.5px] font-semibold text-ink">Vidéo {n + 1}</span>
+              {it.done && <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10.5px] font-semibold text-emerald-800">Tournée</span>}
               <Link to={`/formats-tournage#${f.id}`} className="text-[11.5px] text-ink-2 underline underline-offset-2">{f.n} {f.name}</Link>
             </div>
-            <button
-              type="button"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(asText(it, g, f.name))
-                  setCopied(true)
-                  setTimeout(() => setCopied(false), 1500)
-                } catch {
-                  /* presse-papiers indisponible */
-                }
-              }}
-              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] font-medium ${copied ? 'bg-emerald-600 text-white' : 'border border-line text-ink hover:bg-surface-2'}`}
-            >
-              {copied ? <Check size={12} /> : <Copy size={12} />}
-              {copied ? 'Copiée' : 'Copier la fiche'}
-            </button>
-          </div>
-
-          <div className="grid gap-3 md:grid-cols-2 [&>*]:min-w-0">
-            <div><div className={h}>Réglages</div><ul className="mt-1 space-y-0.5">{COMMUN.map(li)}</ul></div>
-            <div><div className={h}>Installation</div><ul className="mt-1 space-y-0.5">{g.install.map(li)}</ul></div>
-            <div><div className={h}>Cadrage</div><ul className="mt-1 space-y-0.5">{g.cadrage.map(li)}</ul></div>
-            <div><div className={h}>À préparer</div><ul className="mt-1 space-y-0.5">{li(g.support)}</ul></div>
-          </div>
-
-          <div>
-            <div className={h}>Déroulé de la vidéo</div>
-            <ol className="mt-1.5 space-y-1.5">
-              <li className="flex gap-2">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#6b1414] text-[10.5px] font-semibold text-white">0</span>
-                <span><b className="text-ink">Accroche, 30 premières secondes.</b> Poser directement la question comme le problème du spectateur, puis annoncer ce qu’il saura à la fin. Pas de longue présentation.</span>
-              </li>
-              {it.subs.map((s, i) => (
-                <li key={i} className="flex gap-2">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0d082e] text-[10.5px] font-semibold text-white">{i + 1}</span>
-                  <span><b className="text-ink">{s}.</b> {g.chap}</span>
+            <div className="mt-1.5 text-[14px] font-semibold leading-snug text-ink">{it.q}</div>
+            <div className="mt-2 grid gap-3 md:grid-cols-3 [&>*]:min-w-0">
+              <div><div className={h}>Installation</div><ul className="mt-1 space-y-0.5">{g.install.map(li)}</ul></div>
+              <div><div className={h}>Cadrage</div><ul className="mt-1 space-y-0.5">{g.cadrage.map(li)}</ul></div>
+              <div><div className={h}>À préparer</div><ul className="mt-1 space-y-0.5">{li(g.support)}</ul></div>
+            </div>
+            <div className="mt-3">
+              <div className={h}>Déroulé</div>
+              <ol className="mt-1.5 space-y-1.5">
+                <li className="flex gap-2">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#6b1414] text-[10.5px] font-semibold text-white">0</span>
+                  <span><b className="text-ink">Accroche, 30 premières secondes.</b> Poser directement la question comme le problème du spectateur, puis annoncer ce qu’il saura à la fin.</span>
                 </li>
-              ))}
-              <li className="flex gap-2">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#123d2a] text-[10.5px] font-semibold text-white">{it.subs.length + 1}</span>
-                <span><b className="text-ink">Fin.</b> Récap en trois phrases, puis l’appel à l’action de fin (voir <Link to="/journeys" className="underline underline-offset-2">Parcours & CTA</Link>).</span>
-              </li>
-            </ol>
-          </div>
+                {it.subs.map((s, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0d082e] text-[10.5px] font-semibold text-white">{i + 1}</span>
+                    <span><b className="text-ink">{s}.</b> {g.chap}</span>
+                  </li>
+                ))}
+                <li className="flex gap-2">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#123d2a] text-[10.5px] font-semibold text-white">{it.subs.length + 1}</span>
+                  <span><b className="text-ink">Fin.</b> Récap en trois phrases, puis l’appel à l’action de fin (voir <Link to="/journeys" className="underline underline-offset-2">Parcours & CTA</Link>).</span>
+                </li>
+              </ol>
+            </div>
+          </section>
+        )
+      })}
 
-          <div className="grid gap-3 md:grid-cols-2 [&>*]:min-w-0">
-            <div className="rounded-lg bg-amber-50 p-2.5 text-amber-950"><div className="text-[10.5px] font-semibold uppercase tracking-[.08em] text-amber-800">Avant de tourner</div><ul className="mt-1 space-y-0.5">{AVANT.map(li)}</ul></div>
-            <div className="rounded-lg bg-surface-2 p-2.5"><div className={h}>Au montage</div><ul className="mt-1 space-y-0.5">{li('Chapitres YouTube horodatés, avec les titres des chapitres du déroulé.')}{li('Titre et miniature selon la charte YouTube Fynovates.')}</ul></div>
-          </div>
-        </div>
-      )}
+      <div className="rounded-lg bg-surface-2 p-2.5"><div className={h}>Au montage</div><ul className="mt-1 space-y-0.5">{li('Chapitres YouTube horodatés, avec les titres des chapitres du déroulé.')}{li('Titre et miniature selon la charte YouTube Fynovates.')}</ul></div>
     </div>
   )
 }
