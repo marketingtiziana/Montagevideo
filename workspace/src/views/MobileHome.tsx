@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { ChevronRight, Mail } from 'lucide-react'
+import { CalendarDays, ChevronRight, Mail } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { NAV, type NavGroup } from '../lib/nav'
@@ -31,7 +31,7 @@ export default function MobileHome() {
   const [n, setN] = useState<Record<string, string>>({ '/questions-videos': `${videoQuestions.length} questions · ${new Set(videoQuestions.map((v) => v.problem)).size} thématiques` })
   useEffect(() => {
     ;(async () => {
-      const [todo, sorted, setter] = await Promise.all([count('shoot_todo?select=id&done=is.false'), fetch(`${SB}/inspiration_video_status?select=video_id`, { headers: H }).then((r) => (r.ok ? (r.json() as Promise<{ video_id: string }[]>) : null)).catch(() => null), count('setter_videos?select=id')])
+      const [todo, sorted, setter, planned] = await Promise.all([count('shoot_todo?select=id&done=is.false'), fetch(`${SB}/inspiration_video_status?select=video_id`, { headers: H }).then((r) => (r.ok ? (r.json() as Promise<{ video_id: string }[]>) : null)).catch(() => null), count('setter_videos?select=id'), count(`metricool_posts?select=uuid&publish_at=gte.${new Date().toISOString()}`)])
       setN((o) => ({
         ...o,
         ...(todo != null && { '/a-tourner': todo ? `${todo} à tourner` : 'Tout est tourné' }),
@@ -42,6 +42,7 @@ export default function MobileHome() {
               return [k.path, k.items.length ? `${left} à trier` : 'Vide pour l’instant']
             }),
           )),
+        ...(planned != null && { '/posts-planifies': planned ? `${planned} à venir` : 'Rien de planifié' }),
         ...(setter != null && { '/setter': `${setter} vidéo${setter > 1 ? 's' : ''}` }),
       }))
     })()
@@ -63,6 +64,15 @@ export default function MobileHome() {
       <div className="mt-5 space-y-3">
         {blocks.map((gs) => {
           const g = gs[0]
+          if (g.minimal)
+            return g.items.map((it) => (
+              <Link key={it.path} to={it.path} data-minimal={it.path} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3.5 text-black active:scale-[0.99]">
+                <CalendarDays size={18} strokeWidth={1.75} className="shrink-0" />
+                <span className="flex-1 text-[15px] font-semibold">{it.label}</span>
+                {n[it.path] && <span className="text-[12px] text-black/55">{n[it.path]}</span>}
+                <ChevronRight size={16} className="opacity-40" />
+              </Link>
+            ))
           const dark = !!g.highlight
           const white = !dark
           return (

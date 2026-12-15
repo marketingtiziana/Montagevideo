@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { ChevronLeft, ChevronRight, Clapperboard, Mail, Moon, Search, X } from 'lucide-react'
+import { CalendarDays, ChevronLeft, ChevronRight, Clapperboard, Mail, Moon, Search, X } from 'lucide-react'
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { findNav, NAV } from '../lib/nav'
@@ -81,7 +81,28 @@ export function AppShell({ children }: { children: ReactNode }) {
           </button>
         </div>
         <nav className="flex-1 overflow-y-auto px-3 py-3 scroll-thin" aria-label="Navigation principale">
-          {NAV.map((g) => (
+          {NAV.map((g) =>
+            g.minimal ? (
+              <div key={g.label} className="mb-4">
+                {g.items.map((it) => (
+                  <NavLink
+                    key={it.path}
+                    to={it.path}
+                    end
+                    data-minimal={it.path}
+                    className={({ isActive }) =>
+                      clsx(
+                        'flex h-9 items-center gap-2 rounded-lg border px-2.5 text-[13px] font-medium transition-colors',
+                        isActive ? 'border-ink bg-ink text-surface' : 'border-line text-ink hover:border-line-strong hover:bg-surface-3',
+                      )
+                    }
+                  >
+                    <CalendarDays size={14} strokeWidth={1.75} className="shrink-0" />
+                    <span className="truncate">{it.label}</span>
+                  </NavLink>
+                ))}
+              </div>
+            ) : (
             <div key={g.label} className={clsx(g.whiteBox === 'top' ? 'mb-0' : 'mb-4', g.highlight && 'rounded-lg p-1.5', g.whiteBox && 'border-x border-line bg-white px-1.5', g.whiteBox === 'top' && 'rounded-t-lg border-t pt-1.5 pb-2', g.whiteBox === 'bottom' && 'rounded-b-lg border-b pb-1.5', g.cinema && 'rounded-lg border border-line bg-surface p-1.5')} style={g.highlight ? { background: g.bg ?? '#0d082e' } : undefined}>
               {g.cinema ? (
                 <div className="eyebrow flex items-center gap-1.5 px-2 pb-1.5 pt-1">
@@ -124,7 +145,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </NavLink>
               ))}
             </div>
-          ))}
+            ),
+          )}
         </nav>
         <div className="border-t border-line p-3">
           <Button variant="ghost" size="sm" className="w-full justify-start" icon={<Moon size={14} />} onClick={toggleTheme}>

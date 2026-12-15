@@ -14,6 +14,8 @@ export interface NavGroup {
   /** parties regroupées dans une même bulle blanche (texte noir) */
   whiteBox?: 'top' | 'bottom'
   cinema?: boolean
+  /** catégorie minimaliste : une seule ligne fine avec icône, sans bulle */
+  minimal?: boolean
   items: NavItem[]
 }
 
@@ -28,6 +30,11 @@ export const NAV: NavGroup[] = [
       { path: '/a-tourner', label: 'À tourner' },
       { path: '/questions-videos', label: 'Questions pour vidéos académiques' },
     ],
+  },
+  {
+    label: 'Calendrier',
+    minimal: true,
+    items: [{ path: '/posts-planifies', label: 'Posts planifiés' }],
   },
   {
     label: 'À réagir',
@@ -62,7 +69,6 @@ export const NAV: NavGroup[] = [
     bg: '#123d2a',
     items: [
       { path: '/journeys', label: 'Parcours & CTA' },
-      { path: '/posts-planifies', label: 'Posts planifiés' },
       { path: '/rhythm', label: 'Rythme de publication' },
       { path: '/funnels', label: 'Liens des funnels' },
     ],

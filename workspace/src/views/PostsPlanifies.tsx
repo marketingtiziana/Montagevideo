@@ -136,7 +136,7 @@ export default function PostsPlanifies() {
   return (
     <Page wide>
       <div className="hidden lg:block">
-        <PageHeader eyebrow="Organisation" title="Posts planifiés" description="Tout ce qui est programmé dans Metricool, jour par jour, pour Tiziana Caci et Fynovates : visuels, textes, réseaux et statut de validation." />
+        <PageHeader eyebrow="Calendrier" title="Posts planifiés" description="Tout ce qui est programmé dans Metricool, jour par jour, pour Tiziana Caci et Fynovates : visuels, textes, réseaux et statut de validation." />
       </div>
 
       <div className="-mx-4 mb-2 flex items-center gap-1.5 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:px-0">
