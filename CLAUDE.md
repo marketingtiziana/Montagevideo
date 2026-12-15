@@ -19,6 +19,7 @@ Je monte les vidéos de Tiziana (Fondatrice, Fynovates) : motion design, sous-ti
 | `brain_sections` type `audience` (clés `douleurs`, `objections`, `declics`, `langage`, `personas`) | Synthèse des problèmes, questionnements et inquiétudes communs des prospects en appel | Angle et hook de chaque contenu |
 | `call_patterns` (`kind` = douleur / objection / formulation / declic ; `theme` ; `label` ; `quote` ; `occurrences` ; `last_seen`) | Patterns extraits des appels, avec leur fréquence | Choisir les sujets les plus fréquents et récents ; reprendre les mots exacts des prospects dans les hooks |
 | `call_insights` | Idées de contenu tirées des appels (subject, hook, montage, why, caption) | Pistes déjà formulées |
+| `manual_feedback` (`observation`, `tags`, `source_url`, `images`, `created_at`) | « Retours manuels » de Tiziana : posts concurrents qui ont bien marché, et retours sur ses propres reels (hook, format, chiffres de vues) | **Source prioritaire** pour les formats et les hooks. À relire en entier à chaque idée : c'est une petite table, et les entrées les plus récentes priment |
 | `brain_sections` types `identity`, `services`, `voice_tone`, `references` | Positionnement, offres, ton (à faire / à éviter, mots interdits), inspirations | Cadrage et ton du script |
 | `brain_figures` (filtrer sur `status` validé) | Chiffres sourcés et validés | Seuls chiffres réutilisables sans nouvelle vérification ; sinon, règle « fait non vérifié = supprimé » |
 | `brain_suggestions` | Suggestions d'évolution du cerveau | Contexte |
@@ -33,6 +34,15 @@ from call_patterns
 order by occurrences desc, last_seen desc
 limit 40;
 ```
+
+### Ce que disent les retours manuels (relevé au 15/12/2026, à rafraîchir à chaque fois)
+
+- **Structure de hook validée :** identification + vérité tranchée + promesse précise. Exemple : « Expatrié français, si tu coches 2 de ces 6 cases, tu es déjà dans les radars du fisc. Et tu le sais même pas. » Plus de 37 000 vues.
+- **Format qui marche :** un seul plan de Tiziana de 3/4, qui ne regarde pas la caméra (marche, ville, mer, montagne), avec un texte fixe à l'écran. La liste détaillée va dans la description. Exemple : « Les 10 trucs qu'un français expat n'a pas le droit de faire en Espagne », 57 000 vues.
+- **Variante qui marche :** b-roll de paysage du pays, avec un texte « règle + pays + drapeaux ». Exemple : la règle des 183 jours en Italie, 28 500 vues.
+- **Angle personnalité :** une personnalité connue avec un drame fiscal et une musique tendue cartonne. Les faits restent sourcés.
+- **Phrase-mantra :** une femme de 3/4 sur son PC avec une seule phrase forte à l'écran. Exemple d'un compte inspirant : 5 600 likes.
+- **Reels concurrents signalés le 13/12/2026 :** `instagram.com/reel/Dg2Qq8rOPkX` et `instagram.com/reel/Dg0OqELu7tz`. Pour les analyser, il faut une capture ou une transcription fournie par Tiziana : Instagram n'est pas lisible depuis la session.
 
 ### Règles
 
