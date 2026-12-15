@@ -37,7 +37,7 @@ function CopyHook({ text }: { text: string }) {
   )
 }
 
-export default function Prescripteurs() {
+export function PrescripteursContent() {
   const [fam, setFam] = useState<PFam | 'all'>('all')
   const [prio, setPrio] = useState<0 | 1 | 2 | 3>(0)
   const [q, setQ] = useState('')
@@ -133,17 +133,7 @@ export default function Prescripteurs() {
   }
 
   return (
-    <Page>
-      <PageHeader
-        eyebrow="Organisation"
-        title="Prescripteurs LinkedIn"
-        description={
-          <>
-            Les professions et profils à contacter sur LinkedIn pour collaborer, avec pour chacun ce qu’ils y gagnent concrètement et ce que Fynovates y gagne : audience, leads, réseau, crédibilité. Liste de travail proposée à partir de l’ADN Fynovates (section Clients) : priorités et formats à valider par Tiziana.
-          </>
-        }
-      />
-
+    <>
       <Section title="Ce qu’on peut proposer à tous">
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
           {P_LEVIERS.map((l) => (
@@ -196,6 +186,19 @@ export default function Prescripteurs() {
         <div className="space-y-3">{list.map(card)}</div>
         {list.length === 0 && <p className="py-6 text-center text-[13px] text-ink-3">Aucun profil ne correspond.</p>}
       </Section>
+    </>
+  )
+}
+
+export default function Prescripteurs() {
+  return (
+    <Page>
+      <PageHeader
+        eyebrow="Espace setter"
+        title="Prescripteurs LinkedIn"
+        description="Les professions et profils à contacter sur LinkedIn pour collaborer, avec pour chacun ce qu’ils y gagnent concrètement et ce que Fynovates y gagne : audience, leads, réseau, crédibilité. Liste de travail proposée à partir de l’ADN Fynovates (section Clients) : priorités et formats à valider par Tiziana."
+      />
+      <PrescripteursContent />
     </Page>
   )
 }

@@ -1,9 +1,13 @@
-import { Activity, Check, ChevronDown, ChevronRight, Copy, ExternalLink, MessageSquarePlus, Plus, RefreshCw, Share2, Trash2, Video } from 'lucide-react'
+import { Activity, CalendarCheck, Check, ChevronDown, ChevronRight, Copy, ExternalLink, MessageSquarePlus, Plus, RefreshCw, Share2, Trash2, Users, Video } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Page } from '../components/AppShell'
 import { PILLARS } from '../lib/constants'
 import { problems } from '../lib/seed/problems'
 import { SETTER_VIDEOS } from '../lib/seed/setterVideos'
+import { PrescripteursContent } from './Prescripteurs'
+import SetterRoutine from './SetterRoutine'
+import { ROUTINE } from '../lib/seed/setterRoutine'
+import { PRESCRIPTEURS } from '../lib/seed/prescripteurs'
 
 /* Espace setter : par catégorie de problématique, la vidéo YouTube à envoyer au prospect,
    et un journal partagé des retours de messagerie : problématiques des prospects et dynamiques de l’audience.
@@ -339,12 +343,14 @@ export default function Setter() {
       <div className="mb-8 rounded-xl p-6 text-white md:p-8" style={{ background: 'linear-gradient(135deg, #0d082e 0%, #26325c 100%)' }}>
         <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">Prioritaire · Espace setter</div>
         <h1 className="mt-2 font-serif text-[34px] leading-tight md:text-[40px]">Espace setter</h1>
-        <p className="mt-2 max-w-2xl text-[14px] text-white/75">La bonne vidéo à envoyer selon la problématique du prospect, et le journal partagé de ce que les prospects disent en messagerie.</p>
-        <div className="mt-5 grid gap-2 sm:grid-cols-3" data-jump>
+        <p className="mt-2 max-w-2xl text-[14px] text-white/75">La routine du jour sur les 6 comptes, la bonne vidéo à envoyer selon la problématique du prospect, le journal partagé des messageries et les prescripteurs à contacter sur LinkedIn.</p>
+        <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" data-jump>
           {[
-            { id: 'videos', n: '1', icon: <Video size={16} />, label: 'Vidéos à envoyer par problématique', sub: `${CATS.length} catégories` },
-            { id: 'retours-prospects', n: '2', icon: <MessageSquarePlus size={16} />, label: 'Problématiques prospects', sub: `${fbs.filter((f) => f.kind !== 'dynamique').length} retour(s)` },
-            { id: 'dynamiques', n: '3', icon: <Activity size={16} />, label: 'Dynamiques de l’audience', sub: `${fbs.filter((f) => f.kind === 'dynamique').length} note(s)` },
+            { id: 'routine', n: '1', icon: <CalendarCheck size={16} />, label: 'Routine du jour', sub: `6 comptes · ${ROUTINE.length} temps` },
+            { id: 'videos', n: '2', icon: <Video size={16} />, label: 'Vidéos à envoyer par problématique', sub: `${CATS.length} catégories` },
+            { id: 'retours-prospects', n: '3', icon: <MessageSquarePlus size={16} />, label: 'Problématiques prospects', sub: `${fbs.filter((f) => f.kind !== 'dynamique').length} retour(s)` },
+            { id: 'dynamiques', n: '4', icon: <Activity size={16} />, label: 'Dynamiques de l’audience', sub: `${fbs.filter((f) => f.kind === 'dynamique').length} note(s)` },
+            { id: 'prescripteurs', n: '5', icon: <Users size={16} />, label: 'Prescripteurs LinkedIn', sub: `${PRESCRIPTEURS.length} profils` },
           ].map((j) => (
             <button
               key={j.id}
@@ -364,6 +370,12 @@ export default function Setter() {
       </div>
 
       {loadErr && <p className="mb-4 text-[13px] text-red-600">{loadErr}</p>}
+
+      <section id="routine" className="mb-12 scroll-mt-4">
+        <h2 className="text-[20px] font-semibold">Routine du jour</h2>
+        <p className="mb-4 mt-1 text-[13px] text-ink-2">Chaque jour : Instagram Tiziana, Instagram Fynovates, LinkedIn Tiziana, LinkedIn Fynovates, TikTok Fynovates et YouTube Fynovates. Coche au fur et à mesure.</p>
+        <SetterRoutine />
+      </section>
 
       <section id="videos" className="scroll-mt-4 space-y-4">
         <div className="flex items-end justify-between gap-3">
@@ -429,6 +441,12 @@ export default function Setter() {
             onDelete={del}
           />
         </div>
+      </section>
+
+      <section id="prescripteurs" className="mt-12 scroll-mt-4">
+        <h2 className="text-[20px] font-semibold">Prescripteurs LinkedIn</h2>
+        <p className="mb-4 mt-1 text-[13px] text-ink-2">Les profils à contacter pour collaborer, avec ce qu’ils y gagnent et ce que Fynovates y gagne. Liste de travail proposée à partir de l’ADN Fynovates : priorités et formats à valider par Tiziana.</p>
+        <PrescripteursContent />
       </section>
     </Page>
   )
