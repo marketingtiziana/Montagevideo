@@ -46,8 +46,9 @@ def blink(s,cx,cy,fs,a,b,color=WHITE):
     """texte visible de a à b (compteur)"""
     w=int(tw(s,fs,900)+20)
     return (f'<frame x={{{cx-w/2:.0f}}} y={{{cy-fs/2:.0f}}} width={{{w}}} height={{{fs+20}}} layout="none" '
-            f'animate={{[{{property:"opacity",from:0,to:1,at:{a:.3f},duration:0.01}},{{property:"opacity",from:1,to:0,at:{b:.3f},duration:0.01}}]}}>'
-            + txt(s,10,0,fs,900,color) + '</frame>')
+            f'animate={{[{{property:"opacity",from:0,to:1,at:{a:.3f},duration:0.01}}]}}>'
+            f'<frame x={{0}} y={{0}} width={{{w}}} height={{{fs+20}}} layout="none" animate={{[{{property:"opacity",from:1,to:0,at:{b:.3f},duration:0.01}}]}}>'
+            + txt(s,10,0,fs,900,color) + '</frame></frame>')
 
 # ---------------- plans (temps absolus de la voix) ----------------
 def P1(t0,t1):  # HOOK : lisible dès la 1re image
