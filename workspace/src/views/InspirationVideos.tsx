@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Page } from '../components/AppShell'
 import { PageHeader } from '../components/ui'
-import { inspirationVideos } from '../lib/seed/inspirationVideos'
+import { REACT_KINDS, type InspirationVideo, type ReactKind } from '../lib/seed/inspirationVideos'
 
 /* Statuts partagés (table public.inspiration_video_status, Supabase) : tout le monde voit les mêmes coches. */
 
@@ -17,7 +17,21 @@ type Filter = 'all' | 'todo' | Status
 
 const BASE = import.meta.env.BASE_URL
 
-export default function InspirationVideos() {
+const TITLE: Record<ReactKind, (v: InspirationVideo) => string> = {
+  video: (v) => `Réaction à la vidéo ${v.source} du ${new Date(v.added).toLocaleDateString('fr-FR')}`,
+  extrait: (v) => `Réaction à l’extrait ${v.source} du ${new Date(v.added).toLocaleDateString('fr-FR')}`,
+  commentaire: (v) => `Réponse au commentaire ${v.source} du ${new Date(v.added).toLocaleDateString('fr-FR')}`,
+}
+
+function Media({ v, kind, mobile }: { v: InspirationVideo; kind: ReactKind; mobile?: boolean }) {
+  if (kind === 'commentaire')
+    return <a href={BASE + v.file} target="_blank" rel="noreferrer" className="block bg-surface-2"><img src={BASE + v.file} alt={`Commentaire ${v.source}`} loading="lazy" className={`mx-auto w-full object-contain ${mobile ? 'max-h-[62vh]' : ''}`} /></a>
+  return <video key={v.id} src={BASE + v.file} poster={v.poster ? BASE + v.poster : undefined} controls playsInline preload="metadata" className={mobile ? 'mx-auto max-h-[62vh] w-full bg-black object-contain' : `${v.wide ? 'aspect-video' : 'aspect-[9/16]'} w-full bg-black object-contain`} />
+}
+
+export default function InspirationVideos({ kind = 'video' }: { kind?: ReactKind }) {
+  const K = REACT_KINDS[kind]
+  const items = K.items
   const [st, setSt] = useState<Record<string, Status>>({})
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState('')
@@ -30,18 +44,18 @@ export default function InspirationVideos() {
 
   const load = useCallback(async () => {
     try {
-      const r = await fetch(`${URL}?select=video_id,status`, { headers: H })
+      const r = await fetch(`${URL}?select=video_id,status&video_id=like.${K.prefix}*`, { headers: H })
       if (!r.ok) throw new Error(String(r.status))
       const rows: { video_id: string; status: Status }[] = await r.json()
       setSt(Object.fromEntries(rows.map((x) => [x.video_id, x.status])))
-      const t = await fetch(`${TODO}?select=source,done&source=like.video-*`, { headers: H })
+      const t = await fetch(`${TODO}?select=source,done&source=like.${K.prefix}*`, { headers: H })
       if (t.ok) setShoot(new Map((await t.json()).map((x: { source: string; done: boolean }) => [x.source, x.done])))
       setErr('')
     } catch {
       setErr('Impossible de charger les statuts.')
     }
-  }, [])
-  useEffect(() => { load() }, [load])
+  }, [K.prefix])
+  useEffect(() => { setIdx(0); setFilter('all'); load() }, [load])
 
   const set = async (id: string, s: Status) => {
     setBusy(id)
@@ -53,12 +67,12 @@ export default function InspirationVideos() {
         : await fetch(`${URL}?video_id=eq.${encodeURIComponent(id)}`, { method: 'DELETE', headers: H })
       if (!r.ok) throw new Error(String(r.status))
       /* « À tourner » : la vidéo est ajoutée à la to-do partagée ; on la retire (si pas encore tournée) quand on décoche */
-      const v = inspirationVideos.find((x) => x.id === id)
+      const v = items.find((x) => x.id === id)
       if (next === 'a_tourner' && v && !shoot.has(id)) {
         const t = await fetch(TODO, {
           method: 'POST',
           headers: H,
-          body: JSON.stringify({ title: `Réaction à la vidéo ${v.source} du ${new Date(v.added).toLocaleDateString('fr-FR')}`, brand: 'fn', priority: 2, note: `Format Réaction · ${v.format}`, source: id }),
+          body: JSON.stringify({ title: TITLE[kind](v), brand: 'fn', priority: 2, note: `Format Réaction · ${v.format}`, source: id }),
         })
         if (!t.ok) throw new Error(String(t.status))
         setShoot((m) => new Map(m).set(id, false))
@@ -76,11 +90,11 @@ export default function InspirationVideos() {
   }
 
   const counts = useMemo(() => {
-    const c = { all: inspirationVideos.length, todo: 0, a_tourner: 0, pas_pertinent: 0 }
-    for (const v of inspirationVideos) c[st[v.id] ?? 'todo']++
+    const c = { all: items.length, todo: 0, a_tourner: 0, pas_pertinent: 0 }
+    for (const v of items) c[st[v.id] ?? 'todo']++
     return c
-  }, [st])
-  const list = inspirationVideos.filter((v) => filter === 'all' || (st[v.id] ?? 'todo') === filter)
+  }, [st, items])
+  const list = items.filter((v) => filter === 'all' || (st[v.id] ?? 'todo') === filter)
   const FILTERS: [Filter, string][] = [['all', 'Toutes'], ['todo', 'À trier'], ['a_tourner', 'À tourner'], ['pas_pertinent', 'Pas pertinent']]
   const cur = Math.min(idx, Math.max(list.length - 1, 0))
   const go = (d: number) => setIdx(Math.max(0, Math.min(list.length - 1, cur + d)))
@@ -110,7 +124,7 @@ export default function InspirationVideos() {
   return (
     <Page wide>
       <div className="hidden lg:block">
-        <PageHeader eyebrow="À réagir" title="Les vidéos" description="Vidéos repérées sur les réseaux sociaux et ailleurs. Pour chacune : « Pas pertinent » ou « Ajouter à À tourner » (elle s’ajoute alors à la liste « À tourner »). Les coches sont partagées avec toute l’équipe." />
+        <PageHeader eyebrow="À réagir" title={K.title} description={`${K.desc} Pour chacun : « Pas pertinent » ou « Ajouter à À tourner » (il s’ajoute alors à la liste « À tourner »). Les coches sont partagées avec toute l’équipe.`} />
       </div>
 
       <div className="-mx-4 mb-4 flex items-center gap-1.5 overflow-x-auto px-4 lg:mx-0 lg:mb-6 lg:flex-wrap lg:px-0">
@@ -127,7 +141,7 @@ export default function InspirationVideos() {
       {mv && (
         <div className="lg:hidden" data-viewer>
           <div className="mb-2 flex items-center justify-between text-[12.5px]">
-            <span className="font-semibold">Vidéo {cur + 1} / {list.length}</span>
+            <span className="font-semibold">{K.one} {cur + 1} / {list.length}</span>
             <span className="text-ink-3">{mv.source} · {mv.format}</span>
           </div>
           <div
@@ -140,14 +154,14 @@ export default function InspirationVideos() {
               if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1)
             }}
           >
-            <video key={mv.id} src={BASE + mv.file} poster={mv.poster ? BASE + mv.poster : undefined} controls playsInline preload="metadata" className="mx-auto max-h-[62vh] w-full bg-black object-contain" />
+            <Media v={mv} kind={kind} mobile />
             {cur > 0 && (
-              <button type="button" onClick={() => go(-1)} aria-label="Vidéo précédente" className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow" data-prev>
+              <button type="button" onClick={() => go(-1)} aria-label="Précédent" className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow" data-prev>
                 <ChevronLeft size={18} />
               </button>
             )}
             {cur < list.length - 1 && (
-              <button type="button" onClick={() => go(1)} aria-label="Vidéo suivante" className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow" data-next>
+              <button type="button" onClick={() => go(1)} aria-label="Suivant" className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow" data-next>
                 <ChevronRight size={18} />
               </button>
             )}
@@ -162,7 +176,7 @@ export default function InspirationVideos() {
         {list.map((v) => {
           return (
             <article key={v.id} id={v.id} className="card scroll-mt-6 overflow-hidden" data-video={v.id}>
-              <video src={BASE + v.file} poster={v.poster ? BASE + v.poster : undefined} controls playsInline preload="metadata" className="aspect-[9/16] w-full bg-black object-contain" />
+              <Media v={v} kind={kind} />
               <div className="p-3">
                 <div className="flex items-baseline justify-between gap-2 text-[11.5px] text-ink-3">
                   <span className="font-medium text-ink-2">{v.source}</span>
@@ -176,7 +190,7 @@ export default function InspirationVideos() {
           )
         })}
       </div>
-      {!list.length && <p className="text-[13px] text-ink-3">Aucune vidéo dans ce filtre.</p>}
+      {!list.length && <p className="text-[13px] text-ink-3">{items.length ? 'Rien dans ce filtre.' : 'Rien pour l’instant : les contenus ajoutés apparaîtront ici.'}</p>}
     </Page>
   )
 }

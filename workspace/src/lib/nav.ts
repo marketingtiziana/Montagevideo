@@ -32,7 +32,11 @@ export const NAV: NavGroup[] = [
   {
     label: 'À réagir',
     cinema: true,
-    items: [{ path: '/videos-inspiration', label: 'Les vidéos' }],
+    items: [
+      { path: '/videos-inspiration', label: 'Les vidéos' },
+      { path: '/a-reagir/extraits', label: 'Extraits' },
+      { path: '/a-reagir/commentaires', label: 'Commentaires' },
+    ],
   },
   {
     label: 'Fynovates',

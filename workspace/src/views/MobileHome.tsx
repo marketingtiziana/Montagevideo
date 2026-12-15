@@ -3,7 +3,7 @@ import { ChevronRight, Mail } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { NAV, type NavGroup } from '../lib/nav'
-import { inspirationVideos } from '../lib/seed/inspirationVideos'
+import { REACT_KINDS } from '../lib/seed/inspirationVideos'
 import { videoQuestions } from '../lib/seed/videoQuestions'
 
 /* Accueil smartphone : les bulles du menu deviennent des tuiles, avec un compteur sur ce qui demande une action.
@@ -31,11 +31,17 @@ export default function MobileHome() {
   const [n, setN] = useState<Record<string, string>>({ '/questions-videos': `${videoQuestions.length} questions · ${new Set(videoQuestions.map((v) => v.problem)).size} thématiques` })
   useEffect(() => {
     ;(async () => {
-      const [todo, sorted, setter] = await Promise.all([count('shoot_todo?select=id&done=is.false'), count('inspiration_video_status?select=video_id'), count('setter_videos?select=id')])
+      const [todo, sorted, setter] = await Promise.all([count('shoot_todo?select=id&done=is.false'), fetch(`${SB}/inspiration_video_status?select=video_id`, { headers: H }).then((r) => (r.ok ? (r.json() as Promise<{ video_id: string }[]>) : null)).catch(() => null), count('setter_videos?select=id')])
       setN((o) => ({
         ...o,
         ...(todo != null && { '/a-tourner': todo ? `${todo} à tourner` : 'Tout est tourné' }),
-        ...(sorted != null && { '/videos-inspiration': `${Math.max(0, inspirationVideos.length - sorted)} à trier` }),
+        ...(sorted != null &&
+          Object.fromEntries(
+            Object.values(REACT_KINDS).map((k) => {
+              const left = Math.max(0, k.items.length - sorted.filter((x) => x.video_id.startsWith(k.prefix)).length)
+              return [k.path, k.items.length ? `${left} à trier` : 'Vide pour l’instant']
+            }),
+          )),
         ...(setter != null && { '/setter': `${setter} vidéo${setter > 1 ? 's' : ''}` }),
       }))
     })()

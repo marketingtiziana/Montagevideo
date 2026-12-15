@@ -94,6 +94,8 @@ export default function App() {
                 <Route path="/longform" element={<LongForms />} />
                 <Route path="/questions-videos" element={<VideoQuestions />} />
                 <Route path="/videos-inspiration" element={<InspirationVideos />} />
+                <Route path="/a-reagir/extraits" element={<InspirationVideos key="extrait" kind="extrait" />} />
+                <Route path="/a-reagir/commentaires" element={<InspirationVideos key="commentaire" kind="commentaire" />} />
                 <Route path="/formats-tournage" element={<FormatsTournage />} />
                 <Route path="/plaquettes/linkedin-fynovates" element={<Locked title="Identité LinkedIn Fynovates"><LinkedinFn /></Locked>} />
                 <Route path="/plaquettes/youtube-fynovates" element={<Navigate to="/channel/yt-fn" replace />} />

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { Page } from '../components/AppShell'
 import { formatsTournage } from '../lib/seed/formatsTournage'
 import { GuideButton, GuidePanel, hasGuide } from '../components/ShootGuide'
-import { inspirationVideos } from '../lib/seed/inspirationVideos'
+import { ALL_REACT, REACT_KINDS } from '../lib/seed/inspirationVideos'
 import { PageHeader } from '../components/ui'
 
 /* À tourner : to-do partagée des contenus à tourner, triée par priorité. Cocher un contenu le barre (tourné).
@@ -24,7 +24,8 @@ const BRAND: Record<string, string> = { fn: 'Fynovates', tz: 'Tiziana' }
 interface TodoItem { q: string; format: string | null; subs: string[]; done?: boolean }
 interface Todo { id: string; created_at: string; title: string; brand: string; priority: number; note: string | null; done: boolean; done_at: string | null; source?: string | null; items?: TodoItem[] | null }
 const FMT = new Map(formatsTournage.map((f) => [f.id, f]))
-const VID = new Map(inspirationVideos.map((v) => [v.id, v]))
+const VID = new Map(ALL_REACT.map((v) => [v.id, { ...v, poster: v.kind === 'commentaire' ? v.file : v.poster }]))
+const vidPath = (id: string) => REACT_KINDS[VID.get(id)?.kind ?? 'video'].path
 const BASE = import.meta.env.BASE_URL
 
 const fmt = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })
@@ -100,7 +101,7 @@ export default function ShootTodo() {
           {t.done && <Check size={12} strokeWidth={3} />}
         </button>
         {t.source && VID.get(t.source)?.poster && (
-          <Link to="/videos-inspiration" title="Voir la vidéo" className="shrink-0">
+          <Link to={vidPath(t.source)} title="Voir le contenu" className="shrink-0">
             <img src={BASE + VID.get(t.source)!.poster} alt="" className={`h-14 w-8 rounded object-cover ${t.done ? 'opacity-50' : ''}`} />
           </Link>
         )}
@@ -330,9 +331,9 @@ export default function ShootTodo() {
               )}
               {cur.note && <p className="mt-1 text-[12.5px] text-ink-3">{cur.note}</p>}
               {cur.source && VID.get(cur.source) && (
-                <Link to="/videos-inspiration" className="mt-3 flex items-center gap-3 rounded-xl border border-line p-2">
+                <Link to={vidPath(cur.source)} className="mt-3 flex items-center gap-3 rounded-xl border border-line p-2">
                   {VID.get(cur.source)!.poster && <img src={BASE + VID.get(cur.source)!.poster} alt="" className="h-14 w-10 rounded-md object-cover" />}
-                  <span className="flex-1 text-[13px] font-medium">Voir la vidéo à laquelle réagir</span>
+                  <span className="flex-1 text-[13px] font-medium">Voir le contenu auquel réagir</span>
                   <ChevronRight size={16} className="text-ink-3" />
                 </Link>
               )}
