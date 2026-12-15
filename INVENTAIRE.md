@@ -101,11 +101,11 @@ Le son de 260806 : la vidéo démarre 2,505 s après le début de 260806-T001 ; 
 | **Partie 3 : montage** de l'extrait 15 s décor | 16:9, 13,5 s, 25 i/s | extrait 15 s décor | `output/video-finale.mp4`, `output/derush.md`, `output/rapport-montage.md`, `output/montage_v1_effets/`, `output/montage_v1_preview.mp4` | livré 15/12 | « Lancer le rendu final ». Question sans réponse : retirer les tuiles d'icônes sur « France » pour rentrer dans la tolérance de rythme |
 | **Extrait d'une minute** (même recette, décor étendu par détourage) | 16:9, 51,4 s | rush 260806, vidéo 5, étape 4 (« la sortie de France ») | `output/minute/video-minute.mp4`, `derush-minute.md`, `rapport-minute.md`, `images/` | livré 15/12, 1 crédit Higgsfield | Question sans réponse : prolonger à 1 min 13 ou garder 51 s |
 | **Short média DAC8** « Votre plateforme crypto renseigne le fisc » | 9:16, 1080x1920, 30 i/s, 68 s, voix Kael, sans facecam | sujet choisi parmi ceux déjà traités par Fynovates, faits sourcés | `output/short_media/` : MP4 (ignoré par git), `planche_contact.jpg`, `STYLE.md`, `SOURCES.md`, `STORYBOARD.md`, `QC.md`, `PROCHAINS_SUJETS.md`, voix | livré 15/12, environ 14 crédits (+ 3 pour des tests de voix) | « Pourquoi c'est des voix anglaises ? » puis « reprends la même voix off que sur les dernières vidéos, pourquoi tu te compliques » : voix Kael. Points mineurs connus : capture EUR-Lex rognée en P3, fond légèrement bicolore en P10 |
-| **3 shorts « cerveau FynoBrain »** : A banque (blocage de compte), B résidence fiscale (art. 4 B), C TVA des formations en ligne | 9:16, environ 55 à 65 s, format DAC8 | thèmes du cerveau (banque 414 occurrences, résidence fiscale 230, TVA 61) | `output/shorts_cerveau/SCRIPTS_ET_SOURCES.md`, voix Kael phrase par phrase dans `voix_a`, `voix_b`, `voix_c` ; scripts `tools/short_media/` | **en cours** : scripts validés (« Tu as mon feu vert », 15/12), voix générées | Reste : cues, captures officielles, ambiances, rendu, mix, QC, livraison (détail dans `PASSATION.md` §6). Le short B fait 53 s avec la carte de fin : à allonger pour atteindre 55 s |
+| **3 shorts « cerveau FynoBrain »** : A banque (blocage de compte), B résidence fiscale (art. 4 B), C TVA des formations en ligne | 9:16, environ 55 à 65 s, format DAC8 | thèmes du cerveau (banque 414 occurrences, résidence fiscale 230, TVA 61) | `output/shorts_cerveau/SCRIPTS_ET_SOURCES.md`, voix Kael phrase par phrase dans `voix_a`, `voix_b`, `voix_c` ; scripts `tools/short_media/` | **livré et validé** le 15/12 (« Shorts validés ») : `short_A_compte_bloque.mp4` 57 s, `short_B_residence_fiscale.mp4` 55 s, `short_C_tva_formation.mp4` 58 s, branding bleu / violet | QC et planches dans `output/shorts_cerveau/`, générateurs dans `tools/short_media/cerveau/` |
 
 **Total : 43 lignes de livrables**, dont :
 - 13 vidéos longues 16:9 livrées (vidéos 5, 6, 7, LLC, banque, T002 YouTube, T002 VSL, L1, L2, L3, L4, Choisir pays 2027, Top 10 pays 2027), plus l'extrait test du Top 10 ;
-- 109 shorts ou réels verticaux en 13 séries (7 + 7 + 5 + 5 + 5 + 11 + 12 + 7 + 4 + 11 + 12 + 11 + 12), plus le react, le short canapé, le test sh11, le DAC8 et les 3 shorts cerveau en cours ;
+- 109 shorts ou réels verticaux en 13 séries (7 + 7 + 5 + 5 + 5 + 11 + 12 + 7 + 4 + 11 + 12 + 11 + 12), plus le react, le short canapé, le test sh11, le DAC8 et les 3 shorts cerveau (validés le 15/12) ;
 - 7 extraits ou images de décor, et les livrables de la mission « référence N4IfJNCw0mo » (son, analyse, partie 3, minute).
 
 ---
@@ -292,7 +292,7 @@ Charte complète dans `PASSATION.md` §3 et `output/short_media/STYLE.md`. L'ess
 
 ### 4.1 En cours
 
-1. **3 shorts cerveau FynoBrain (A banque, B résidence, C TVA)** : cues, captures officielles, ambiances (environ 7 crédits par short, à annoncer), rendu, mix, QC, livraison. Short B à rallonger (53 s pour 55 s minimum). Détail dans `PASSATION.md` §6.
+1. **Short DAC8** : livré en beige avant la consigne bleu / violet du 15/12. À refaire en violet ? Question posée à Tiziana, sans réponse pour l'instant.
 
 ### 4.2 Questions posées à Tiziana, sans réponse
 

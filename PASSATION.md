@@ -104,7 +104,9 @@ Mis à jour le 15/12/2026.
   - Crédits Higgsfield utilisés : environ 14.
   - Points mineurs connus : la capture EUR-Lex est rognée en P3, et le fond est légèrement bicolore en P10.
 
-## 6. En cours au moment de la passation : 3 shorts tirés du cerveau FynoBrain
+## 6. 3 shorts tirés du cerveau FynoBrain : livrés et validés le 15/12/2026
+
+Vidéos A, B et C livrées en bleu / violet et validées par Tiziana. Contrôle qualité : `output/shorts_cerveau/QC.md`. Générateurs et mixage : `tools/short_media/cerveau/` (rendu Higgsedit, `mixc.py` pour le son). Historique ci-dessous.
 
 - Scripts et sources **validés par Tiziana** (feu vert le 15/12/2026) : `output/shorts_cerveau/SCRIPTS_ET_SOURCES.md`.
   - A = banque / blocage de compte
