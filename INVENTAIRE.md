@@ -112,7 +112,7 @@ Le son de 260806 : la vidéo démarre 2,505 s après le début de 260806-T001 ; 
 
 ## 2. Branding et style par type de vidéo
 
-Attention : la charte a évolué. Jusqu'au 13/12, les vidéos utilisaient l'accent **violet #5B4BFF** et les polices Lexend / Inter Tight. Depuis le 14/12 (décor, référence N4IfJNCw0mo, short média), la règle de `CLAUDE.md` s'applique : **#0D082E, #0F0A13, #FFFFFF, #F1F1F3, beige #E7E4DD en accent, Inter seule, pas d'or ni d'orange**. Pour une nouvelle vidéo longue, appliquer cette charte récente. Faut-il refaire les anciennes vidéos en violet ? **à confirmer**.
+Attention : la charte a évolué. Jusqu'au 13/12, les vidéos utilisaient l'accent **violet #5B4BFF** et les polices Lexend / Inter Tight. Depuis le 14/12 (décor, référence N4IfJNCw0mo, short média), la règle de `CLAUDE.md` s'applique : **#0D082E, #0F0A13, #FFFFFF, #F1F1F3, beige #E7E4DD en accent, Inter seule, pas d'or ni d'orange**. Pour une nouvelle vidéo longue, appliquer cette charte récente. **Tranché par Tiziana le 15/12** : les vidéos Fynovates en motion design et voix off gardent le branding bleu / violet (#5B4BFF, lavande #A99FFF, fonds navy). Le beige ne vaut que là où il a été demandé (décor, style N4IfJNCw0mo).
 
 ### 2.1 Vidéos longues YouTube filmées (vidéos 5, 6, 7, T002 YouTube, L1 à L4)
 

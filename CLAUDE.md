@@ -53,7 +53,10 @@ limit 40;
 
 ## Identité visuelle Fynovates
 
-- **Couleurs :** #0D082E, #0F0A13, #FFFFFF, #F1F1F3, et le beige #E7E4DD en accent. Pas d'or ni d'orange. Vert et rouge uniquement pour de petits tags +/− et des tampons.
+- **Couleurs :** fonds navy #0D082E et #0F0A13, texte #FFFFFF et #F1F1F3. Pas d'or ni d'orange. Vert et rouge uniquement pour de petits tags +/− et des tampons.
+- **Accent selon le type de vidéo (consigne de Tiziana du 15/12/2026) :**
+  - **Vidéos Fynovates en motion design et voix off** (shorts « média », shorts cerveau, vidéos explicatives) : branding **bleu / violet**, accent violet #5B4BFF et lavande #A99FFF, sur fonds navy.
+  - Le beige #E7E4DD n'est pas l'accent de ces vidéos. Il ne sert que là où il a été demandé explicitement (décor, style de la référence N4IfJNCw0mo).
 - **Typo :** Inter seule, Black 900 pour les titres.
 - **Formes et texte :** coins arrondis, pas de texte contouré, pas de tiret long à l'écran.
 - **Images :** apparition en fondu, jamais de bord dur.

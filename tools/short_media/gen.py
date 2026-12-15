@@ -9,7 +9,8 @@ def tw(s,fs,w=900,ls=0):
     k=(fs,w)
     if k not in _fc: _fc[k]=ImageFont.truetype(FONTS[w],fs)
     return _fc[k].getlength(s)+ls*len(s)
-W,H=1080,1920; BEIGE='#E7E4DD'; WHITE='#FFFFFF'; OFF='#F1F1F3'; NAVY='#0D082E'; INK='#0F0A13'
+W,H=1080,1920; BEIGE='#A99FFF'  # accent lavande (branding Fynovates bleu/violet) ; VIOLET='#5B4BFF'
+VIOLET='#5B4BFF'; WHITE='#FFFFFF'; OFF='#F1F1F3'; NAVY='#0D082E'; INK='#0F0A13'
 GREEN='#3DDC97'; RED='#FF5A5F'
 def J(v): return json.dumps(v,ensure_ascii=False)
 def txt(s,x,y,fs,w=900,color=WHITE,ls=0,align='left',width=None,extra=''):
@@ -23,7 +24,7 @@ GRID=' '.join([f'M{x} 0 L{x} {H}' for x in range(0,W+1,90)]+[f'M0 {y} L{W} {y}' 
 def bg():
     return (f'<rect x={{0}} y={{0}} width={{{W}}} height={{{H}}} fill={{{{kind:"linear",angle:180,stops:[{{offset:0,color:"{NAVY}"}},{{offset:1,color:"{INK}"}}]}}}} />'
             f'<path d="{GRID}" width={{{W}}} height={{{H}}} stroke={{{{width:1,color:"rgba(241,241,243,0.05)"}}}} />'
-            f'<rect x={{0}} y={{0}} width={{{W}}} height={{{H}}} fill={{{{kind:"radial",stops:[{{offset:0,color:"rgba(231,228,221,0.07)"}},{{offset:1,color:"rgba(13,8,46,0)"}}]}}}} />')
+            f'<rect x={{0}} y={{0}} width={{{W}}} height={{{H}}} fill={{{{kind:"radial",stops:[{{offset:0,color:"rgba(169,159,255,0.07)"}},{{offset:1,color:"rgba(13,8,46,0)"}}]}}}} />')
 def tag(kind):
     s='IMAGE RÉELLE' if kind=='real' else 'ILLUSTRATION'
     fs=24; t=tw(s,fs,800,3); w=int(16+12+12+t+20); h=44
@@ -75,7 +76,7 @@ def real_band(img,hl,dur,hl_at):
        f'<media file={{{img}}} x={{0}} y={{0}} width={{1000}} height={{880}} fit="fill" />')
     for (x0,y0,x1,y1) in hl:
         w=x1-x0; h=y1-y0
-        s+=(f'<rect x={{{x0-4}}} y={{{y0-2}}} width={{{w+8}}} height={{{h+4}}} radius={{4}} fill="rgba(231,228,221,0.75)" blendMode="multiply" '
+        s+=(f'<rect x={{{x0-4}}} y={{{y0-2}}} width={{{w+8}}} height={{{h+4}}} radius={{4}} fill="rgba(169,159,255,0.75)" blendMode="multiply" '
             f'mask={{{{x:0,y:0,width:1,height:{h+4}}}}} animate={{[{{property:"maskWidth",from:1,to:{w+8},at:{hl_at:.3f},duration:0.45,easing:"house"}}]}} />')
         hl_at+=0.25
     s+='</frame></frame>'
@@ -103,7 +104,7 @@ def stamp(s,cx,cy,at,color=RED,rot=-8,fs=50):
 def pill(s,x,y,fs=40,fill=INK,color=WHITE,extra=''):
     t=tw(s,fs,900); w=int(t+48); h=fs+36
     return (f'<frame x={{{x:.0f}}} y={{{y:.0f}}} width={{{w}}} height={{{h}}} layout="none" origin="center" {extra}>'
-            f'<rect x={{0}} y={{0}} width={{{w}}} height={{{h}}} radius={{{h//2}}} fill="{fill}" strokeColor="rgba(231,228,221,0.35)" strokeWidth={{2}} />'
+            f'<rect x={{0}} y={{0}} width={{{w}}} height={{{h}}} radius={{{h//2}}} fill="{fill}" strokeColor="rgba(169,159,255,0.35)" strokeWidth={{2}} />'
             + txt(s,24,capy(h/2,fs),fs,900,color) + '</frame>'), w, h
 # ---------- plans ----------
 P=[]  # (start, end, jsx, kind)
@@ -120,7 +121,7 @@ n=len(GEO['eu'])
 for i,c in enumerate(GEO['eu']):
     if not c['d']: continue
     a=C['p2eu']-t0+i*(1.4/n)
-    eu+=(f'<path d="{c["d"]}" width={{{W}}} height={{{H}}} fill="rgba(231,228,221,0.22)" stroke={{{{width:2.5,color:"{BEIGE}"}}}} '
+    eu+=(f'<path d="{c["d"]}" width={{{W}}} height={{{H}}} fill="rgba(169,159,255,0.22)" stroke={{{{width:2.5,color:"{BEIGE}"}}}} '
          f'animate={{[{{property:"opacity",from:0,to:1,at:{a:.3f},duration:0.35}}]}} />')
 body=(f'<frame x={{0}} y={{0}} width={{{W}}} height={{{H}}} layout="none" origin="center" motion={{{{timeline:{{from:{{scale:1}},to:{{scale:1.12}},duration:{d-0.05:.2f},easing:"linear"}}}}}}>'
       f'<media file={{MEU}} x={{0}} y={{0}} width={{{W}}} height={{{H}}} fit="fill" effects={{[{{kind:"brightness",params:{{value:0.8}}}},{{kind:"saturate",params:{{value:0.75}}}}]}} />'
@@ -137,10 +138,10 @@ P.append((t0,t1, real_band('EUR',EURHL,t1-t0,C['p3hl']-t0)+tag('real')+banners('
 t0,t1=t1,C['s4']
 rows=[('NOM · ADRESSE',C['p4r2']-0.55-t0 if C['p4r2']-0.55>t0 else 0.05),('NUMÉRO FISCAL (NIF)',C['p4r2']-t0),('DATE ET LIEU DE NAISSANCE',C['p4r3']-t0)]
 card=(f'<frame x={{90}} y={{640}} width={{900}} height={{620}} layout="none" motion={{{{enter:{{from:{{opacity:0,y:30}},duration:0.4,easing:"house"}}}}}}>'
-      f'<rect x={{0}} y={{0}} width={{900}} height={{620}} radius={{28}} fill="rgba(15,10,19,0.92)" strokeColor="rgba(231,228,221,0.25)" strokeWidth={{2}} />'
+      f'<rect x={{0}} y={{0}} width={{900}} height={{620}} radius={{28}} fill="rgba(15,10,19,0.92)" strokeColor="rgba(169,159,255,0.25)" strokeWidth={{2}} />'
       + txt('FICHE TRANSMISE PAR LA PLATEFORME',48,48,26,800,BEIGE,3)
       + f'<rect x={{48}} y={{100}} width={{804}} height={{2}} fill="rgba(241,241,243,0.15)" />'
-      + f'<rect x={{48}} y={{150}} width={{200}} height={{240}} radius={{20}} fill="rgba(231,228,221,0.12)" />'
+      + f'<rect x={{48}} y={{150}} width={{200}} height={{240}} radius={{20}} fill="rgba(169,159,255,0.12)" />'
       + f'<rect x={{108}} y={{185}} width={{80}} height={{80}} radius={{40}} fill="{BEIGE}" />'
       + f'<rect x={{78}} y={{285}} width={{140}} height={{80}} radius={{40}} fill="{BEIGE}" />')
 for i,(s,a) in enumerate(rows):
@@ -157,7 +158,7 @@ coins=''
 for i,cx in enumerate((300,540,780)):
     a=C['p5a']-t0+i*0.12
     coins+=(f'<frame x={{{cx-75}}} y={{{640}}} width={{150}} height={{150}} layout="none" origin="center" at={{{a:.3f}}} motion={{{{enter:{{from:{{opacity:0,scale:0.6}},duration:0.35,easing:{{kind:"overshoot",amount:1.6}}}}}}}}>'
-            f'<rect x={{0}} y={{0}} width={{150}} height={{150}} radius={{75}} fill="rgba(231,228,221,0.14)" strokeColor="{BEIGE}" strokeWidth={{5}} />'
+            f'<rect x={{0}} y={{0}} width={{150}} height={{150}} radius={{75}} fill="rgba(169,159,255,0.14)" strokeColor="{BEIGE}" strokeWidth={{5}} />'
             f'<rect x={{40}} y={{40}} width={{70}} height={{70}} radius={{35}} fill="rgba(0,0,0,0)" strokeColor="{BEIGE}" strokeWidth={{4}} />'
             + txt(['A','B','C'][i],0,capy(75,44),44,900,BEIGE,0,'center',150) + '</frame>')
 bars=''
@@ -230,7 +231,7 @@ strips=''.join(f'<rect x={{{i*PW/8:.1f}}} y={{0}} width={{{PW/8+1:.1f}}} height=
 oy0=300
 panel=(f'<frame x={{64}} y={{1040}} width={{{PW}}} height={{{PH}}} layout="none" clip={{true}} radius={{16}} at={{{oa:.3f}}}>'
        f'<media file={{CRF}} x={{0}} y={{{-oy0*sc:.1f}}} width={{{PW}}} height={{{880*sc:.1f}}} fit="fill" />'
-       f'<rect x={{{63*sc:.1f}}} y={{{(463-oy0)*sc:.1f}}} width={{{185*sc:.1f}}} height={{{42*sc:.1f}}} radius={{4}} fill="rgba(231,228,221,0.75)" blendMode="multiply" />'
+       f'<rect x={{{63*sc:.1f}}} y={{{(463-oy0)*sc:.1f}}} width={{{185*sc:.1f}}} height={{{42*sc:.1f}}} radius={{4}} fill="rgba(169,159,255,0.75)" blendMode="multiply" />'
        f'{strips}</frame>')
 fig79=(f'<frame x={{64}} y={{1150}} width={{952}} height={{190}} layout="none" at={{{C["p7fig"]-t0:.3f}}} '
        f'animate={{[{{property:"opacity",keyframes:[{{at:0,value:0}},{{at:0.3,value:1}},{{at:{oa-(C["p7fig"]-t0)-0.05:.3f},value:1}},{{at:{oa-(C["p7fig"]-t0)+0.15:.3f},value:0}}]}}]}} motion={{{{timeline:{{duration:0.9,easing:"ease-out",targets:[{{target:"N",counter:{{from:0,to:79,decimals:0}}}}]}}}}}}>'
@@ -243,7 +244,7 @@ P.append((t0,t1,body,'map','P7'))
 # P8 condition + rappels
 t0=C['s8']; t1=C['p8c1']-0.25
 phone=(f'<frame x={{330}} y={{660}} width={{420}} height={{740}} layout="none" motion={{{{enter:{{from:{{opacity:0,y:40}},duration:0.4,easing:"house"}}}}}}>'
-       f'<rect x={{0}} y={{0}} width={{420}} height={{740}} radius={{56}} fill="rgba(15,10,19,0.95)" strokeColor="rgba(231,228,221,0.45)" strokeWidth={{4}} />'
+       f'<rect x={{0}} y={{0}} width={{420}} height={{740}} radius={{56}} fill="rgba(15,10,19,0.95)" strokeColor="rgba(169,159,255,0.45)" strokeWidth={{4}} />'
        f'<rect x={{160}} y={{24}} width={{100}} height={{14}} radius={{7}} fill="rgba(241,241,243,0.2)" />'
        + txt('VOTRE PLATEFORME',0,90,24,800,'rgba(241,241,243,0.6)',3,'center',420) + '</frame>')
 notes=''
@@ -276,7 +277,7 @@ P.append((t0,t1,real_band('IMP',[(250,453,643,482)],t1-t0,C['p10b']-t0)+tag('rea
 # P11 compte non déclaré
 t0,t1=C['s12'],C['s13']
 cardb=(f'<frame x={{170}} y={{720}} width={{740}} height={{460}} layout="none" origin="center" motion={{{{enter:{{from:{{opacity:0,y:30,rotation:-3}},to:{{opacity:1,y:0,rotation:-3}},duration:0.45,easing:"house"}}}}}}>'
-       f'<rect x={{0}} y={{0}} width={{740}} height={{460}} radius={{34}} fill={{{{kind:"linear",angle:135,stops:[{{offset:0,color:"#1d1650"}},{{offset:1,color:"{INK}"}}]}}}} strokeColor="rgba(231,228,221,0.35)" strokeWidth={{2}} />'
+       f'<rect x={{0}} y={{0}} width={{740}} height={{460}} radius={{34}} fill={{{{kind:"linear",angle:135,stops:[{{offset:0,color:"#1d1650"}},{{offset:1,color:"{INK}"}}]}}}} strokeColor="rgba(169,159,255,0.35)" strokeWidth={{2}} />'
        f'<rect x={{56}} y={{70}} width={{110}} height={{84}} radius={{14}} fill="{BEIGE}" />'
        + txt('COMPTE CRYPTO',56,250,40,900,WHITE) + txt('PLATEFORME À L\'ÉTRANGER',56,310,28,800,'rgba(241,241,243,0.7)',2) + '</frame>')
 tagr=(f'<frame x={{690}} y={{640}} width={{260}} height={{100}} layout="none" origin="center" at={{{C["p11b"]-t0:.3f}}} motion={{{{enter:{{from:{{opacity:0,scale:0.6}},duration:0.32,easing:{{kind:"overshoot",amount:1.6}}}}}}}}>'

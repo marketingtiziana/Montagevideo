@@ -48,6 +48,7 @@ Mis à jour le 15/12/2026.
 - **Format**
   - 9:16, 1080x1920, 30 fps, 55 à 75 s.
   - Voix off, motion design et images réelles, sans facecam.
+- **Couleurs (consigne du 15/12)** : branding Fynovates bleu / violet. Fonds navy #0D082E, accent violet #5B4BFF et lavande #A99FFF. Pas de beige sur ces vidéos.
 - **Habillage**
   - Grammaire visuelle des références : bandeaux en haut, chiffre géant, carte satellite, tracés et points qui apparaissent, crédit en bas à droite.
   - Tag « Illustration » ou « Image réelle » sur chaque plan, et crédit sur chaque image réelle.
