@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { CalendarDays, ChevronLeft, ChevronRight, Clapperboard, Mail, Moon, Search, X } from 'lucide-react'
+import { CalendarDays, ChevronLeft, Lock, ChevronRight, Clapperboard, Mail, Moon, Search, X } from 'lucide-react'
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { findNav, NAV } from '../lib/nav'
@@ -93,12 +93,16 @@ export function AppShell({ children }: { children: ReactNode }) {
                     className={({ isActive }) =>
                       clsx(
                         'flex h-9 items-center gap-2 rounded-lg border px-2.5 text-[13px] font-medium transition-colors',
-                        isActive ? 'border-ink bg-ink text-surface' : 'border-line text-ink hover:border-line-strong hover:bg-surface-3',
+                        it.locked
+                          ? clsx('border-dashed border-line text-ink-3', isActive && 'bg-surface-3')
+                          : isActive ? 'border-ink bg-ink text-surface' : 'border-line text-ink hover:border-line-strong hover:bg-surface-3',
                       )
                     }
                   >
                     {it.symbol ? (
                       <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border border-current text-[10.5px] font-semibold leading-none opacity-80">{it.symbol}</span>
+                    ) : it.locked ? (
+                      <Lock size={13} strokeWidth={1.75} className="shrink-0" />
                     ) : (
                       <CalendarDays size={14} strokeWidth={1.75} className="shrink-0" />
                     )}

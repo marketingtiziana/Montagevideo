@@ -82,7 +82,7 @@ export default function App() {
                 <Route path="/brand-book/:id" element={<BrandBook />} />
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/journeys" element={<Journeys />} />
-                <Route path="/rhythm" element={<RhythmView />} />
+                <Route path="/rhythm" element={<Locked always title="Rythme de publication"><RhythmView /></Locked>} />
                 <Route path="/posts-planifies" element={<Suspense fallback={null}><PostsPlanifies /></Suspense>} />
                 <Route path="/channel/yt-fn" element={<YoutubeBranding />} />
                 <Route path="/channel/ig-tz" element={<InstagramTzBranding />} />

@@ -49,7 +49,6 @@ export const NAV: NavGroup[] = [
     bg: '#123d2a',
     items: [
       { path: '/journeys', label: 'Parcours & CTA' },
-      { path: '/rhythm', label: 'Rythme de publication' },
       { path: '/funnels', label: 'Liens des funnels' },
     ],
   },
@@ -87,6 +86,11 @@ export const NAV: NavGroup[] = [
       { path: '/channel/ig-tz', label: 'Instagram Tiziana', vote: true },
       { path: '/channel/li-tz', label: 'LinkedIn Tiziana', vote: true },
     ],
+  },
+  {
+    label: 'Indisponible',
+    minimal: true,
+    items: [{ path: '/rhythm', label: 'Rythme de publication', locked: true }],
   },
 ]
 

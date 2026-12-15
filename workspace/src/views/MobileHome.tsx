@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { CalendarDays, ChevronRight, Clapperboard, Mail } from 'lucide-react'
+import { CalendarDays, ChevronRight, Clapperboard, Lock, Mail } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { NAV, type NavGroup, type NavItem } from '../lib/nav'
@@ -77,13 +77,16 @@ export default function MobileHome() {
           const g = gs[0]
           if (g.minimal)
             return g.items.map((it) => (
-              <Link key={it.path} to={it.path} data-minimal={it.path} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3.5 text-black active:scale-[0.99]">
+              <Link key={it.path} to={it.path} data-minimal={it.path} className={clsx('flex items-center gap-3 rounded-2xl border bg-white px-4 py-3.5 active:scale-[0.99]', it.locked ? 'border-dashed border-line text-black/45' : 'border-line text-black')}>
                 {it.symbol ? (
                   <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full border border-black/70 text-[12.5px] font-semibold leading-none">{it.symbol}</span>
+                ) : it.locked ? (
+                  <Lock size={16} strokeWidth={1.75} className="shrink-0" />
                 ) : (
                   <CalendarDays size={18} strokeWidth={1.75} className="shrink-0" />
                 )}
                 <span className="flex-1 text-[15px] font-semibold">{it.label}</span>
+                {it.locked && <span className="text-[12px]">Indisponible</span>}
                 {n[it.path] && <span className="text-[12px] text-black/55">{n[it.path]}</span>}
                 <ChevronRight size={16} className="opacity-40" />
               </Link>
