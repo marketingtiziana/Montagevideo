@@ -67,3 +67,10 @@ Icônes : jeu lucide intégré au moteur de montage (licence ISC). Aucun crédit
 - Ambiance angoissante : drone sombre et pulsé, plus une pulsation cinématique en boucle (banque Epidemic Sound via Higgsfield), à la place de la musique calme.
 - Conclusion : « Avant de partir, fais le tri dans tes comptes ».
 - Code : `gen_des5.py`, `mix_des5.py`.
+
+**V5 validée par Tiziana le 16/12/2026.** Elle sert de modèle pour les prochains shorts « actu » :
+- hook complet et centré dès la première image, avec le préfixe 🔴🇫🇷 | ;
+- alternance de cartes et schémas animés avec des photos réelles ;
+- un seul bloc de texte par plan, sans tags ni sources à l'écran (les crédits vont en description) ;
+- ambiance sonore tendue ;
+- pas le mot « expat ».
