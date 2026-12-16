@@ -1,0 +1,31 @@
+# Short actu « Comptes oubliés : l'État veut se servir » (format news, style Brut, branding violet)
+
+Trace FynoBrain : thème `banque_et_paiements` (414 occurrences, 1er thème). Hook construit selon la structure validée dans manual_feedback : identification + vérité tranchée + promesse précise.
+
+## Script (une phrase par carte violette, voix Kael rapide en option)
+
+| # | Visuel réel | Texte à l'écran |
+|---|---|---|
+| 1 HOOK | Façade du Sénat | EXPAT, TON VIEUX COMPTE EN FRANCE ? / LE SÉNAT VEUT EN PRENDRE 35 % |
+| 2 | Façade Caisse des dépôts | Compte sans opération depuis 10 ans = transféré à la Caisse des dépôts |
+| 3 | Capture du rapport du Sénat | Le gouvernement propose d'y prélever 17 % en 2027 |
+| 4 | Hémicycle / Sénat | Le Sénat a voté 35 % |
+| 5 | Palais Bourbon | Rien n'est définitif : le budget 2027 est encore en discussion |
+| 6 | Chiffre animé | 8 à 8,5 milliards d'euros dorment à la Caisse des dépôts |
+| 7 | Chiffre animé | Seulement 12 % ont été réclamés depuis 2016 |
+| 8 | Tag vert | Si tu réclames, la somme prélevée t'est rendue, avec intérêts |
+| 9 | Capture du site Ciclade | Vérifie gratuitement sur Ciclade, le site de la Caisse des dépôts |
+| 10 | Tampon rouge | Attention aux arnaques : la Caisse des dépôts ne contacte jamais les particuliers |
+| 11 | Endcard Fynovates | Avant de partir, fais le tri dans tes comptes français |
+
+## Sources (vérifiées le 16/12/2026)
+
+- Rapport général du Sénat sur le PLF 2027, article 23 (senat.fr/rap/l26-156-21) : taux 17 %, assiette au 31/12/2026, exigible au 1/1/2027 ; délai 10 ans (3 ans si décès connu) ; stock estimé entre 8 et 8,5 Md€ ; 12 % restitués sur 2016-2025 ; mécanisme de restitution des sommes prélevées et des intérêts en cas de réclamation ; amendement I-33 de la commission des finances portant le taux à 35 %.
+- Site du Sénat, page PLF 2027 : PLF adopté par le Sénat le 9 décembre, CMP sans accord le même soir. Vote du 35 % rapporté par MoneyVox, Prudencia, TradersUnion.
+- ciclade.caissedesdepots.fr : « Ce site, gratuit, est le seul service… » ; « La Caisse des Dépôts ne contacte pas les particuliers… ».
+
+## Écarté (non vérifié ou faux)
+
+- « Ampute définitivement » : faux, la somme est remboursable en cas de réclamation.
+- « Les députés ont supprimé l'article » : l'Assemblée a rejeté l'ensemble du texte en 1re lecture, pas l'article seul.
+- Rendement 2,9 Md€ : chiffre de la commission, gardé hors écran pour rester simple.
