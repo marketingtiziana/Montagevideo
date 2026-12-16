@@ -36,16 +36,18 @@ def BR(html,left,top,z=30,extra=''):
     return f'<div class="L br" style="left:{left}px;top:{top}px;z-index:{z};{extra}">{html}</div>'
 glow='text-shadow:0 0 34px rgba(242,237,227,.6)'
 sl={}
-sl[1]=page('vig', womanc('w04',540,60,1560,z=5,fade=62)+
-  T(f'Pourquoi ChatGPT<br>vous dit que créer<br>votre société<br>à l’étranger<br>est simple{N}?',590,106,extra=glow))
+def TL(html,left,top,size,z=3,extra=''):
+    return f'<div class="L t" style="left:{left}px;top:{top}px;font-size:{size}px;z-index:{z};{extra}">{html}</div>'
+sl[1]=page('vig', woman('w04',650,150,1240,z=10,fade=82)+
+  TL(f'Pourquoi<br>ChatGPT vous<br>dit que créer<br>votre société<br>à l’étranger<br>est simple{N}?',64,330,82))
 sl[2]=page('vigc', SC('Entendu en appel',120)+
   T(f'«{N}J’ai regardé,<br>ça a l’air simple,<br>ChatGPT me dit que<br><span class="pe">c’est faisable.</span>{N}»',165,80)+
   SC('— un entrepreneur, avant de se lancer',490,extra='font-size:13px;color:#8a7f75')+
   dimg(2,540,570,750,rot=-4)+
   BR('ce que<br>tout le monde<br>aimerait entendre',740,860)+arrow('left',610,830,w=120,rot=-15),2)
-sl[3]=page('vig', dimg(3,250,790,460,z=4)+womanc('w11',700,170,1300,z=6,fade=80)+
-  T(f'Créer n’est<br>que le début.',430,150,extra=glow)+
-  SC('ensuite : comptes, déclarations, conformité',745),3)
+sl[3]=page('vigc', T(f'Créer n’est<br>que le <span class="pe">début.</span>',80,140,z=3)+
+  SC('ensuite : comptes, déclarations, conformité',365)+
+  dimg(3,290,820,440,z=4)+woman('w11',560,430,1080,z=10,fade=66),3)
 sl[4]=page('vigc', T(f'Ensuite,<br>les <span class="pe">comptes.</span>',110,140)+
   SC('chaque mois, tout doit rester cohérent',400)+
   dimg(4,560,470,820)+
@@ -53,18 +55,18 @@ sl[4]=page('vigc', T(f'Ensuite,<br>les <span class="pe">comptes.</span>',110,140
 sl[5]=page('vigc', T(f'Puis, les<br><span class="pe">déclarations.</span>',110,130)+
   SC('dans le pays de la société… et parfois là où vous vivez',390,extra='font-size:14px')+
   dimg(5,540,520,640),5)
-sl[6]=page('vigc', womanc('w10',600,130,1350,z=5,fade=80)+
-  T(f'Et tenir<br>dans le temps.',580,124,extra=glow)+
-  SC('année après année, pas seulement au départ',845,extra='text-shadow:0 0 12px #f2ede3,0 0 4px #f2ede3')+
-  dimg(6,175,855,400,z=25,rot=-6)+
-  BR('la partie<br>qu’on oublie',780,1000)+arrow('left',650,1080,w=110,rot=10),6,light=False)
+sl[6]=page('vigc', T(f'Et tenir<br>dans le <span class="pe">temps.</span>',80,135,z=3)+
+  SC('année après année, pas seulement au départ',355)+
+  woman('w10',430,420,1060,z=10,fade=60)+
+  dimg(6,220,540,500,z=25,rot=-6)+
+  BR('la partie<br>qu’on oublie',70,1130)+arrow('swoop',110,1050,w=90,rot=-40),6)
 sl[7]=page('vigc', SC('En une phrase',120)+
   T(f'L’IA répond à<br>«{N}comment <span class="pe">créer</span>{N}».<br>Pas à «{N}comment<br><span class="pe">tenir</span>{N}».',170,104)+
   dimg(7,540,700,820,z=8),7)
-sl[8]=page('vig', womanc('w16',540,70,1500,z=5,fade=66)+
-  T('Appel<br>diagnostic',600,150,extra=glow)+
-  SC('Appel diagnostic · lien en bio',885,extra='color:#1a1a1a')+
-  dimg(8,185,885,350,z=25,rot=-5)+
-  BR('on part de<br>votre situation',380,1080)+arrow('left',290,1000,w=100),8)
+sl[8]=page('vigc', T('Appel<br>diagnostic',80,150,z=3)+
+  SC('lien en bio',360,extra='color:#1a1a1a')+
+  woman('w16',380,420,1100,z=10,fade=54)+
+  dimg(8,220,540,500,z=25,rot=-5)+
+  BR('on part de<br>votre situation',60,1140)+arrow('swoop',110,1060,w=90,rot=-40),8)
 jobs=[dict(html=sl[i],out=f'{OUT}/slide-{i:02d}.png',w=1080,h=1350,dpr=1) for i in sl if (not only or str(i) in only or 'screens' in only)]
 render(jobs)

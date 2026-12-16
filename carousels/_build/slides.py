@@ -26,7 +26,7 @@ body{{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:I
 .br{{font-family:'Caveat Brush';font-size:44px;line-height:1.02;color:#1a1a1a;text-transform:lowercase}}
 .q{{font-family:Inter;font-weight:300;font-size:40px;line-height:1.3;color:#1a1a1a;letter-spacing:-.01em}}
 .rule{{height:1.5px;background:#393e48;opacity:.35}}
-.foot{{position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-family:Inter;font-weight:600;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#393e48;z-index:50}}
+.foot{{position:absolute;left:64px;bottom:44px;display:flex;justify-content:flex-start;gap:22px;align-items:center;font-family:Inter;font-weight:600;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#393e48;z-index:50}}
 .foot .n{{letter-spacing:.18em;font-weight:500}}
 .foot span{{text-shadow:0 0 8px rgba(242,237,227,.95),0 0 3px rgba(242,237,227,.9)}}
 .foot.light{{color:#fff}}.foot.light span{{text-shadow:0 1px 6px rgba(0,0,0,.35)}}
