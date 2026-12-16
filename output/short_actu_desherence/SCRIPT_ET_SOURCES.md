@@ -29,3 +29,9 @@ Trace FynoBrain : thème `banque_et_paiements` (414 occurrences, 1er thème). Ho
 - « Ampute définitivement » : faux, la somme est remboursable en cas de réclamation.
 - « Les députés ont supprimé l'article » : l'Assemblée a rejeté l'ensemble du texte en 1re lecture, pas l'article seul.
 - Rendement 2,9 Md€ : chiffre de la commission, gardé hors écran pour rester simple.
+
+## Production (16/12/2026)
+
+- Voix Kael (ElevenLabs, vitesse 1,18), silences resserrés à 0,15 s : 33 s de voix, vidéo de 36,4 s avec la fin.
+- Visuels : Palais du Luxembourg (domaine public), Caisse des dépôts (Dinkum CC0 ; GFreihalter CC BY-SA 4.0), Assemblée nationale (PanierAvide CC BY-SA 4.0), tour Eiffel (Benh LIEU SONG, domaine public), captures senat.fr et ciclade.caissedesdepots.fr, 2 plans IA Higgsfield (12 crédits).
+- Mix : −14,5 LUFS, crête −1,5 dBFS. Code : `tools/short_media/actu_desherence/`.
