@@ -8,13 +8,18 @@ BG={
  'cream':'radial-gradient(ellipse 80% 60% at 50% 85%,#e9c8b3 0%,#f2ede3 60%,#f2eadf 100%)',
  'creamtop':'radial-gradient(ellipse 90% 55% at 50% 10%,#ecc9b4 0%,#f2ede3 62%,#f2eadf 100%)',
  'nude':'linear-gradient(165deg,#f2ede3 0%,#e9c8b3 60%,#e1a88b 100%)',
+ 'vig':'radial-gradient(ellipse 62% 52% at 50% 48%,#f2ede3 0%,#efdfd2 45%,#e9c8b3 70%,#e1a88b 100%)',
+ 'vigc':'radial-gradient(ellipse 75% 60% at 50% 60%,#e9c8b3 0%,#efdccd 40%,#f2ede3 75%,#f2eadf 100%)',
  'glow':'radial-gradient(ellipse 70% 55% at 55% 55%,#e1a88b 0%,#e9c8b3 40%,#f2ede3 85%)',
 }
 CSS=f'''<link rel="stylesheet" href="file://{FONTS}"><style>
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:Inter,sans-serif;color:#1a1a1a;-webkit-font-smoothing:antialiased}}
 .L{{position:absolute}}
-.t{{font-family:Archivo;font-stretch:68%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;color:#1a1a1a}}
+.t{{font-family:Archivo;font-stretch:82%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.03em;color:#1a1a1a}}
+.c{{left:0;right:0;text-align:center}}
+.grade{{filter:saturate(.9) sepia(.07) brightness(1.03) drop-shadow(0 24px 40px rgba(150,95,65,.10))}}
+.dev{{filter:drop-shadow(0 34px 44px rgba(130,80,55,.20)) drop-shadow(0 8px 14px rgba(130,80,55,.10))}}
 .pe{{color:#e1a88b}}.an{{color:#393e48}}
 .sc{{font-family:Inter;font-weight:600;font-size:16px;letter-spacing:.26em;text-transform:uppercase;color:#393e48}}
 .body{{font-family:Inter;font-weight:400;font-size:27px;line-height:1.42;color:#393e48}}
@@ -35,10 +40,12 @@ def prep(name,src_dir='clean',maxh=2600):
         if im.height>maxh: im=im.resize((int(im.width*maxh/im.height),maxh),Image.LANCZOS)
         im.save(out)
     im=Image.open(out); return out,im.size
-def woman(name,left,top,height,z=10,fade=None,extra=''):
+def womanc(name,cx,top,height,**k):
+    p,(w,h)=prep(name); return woman(name,cx-height*w/h/2,top,height,**k)
+def woman(name,left,top,height,z=10,fade=None,extra='',cls='grade'):
     p,(w,h)=prep(name); width=height*w/h
     m=f'-webkit-mask-image:linear-gradient(180deg,#000 {fade}%,transparent 100%);' if fade else ''
-    return f'<img class="L shadow" src="file://{p}" style="left:{left}px;top:{top}px;height:{height}px;width:{width:.1f}px;z-index:{z};{m}{extra}">'
+    return f'<img class="L {cls}" src="file://{p}" style="left:{left:.1f}px;top:{top}px;height:{height}px;width:{width:.1f}px;z-index:{z};{m}{extra}">'
 def img(path,left,top,width=None,height=None,z=5,cls='',style=''):
     sz=(f'width:{width}px;' if width else '')+(f'height:{height}px;' if height else '')
     return f'<img class="L {cls}" src="file://{path}" style="left:{left}px;top:{top}px;{sz}z-index:{z};{style}">'
