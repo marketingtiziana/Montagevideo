@@ -59,3 +59,11 @@ Inspirée de deux TikToks de référence envoyés par Tiziana (data animation su
 - carte retour France → Espagne pour la conclusion.
 
 Icônes : jeu lucide intégré au moteur de montage (licence ISC). Aucun crédit de génération dépensé. Code : `gen_des4.py`, fond de carte : `make_map.py`.
+
+## V5 (16/12/2026, retours de Tiziana)
+
+- Plus le mot « expat » : retiré des textes à l'écran et de la voix (les 0,6 premières secondes sont coupées, et le mot est rendu muet dans la conclusion). Durée : 35,8 s.
+- Hook unique, affiché en entier dès la première image et centré à l'écran : « 🔴🇫🇷 | Ton compte oublié en France : le Sénat veut en prélever 35 % ». Le point rouge et le drapeau sont dessinés en vectoriel.
+- Ambiance angoissante : drone sombre et pulsé, plus une pulsation cinématique en boucle (banque Epidemic Sound via Higgsfield), à la place de la musique calme.
+- Conclusion : « Avant de partir, fais le tri dans tes comptes ».
+- Code : `gen_des5.py`, `mix_des5.py`.
