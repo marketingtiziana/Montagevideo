@@ -45,3 +45,17 @@ Trace FynoBrain : thème `banque_et_paiements` (414 occurrences, 1er thème). Ho
 ### Crédits à mettre dans la description du post (obligatoires pour les licences CC BY-SA)
 
 Photos Wikimedia Commons : Palais du Luxembourg (domaine public) ; Caisse des dépôts (Dinkum, CC0 ; GFreihalter, CC BY-SA 4.0) ; Assemblée nationale (PanierAvide, CC BY-SA 4.0) ; tour Eiffel (Benh LIEU SONG, domaine public). Captures : senat.fr, ciclade.caissedesdepots.fr. Deux plans illustratifs générés par IA. Source : rapport général du Sénat sur le PLF 2027, article 23.
+
+## V4 « cartes et schémas » (16/12/2026)
+
+Inspirée de deux TikToks de référence envoyés par Tiziana (data animation sur fond navy, carte qui se dessine). Même voix et même mix que la V3. Sept plans sur treize deviennent des schémas animés, en alternance avec les photos réelles :
+
+- carte Europe (contours Natural Earth, domaine public) : l'expat en Espagne, tracé vers la France, compte qui dort ;
+- frise « dernière opération → 10 ans → Caisse des dépôts » ;
+- jauge de l'argent des comptes oubliés : 17 % (gouvernement) puis 35 % (Sénat) ;
+- 30 billets qui s'empilent (8 à 8,5 Md€) ;
+- 100 personnes, 12 s'allument (12 % rendus) ;
+- flux « Caisse des dépôts → toi » avec l'étiquette « + intérêts » ;
+- carte retour France → Espagne pour la conclusion.
+
+Icônes : jeu lucide intégré au moteur de montage (licence ISC). Aucun crédit de génération dépensé. Code : `gen_des4.py`, fond de carte : `make_map.py`.
