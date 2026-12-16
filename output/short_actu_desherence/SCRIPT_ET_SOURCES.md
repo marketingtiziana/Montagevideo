@@ -35,3 +35,13 @@ Trace FynoBrain : thème `banque_et_paiements` (414 occurrences, 1er thème). Ho
 - Voix Kael (ElevenLabs, vitesse 1,18), silences resserrés à 0,15 s : 33 s de voix, vidéo de 36,4 s avec la fin.
 - Visuels : Palais du Luxembourg (domaine public), Caisse des dépôts (Dinkum CC0 ; GFreihalter CC BY-SA 4.0), Assemblée nationale (PanierAvide CC BY-SA 4.0), tour Eiffel (Benh LIEU SONG, domaine public), captures senat.fr et ciclade.caissedesdepots.fr, 2 plans IA Higgsfield (12 crédits).
 - Mix : −14,5 LUFS, crête −1,5 dBFS. Code : `tools/short_media/actu_desherence/`.
+
+## V2 puis V3 (16/12/2026, retours de Tiziana)
+
+- V2 : étalonnage violet/navy sur toutes les photos et les plans IA, plus de grosses pastilles vertes, flashes et impacts sonores sur les chiffres.
+- V3 « minimaliste façon Brut » : un seul bloc violet par plan, en casse normale. Plus de tag « image réelle », plus de ligne de source, plus de pastilles ni de tampons à l'écran. Logo Fynovates en haut à droite.
+- Accroche clarifiée : « Expat, ton vieux compte oublié en France ? » puis « Le Sénat veut prélever 35 % de l'argent des comptes oubliés ». La voix dit toujours « le Sénat veut en prendre 35 % » : le texte à l'écran précise l'assiette.
+
+### Crédits à mettre dans la description du post (obligatoires pour les licences CC BY-SA)
+
+Photos Wikimedia Commons : Palais du Luxembourg (domaine public) ; Caisse des dépôts (Dinkum, CC0 ; GFreihalter, CC BY-SA 4.0) ; Assemblée nationale (PanierAvide, CC BY-SA 4.0) ; tour Eiffel (Benh LIEU SONG, domaine public). Captures : senat.fr, ciclade.caissedesdepots.fr. Deux plans illustratifs générés par IA. Source : rapport général du Sénat sur le PLF 2027, article 23.

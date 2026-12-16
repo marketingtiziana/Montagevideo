@@ -15,7 +15,7 @@ LV={'pop':-12,'stamp':-10,'whoosh':-13,'tick':-14}
 for k,x in SFX.items():
     a=np.abs(x)>0.05*np.abs(x).max(); SFX[k]=x*(10**((vdb+LV[k]-20*np.log10(rms(x[a])))/20))
 plans=json.load(open(D+'/edit_des_plans.json'))
-EV=[('stamp',0.0),('pop',1.6),('pop',3.86),('stamp',10.2),('pop',10.59),('stamp',12.6),('pop',14.94),('tick',17.39),('tick',17.5),('tick',17.61),
+EV=[('stamp',0.0),('stamp',2.59),('stamp',14.94),('stamp',22.79),('pop',1.6),('pop',3.86),('stamp',10.2),('pop',10.59),('stamp',12.6),('pop',14.94),
     ('pop',20.31),('pop',22.79),('stamp',27.9),('pop',END+0.4)]
 ev=sorted([('whoosh',max(0,p['t0']-0.3)) for p in plans[1:]]+EV,key=lambda e:e[1])
 sfx=np.zeros(N,np.float32)
