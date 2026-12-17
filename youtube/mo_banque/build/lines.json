@@ -1,0 +1,385 @@
+{
+ "voice": "kael",
+ "lines": [
+  {
+   "id": "S01",
+   "ch": 0,
+   "text": "Un compte à l'étranger. Une néobanque. Une carte qui marche partout.",
+   "s": 0.6,
+   "e": 4.363
+  },
+  {
+   "id": "S02",
+   "ch": 0,
+   "text": "Beaucoup pensent que si le compte n'est pas en France, le fisc français ne le voit pas.",
+   "s": 4.783,
+   "e": 8.839
+  },
+  {
+   "id": "S03",
+   "ch": 0,
+   "text": "En réalité, ce compte, l'administration peut en être informée sans que tu aies rien dit.",
+   "s": 9.259,
+   "e": 14.26
+  },
+  {
+   "id": "S04",
+   "ch": 0,
+   "text": "C'est une question qu'on nous pose très souvent en appel : « j'ai un compte dans une néobanque, ou à l'étranger, est-ce que je dois le déclarer ? »",
+   "s": 18.68,
+   "e": 25.522
+  },
+  {
+   "id": "S05",
+   "ch": 0,
+   "text": "Aujourd'hui, on voit ce que dit la loi, ce que l'administration reçoit déjà, pourquoi ta banque te pose autant de questions, et comment rester serein.",
+   "s": 25.942,
+   "e": 34.285
+  },
+  {
+   "id": "S06",
+   "ch": 0,
+   "text": "Petite précision avant de commencer : cette vidéo est informative. Elle ne remplace pas un conseil adapté à ta situation.",
+   "s": 34.705,
+   "e": 41.414
+  },
+  {
+   "id": "S07",
+   "ch": 1,
+   "text": "Chapitre un. Déclarer chaque compte, chaque année.",
+   "s": 42.564,
+   "e": 45.441
+  },
+  {
+   "id": "S08",
+   "ch": 1,
+   "text": "Si tu es domicilié fiscalement en France, l'article 1649 A du Code général des impôts t'oblige à déclarer, avec ta déclaration de revenus, les comptes ouverts, détenus, utilisés ou clos à l'étranger.",
+   "s": 45.861,
+   "e": 58.713
+  },
+  {
+   "id": "S09",
+   "ch": 1,
+   "text": "Quatre verbes, et chacun compte. Un compte fermé dans l'année se déclare. Un compte utilisé une seule fois aussi.",
+   "s": 59.133,
+   "e": 65.753
+  },
+  {
+   "id": "S10",
+   "ch": 1,
+   "text": "Concrètement, tu coches la case 8UU de ta déclaration, et tu remplis le formulaire 3916, une déclaration par compte.",
+   "s": 66.173,
+   "e": 73.63
+  },
+  {
+   "id": "S11",
+   "ch": 1,
+   "text": "Et les néobanques ? Service-public.fr rappelle qu'une néobanque est souvent domiciliée à l'étranger. Le premier réflexe : regarde ton IBAN. S'il ne commence pas par FR, c'est sûrement un compte à l'étranger.",
+   "s": 74.05,
+   "e": 87.116
+  },
+  {
+   "id": "S12",
+   "ch": 1,
+   "text": "Il existe une exception étroite : le compte de paiement en ligne, adossé à un compte ouvert en France, qui sert à des achats ou à des ventes de biens, avec pas plus de 10 000 euros d'encaissements par an.",
+   "s": 87.536,
+   "e": 97.524
+  },
+  {
+   "id": "S13",
+   "ch": 1,
+   "text": "Et « utilisé », ça va loin. Une simple procuration sur un compte à l'étranger suffit à t'obliger à le déclarer.",
+   "s": 97.944,
+   "e": 103.956
+  },
+  {
+   "id": "S14",
+   "ch": 1,
+   "text": "Y compris pour le compte d'une société. En 2023, le Conseil d'État a jugé qu'un résident français qui utilisait le compte bancaire d'une société étrangère devait le déclarer, même si cette société en était la titulaire.",
+   "s": 104.376,
+   "e": 117.45
+  },
+  {
+   "id": "S15",
+   "ch": 2,
+   "text": "Chapitre deux. Ce que coûte un oubli.",
+   "s": 118.6,
+   "e": 120.619
+  },
+  {
+   "id": "S16",
+   "ch": 2,
+   "text": "D'abord, l'amende : 1 500 euros par compte non déclaré, et par année concernée.",
+   "s": 121.039,
+   "e": 125.5
+  },
+  {
+   "id": "S17",
+   "ch": 2,
+   "text": "Elle passe à 10 000 euros par compte si le pays n'a pas conclu avec la France de convention d'assistance qui permet d'accéder aux renseignements bancaires.",
+   "s": 125.92,
+   "e": 133.393
+  },
+  {
+   "id": "S18",
+   "ch": 2,
+   "text": "Ensuite, une présomption. L'argent qui transite par un compte non déclaré, vers l'étranger ou depuis l'étranger, est considéré, sauf preuve contraire, comme un revenu imposable.",
+   "s": 133.813,
+   "e": 144.295
+  },
+  {
+   "id": "S19",
+   "ch": 2,
+   "text": "Et s'il y a un rappel d'impôt lié à ce compte non déclaré, il peut être majoré de 80 %.",
+   "s": 144.715,
+   "e": 150.351
+  },
+  {
+   "id": "S20",
+   "ch": 2,
+   "text": "L'administration peut aussi te demander d'expliquer l'origine des sommes. Si tu ne la justifies pas, ces avoirs peuvent être taxés comme une donation, au taux le plus élevé.",
+   "s": 150.771,
+   "e": 159.956
+  },
+  {
+   "id": "S21",
+   "ch": 2,
+   "text": "Enfin, le temps. Le délai pendant lequel l'administration peut revenir sur ta situation passe de trois à dix ans. Sauf si tu prouves que le total de tes soldes à l'étranger n'a jamais dépassé 50 000 euros dans l'année.",
+   "s": 160.376,
+   "e": 173.08
+  },
+  {
+   "id": "S22",
+   "ch": 2,
+   "text": "Bref, un compte oublié ne coûte pas seulement une amende.",
+   "s": 173.5,
+   "e": 176.347
+  },
+  {
+   "id": "S23",
+   "ch": 3,
+   "text": "Chapitre trois. Ce que l'administration reçoit déjà.",
+   "s": 177.497,
+   "e": 180.795
+  },
+  {
+   "id": "S24",
+   "ch": 3,
+   "text": "Avec la norme commune de déclaration adoptée par l'OCDE en 2014, les institutions financières des pays participants identifient la résidence fiscale de leurs clients.",
+   "s": 181.215,
+   "e": 190.28
+  },
+  {
+   "id": "S25",
+   "ch": 3,
+   "text": "Elles transmettent ensuite les informations à leur propre administration, qui les envoie aux pays où résident les titulaires des comptes.",
+   "s": 190.7,
+   "e": 197.34
+  },
+  {
+   "id": "S26",
+   "ch": 3,
+   "text": "Dans l'Union européenne, ce mécanisme passe par une directive de 2014, appelée DAC 2.",
+   "s": 197.76,
+   "e": 202.952
+  },
+  {
+   "id": "S27",
+   "ch": 3,
+   "text": "Ce qui est transmis : ton identité, ton adresse, ton numéro fiscal, le numéro du compte, son solde en fin d'année, et les intérêts ou autres revenus versés.",
+   "s": 203.372,
+   "e": 213.571
+  },
+  {
+   "id": "S28",
+   "ch": 3,
+   "text": "C'est pour ça qu'à l'ouverture, ta banque te demande de certifier ta résidence fiscale et ton numéro fiscal.",
+   "s": 213.991,
+   "e": 219.846
+  },
+  {
+   "id": "S29",
+   "ch": 3,
+   "text": "Avec les États-Unis, c'est l'accord FATCA, signé en 2013. Les informations circulent aussi dans l'autre sens : les États-Unis transmettent des informations sur certains comptes de résidents français, sans les soldes pour l'instant.",
+   "s": 220.266,
+   "e": 234.083
+  },
+  {
+   "id": "S30",
+   "ch": 3,
+   "text": "Retiens l'idée : ne pas déclarer un compte ne veut pas dire que personne ne le sait.",
+   "s": 234.503,
+   "e": 238.38
+  },
+  {
+   "id": "S31",
+   "ch": 4,
+   "text": "Chapitre quatre. Pourquoi ta banque te pose autant de questions.",
+   "s": 239.53,
+   "e": 242.969
+  },
+  {
+   "id": "S32",
+   "ch": 4,
+   "text": "Ce n'est pas de la curiosité. C'est la lutte contre le blanchiment. En France, le Code monétaire et financier impose aux banques d'identifier leur client, et de vérifier son identité sur document probant, avant d'entrer en relation.",
+   "s": 243.389,
+   "e": 257.118
+  },
+  {
+   "id": "S33",
+   "ch": 4,
+   "text": "Elles doivent aussi recueillir des informations sur l'objet et la nature de la relation. Autrement dit : à quoi va servir ton compte.",
+   "s": 257.538,
+   "e": 264.608
+  },
+  {
+   "id": "S34",
+   "ch": 4,
+   "text": "Et pendant toute la relation, elles exercent une vigilance constante. Tes opérations doivent rester cohérentes avec ce qu'elles savent de toi.",
+   "s": 265.028,
+   "e": 273.037
+  },
+  {
+   "id": "S35",
+   "ch": 4,
+   "text": "Si la banque ne peut pas remplir ces obligations, elle n'exécute aucune opération, et elle ne peut pas nouer ni poursuivre la relation avec toi.",
+   "s": 273.457,
+   "e": 280.491
+  },
+  {
+   "id": "S36",
+   "ch": 4,
+   "text": "Et le droit au compte ? Il existe en France. Si une banque te refuse et que tu n'as pas d'autre compte en France, la Banque de France peut t'en désigner une, qui doit t'ouvrir un compte avec des services bancaires de base.",
+   "s": 280.911,
+   "e": 291.667
+  },
+  {
+   "id": "S37",
+   "ch": 4,
+   "text": "Mais ce droit a des limites. Il porte sur un compte de dépôt avec des services de base. Et même la banque désignée peut fermer le compte dans des cas prévus par la loi, notamment quand elle ne peut pas remplir ses obligations de vigilance.",
+   "s": 292.087,
+   "e": 304.869
+  },
+  {
+   "id": "S38",
+   "ch": 5,
+   "text": "Chapitre cinq. Compte perso, compte de société, et ce qu'il faut préparer.",
+   "s": 306.019,
+   "e": 310.48
+  },
+  {
+   "id": "S39",
+   "ch": 5,
+   "text": "Si tu as une société à l'étranger, une LTD anglaise ou une LLC américaine par exemple, garde une règle simple : la société a son compte, et toi le tien.",
+   "s": 310.9,
+   "e": 321.754
+  },
+  {
+   "id": "S40",
+   "ch": 5,
+   "text": "Une LTD est juridiquement distincte des personnes qui la détiennent. Au Royaume-Uni, l'argent en sort par des voies identifiées : un salaire, des dividendes, ou un prêt d'administrateur suivi dans les comptes.",
+   "s": 322.174,
+   "e": 334.495
+  },
+  {
+   "id": "S41",
+   "ch": 5,
+   "text": "Encaisser les clients de ta société sur ton compte personnel, ou payer tes dépenses perso avec le compte de la société, brouille la frontière entre les deux. Et c'est ce qui rend tes flux difficiles à justifier, pour ta banque comme pour l'administration.",
+   "s": 334.915,
+   "e": 349.378
+  },
+  {
+   "id": "S42",
+   "ch": 5,
+   "text": "Et rappelle-toi : si tu es résident fiscal français et que tu utilises le compte de ta société à l'étranger, il entre dans ta déclaration de comptes.",
+   "s": 349.798,
+   "e": 357.611
+  },
+  {
+   "id": "S43",
+   "ch": 5,
+   "text": "Pour ouvrir ou garder un compte sereinement, prépare quatre choses.",
+   "s": 358.031,
+   "e": 362.203
+  },
+  {
+   "id": "S44",
+   "ch": 5,
+   "text": "Un : tes justificatifs d'identité et d'adresse, à jour.",
+   "s": 362.623,
+   "e": 366.279
+  },
+  {
+   "id": "S45",
+   "ch": 5,
+   "text": "Deux : une explication claire de l'usage du compte. À quoi il sert, pour quels montants, avec quels pays.",
+   "s": 366.699,
+   "e": 372.899
+  },
+  {
+   "id": "S46",
+   "ch": 5,
+   "text": "Trois : la cohérence entre ta résidence fiscale, ton activité et tes flux. Ce que tu dis à ta banque doit correspondre à ce que tu déclares au fisc.",
+   "s": 373.319,
+   "e": 382.423
+  },
+  {
+   "id": "S47",
+   "ch": 5,
+   "text": "Quatre : les pièces qui expliquent l'origine de ton argent. Contrats, factures, bulletins de salaire, actes de vente.",
+   "s": 382.843,
+   "e": 389.175
+  },
+  {
+   "id": "S48",
+   "ch": 5,
+   "text": "Et ce qu'il ne faut pas faire : oublier un compte qui dort, donner à ta banque une résidence fiscale qui ne correspond pas à ta situation réelle, ou faire transiter de l'argent sans pouvoir l'expliquer.",
+   "s": 389.595,
+   "e": 399.872
+  },
+  {
+   "id": "S49",
+   "ch": 6,
+   "text": "Pour conclure.",
+   "s": 401.022,
+   "e": 401.506
+  },
+  {
+   "id": "S50",
+   "ch": 6,
+   "text": "Avoir un compte à l'étranger, ou dans une néobanque étrangère, n'a rien d'interdit. Le problème, c'est de ne pas le déclarer.",
+   "s": 401.926,
+   "e": 409.337
+  },
+  {
+   "id": "S51",
+   "ch": 6,
+   "text": "Chaque compte ouvert, détenu, utilisé ou clos se déclare, chaque année. Et l'administration reçoit déjà beaucoup d'informations par l'échange automatique.",
+   "s": 409.757,
+   "e": 419.098
+  },
+  {
+   "id": "S52",
+   "ch": 6,
+   "text": "Ta meilleure protection, c'est la cohérence : entre ta résidence, ton activité, tes comptes et tes déclarations.",
+   "s": 419.518,
+   "e": 425.907
+  },
+  {
+   "id": "S53",
+   "ch": 6,
+   "text": "Si tu veux faire le point sur tes comptes, ta résidence et ta structure, réserve un appel avec l'équipe Fynovates. Le lien est dans la description.",
+   "s": 426.327,
+   "e": 434.464
+  }
+ ],
+ "title": [
+  15.179916666666667,
+  18.379916666666666
+ ],
+ "end": [
+  435.48431250000016,
+  444.48431250000016
+ ],
+ "total": 444.48431250000016
+}

@@ -1,0 +1,1406 @@
+[
+ {
+  "id": "title",
+  "kind": "FULL",
+  "tpl": "title",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 3.6,
+  "end": 6.8,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.35,
+   0.45,
+   0.55,
+   0.62,
+   0.69,
+   0.76,
+   0.83,
+   0.9,
+   0.97,
+   1.04,
+   1.11,
+   1.18
+  ]
+ },
+ {
+  "id": "k_hook",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 6.8,
+  "end": 11.88,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.62
+  ]
+ },
+ {
+  "id": "k_pas",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 11.92,
+  "end": 18.8,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_auto",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 18.88,
+  "end": 26.08,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   5.58,
+   6.8
+  ]
+ },
+ {
+  "id": "comments",
+  "kind": "FULL",
+  "tpl": "comments",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 26.08,
+  "end": 41.2,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   0.5,
+   6.34,
+   7.24
+  ]
+ },
+ {
+  "id": "k_paspour",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 41.44,
+  "end": 50.52,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "lt_name",
+  "kind": "LT",
+  "tpl": "lowerthird",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 50.64,
+  "end": 56.16,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   0.45,
+   0.55
+  ]
+ },
+ {
+  "id": "map_llc",
+  "kind": "SPLIT",
+  "tpl": "mapfly",
+  "box": [
+   1288,
+   72,
+   560,
+   315
+  ],
+  "start": 56.16,
+  "end": 65.76,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   8.42
+  ]
+ },
+ {
+  "id": "k_outils",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 65.84,
+  "end": 75.68,
+  "prev_split": true,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_proba",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 75.68,
+  "end": 94.48,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   9.34,
+   11.46,
+   13.24
+  ]
+ },
+ {
+  "id": "roadmap",
+  "kind": "SPLIT",
+  "tpl": "roadmap",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 96.44,
+  "end": 133.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   3.56,
+   15.88,
+   24.5
+  ]
+ },
+ {
+  "id": "ch1",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 137.76,
+  "end": 141.8,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "etapes",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 141.96,
+  "end": 154.96,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   5.5,
+   6.56,
+   7.56,
+   9.06,
+   11.44
+  ]
+ },
+ {
+  "id": "broll_pen",
+  "kind": "FULL",
+  "tpl": "macbook",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 156.8,
+  "end": 170.04,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_robot",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 170.16,
+  "end": 181.64,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   8.54,
+   9.24,
+   10.8
+  ]
+ },
+ {
+  "id": "k_incomplet",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 181.76,
+  "end": 194.8,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_croire",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 202.0,
+  "end": 208.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.82,
+   4.9
+  ]
+ },
+ {
+  "id": "broll_pen2",
+  "kind": "FULL",
+  "tpl": "macbook",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 208.36,
+  "end": 220.72,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_visible",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 220.72,
+  "end": 229.4,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   6.28,
+   8.26
+  ]
+ },
+ {
+  "id": "k_gel",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 229.68,
+  "end": 244.0,
+  "prev_split": false,
+  "next_split": true,
+  "beats": []
+ },
+ {
+  "id": "fronts",
+  "kind": "SPLIT",
+  "tpl": "compare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 244.0,
+  "end": 255.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   6.94,
+   10.14
+  ]
+ },
+ {
+  "id": "broll_3916",
+  "kind": "FULL",
+  "tpl": "macbook",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 255.12,
+  "end": 272.56,
+  "prev_split": true,
+  "next_split": true,
+  "beats": []
+ },
+ {
+  "id": "deuxcotes",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 272.56,
+  "end": 282.48,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   4.46,
+   8.22,
+   9.0
+  ]
+ },
+ {
+  "id": "k_issue",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 286.2,
+  "end": 295.08,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.84,
+   8.2
+  ]
+ },
+ {
+  "id": "redresser",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 295.2,
+  "end": 313.08,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   4.5,
+   5.42,
+   6.7,
+   10.14
+  ]
+ },
+ {
+  "id": "k_notion",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 313.08,
+  "end": 332.92,
+  "prev_split": true,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "ch2",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 333.96,
+  "end": 337.2,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "k_marc",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 337.24,
+  "end": 351.16,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_5min",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 351.16,
+  "end": 369.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   6.58,
+   7.5,
+   12.16
+  ]
+ },
+ {
+  "id": "k_setup",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 369.12,
+  "end": 381.68,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_demarche",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 381.68,
+  "end": 396.72,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   12.22,
+   12.74
+  ]
+ },
+ {
+  "id": "k_silence",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 397.2,
+  "end": 403.68,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.68,
+   5.46
+  ]
+ },
+ {
+  "id": "k_forum",
+  "kind": "CARD",
+  "tpl": "phonechat",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 403.68,
+  "end": 429.96,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   23.32
+  ]
+ },
+ {
+  "id": "k_sol",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 435.2,
+  "end": 451.32,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   6.94,
+   8.02,
+   9.66
+  ]
+ },
+ {
+  "id": "mondes",
+  "kind": "SPLIT",
+  "tpl": "compare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 451.32,
+  "end": 483.16,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   10.16,
+   13.34,
+   17.0,
+   19.24,
+   22.0,
+   24.06,
+   26.92,
+   31.38
+  ]
+ },
+ {
+  "id": "k_meca",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 483.16,
+  "end": 512.28,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   9.3,
+   13.84,
+   21.54
+  ]
+ },
+ {
+  "id": "ch3",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 514.08,
+  "end": 518.24,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "mesure",
+  "kind": "SPLIT",
+  "tpl": "compare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 518.4,
+  "end": 549.8,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   2.6,
+   3.62,
+   4.94,
+   17.82,
+   28.8
+  ]
+ },
+ {
+  "id": "k_naissance",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 558.16,
+  "end": 577.84,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   6.6,
+   8.36,
+   10.3
+  ]
+ },
+ {
+  "id": "naissance",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 577.84,
+  "end": 595.96,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   3.44,
+   10.2,
+   12.7
+  ]
+ },
+ {
+  "id": "k_bac",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 595.96,
+  "end": 612.92,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   4.18,
+   15.08
+  ]
+ },
+ {
+  "id": "k_inactive",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 613.12,
+  "end": 623.96,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.92,
+   7.58,
+   9.56
+  ]
+ },
+ {
+  "id": "k_voici",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 623.96,
+  "end": 633.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.6,
+   8.64
+  ]
+ },
+ {
+  "id": "k_banque",
+  "kind": "CARD",
+  "tpl": "phonebank",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 633.28,
+  "end": 651.0,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   0.3
+  ]
+ },
+ {
+  "id": "apport",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 651.0,
+  "end": 663.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   0.62,
+   3.56,
+   11.34
+  ]
+ },
+ {
+  "id": "broll_5472",
+  "kind": "FULL",
+  "tpl": "macbook",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 663.84,
+  "end": 679.92,
+  "prev_split": true,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_phrase",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 679.92,
+  "end": 694.4,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.9,
+   4.14,
+   8.6
+  ]
+ },
+ {
+  "id": "f1120",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 694.84,
+  "end": 717.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   3.58,
+   8.48,
+   22.26
+  ]
+ },
+ {
+  "id": "ch4",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 717.84,
+  "end": 721.48,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "k_jamaisrecu",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 721.48,
+  "end": 732.08,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   7.54,
+   8.36
+  ]
+ },
+ {
+  "id": "route",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 732.16,
+  "end": 737.88,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   0.45,
+   3.04
+  ]
+ },
+ {
+  "id": "ogden",
+  "kind": "SPLIT",
+  "tpl": "mapfly",
+  "box": [
+   1288,
+   72,
+   560,
+   315
+  ],
+  "start": 737.88,
+  "end": 744.84,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   0.3,
+   5.58
+  ]
+ },
+ {
+  "id": "k_complet",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 745.04,
+  "end": 760.32,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "broll_incomplet",
+  "kind": "FULL",
+  "tpl": "macbook",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 760.4,
+  "end": 766.8,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_fausse",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 768.08,
+  "end": 785.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.04,
+   7.0,
+   9.76
+  ]
+ },
+ {
+  "id": "k_marc2",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 788.12,
+  "end": 806.2,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_jamais",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 806.2,
+  "end": 822.48,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.34,
+   10.02,
+   13.38
+  ]
+ },
+ {
+  "id": "ch5",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 822.48,
+  "end": 826.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "k_cause",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 826.12,
+  "end": 839.84,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   10.62,
+   11.88
+  ]
+ },
+ {
+  "id": "principe",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 839.84,
+  "end": 875.36,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   0.45,
+   9.66,
+   23.8,
+   27.18
+  ]
+ },
+ {
+  "id": "solution",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 875.36,
+  "end": 909.84,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   0.45,
+   6.4,
+   14.02,
+   24.8,
+   30.66
+  ]
+ },
+ {
+  "id": "ch6",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 909.84,
+  "end": 913.68,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "q1",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 916.64,
+  "end": 926.08,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.55,
+   6.59
+  ]
+ },
+ {
+  "id": "broll_ghost",
+  "kind": "FULL",
+  "tpl": "macbook",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 926.08,
+  "end": 951.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_seul",
+  "kind": "CARD",
+  "tpl": "phonelist",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 951.84,
+  "end": 973.16,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "q2",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 973.44,
+  "end": 989.16,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   4.47,
+   6.49,
+   12.41
+  ]
+ },
+ {
+  "id": "crs",
+  "kind": "SPLIT",
+  "tpl": "compare",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 989.16,
+  "end": 1005.8,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   2.29,
+   9.39
+  ]
+ },
+ {
+  "id": "broll_3916b",
+  "kind": "FULL",
+  "tpl": "macbook",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 1005.8,
+  "end": 1022.52,
+  "prev_split": true,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "k_fronts",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 1022.52,
+  "end": 1027.4,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.55
+  ]
+ },
+ {
+  "id": "q3",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 1027.4,
+  "end": 1038.04,
+  "prev_split": false,
+  "next_split": true,
+  "beats": [
+   2.49,
+   5.83
+  ]
+ },
+ {
+  "id": "convention",
+  "kind": "SPLIT",
+  "tpl": "steps",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 1038.04,
+  "end": 1060.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.45,
+   0.83,
+   9.77,
+   19.33
+  ]
+ },
+ {
+  "id": "k_reconnu",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 1060.44,
+  "end": 1074.2,
+  "prev_split": true,
+  "next_split": false,
+  "beats": [
+   9.73,
+   12.83
+  ]
+ },
+ {
+  "id": "k_signal",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 1074.24,
+  "end": 1082.04,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.31,
+   6.27
+  ]
+ },
+ {
+  "id": "endcard",
+  "kind": "FULL",
+  "tpl": "outro",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 1081.84,
+  "end": 1091.04,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.45,
+   3.4,
+   3.7,
+   4.0
+  ]
+ }
+]

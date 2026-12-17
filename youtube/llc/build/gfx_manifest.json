@@ -1,0 +1,800 @@
+[
+ {
+  "id": "multiply",
+  "kind": "FULL",
+  "tpl": "multiply",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 0.0,
+  "end": 8.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.48,
+   7.63
+  ]
+ },
+ {
+  "id": "k_pourquoi",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 8.84,
+  "end": 11.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.2
+  ]
+ },
+ {
+  "id": "title",
+  "kind": "FULL",
+  "tpl": "title",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 12.04,
+  "end": 15.24,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.35,
+   0.45,
+   0.55,
+   0.62,
+   0.69,
+   0.76,
+   0.83,
+   0.9
+  ]
+ },
+ {
+  "id": "k_reflexe",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 15.28,
+  "end": 28.2,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   5.38,
+   6.92,
+   10.8,
+   12.32
+  ]
+ },
+ {
+  "id": "k_info",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 28.0,
+  "end": 37.76,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.17,
+   4.61
+  ]
+ },
+ {
+  "id": "ch1",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 38.24,
+  "end": 40.56,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "feed",
+  "kind": "FULL",
+  "tpl": "comments",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 40.48,
+  "end": 55.92,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   0.5,
+   10.38,
+   12.24
+  ]
+ },
+ {
+  "id": "k_mime",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 55.8,
+  "end": 61.68,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.53,
+   4.07
+  ]
+ },
+ {
+  "id": "k_engage",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 61.52,
+  "end": 71.6,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   4.55,
+   5.71,
+   7.97,
+   9.55
+  ]
+ },
+ {
+  "id": "k_copie",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 71.4,
+  "end": 79.04,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   4.04,
+   5.18,
+   6.34
+  ]
+ },
+ {
+  "id": "ch2",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 79.56,
+  "end": 83.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "irs",
+  "kind": "FULL",
+  "tpl": "macbook",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 83.0,
+  "end": 91.4,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "usa",
+  "kind": "FULL",
+  "tpl": "mapfly",
+  "box": [
+   1288,
+   72,
+   560,
+   315
+  ],
+  "start": 91.2,
+  "end": 97.76,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   2.12,
+   4.56
+  ]
+ },
+ {
+  "id": "tree",
+  "kind": "FULL",
+  "tpl": "tree",
+  "box": [
+   1288,
+   72,
+   560,
+   315
+  ],
+  "start": 97.56,
+  "end": 123.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   3.09,
+   6.65,
+   16.61,
+   21.87
+  ]
+ },
+ {
+  "id": "shell",
+  "kind": "FULL",
+  "tpl": "double",
+  "box": [
+   1288,
+   72,
+   560,
+   315
+  ],
+  "start": 122.96,
+  "end": 131.36,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   2.86,
+   5.72,
+   6.98
+  ]
+ },
+ {
+  "id": "vs",
+  "kind": "FULL",
+  "tpl": "vs",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 131.2,
+  "end": 148.48,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   2.6,
+   3.08,
+   4.48,
+   8.44
+  ]
+ },
+ {
+  "id": "k_non",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 148.32,
+  "end": 164.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   3.59,
+   9.07,
+   15.79
+  ]
+ },
+ {
+  "id": "ch3",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 165.32,
+  "end": 170.12,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "monde",
+  "kind": "FULL",
+  "tpl": "mapfly",
+  "box": [
+   1288,
+   72,
+   560,
+   315
+  ],
+  "start": 170.0,
+  "end": 178.08,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   7.13
+  ]
+ },
+ {
+  "id": "cas1",
+  "kind": "FULL",
+  "tpl": "mapfly",
+  "box": [
+   1288,
+   72,
+   560,
+   315
+  ],
+  "start": 177.92,
+  "end": 208.4,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   4.68,
+   11.53,
+   24.51
+  ]
+ },
+ {
+  "id": "cas2",
+  "kind": "FULL",
+  "tpl": "mapfly",
+  "box": [
+   1288,
+   72,
+   560,
+   315
+  ],
+  "start": 208.2,
+  "end": 222.24,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   6.37,
+   8.91,
+   12.51
+  ]
+ },
+ {
+  "id": "cas3",
+  "kind": "FULL",
+  "tpl": "mapfly",
+  "box": [
+   1288,
+   72,
+   560,
+   315
+  ],
+  "start": 222.04,
+  "end": 252.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   7.24,
+   15.76,
+   21.38,
+   26.36
+  ]
+ },
+ {
+  "id": "cas4",
+  "kind": "FULL",
+  "tpl": "mapfly",
+  "box": [
+   1288,
+   72,
+   560,
+   315
+  ],
+  "start": 252.68,
+  "end": 266.16,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   7.12,
+   8.66,
+   12.72
+  ]
+ },
+ {
+  "id": "k_quatre",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 266.0,
+  "end": 276.32,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.56,
+   2.92,
+   7.72
+  ]
+ },
+ {
+  "id": "ch4",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 276.84,
+  "end": 280.04,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "err1",
+  "kind": "FULL",
+  "tpl": "error",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 279.92,
+  "end": 286.08,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   0.65,
+   4.34
+  ]
+ },
+ {
+  "id": "err2",
+  "kind": "FULL",
+  "tpl": "error",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 285.88,
+  "end": 294.48,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   0.65,
+   5.52
+  ]
+ },
+ {
+  "id": "err3",
+  "kind": "FULL",
+  "tpl": "error",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 294.32,
+  "end": 302.24,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   0.65,
+   5.73
+  ]
+ },
+ {
+  "id": "err4",
+  "kind": "FULL",
+  "tpl": "error",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 302.04,
+  "end": 306.16,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   0.55,
+   0.65
+  ]
+ },
+ {
+  "id": "f5472",
+  "kind": "FULL",
+  "tpl": "macbook",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 306.16,
+  "end": 318.96,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "f3916",
+  "kind": "FULL",
+  "tpl": "macbook",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 318.8,
+  "end": 326.08,
+  "prev_split": false,
+  "next_split": false,
+  "beats": []
+ },
+ {
+  "id": "err5",
+  "kind": "FULL",
+  "tpl": "error",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 325.88,
+  "end": 338.24,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   0.65,
+   7.73
+  ]
+ },
+ {
+  "id": "costs",
+  "kind": "FULL",
+  "tpl": "costs",
+  "box": [
+   1288,
+   72,
+   560,
+   315
+  ],
+  "start": 338.08,
+  "end": 350.4,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   3.68,
+   5.44,
+   6.5,
+   7.52,
+   8.46,
+   10.82,
+   11.27,
+   11.72,
+   12.17,
+   12.62,
+   13.27
+  ]
+ },
+ {
+  "id": "err7",
+  "kind": "FULL",
+  "tpl": "error",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 350.2,
+  "end": 359.6,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.3,
+   2.27,
+   7.77
+  ]
+ },
+ {
+  "id": "ch5",
+  "kind": "FULL",
+  "tpl": "chapter",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 360.12,
+  "end": 363.6,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.4
+  ]
+ },
+ {
+  "id": "q7",
+  "kind": "FULL",
+  "tpl": "ipad",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 363.48,
+  "end": 402.92,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   37.39
+  ]
+ },
+ {
+  "id": "k_meilleure",
+  "kind": "CARD",
+  "tpl": "lines",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 402.72,
+  "end": 410.32,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.76,
+   3.7,
+   4.7
+  ]
+ },
+ {
+  "id": "recap",
+  "kind": "FULL",
+  "tpl": "recap",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 410.88,
+  "end": 425.84,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.09,
+   4.37,
+   10.08
+  ]
+ },
+ {
+  "id": "cta",
+  "kind": "CARD",
+  "tpl": "cta",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 425.68,
+  "end": 434.96,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   0.8,
+   2.11,
+   2.85,
+   3.71
+  ]
+ },
+ {
+  "id": "endcard",
+  "kind": "FULL",
+  "tpl": "outro",
+  "box": [
+   72,
+   150,
+   1152,
+   648
+  ],
+  "start": 435.2,
+  "end": 444.4,
+  "prev_split": false,
+  "next_split": false,
+  "beats": [
+   1.45,
+   3.4,
+   3.7,
+   4.0
+  ]
+ }
+]

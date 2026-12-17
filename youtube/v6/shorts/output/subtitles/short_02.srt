@@ -1,0 +1,55 @@
+1
+00:00:00,160 --> 00:00:01,280
+Commençons par la base.
+
+2
+00:00:01,320 --> 00:00:02,950
+Une convention fiscale,
+
+3
+00:00:02,990 --> 00:00:04,310
+c'est un traité signé
+entre deux pays pour
+
+4
+00:00:05,662 --> 00:00:07,820
+répondre à un problème simple.
+
+5
+00:00:07,860 --> 00:00:12,024
+Quand tu as un pied dans chaque pays,
+les deux veulent t'imposer.
+
+6
+00:00:12,064 --> 00:00:15,710
+Sans convention,
+notre ami Julien pourrait être imposé sur
+
+7
+00:00:15,750 --> 00:00:16,740
+ses loyers français,
+
+8
+00:00:16,780 --> 00:00:19,659
+à la fois par la France parce
+que l'appartement est en
+
+9
+00:00:19,699 --> 00:00:24,920
+France, et par son pays de résidence,
+parce qu'il y déclare ses revenus mondiaux.
+
+10
+00:00:24,960 --> 00:00:27,330
+Le même euro taxé deux fois.
+
+11
+00:00:27,480 --> 00:00:30,947
+C'est ce qu'on appelle
+la double imposition et c'est
+
+12
+00:00:30,987 --> 00:00:35,410
+précisément ce que les conventions
+viennent empêcher.
+

@@ -1,0 +1,78 @@
+1
+00:00:00,140 --> 00:00:02,651
+La France dit :
+« Il est résident chez nous ».
+
+2
+00:00:02,691 --> 00:00:04,823
+Le pays dit : « Non,
+c'est chez nous ».
+
+3
+00:00:04,863 --> 00:00:05,880
+Il y a un conflit.
+
+4
+00:00:05,920 --> 00:00:11,130
+C'est là que la convention sort son outil
+le plus élégant, les tie-breaker rules.
+
+5
+00:00:11,580 --> 00:00:14,850
+Littéralement,
+les règles de départage.
+
+6
+00:00:14,920 --> 00:00:18,790
+C'est une cascade de critères
+dans un ordre strict.
+
+7
+00:00:18,830 --> 00:00:21,850
+Premier critère,
+où est ton foyer d'habitation permanent ?
+
+8
+00:00:22,140 --> 00:00:25,987
+Si tu en as un dans les deux pays,
+on passe au deuxième.
+
+9
+00:00:26,027 --> 00:00:28,630
+Où est le centre
+de tes intérêts vitaux ?
+
+10
+00:00:28,670 --> 00:00:31,546
+C'est-à-dire tes liens personnels
+et économiques les plus
+
+11
+00:00:31,586 --> 00:00:34,124
+forts, ta famille,
+ton activité, ton patrimoine.
+
+12
+00:00:34,164 --> 00:00:35,440
+Toujours pas départagé ?
+
+13
+00:00:35,480 --> 00:00:41,250
+On regarde où tu séjournes habituellement,
+et ainsi de suite jusqu'à la nationalité.
+
+14
+00:00:41,380 --> 00:00:45,344
+À la fin de la cascade,
+il ne reste plus qu'une seule résidence fiscale.
+
+15
+00:00:45,384 --> 00:00:48,270
+Une.
+C'est le principe fondamental.
+
+16
+00:00:48,487 --> 00:00:53,710
+La convention interdit d'être résident
+dans deux pays en même temps à ses yeux.
+
