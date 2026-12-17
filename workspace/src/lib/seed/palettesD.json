@@ -1,0 +1,1870 @@
+[
+ {
+  "n": 1,
+  "id": "p01",
+  "src": "Plaquette DA D — graphite studio",
+  "name": "Graphite studio",
+  "desc": "La DA D d’origine : gris graphite, mots blancs, photos noir et blanc.",
+  "swatches": [
+   {
+    "n": "Graphite",
+    "h": "#7A7A7A"
+   },
+   {
+    "n": "Gris clair",
+    "h": "#A4A4A4"
+   },
+   {
+    "n": "Anthracite",
+    "h": "#4E4E4E"
+   },
+   {
+    "n": "Noir",
+    "h": "#141414"
+   },
+   {
+    "n": "Blanc",
+    "h": "#FFFFFF"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 2,
+  "id": "p02",
+  "src": "Plaquette DA D — beige",
+  "name": "Sable",
+  "desc": "Beige sable lumineux, mots blancs : la plus proche du feed de référence en plus clair.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#C2A98D"
+   },
+   {
+    "n": "Clair",
+    "h": "#EADDCB"
+   },
+   {
+    "n": "Profond",
+    "h": "#A88C70"
+   },
+   {
+    "n": "Encre",
+    "h": "#3A2A1F"
+   },
+   {
+    "n": "Mots",
+    "h": "#FFFFFF"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 3,
+  "id": "p03",
+  "src": "Plaquette DA D — beige",
+  "name": "Caramel",
+  "desc": "Beige caramel plus profond, comme la référence : chaud, affirmé, très lisible.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#A98361"
+   },
+   {
+    "n": "Clair",
+    "h": "#D8BC9D"
+   },
+   {
+    "n": "Profond",
+    "h": "#87654A"
+   },
+   {
+    "n": "Encre",
+    "h": "#2B1D14"
+   },
+   {
+    "n": "Mots",
+    "h": "#FFFFFF"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 4,
+  "id": "p04",
+  "src": "Plaquette DA D — beige",
+  "name": "Lin",
+  "desc": "Ivoire et lin très clairs, mots géants ton sur ton : la plus douce et la plus aérée.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#DDD0BE"
+   },
+   {
+    "n": "Clair",
+    "h": "#F6F0E7"
+   },
+   {
+    "n": "Profond",
+    "h": "#CBBBA6"
+   },
+   {
+    "n": "Encre",
+    "h": "#2F2924"
+   },
+   {
+    "n": "Mots",
+    "h": "#BFAE97"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 5,
+  "id": "p05",
+  "src": "Plaquette DA D — beige",
+  "name": "Taupe",
+  "desc": "Beige taupe, plus gris et plus sobre : le pont entre le graphite et le beige.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#9C8D7D"
+   },
+   {
+    "n": "Clair",
+    "h": "#D2C7BA"
+   },
+   {
+    "n": "Profond",
+    "h": "#7D6F60"
+   },
+   {
+    "n": "Encre",
+    "h": "#26201B"
+   },
+   {
+    "n": "Mots",
+    "h": "#FBF7F2"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 6,
+  "id": "p06",
+  "src": "Plaquette DA D — beige",
+  "name": "Beige rosé",
+  "desc": "Un beige légèrement rosé, nude : plus chaleureux et plus féminin, sans être romantique.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#BFA393"
+   },
+   {
+    "n": "Clair",
+    "h": "#EBDCD0"
+   },
+   {
+    "n": "Profond",
+    "h": "#A3877A"
+   },
+   {
+    "n": "Encre",
+    "h": "#3A2722"
+   },
+   {
+    "n": "Mots",
+    "h": "#FFFFFF"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 7,
+  "id": "p07",
+  "src": "Plaquette DA D — beige",
+  "name": "Moka",
+  "desc": "Beige profond et moka : la version la plus premium et contrastée, mots crème.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#7E634D"
+   },
+   {
+    "n": "Clair",
+    "h": "#B89C80"
+   },
+   {
+    "n": "Profond",
+    "h": "#5C4534"
+   },
+   {
+    "n": "Encre",
+    "h": "#1E140E"
+   },
+   {
+    "n": "Mots",
+    "h": "#F5EADC"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 8,
+  "id": "p08",
+  "src": "Plaquette DA D — bleu satin & or (référence)",
+  "name": "Satin nuit",
+  "desc": "Photos en monochrome bleuté, mots géants en or rosé, liseré or : la plus fidèle à la palette, très unifiée.",
+  "swatches": [
+   {
+    "n": "Bleu nuit",
+    "h": "#061125"
+   },
+   {
+    "n": "Bleu marine",
+    "h": "#1F2D4B"
+   },
+   {
+    "n": "Bleu satin",
+    "h": "#1D2942"
+   },
+   {
+    "n": "Bandeau",
+    "h": "#0E1220"
+   },
+   {
+    "n": "Or rosé",
+    "h": "#E5B08A"
+   },
+   {
+    "n": "Or du drapé",
+    "h": "#B1856A"
+   },
+   {
+    "n": "Liseré",
+    "h": "#9F7F71"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 9,
+  "id": "p09",
+  "src": "Plaquette DA D — bleu satin & or (référence)",
+  "name": "Marine & or",
+  "desc": "Photos en noir et blanc réchauffé (tons dorés) sur fond marine : Tiziana se détache davantage du fond.",
+  "swatches": [
+   {
+    "n": "Bleu nuit",
+    "h": "#061125"
+   },
+   {
+    "n": "Bleu marine",
+    "h": "#1F2D4B"
+   },
+   {
+    "n": "Bleu satin",
+    "h": "#1D2942"
+   },
+   {
+    "n": "Bandeau",
+    "h": "#0E1220"
+   },
+   {
+    "n": "Or rosé",
+    "h": "#E5B08A"
+   },
+   {
+    "n": "Or du drapé",
+    "h": "#B1856A"
+   },
+   {
+    "n": "Liseré",
+    "h": "#9F7F71"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 10,
+  "id": "p10",
+  "src": "Plaquette DA D — bleu satin & or (référence)",
+  "name": "Nuit couleur",
+  "desc": "Fond plus profond, photos en couleur naturelle légèrement adoucie : la plus vivante et la plus « réelle ».",
+  "swatches": [
+   {
+    "n": "Bleu nuit",
+    "h": "#061125"
+   },
+   {
+    "n": "Bleu marine",
+    "h": "#1F2D4B"
+   },
+   {
+    "n": "Bleu satin",
+    "h": "#1D2942"
+   },
+   {
+    "n": "Bandeau",
+    "h": "#0E1220"
+   },
+   {
+    "n": "Or rosé",
+    "h": "#E5B08A"
+   },
+   {
+    "n": "Or du drapé",
+    "h": "#B1856A"
+   },
+   {
+    "n": "Liseré",
+    "h": "#9F7F71"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 11,
+  "id": "p11",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Forêt & laiton",
+  "desc": "Vert forêt profond et laiton : patrimonial, calme, très « maison de conseil ». Rare sur Instagram business.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#22392D"
+   },
+   {
+    "n": "Clair",
+    "h": "#365443"
+   },
+   {
+    "n": "Profond",
+    "h": "#0E1C15"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#0B140F"
+   },
+   {
+    "n": "Mots",
+    "h": "#D8B86A"
+   },
+   {
+    "n": "Texte",
+    "h": "#EFE3C4"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 12,
+  "id": "p12",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Bordeaux & crème",
+  "desc": "Bordeaux vin et crème : affirmé, chaleureux, une signature couleur très reconnaissable.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#561D2A"
+   },
+   {
+    "n": "Clair",
+    "h": "#7A3242"
+   },
+   {
+    "n": "Profond",
+    "h": "#2A0B12"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#22080E"
+   },
+   {
+    "n": "Mots",
+    "h": "#F3E6D8"
+   },
+   {
+    "n": "Texte",
+    "h": "#E7B9A3"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 13,
+  "id": "p13",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Terracotta & ivoire",
+  "desc": "Terracotta et ivoire, chutes brun foncé : solaire, méditerranéen, international sans cliché.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#A84B31"
+   },
+   {
+    "n": "Clair",
+    "h": "#C8694C"
+   },
+   {
+    "n": "Profond",
+    "h": "#6E2A19"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#3A170D"
+   },
+   {
+    "n": "Mots",
+    "h": "#F6E7D7"
+   },
+   {
+    "n": "Texte",
+    "h": "#2E120A"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 14,
+  "id": "p14",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Bleu poudre & encre",
+  "desc": "Fond bleu poudré très clair, mots encre marine : léger, frais, très net, l’opposé du bleu nuit.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#D3E0EC"
+   },
+   {
+    "n": "Clair",
+    "h": "#EEF3F8"
+   },
+   {
+    "n": "Profond",
+    "h": "#A9BFD3"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#0F2238"
+   },
+   {
+    "n": "Mots",
+    "h": "#1F3A5A"
+   },
+   {
+    "n": "Texte",
+    "h": "#0F2238"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 15,
+  "id": "p15",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Ardoise & corail",
+  "desc": "Gris ardoise et corail : moderne, énergique, la touche de couleur fait mémoriser chaque post.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#3B4650"
+   },
+   {
+    "n": "Clair",
+    "h": "#56626D"
+   },
+   {
+    "n": "Profond",
+    "h": "#1F252B"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#1B2026"
+   },
+   {
+    "n": "Mots",
+    "h": "#F08A6B"
+   },
+   {
+    "n": "Texte",
+    "h": "#F5C9B8"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 16,
+  "id": "p16",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Noir & rouge signature",
+  "desc": "Noir profond, mots blancs, chutes rouge vif : le plus graphique et affirmé, façon affiche.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#171717"
+   },
+   {
+    "n": "Clair",
+    "h": "#2E2E2E"
+   },
+   {
+    "n": "Profond",
+    "h": "#000000"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#C8102E"
+   },
+   {
+    "n": "Mots",
+    "h": "#FFFFFF"
+   },
+   {
+    "n": "Texte",
+    "h": "#E0233E"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 17,
+  "id": "p17",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Sauge & olive",
+  "desc": "Vert sauge clair, mots olive foncé : naturel, apaisé, élégant sans être « bien-être ».",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#C9D0BC"
+   },
+   {
+    "n": "Clair",
+    "h": "#E7EADF"
+   },
+   {
+    "n": "Profond",
+    "h": "#9DA88B"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#2F3622"
+   },
+   {
+    "n": "Mots",
+    "h": "#3F4A2C"
+   },
+   {
+    "n": "Texte",
+    "h": "#232918"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 18,
+  "id": "p18",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Prune & champagne",
+  "desc": "Prune profonde et champagne : premium, mystérieux, plus féminin sans être « mode ».",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#3E2238"
+   },
+   {
+    "n": "Clair",
+    "h": "#5A3354"
+   },
+   {
+    "n": "Profond",
+    "h": "#1C0D19"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#170A14"
+   },
+   {
+    "n": "Mots",
+    "h": "#E9D3AE"
+   },
+   {
+    "n": "Texte",
+    "h": "#D4B48C"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 19,
+  "id": "p19",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Pétrole & cuivre",
+  "desc": "Bleu pétrole et cuivre : technique et chaleureux à la fois, très « finance internationale ».",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#0F3A40"
+   },
+   {
+    "n": "Clair",
+    "h": "#1E5A62"
+   },
+   {
+    "n": "Profond",
+    "h": "#04191C"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#03171A"
+   },
+   {
+    "n": "Mots",
+    "h": "#E0915F"
+   },
+   {
+    "n": "Texte",
+    "h": "#F0C3A2"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 20,
+  "id": "p20",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Lavande grise & aubergine",
+  "desc": "Gris lavande très doux, mots aubergine : original, intellectuel, sans aucune mièvrerie.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#D2CBDC"
+   },
+   {
+    "n": "Clair",
+    "h": "#EDEAF1"
+   },
+   {
+    "n": "Profond",
+    "h": "#A99EBB"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#2B1838"
+   },
+   {
+    "n": "Mots",
+    "h": "#4B2E5C"
+   },
+   {
+    "n": "Texte",
+    "h": "#2B1838"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 21,
+  "id": "p21",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Blanc galerie & noir",
+  "desc": "Blanc de galerie et noir pur : éditorial, épuré, la photo et la typo font tout le travail.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#F1F0EC"
+   },
+   {
+    "n": "Clair",
+    "h": "#FEFEFE"
+   },
+   {
+    "n": "Profond",
+    "h": "#D9D7D0"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#111111"
+   },
+   {
+    "n": "Mots",
+    "h": "#111111"
+   },
+   {
+    "n": "Texte",
+    "h": "#111111"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 22,
+  "id": "p22",
+  "src": "Plaquette DA D — 12 palettes",
+  "name": "Moutarde & charbon",
+  "desc": "Jaune moutarde et charbon : audacieux, très visible dans le fil, à doser avec des photos sobres.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#C9962E"
+   },
+   {
+    "n": "Clair",
+    "h": "#E0B24A"
+   },
+   {
+    "n": "Profond",
+    "h": "#8E6516"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#1C1A17"
+   },
+   {
+    "n": "Mots",
+    "h": "#1C1A17"
+   },
+   {
+    "n": "Texte",
+    "h": "#1C1A17"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 23,
+  "id": "p23",
+  "src": "Plaquette DA D — bleu Fynovates",
+  "name": "Nuit & lin",
+  "desc": "Le bleu nuit Fynovates en fond, le beige en mots géants : sobre, institutionnel, immédiatement associé au cabinet.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Clair",
+    "h": "#221D52"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#07051C"
+   },
+   {
+    "n": "Mots",
+    "h": "#E7E4DD"
+   },
+   {
+    "n": "Texte",
+    "h": "#C9BFA9"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 24,
+  "id": "p24",
+  "src": "Plaquette DA D — bleu Fynovates",
+  "name": "Nuit & sable doré",
+  "desc": "Bleu nuit, beige et un sable plus doré pour les chutes, liseré fin : la version la plus « femme d’affaires » et premium.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Clair",
+    "h": "#221D52"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#07051C"
+   },
+   {
+    "n": "Mots",
+    "h": "#E7E4DD"
+   },
+   {
+    "n": "Texte",
+    "h": "#D4B98C"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 25,
+  "id": "p25",
+  "src": "Plaquette DA D — bleu Fynovates",
+  "name": "Lin & bleu nuit",
+  "desc": "L’inverse : fond beige clair, mots bleu nuit, posts « point de vue » en bleu plein. Lumineux, très corporate, élégant.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#E7E4DD"
+   },
+   {
+    "n": "Clair",
+    "h": "#F3F1EC"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Mots",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Texte",
+    "h": "#0D082E"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 26,
+  "id": "p26",
+  "src": "Plaquette DA D — bleu Fynovates",
+  "name": "Nuit & bandeaux lin",
+  "desc": "Fond bleu nuit, étiquettes et bandeaux beige, chutes lavande grisée : le beige devient un code de lecture discret.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Clair",
+    "h": "#221D52"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#E7E4DD"
+   },
+   {
+    "n": "Mots",
+    "h": "#E7E4DD"
+   },
+   {
+    "n": "Texte",
+    "h": "#B9B6D3"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 27,
+  "id": "p27",
+  "src": "Plaquette DA D — bleu Fynovates",
+  "name": "Nuit & blanc pur",
+  "desc": "Bleu nuit, mots blancs, chutes beige, étiquettes blanches et liseré blanc : net, lumineux, très haut de gamme.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Clair",
+    "h": "#221D52"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#FEFEFE"
+   },
+   {
+    "n": "Mots",
+    "h": "#FEFEFE"
+   },
+   {
+    "n": "Texte",
+    "h": "#E7E4DD"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 28,
+  "id": "p28",
+  "src": "Plaquette DA D — bleu Fynovates",
+  "name": "Blanc éditorial & nuit",
+  "desc": "Fond blanc, mots bleu nuit, liseré beige, posts forts en bleu plein : la plus « rapport annuel » et institutionnelle.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#F4F3F0"
+   },
+   {
+    "n": "Clair",
+    "h": "#FEFEFE"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Mots",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Texte",
+    "h": "#0D082E"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 29,
+  "id": "p29",
+  "src": "Plaquette DA D — bleu Fynovates",
+  "name": "Nuit, blanc & lin",
+  "desc": "Les trois couleurs à la fois : fond bleu nuit, mots blancs, étiquettes et liseré beige. Équilibrée et chaleureuse.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Clair",
+    "h": "#221D52"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#E7E4DD"
+   },
+   {
+    "n": "Mots",
+    "h": "#FEFEFE"
+   },
+   {
+    "n": "Texte",
+    "h": "#E7E4DD"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 30,
+  "id": "p30",
+  "src": "Plaquette DA D — bleu Fynovates",
+  "name": "Gris perle & nuit",
+  "desc": "Fond gris perle Fynovates presque blanc, mots bleu nuit, chutes violet grisé : doux, moderne, très lisible.",
+  "swatches": [
+   {
+    "n": "Fond",
+    "h": "#F1F1F3"
+   },
+   {
+    "n": "Clair",
+    "h": "#FAFAFB"
+   },
+   {
+    "n": "Étiquette",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Mots",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Texte",
+    "h": "#4A4766"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 31,
+  "id": "p31",
+  "src": "DA W1 — le classeur",
+  "name": "Kraft & bleu nuit",
+  "desc": "Kraft chaud, bleu nuit et encre bleue : papier de dossier, très tactile.",
+  "swatches": [
+   {
+    "n": "Kraft",
+    "h": "#C8A27A"
+   },
+   {
+    "n": "Papier",
+    "h": "#F7F2E8"
+   },
+   {
+    "n": "Bleu nuit",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Encre bleue",
+    "h": "#2B3F8C"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 32,
+  "id": "p32",
+  "src": "DA W2 — le plan",
+  "name": "Bleu plan & blanc",
+  "desc": "Bleu de plan d’architecte, traits bleu ciel, mots blancs.",
+  "swatches": [
+   {
+    "n": "Bleu plan",
+    "h": "#17386B"
+   },
+   {
+    "n": "Trait",
+    "h": "#9DB7DE"
+   },
+   {
+    "n": "Blanc",
+    "h": "#FFFFFF"
+   },
+   {
+    "n": "Bleu nuit",
+    "h": "#0D082E"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 33,
+  "id": "p33",
+  "src": "DA W3 — la loupe",
+  "name": "Nuit profonde & sable",
+  "desc": "Nuit presque noire, sable et lin : sobre et cinématographique.",
+  "swatches": [
+   {
+    "n": "Nuit",
+    "h": "#0B0A1F"
+   },
+   {
+    "n": "Sable",
+    "h": "#D4B98C"
+   },
+   {
+    "n": "Lin",
+    "h": "#E7E4DD"
+   },
+   {
+    "n": "Blanc",
+    "h": "#FFFFFF"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 34,
+  "id": "p34",
+  "src": "DA W4 — le tampon",
+  "name": "Papier & rouge tampon",
+  "desc": "Papier clair, encre rouge et bleu nuit : la pièce validée.",
+  "swatches": [
+   {
+    "n": "Papier",
+    "h": "#F2EDE3"
+   },
+   {
+    "n": "Encre rouge",
+    "h": "#B23A2E"
+   },
+   {
+    "n": "Bleu nuit",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Carton",
+    "h": "#D9D2C4"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 35,
+  "id": "p35",
+  "src": "DA W5 — le carnet",
+  "name": "Crème & bleu encre",
+  "desc": "Crème, bleu encre et marge rouge : le carnet de réflexion.",
+  "swatches": [
+   {
+    "n": "Crème",
+    "h": "#FBF7EE"
+   },
+   {
+    "n": "Bleu encre",
+    "h": "#1F3A8A"
+   },
+   {
+    "n": "Marge rouge",
+    "h": "#C7524A"
+   },
+   {
+    "n": "Bleu nuit",
+    "h": "#0D082E"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 36,
+  "id": "p36",
+  "src": "DA W6 — la carte",
+  "name": "Ardoise & vert-de-gris",
+  "desc": "Ardoise, sable et vert-de-gris : la méthode en itinéraire.",
+  "swatches": [
+   {
+    "n": "Ardoise",
+    "h": "#23303B"
+   },
+   {
+    "n": "Sable",
+    "h": "#D4B98C"
+   },
+   {
+    "n": "Ivoire",
+    "h": "#F4EEE4"
+   },
+   {
+    "n": "Vert-de-gris",
+    "h": "#6F8F86"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 37,
+  "id": "p37",
+  "src": "DA W7 — le tableau de bord",
+  "name": "Anthracite & vert contrôle",
+  "desc": "Anthracite et vert de validation : le point de contrôle façon pilotage.",
+  "swatches": [
+   {
+    "n": "Anthracite",
+    "h": "#15171C"
+   },
+   {
+    "n": "Carte",
+    "h": "#22252C"
+   },
+   {
+    "n": "Vert contrôle",
+    "h": "#7FD6A4"
+   },
+   {
+    "n": "Blanc cassé",
+    "h": "#EDEDE8"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 38,
+  "id": "p38",
+  "src": "DA W8 — la frise",
+  "name": "Ivoire, nuit & cuivre",
+  "desc": "Ivoire, bleu nuit et cuivre : la ligne de temps sourcée.",
+  "swatches": [
+   {
+    "n": "Ivoire",
+    "h": "#F4EEE4"
+   },
+   {
+    "n": "Bleu nuit",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Cuivre",
+    "h": "#C8875A"
+   },
+   {
+    "n": "Pierre",
+    "h": "#CFC6B8"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 39,
+  "id": "p39",
+  "src": "DA W9 — l’organigramme",
+  "name": "Blanc, noir & sable",
+  "desc": "Blanc pur, noir et sable : le schéma le plus net.",
+  "swatches": [
+   {
+    "n": "Blanc",
+    "h": "#FFFFFF"
+   },
+   {
+    "n": "Noir",
+    "h": "#111114"
+   },
+   {
+    "n": "Bleu nuit",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Sable",
+    "h": "#D4B98C"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 40,
+  "id": "p40",
+  "src": "DA W10 — la planche contact",
+  "name": "Noir film & rouge marqueur",
+  "desc": "Noir de film, gris et rouge marqueur : vérifier, choisir.",
+  "swatches": [
+   {
+    "n": "Noir film",
+    "h": "#111111"
+   },
+   {
+    "n": "Rouge marqueur",
+    "h": "#D2452E"
+   },
+   {
+    "n": "Blanc",
+    "h": "#FFFFFF"
+   },
+   {
+    "n": "Gris film",
+    "h": "#2A2A2A"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 41,
+  "id": "p41",
+  "src": "DA Y1 — la couverture",
+  "name": "Velours nuit & champagne",
+  "desc": "Velours bleu nuit, champagne et or : la couverture de magazine.",
+  "swatches": [
+   {
+    "n": "Velours nuit",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Champagne",
+    "h": "#E8D9B5"
+   },
+   {
+    "n": "Ivoire",
+    "h": "#F6F1E7"
+   },
+   {
+    "n": "Or",
+    "h": "#C9A45C"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 42,
+  "id": "p42",
+  "src": "DA Y2 — le porte-documents",
+  "name": "Cuir marine & dorure",
+  "desc": "Cuir marine surpiqué et dorure à chaud.",
+  "swatches": [
+   {
+    "n": "Cuir marine",
+    "h": "#14183A"
+   },
+   {
+    "n": "Dorure",
+    "h": "#C9A45C"
+   },
+   {
+    "n": "Papier coton",
+    "h": "#F6F1E7"
+   },
+   {
+    "n": "Encre",
+    "h": "#0D082E"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 43,
+  "id": "p43",
+  "src": "DA Y3 — marbre & laiton",
+  "name": "Marbre & laiton",
+  "desc": "Marbre clair, laiton et bleu nuit : très institutionnel.",
+  "swatches": [
+   {
+    "n": "Marbre",
+    "h": "#ECE6DB"
+   },
+   {
+    "n": "Laiton",
+    "h": "#B8924E"
+   },
+   {
+    "n": "Nuit",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Pierre",
+    "h": "#CFC4B2"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 44,
+  "id": "p44",
+  "src": "DA Y4 — l’entretien",
+  "name": "Papier couché & encre",
+  "desc": "Papier couché, encre noire et sable : le grand entretien.",
+  "swatches": [
+   {
+    "n": "Papier couché",
+    "h": "#F4F0E8"
+   },
+   {
+    "n": "Encre",
+    "h": "#111114"
+   },
+   {
+    "n": "Nuit",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Sable",
+    "h": "#D4B98C"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 45,
+  "id": "p45",
+  "src": "DA Y5 — la scène",
+  "name": "Noir scène & lumière",
+  "desc": "Noir de scène, lumière chaude et or : la prise de parole.",
+  "swatches": [
+   {
+    "n": "Noir scène",
+    "h": "#09080F"
+   },
+   {
+    "n": "Lumière",
+    "h": "#F4E9D2"
+   },
+   {
+    "n": "Nuit",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Or",
+    "h": "#C9A45C"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 46,
+  "id": "p46",
+  "src": "DA Y6 — la maison",
+  "name": "Lin, velours & or",
+  "desc": "Lin naturel, velours bleu nuit et or : codes de maison de luxe.",
+  "swatches": [
+   {
+    "n": "Lin",
+    "h": "#EDE6D8"
+   },
+   {
+    "n": "Velours nuit",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Or",
+    "h": "#C9A45C"
+   },
+   {
+    "n": "Ivoire",
+    "h": "#F8F4EC"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 47,
+  "id": "p47",
+  "src": "DA Y7 — la une",
+  "name": "Papier journal & encre",
+  "desc": "Papier journal, encre noire et gris trame.",
+  "swatches": [
+   {
+    "n": "Papier journal",
+    "h": "#EFEBE2"
+   },
+   {
+    "n": "Encre",
+    "h": "#141414"
+   },
+   {
+    "n": "Nuit",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Gris trame",
+    "h": "#8C8C8C"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 48,
+  "id": "p48",
+  "src": "DA Y8 — le sceau",
+  "name": "Coton & cire nuit",
+  "desc": "Papier coton, cire bleu nuit, ruban et or.",
+  "swatches": [
+   {
+    "n": "Papier coton",
+    "h": "#F5EFE3"
+   },
+   {
+    "n": "Cire nuit",
+    "h": "#1A1F4A"
+   },
+   {
+    "n": "Ruban",
+    "h": "#2B3266"
+   },
+   {
+    "n": "Or",
+    "h": "#C9A45C"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 49,
+  "id": "p49",
+  "src": "DA Y9 — le bureau de direction",
+  "name": "Noyer, cuir & laiton",
+  "desc": "Noyer, sous-main cuir marine, papier et laiton.",
+  "swatches": [
+   {
+    "n": "Noyer",
+    "h": "#3B2A1E"
+   },
+   {
+    "n": "Cuir marine",
+    "h": "#14183A"
+   },
+   {
+    "n": "Papier",
+    "h": "#F6F1E7"
+   },
+   {
+    "n": "Laiton",
+    "h": "#C9A45C"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 50,
+  "id": "p50",
+  "src": "DA Y10 — la galerie",
+  "name": "Plâtre & cadres noirs",
+  "desc": "Plâtre clair, cadres noirs, lumière de galerie.",
+  "swatches": [
+   {
+    "n": "Plâtre",
+    "h": "#EEE9E1"
+   },
+   {
+    "n": "Cadre noir",
+    "h": "#141414"
+   },
+   {
+    "n": "Nuit",
+    "h": "#0D082E"
+   },
+   {
+    "n": "Lumière",
+    "h": "#FFF6E2"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 51,
+  "id": "p51",
+  "src": "Palette photo — portrait denim",
+  "name": "Denim & beige peau",
+  "desc": "Denim nuit de sa veste, beige exact de sa peau, or de ses bijoux.",
+  "swatches": [
+   {
+    "n": "Denim nuit",
+    "h": "#0B162B"
+   },
+   {
+    "n": "Beige peau",
+    "h": "#E0A88C"
+   },
+   {
+    "n": "Peau clair",
+    "h": "#EDC9B4"
+   },
+   {
+    "n": "Or bijou",
+    "h": "#D5AB74"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 52,
+  "id": "p52",
+  "src": "Palette photo — ton sur ton peau",
+  "name": "Beige peau & denim",
+  "desc": "Fond beige peau, mots denim nuit : ton sur ton, très personnel.",
+  "swatches": [
+   {
+    "n": "Beige peau",
+    "h": "#E0A88C"
+   },
+   {
+    "n": "Peau clair",
+    "h": "#EDC9B4"
+   },
+   {
+    "n": "Peau profond",
+    "h": "#B9826A"
+   },
+   {
+    "n": "Denim nuit",
+    "h": "#0B162B"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 53,
+  "id": "p53",
+  "src": "Palette photo — peau clair & or",
+  "name": "Peau clair, soie & or",
+  "desc": "Peau clair et soie ivoire, mots peau profond, étiquettes denim.",
+  "swatches": [
+   {
+    "n": "Peau clair",
+    "h": "#EDC9B4"
+   },
+   {
+    "n": "Soie ivoire",
+    "h": "#F3EDE4"
+   },
+   {
+    "n": "Or bijou",
+    "h": "#D5AB74"
+   },
+   {
+    "n": "Denim nuit",
+    "h": "#0B162B"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 54,
+  "id": "p54",
+  "src": "Palette photo — denim & soie",
+  "name": "Denim & soie",
+  "desc": "Denim moyen, soie ivoire et fil doré.",
+  "swatches": [
+   {
+    "n": "Denim",
+    "h": "#2E3A5C"
+   },
+   {
+    "n": "Soie ivoire",
+    "h": "#F3EDE4"
+   },
+   {
+    "n": "Fil doré",
+    "h": "#D9A86A"
+   },
+   {
+    "n": "Denim nuit",
+    "h": "#0B162B"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 55,
+  "id": "p55",
+  "src": "Palette photo — contre-jour",
+  "name": "Anthracite & peau",
+  "desc": "Le fond anthracite du studio, soie ivoire et beige peau.",
+  "swatches": [
+   {
+    "n": "Anthracite",
+    "h": "#1A1919"
+   },
+   {
+    "n": "Gris studio",
+    "h": "#3C404C"
+   },
+   {
+    "n": "Soie ivoire",
+    "h": "#F3EDE4"
+   },
+   {
+    "n": "Beige peau",
+    "h": "#E0A88C"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 56,
+  "id": "p56",
+  "src": "Palette photo — soie ivoire",
+  "name": "Soie ivoire & denim",
+  "desc": "Fond soie ivoire, mots denim nuit, chutes peau profond.",
+  "swatches": [
+   {
+    "n": "Soie ivoire",
+    "h": "#F3EDE4"
+   },
+   {
+    "n": "Denim nuit",
+    "h": "#0B162B"
+   },
+   {
+    "n": "Denim",
+    "h": "#2E3A5C"
+   },
+   {
+    "n": "Peau profond",
+    "h": "#B9826A"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 57,
+  "id": "p57",
+  "src": "Images partagées — bannières satin or rose",
+  "name": "Satin nuit & or rose",
+  "desc": "Relevé sur les bannières : satin bleu nuit très profond, titres or rose, filets or rose.",
+  "swatches": [
+   {
+    "n": "Satin nuit",
+    "h": "#0A1122"
+   },
+   {
+    "n": "Reflet satin",
+    "h": "#1B2740"
+   },
+   {
+    "n": "Ombre",
+    "h": "#040813"
+   },
+   {
+    "n": "Or rose",
+    "h": "#E2B8A2"
+   },
+   {
+    "n": "Filet",
+    "h": "#C9998A"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 58,
+  "id": "p58",
+  "src": "Images partagées — bannière rayure",
+  "name": "Rayure tennis & or rose",
+  "desc": "Relevé sur la bannière à fines rayures : bleu nuit rayé, or rose, très « costume ».",
+  "swatches": [
+   {
+    "n": "Nuit rayée",
+    "h": "#0A1020"
+   },
+   {
+    "n": "Rayure",
+    "h": "#18223A"
+   },
+   {
+    "n": "Or rose",
+    "h": "#E2B8A2"
+   },
+   {
+    "n": "Filet",
+    "h": "#C9998A"
+   }
+  ],
+  "texture": "pinstripe"
+ },
+ {
+  "n": 59,
+  "id": "p59",
+  "src": "Images partagées — bannière filets diagonaux",
+  "name": "Nuit & filets or rose",
+  "desc": "Relevé sur la bannière aux filets diagonaux : bleu nuit mat, deux filets or rose en biais.",
+  "swatches": [
+   {
+    "n": "Nuit mat",
+    "h": "#0B1221"
+   },
+   {
+    "n": "Or rose",
+    "h": "#E2B8A2"
+   },
+   {
+    "n": "Ombre",
+    "h": "#050912"
+   }
+  ],
+  "texture": "diagonal"
+ },
+ {
+  "n": 60,
+  "id": "p60",
+  "src": "Images partagées — bannière rayure or",
+  "name": "Rayure nuit & or jaune",
+  "desc": "Relevé sur la bannière rayée à titres or jaune : bleu nuit, or #D9B672, soie champagne.",
+  "swatches": [
+   {
+    "n": "Nuit",
+    "h": "#060D1C"
+   },
+   {
+    "n": "Rayure",
+    "h": "#142038"
+   },
+   {
+    "n": "Or",
+    "h": "#D9B672"
+   },
+   {
+    "n": "Or patiné",
+    "h": "#B2946E"
+   },
+   {
+    "n": "Soie champagne",
+    "h": "#F1E7E0"
+   }
+  ],
+  "texture": "pinstripe"
+ },
+ {
+  "n": 61,
+  "id": "p61",
+  "src": "Images partagées — site Fynovates (bandeau)",
+  "name": "Bandeau nuit & or du site",
+  "desc": "Relevé sur la page du site : bandeau bleu nuit #0B1320, chiffres or, bouton or dégradé.",
+  "swatches": [
+   {
+    "n": "Bandeau nuit",
+    "h": "#0B1320"
+   },
+   {
+    "n": "Or chiffres",
+    "h": "#C3AD78"
+   },
+   {
+    "n": "Or titre",
+    "h": "#A18649"
+   },
+   {
+    "n": "Bouton or",
+    "h": "#D3B65A"
+   },
+   {
+    "n": "Encre",
+    "h": "#19202B"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 62,
+  "id": "p62",
+  "src": "Images partagées — site Fynovates (page)",
+  "name": "Blanc site, encre & or",
+  "desc": "Relevé sur la page du site : fond gris très clair, titres encre, accent or, pastilles bleues.",
+  "swatches": [
+   {
+    "n": "Fond clair",
+    "h": "#F7F8FC"
+   },
+   {
+    "n": "Blanc carte",
+    "h": "#FFFFFF"
+   },
+   {
+    "n": "Encre",
+    "h": "#19202B"
+   },
+   {
+    "n": "Or",
+    "h": "#A18649"
+   },
+   {
+    "n": "Bleu pastille",
+    "h": "#154179"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 63,
+  "id": "p63",
+  "src": "Images partagées — site Fynovates (bleu)",
+  "name": "Bleu site & or",
+  "desc": "Le bleu des pastilles du site en fond, mots blancs, or du bouton.",
+  "swatches": [
+   {
+    "n": "Bleu site",
+    "h": "#154179"
+   },
+   {
+    "n": "Bleu clair",
+    "h": "#406997"
+   },
+   {
+    "n": "Or bouton",
+    "h": "#D3B65A"
+   },
+   {
+    "n": "Bandeau nuit",
+    "h": "#0B1320"
+   }
+  ],
+  "texture": "satin"
+ },
+ {
+  "n": 64,
+  "id": "p64",
+  "src": "Images partagées — portrait studio gris",
+  "name": "Gris studio & bleu acier",
+  "desc": "Relevé sur le portrait de la page : fond gris studio, robe bleu nuit, or des titres, bleu acier.",
+  "swatches": [
+   {
+    "n": "Gris studio",
+    "h": "#CBC9CD"
+   },
+   {
+    "n": "Bleu nuit robe",
+    "h": "#151C22"
+   },
+   {
+    "n": "Bleu acier",
+    "h": "#6884A7"
+   },
+   {
+    "n": "Or",
+    "h": "#AA9666"
+   }
+  ],
+  "texture": "satin"
+ }
+]
