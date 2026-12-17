@@ -66,7 +66,7 @@ S={
  "Fais l'inventaire de tes avoirs hors d'Espagne avant le trente et un mars."],
 'ifici':["Tu vises le Portugal pour son régime des résidents non habituels ? Il est fermé aux nouveaux arrivants.",
  "Il a été abrogé au premier janvier deux mille vingt-quatre.",
- "Il est remplacé par un nouveau régime, l'I-FI-CI.",
+ "Il est remplacé par un régime d'incitation à la recherche et à l'innovation.",
  "Vingt pour cent sur les revenus professionnels éligibles, pendant dix ans.",
  "Condition : ne pas avoir été résident au Portugal pendant les cinq années précédentes.",
  "Mais seules certaines activités y ont droit : recherche, enseignement supérieur, startups certifiées, certains emplois hautement qualifiés.",
