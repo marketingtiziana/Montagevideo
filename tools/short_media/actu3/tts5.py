@@ -1,0 +1,86 @@
+# Voix (ElevenLabs) des shorts actu du 17/12/2026, 2e fournée ; une ligne = un plan.
+# Usage : python3 tts5.py <dossier_sortie> [clé ...]
+import json,urllib.request,os,sys
+D=sys.argv[1]
+S={
+'llc':["Tu as une LLC américaine et tu vis hors des États-Unis ? Un formulaire oublié, c'est vingt-cinq mille dollars d'amende.",
+ "Si tu en es l'unique associé et que tu n'es pas américain, l'IRS a une règle pour toi.",
+ "Les transactions entre toi et ta LLC se déclarent sur le formulaire cinq mille quatre cent soixante-douze.",
+ "Il s'accompagne d'un formulaire onze cent vingt, rempli pour la forme.",
+ "Date limite : le quinze avril, pour un exercice calé sur l'année civile.",
+ "Un dépôt oublié, c'est vingt-cinq mille dollars d'amende.",
+ "Et si rien ne bouge quatre-vingt-dix jours après la relance de l'IRS, c'est encore vingt-cinq mille dollars.",
+ "Une LLC à la mode, ce n'est pas une LLC sans obligations.",
+ "Avant d'en ouvrir une, demande qui dépose tes formulaires chaque année."],
+'uae':["Tu crées ta société à Dubaï pour payer zéro pour cent ? Au-delà d'un seuil, c'est neuf pour cent.",
+ "Les Émirats ont un impôt sur les sociétés, pour les exercices ouverts depuis le premier juin deux mille vingt-trois.",
+ "Jusqu'à trois cent soixante-quinze mille dirhams de bénéfice imposable : zéro pour cent.",
+ "Au-delà : neuf pour cent.",
+ "Et l'inscription auprès de l'administration fiscale n'est pas facultative.",
+ "Une inscription en retard, c'est dix mille dirhams de pénalité.",
+ "Zéro pour cent, ce n'est donc pas zéro démarche.",
+ "Avant de choisir Dubaï, fais le calcul sur ton vrai bénéfice."],
+'fgdr':["Ton argent est sur un compte de paiement en ligne ? La garantie des cent mille euros ne le couvre pas.",
+ "En France, si ta banque fait faillite, tes dépôts sont garantis jusqu'à cent mille euros.",
+ "Par client et par banque, remboursés en sept jours ouvrables.",
+ "Mais les établissements de paiement ne sont pas couverts par cette garantie.",
+ "Ton argent y est protégé autrement : par une assurance, ou sur un compte de cantonnement.",
+ "C'est un compte séparé, ouvert dans une banque.",
+ "Si cette banque-là fait faillite, la garantie joue, jusqu'à cent mille euros par client.",
+ "Vérifie le statut de chaque compte : banque, ou établissement de paiement.",
+ "Et ne laisse jamais toute ta trésorerie au même endroit."],
+'ukid':["Tu diriges une LTD anglaise ? Sans vérification d'identité, tu es dans l'illégalité.",
+ "Depuis le dix-huit novembre deux mille vingt-cinq, Companies House l'impose.",
+ "Pour chaque directeur, et pour chaque personne qui contrôle la société.",
+ "Les sociétés existantes avaient douze mois de transition.",
+ "La vérification se faisait avec la confirmation annuelle suivante.",
+ "Cette transition est terminée.",
+ "Diriger sans identité vérifiée, c'est une infraction.",
+ "Les risques : des poursuites, des amendes, et l'interdiction d'être directeur.",
+ "Vérifie ton statut sur Companies House dès aujourd'hui."],
+'nr20':["Tu vis à l'étranger et tu touches encore des revenus en France ? Le fisc t'applique un taux minimum de vingt pour cent.",
+ "Pour les non-résidents, l'impôt sur les revenus français a un plancher.",
+ "Par exemple sur les loyers d'un bien que tu as gardé en France.",
+ "Vingt pour cent, jusqu'à vingt-neuf mille cinq cent soixante-dix-neuf euros de revenu net imposable.",
+ "Trente pour cent au-delà. Ce sont les seuils des revenus deux mille vingt-cinq.",
+ "Il existe une porte de sortie : le taux moyen.",
+ "Tu déclares tous tes revenus, en France et ailleurs, et le fisc applique ce taux s'il t'est plus favorable.",
+ "Avant ta déclaration, compare les deux calculs."],
+'beck':["Tu t'installes en Espagne pour travailler ? Un régime spécial peut fixer ton impôt à vingt-quatre pour cent.",
+ "C'est le régime des impatriés, qu'on appelle la loi Beckham.",
+ "Vingt-quatre pour cent jusqu'à six cent mille euros de base imposable générale.",
+ "Quarante-sept pour cent au-delà.",
+ "Il dure l'année de ton arrivée, plus les cinq années suivantes.",
+ "Condition : ne pas avoir été résident fiscal en Espagne pendant les cinq années précédentes.",
+ "Et le délai est court : six mois après le début de ton activité, déclarée à la sécurité sociale espagnole.",
+ "La demande se fait avec le modelo cent quarante-neuf.",
+ "Arrive en Espagne avec ton dossier déjà prêt."],
+'m720':["Tu vis en Espagne et tu as gardé des comptes en France ? Au-delà de cinquante mille euros, tu dois les déclarer.",
+ "C'est le modelo sept cent vingt, la déclaration des biens à l'étranger.",
+ "Il vise trois catégories : les comptes, les titres et assurances, et l'immobilier.",
+ "Dès qu'une catégorie dépasse cinquante mille euros.",
+ "À déposer entre le premier janvier et le trente et un mars.",
+ "En deux mille vingt-deux, la Cour de justice de l'Union européenne a jugé ses sanctions disproportionnées.",
+ "L'Espagne a supprimé ce régime de sanctions spécial.",
+ "Mais l'obligation de déclarer, elle, est toujours là.",
+ "Fais l'inventaire de tes avoirs hors d'Espagne avant le trente et un mars."],
+'ifici':["Tu vises le Portugal pour son régime des résidents non habituels ? Il est fermé aux nouveaux arrivants.",
+ "Il a été abrogé au premier janvier deux mille vingt-quatre.",
+ "Il est remplacé par un nouveau régime, l'I-FI-CI.",
+ "Vingt pour cent sur les revenus professionnels éligibles, pendant dix ans.",
+ "Condition : ne pas avoir été résident au Portugal pendant les cinq années précédentes.",
+ "Mais seules certaines activités y ont droit : recherche, enseignement supérieur, startups certifiées, certains emplois hautement qualifiés.",
+ "L'inscription se fait avant le quinze janvier de l'année qui suit ton arrivée.",
+ "En retard, tu perds des années de régime.",
+ "Vérifie que ton activité est éligible avant de faire tes valises."],
+}
+ST=dict(stability=0.5,similarity_boost=0.75,style=0.15,use_speaker_boost=True,speed=1.12)
+for k,L in S.items():
+    if len(sys.argv)>2 and k not in sys.argv[2:]: continue
+    os.makedirs(f"{D}/{k}",exist_ok=True)
+    for i,t in enumerate(L):
+        o=f"{D}/{k}/s{i+1:02d}.mp3"
+        if os.path.exists(o): continue
+        b=dict(text=t,model_id="eleven_multilingual_v2",voice_settings=ST,previous_text=L[i-1] if i else None,next_text=L[i+1] if i+1<len(L) else None)
+        r=urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/yG4Uc56cLYQyZFnWaYv2?output_format=mp3_44100_192",data=json.dumps(b).encode(),headers={"Content-Type":"application/json","xi-api-key":"proxy-injected","User-Agent":"Mozilla/5.0"})
+        open(o,"wb").write(urllib.request.urlopen(r,timeout=120).read()); print(o,flush=True)
