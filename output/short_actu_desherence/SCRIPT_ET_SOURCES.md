@@ -87,3 +87,5 @@ Icônes : jeu lucide intégré au moteur de montage (licence ISC). Aucun crédit
 - Palais Bourbon : Reece t (Pexels, photo 38006599)
 - Billets en euros : Willfried Wende (Pexels, photo 15965061)
 - Personne inquiète au téléphone : Mikhail Nilov (Pexels, photo 7534378)
+
+V6 validée par Tiziana le 17/12/2026. Règles ajoutées au modèle « actu » : photos réelles en couleurs naturelles (aucun filtre mauve), sons de transition graves et doux, photos Pexels autorisées (crédits dans la description).
