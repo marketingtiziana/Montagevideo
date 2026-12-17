@@ -51,6 +51,9 @@ export const FEEDS_IG_TZB: { file: string; title: string }[] = [
   { file: 'feed-instagram-tiziana-business/05.webp', title: 'Signature espresso · bruns profonds, italique caramel' },
   { file: 'feed-instagram-tiziana-business/06.webp', title: 'Étiquette · titre dans une étiquette noire arrondie' },
   { file: 'feed-instagram-tiziana-business/07.webp', title: 'Signature sauge · verts doux, olive profond, crème' },
+  { file: 'feed-instagram-tiziana-business/08.webp', title: 'Étiquette bleu nuit · titres dans une étiquette bleu nuit' },
+  { file: 'feed-instagram-tiziana-business/09.webp', title: 'Blanc, encre bleue · minimalisme à l\'encre bleu nuit, un mot en bleu vif' },
+  { file: 'feed-instagram-tiziana-business/10.webp', title: 'Sans texte · une photo sur deux sans texte, phrases courtes sur blanc' },
 ]
 
 /* Propositions de feed Instagram Fynovates (fichiers fournis, noms repris des planches). */
