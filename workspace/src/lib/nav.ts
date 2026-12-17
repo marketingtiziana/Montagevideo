@@ -84,6 +84,7 @@ export const NAV: NavGroup[] = [
       { path: '/channel/tt-fn', label: 'TikTok Fynovates', vote: true },
       { path: '/channel/li-fn', label: 'LinkedIn Fynovates', vote: true },
       { path: '/channel/ig-tz', label: 'Instagram Tiziana', vote: true },
+      { path: '/channel/ig-tzb', label: 'Instagram Tiziana Business', vote: true },
       { path: '/channel/li-tz', label: 'LinkedIn Tiziana', vote: true },
     ],
   },

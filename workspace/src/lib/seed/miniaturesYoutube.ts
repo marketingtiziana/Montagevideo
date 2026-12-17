@@ -42,6 +42,17 @@ export const FEEDS_IG_TZ: { file: string; title: string }[] = [
   { file: 'feed-instagram-tiziana/12.webp', title: 'Majuscules + notes pinceau avec flèches simples' },
 ]
 
+/* Propositions de feed du 2e Instagram Tiziana (entrepreneuse, femme d'affaires) : directions fournies. */
+export const FEEDS_IG_TZB: { file: string; title: string }[] = [
+  { file: 'feed-instagram-tiziana-business/01.webp', title: 'Blanc · fond blanc, une petite typo, le vide fait le luxe' },
+  { file: 'feed-instagram-tiziana-business/02.webp', title: 'Grège · camaïeu de beiges et espresso, petites capitales espacées' },
+  { file: 'feed-instagram-tiziana-business/03.webp', title: 'Signature sombre · capitales larges + dernier mot en italique' },
+  { file: 'feed-instagram-tiziana-business/04.webp', title: 'Signature claire · même système de titres, en clair' },
+  { file: 'feed-instagram-tiziana-business/05.webp', title: 'Signature espresso · bruns profonds, italique caramel' },
+  { file: 'feed-instagram-tiziana-business/06.webp', title: 'Étiquette · titre dans une étiquette noire arrondie' },
+  { file: 'feed-instagram-tiziana-business/07.webp', title: 'Signature sauge · verts doux, olive profond, crème' },
+]
+
 /* Propositions de feed Instagram Fynovates (fichiers fournis, noms repris des planches). */
 export const FEEDS_IG_FN: { file: string; title: string }[] = [
   { file: 'feed-instagram-fynovates/01.webp', title: 'Proposition P · Color-block' },

@@ -10,7 +10,7 @@ const KEY = 'sb_publishable_ZRFyPyUJEUMWpaxnESChaA_j3EZGLV2'
 const H = { apikey: KEY, 'Content-Type': 'application/json' }
 const NAME_KEY = 'fyn-texture-voter'
 
-export type Board = 'fn' | 'tz' | 'yt' | 'ytb' | 'igtz' | 'igfn' | 'ttfn' | 'litz' | 'lifn'
+export type Board = 'fn' | 'tz' | 'yt' | 'ytb' | 'igtz' | 'igfn' | 'ttfn' | 'litz' | 'lifn' | 'igtzb'
 interface Vote { voter: string; voter_key: string; choice1: number; choice2: number | null; choice3: number | null; updated_at: string }
 const picksOf = (v: Vote) => [v.choice1, v.choice2, v.choice3].filter((x): x is number => !!x)
 export const POINTS = [3, 2, 1]

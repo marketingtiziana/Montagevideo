@@ -1,10 +1,10 @@
 import { VoteBar, VoteButton, VoteProvider } from '../../components/TextureVote'
-import { BANNIERES_YT, FEEDS_IG_FN, FEEDS_TT_FN, FEEDS_IG_TZ, MINIATURES_YT, BANNIERES_LI_TZ, BANNIERES_LI_FN } from '../../lib/seed/miniaturesYoutube'
+import { BANNIERES_YT, FEEDS_IG_FN, FEEDS_TT_FN, FEEDS_IG_TZ, FEEDS_IG_TZB, MINIATURES_YT, BANNIERES_LI_TZ, BANNIERES_LI_FN } from '../../lib/seed/miniaturesYoutube'
 
 type Item = { file: string; title: string }
 
 /* Grille de propositions + vote top 3 partagé. */
-function VoteGallery({ id, title, intro, items, board, voteTitle, cols, aspect = 'aspect-video', fit = 'object-cover' }: { id: string; title: string; intro: string; items: Item[]; board: 'yt' | 'ytb' | 'igtz' | 'igfn' | 'ttfn' | 'litz' | 'lifn'; voteTitle: string; cols: string; aspect?: string; fit?: string }) {
+function VoteGallery({ id, title, intro, items, board, voteTitle, cols, aspect = 'aspect-video', fit = 'object-cover' }: { id: string; title: string; intro: string; items: Item[]; board: 'yt' | 'ytb' | 'igtz' | 'igfn' | 'ttfn' | 'litz' | 'lifn' | 'igtzb'; voteTitle: string; cols: string; aspect?: string; fit?: string }) {
   const base = import.meta.env.BASE_URL
   return (
     <VoteProvider board={board} label={(v) => `Proposition ${v} · ${items[v - 1]?.title ?? ''}`}>
@@ -48,6 +48,12 @@ export function BrandingBannieres() {
 export function BrandingFeedTz() {
   return (
     <VoteGallery id="branding-feed" title="Branding feed" intro="12 propositions de feed. Clique « Voter » sous tes 3 préférées, dans l’ordre de préférence." items={FEEDS_IG_TZ} board="igtz" voteTitle="Vote : tes 3 feeds préférés" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[4/5]" />
+  )
+}
+
+export function BrandingFeedTzBusiness() {
+  return (
+    <VoteGallery id="branding-feed" title="Branding feed" intro={`${FEEDS_IG_TZB.length} directions de feed. Clique « Voter » sous tes 3 préférées, dans l’ordre de préférence.`} items={FEEDS_IG_TZB} board="igtzb" voteTitle="Vote : tes 3 directions préférées" cols="sm:grid-cols-2 lg:grid-cols-3" aspect="aspect-[1368/2000]" />
   )
 }
 

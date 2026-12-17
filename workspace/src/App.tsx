@@ -20,6 +20,7 @@ import { Home } from './views/MobileHome'
 const LinkedinFn = lazy(() => import('./views/plaquette/LinkedinFn'))
 const YoutubeBranding = lazy(() => import('./views/plaquette/YoutubeBranding'))
 const InstagramTzBranding = lazy(() => import('./views/plaquette/InstagramTzBranding'))
+const InstagramTzBusinessBranding = lazy(() => import('./views/plaquette/InstagramTzBusinessBranding'))
 const InstagramFnBranding = lazy(() => import('./views/plaquette/InstagramFnBranding'))
 const TiktokFnBranding = lazy(() => import('./views/plaquette/TiktokFnBranding'))
 const LinkedinTzBranding = lazy(() => import('./views/plaquette/LinkedinTzBranding'))
@@ -86,6 +87,7 @@ export default function App() {
                 <Route path="/posts-planifies" element={<Suspense fallback={null}><PostsPlanifies /></Suspense>} />
                 <Route path="/channel/yt-fn" element={<YoutubeBranding />} />
                 <Route path="/channel/ig-tz" element={<InstagramTzBranding />} />
+                <Route path="/channel/ig-tzb" element={<InstagramTzBusinessBranding />} />
                 <Route path="/channel/ig-fn" element={<InstagramFnBranding />} />
                 <Route path="/channel/tt-fn" element={<TiktokFnBranding />} />
                 <Route path="/channel/li-tz" element={<LinkedinTzBranding />} />
