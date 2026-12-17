@@ -74,3 +74,16 @@ Icônes : jeu lucide intégré au moteur de montage (licence ISC). Aucun crédit
 - un seul bloc de texte par plan, sans tags ni sources à l'écran (les crédits vont en description) ;
 - ambiance sonore tendue ;
 - pas le mot « expat ».
+
+## V6 (17/12/2026, retours de Tiziana)
+
+- Sons de transition remplacés : un souffle grave et doux (« Swooshes, Whoosh, Low, Short 04 ») à la place des whooshes aigus, et un impact grave (« Designed, Boom, Low Hit ») sur les moments forts. Musique angoissante (drone + pulsation) conservée.
+- Photos en couleurs naturelles : plus aucun filtre mauve sur les images réelles (consigne de Tiziana du 17/12/2026). Simple voile sombre en haut et en bas pour la lisibilité du texte.
+- Budget : photo du Palais Bourbon, puis schéma animé de l'hémicycle (577 sièges qui s'allument) avec « BUDGET 2027 EN DISCUSSION ».
+- « 8 à 8,5 milliards » illustré par une photo de billets ; « La Caisse des dépôts ne contacte jamais » illustré par une photo d'une personne inquiète devant son téléphone.
+
+### Crédits photo Pexels (licence Pexels : usage libre, attribution non obligatoire mais appréciée)
+
+- Palais Bourbon : Reece t (Pexels, photo 38006599)
+- Billets en euros : Willfried Wende (Pexels, photo 15965061)
+- Personne inquiète au téléphone : Mikhail Nilov (Pexels, photo 7534378)
