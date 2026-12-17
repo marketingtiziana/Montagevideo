@@ -104,7 +104,13 @@ Répartir les shorts du jour entre 11:00 et 22:30, environ toutes les 75 min. Ch
 - 3 à 5 hashtags.
 - Pas de lien de prise de rendez-vous inventé.
 
-Garder `autoPublish` à true.
+**Mode validation obligatoire (consigne de Tiziana du 17/12/2026).** Rien ne part sans son accord.
+- Utiliser `createScheduledPostForReview`, jamais `createScheduledPost`.
+  - `reviewers` : l'e-mail de Tiziana, indiqué dans le prompt de la tâche programmée. Il ne s'écrit jamais dans ce dépôt public.
+  - `approvalSystem` : `"any"`.
+  - `notify` : true.
+- Si l'offre Metricool refuse la validation (erreur de plan), utiliser `createScheduledPost` avec `"draft": true`. Le post reste en brouillon, que Tiziana valide à la main. Le signaler dans le compte rendu.
+- Ne jamais publier en `autoPublish` direct sans validation.
 
 ## 7. Traçabilité et compte rendu
 
