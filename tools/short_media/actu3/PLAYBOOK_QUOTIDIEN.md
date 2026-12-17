@@ -97,6 +97,12 @@ Répartir les shorts du jour entre 11:00 et 22:30, environ toutes les 75 min. Ch
 - `tiktokData` : `{"privacyOption":"PUBLIC_TO_EVERYONE","title":"<hook court>","isAigc":true}`. La voix off est générée par IA.
 - `youtubeData` : `{"type":"short","title":"<hook ≤ 100 caractères>","privacy":"public","madeForKids":false,"category":"EDUCATION"}`
 
+**YouTube : 1 seul short par jour (consigne de Tiziana du 17/12/2026).**
+- Seul le meilleur short du jour va sur YouTube : celui dont le hook suit le mieux les retours manuels et qui touche le pattern le plus fréquent.
+- Pour ce short : `providers` = `[{"network":"tiktok"},{"network":"youtube"}]`.
+- Pour tous les autres : `providers` = `[{"network":"tiktok"}]`, sans `youtubeData`.
+- Avant de choisir, vérifier dans Metricool qu'aucun post YouTube n'est déjà programmé ce jour-là. S'il y en a un, aucun short du jour ne va sur YouTube.
+
 **Texte de chaque post**
 - Le hook, puis 3 à 5 lignes utiles.
 - La source officielle en clair.
