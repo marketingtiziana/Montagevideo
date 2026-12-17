@@ -59,6 +59,6 @@ limit 40;
   - Le beige #E7E4DD n'est pas l'accent de ces vidéos. Il ne sert que là où il a été demandé explicitement (décor, style de la référence N4IfJNCw0mo).
 - **Typo :** Inter seule, Black 900 pour les titres.
 - **Formes et texte :** coins arrondis, pas de texte contouré, pas de tiret long à l'écran.
-- **Images :** apparition en fondu, jamais de bord dur.
+- **Images :** apparition en fondu, jamais de bord dur. Photos et vidéos réelles en couleurs naturelles, jamais de filtre mauve ou violet (consigne de Tiziana du 17/12/2026).
 - **Logo :** le logo officiel uniquement.
 - **Zone de sécurité 9:16 :** rien dans les 250 px du haut ni dans les 350 px du bas.
