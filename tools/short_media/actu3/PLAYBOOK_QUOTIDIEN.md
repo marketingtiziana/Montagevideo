@@ -85,8 +85,9 @@ Ce fichier décrit, pas à pas, ce que fait chaque exécution automatique. Les c
 
 **Rythme de publication (consigne de Tiziana du 17/12/2026) :** on crée 10 shorts par jour, mais on n'en publie que **2 par jour**, un à **08:00** et un à **18:00** (Europe/Madrid). Les shorts du jour vont dans une file d'attente :
 1. Lister avec `getScheduledPosts` les posts déjà programmés sur les marques 8375886 et 5046173, du lendemain jusqu'à 60 jours.
-2. Repérer les créneaux libres (08:00 et 18:00) à partir du lendemain.
-3. Remplir les 10 premiers créneaux libres dans l'ordre, en commençant par les meilleurs shorts.
+2. Compter, jour par jour, **tous** les posts vidéo déjà programmés sur les deux marques, y compris ceux qui ne viennent pas de cette routine : reels, TikTok, YouTube, vidéos LinkedIn. Les carrousels, stories et posts texte ne comptent pas. **Jamais plus de 2 shorts vidéo par jour au total** : un jour qui en a déjà 2 est plein, même s'ils sont à d'autres heures.
+3. Repérer les créneaux libres (08:00 et 18:00) à partir du lendemain, sur les jours qui ne sont pas pleins.
+4. Remplir les premiers créneaux libres dans l'ordre, en commençant par les meilleurs shorts. Les shorts du jour s'ajoutent en file d'attente après ceux des jours précédents.
 
 Chaque short donne **deux** appels de programmation, un par marque (voir plus bas).
 
@@ -103,7 +104,7 @@ Chaque short donne **deux** appels de programmation, un par marque (voir plus ba
 - `youtubeData` : `{"type":"short","title":"<hook ≤ 100 caractères>","privacy":"public","madeForKids":false,"category":"EDUCATION"}`
 
 **YouTube : 1 seul short par jour (consigne de Tiziana du 17/12/2026).**
-- YouTube ne prend qu'un short par jour de publication : celui de **08:00**.
+- YouTube ne prend qu'un short par jour de publication : celui de **08:00**, et aucun si un post YouTube est déjà programmé ce jour-là.
 - Pour ce short : `providers` = `[{"network":"tiktok"},{"network":"youtube"}]`.
 - Pour le short de 18:00 : `providers` = `[{"network":"tiktok"}]`, sans `youtubeData`.
 - Avant de programmer, vérifier dans Metricool qu'aucun post YouTube n'est déjà programmé ce jour-là. S'il y en a un, on ne met YouTube sur aucun autre post de la journée.
