@@ -1,0 +1,106 @@
+# Métadonnées des 10 shorts actu du 18/12/2026 : hook, trace FynoBrain, sources officielles,
+# crédits photo et texte du post Metricool. Écrit output/short_quotidien/2026-12-18/<clé>_SCRIPT_ET_SOURCES.md
+# et posts6.json. Usage : python3 shorts6.py
+import json,os,sys
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../..')
+OUT=os.path.join(R,'output/short_quotidien/2026-12-18'); os.makedirs(OUT,exist_ok=True)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tts6.py')).read().split('ST=dict')[0].replace('D=sys.argv[1]',''))
+LU='lues le 18/12/2026'
+M={
+'cesop':dict(hook="Tu encaisses des paiements venus d'autres pays de l'UE ? Au-delà de 25 par trimestre, le fisc reçoit tes données",
+ yt="Paiements venus de l'UE : au-delà de 25 par trimestre, le fisc reçoit tes données",
+ trace="banque_et_paiements (439 occurrences, 1er thème des appels) et peur_du_controle (77). daily_ideas : « les plateformes de paiement transmettent tes ventes au fisc » (idée récurrente, 11/12 au 17/12).",
+ src=[("Commission européenne, CESOP : en place depuis le 1er janvier 2024, plus de 25 paiements transfrontaliers par trimestre, partage via Eurofisc","https://taxation-customs.ec.europa.eu/taxation/vat/fight-against-vat-fraud/tackling-vat-fraud-e-commerce-cesop_en"),
+      ("Commission européenne, lignes directrices CESOP (art. 243d de la directive TVA) : nom, IBAN, montant, date et heure ; conservation 5 ans dans CESOP","https://taxation-customs.ec.europa.eu/system/files/2023-11/Guidelines%20for%20reporting_V1.1_23.11.23.pdf"),
+      ("DGFiP, cahier des charges CESOP v1.90 : plus de 25 paiements transfrontaliers par trimestre civil, transmission avant la fin du mois suivant","https://www.impots.gouv.fr/sites/default/files/media/1_metier/5_international/cesop/cahier-des-charges-cesop---v.1.90.pdf")],
+ photos="Pexels (kaboompics, MetaX Studios, Nataliya Vaitkevich). Carte : Natural Earth.",
+ body="Depuis le 1er janvier 2024, les banques et prestataires de paiement de l'UE alimentent un fichier européen : CESOP.\n• Qui est concerné : tout bénéficiaire de plus de 25 paiements transfrontaliers (venant d'un autre pays de l'UE) sur un trimestre.\n• Ce qui remonte : nom, IBAN, montant, date et heure de chaque paiement.\n• Transmission chaque trimestre, conservation 5 ans dans la base européenne, partage entre experts antifraude via Eurofisc.\n\nDéclare tes ventes là où elles doivent l'être.",
+ srcline="Sources : Commission européenne (CESOP) ; impots.gouv (cahier des charges CESOP).",tags="#banque #fiscalite #TVA #entrepreneur #fynovates"),
+'dac7':dict(hook="Tu vends sur une plateforme en ligne ? Dès 30 ventes ou plus de 2 000 €, le fisc est prévenu",
+ yt="Vendre sur une plateforme : dès 30 ventes ou 2 000 €, le fisc est prévenu",
+ trace="peur_du_controle (77 occurrences) ; daily_ideas : « les plateformes transmettent tes ventes au fisc, fin de l'illusion du pas traçable » (01/12, 11/12, 12/12, 17/12).",
+ src=[("impots.gouv, transfert d'informations DAC7 : art. 1649 ter A à 1649 ter E du CGI, opérations depuis le 1er janvier 2023, première déclaration en 2024","https://www.impots.gouv.fr/transfert-dinformations-en-application-des-dispositifs-dpi-dac7-plateformes-deconomie-collaborative"),
+      ("BOFiP BOI-INT-AEA-30-10 : exclusion des vendeurs de biens à moins de 30 ventes pour 2 000 € ou moins","https://bofip.impots.gouv.fr/bofip/13729-PGP.html/identifiant=BOI-INT-AEA-30-10-20230111"),
+      ("BOFiP BOI-INT-AEA-30-30-10 : déclaration à la DGFiP au plus tard le 31 janvier","https://bofip.impots.gouv.fr/bofip/13764-PGP.html/identifiant=BOI-INT-AEA-30-30-10-20230111"),
+      ("impots.gouv, revenus des plateformes : récapitulatif annuel adressé au vendeur avant le 31 janvier","https://www.impots.gouv.fr/revenus-de-plateformes-collaboratives-0")],
+ photos="Pexels (Polina Tankilevitch, Mikhail Nilov, Tima Miroshnichenko). Carte : Natural Earth.",
+ body="Depuis les opérations de 2023, les plateformes en ligne déclarent les revenus de leurs vendeurs à l'administration fiscale (règle européenne DAC7, art. 1649 ter A et suivants du CGI).\n• Exception pour les ventes de biens : moins de 30 ventes ET 2 000 € maximum sur l'année.\n• Transmission au fisc avant le 31 janvier.\n• Tu reçois aussi un récapitulatif : nombre d'opérations et montant perçu.\n\nDéclaré ne veut pas dire imposable. Compare chaque récapitulatif à ta déclaration.",
+ srcline="Sources : impots.gouv ; BOFiP (BOI-INT-AEA-30).",tags="#ecommerce #fiscalite #impots #entrepreneur #fynovates"),
+'oss':dict(hook="Tu vends en ligne à des particuliers dans l'UE ? Au-delà de 10 000 €, c'est la TVA de leur pays",
+ yt="Ventes en ligne dans l'UE : au-delà de 10 000 €, la TVA du pays du client",
+ trace="tva (62 occurrences) : douleur « la TVA territoriale dans le pays du client écrase une marge e-commerce déjà serrée » (08/12), « un comptable qui met la mauvaise TVA pendant des années » (23/11).",
+ src=[("BOFiP BOI-TVA-CHAMP-20-20-30 : seuil de 10 000 € HT, régime depuis le 1er juillet 2021","https://bofip.impots.gouv.fr/bofip/13159-PGP.html/identifiant=BOI-TVA-CHAMP-20-20-30-20240724"),
+      ("impots.gouv, « Suis-je concerné ? » : au-delà, TVA de l'État membre de l'acquéreur","https://www.impots.gouv.fr/professionnel/suis-je-concerne-0"),
+      ("impots.gouv, « Je déclare et je paie » : déclaration OSS trimestrielle, avant la fin du mois suivant le trimestre","https://www.impots.gouv.fr/professionnel/je-declare-et-je-paie-0")],
+ photos="Pexels (Leeloo The First, Tima Miroshnichenko, Willfried Wende). Carte : Natural Earth.",
+ body="Depuis le 1er juillet 2021, un seuil unique s'applique à toute l'UE pour les ventes à distance à des particuliers :\n• 10 000 € HT par an, toutes tes ventes vers les autres pays de l'UE additionnées ;\n• au-delà, chaque vente est taxée à la TVA du pays où vit ton client ;\n• le guichet unique OSS évite de t'immatriculer dans chaque pays : une déclaration par trimestre, avant la fin du mois suivant.\n\nAdditionne tes ventes vers l'UE, pays par pays, avant la fin de l'année.",
+ srcline="Sources : BOFiP (BOI-TVA-CHAMP-20-20-30) ; impots.gouv.",tags="#TVA #ecommerce #entrepreneur #fiscalite #fynovates"),
+'b123':dict(hook="Tu vis en France avec une société à l'étranger ? Ses bénéfices peuvent être taxés chez toi",
+ yt="Société à l'étranger, domicile en France : ses bénéfices taxés chez toi",
+ trace="residence_fiscale (233 occurrences, 2e thème) : objections « croire qu'une société à l'étranger suffit alors qu'on reste résident fiscal en France » (17/12, 08/12), « société US suffit » (19/11). Sujet n° 1 de daily_ideas.",
+ src=[("BOFiP BOI-RPPM-RCM-10-30-20-10 : art. 123 bis CGI, 10 % au moins, régime fiscal privilégié (impôt inférieur de 40 % ou plus), actif principalement financier, revenu de capitaux mobiliers, exception UE sauf montage artificiel","https://bofip.impots.gouv.fr/bofip/3757-PGP.html/identifiant=BOI-RPPM-RCM-10-30-20-10-20230606"),
+      ("BOFiP BOI-CF-PGR-10-50 : délai de reprise porté à 10 ans en cas de manquement aux obligations de l'art. 123 bis (art. L. 169 LPF)","https://bofip.impots.gouv.fr/bofip/1479-PGP.html")],
+ photos="Pexels (Vincent Rivaud, Leeloo The First, Rockwell branding agency). Carte : Natural Earth.",
+ body="L'article 123 bis du CGI vise les personnes domiciliées en France qui détiennent au moins 10 % d'une structure à l'étranger :\n• soumise à un régime fiscal privilégié (impôt inférieur d'au moins 40 % à l'impôt français) ;\n• avec un actif surtout financier.\n\nSes bénéfices sont alors imposés en France comme des revenus de capitaux mobiliers. Dans l'UE, il ne s'applique en principe pas, sauf montage artificiel. Et en cas d'oubli déclaratif, le fisc peut remonter 10 ans en arrière.\n\nUne société à l'étranger ne change pas l'endroit où tu vis.",
+ srcline="Source : BOFiP (BOI-RPPM-RCM-10-30-20-10 ; BOI-CF-PGR-10-50).",tags="#residencefiscale #fiscalite #societe #entrepreneur #fynovates"),
+'pfu':dict(hook="Tu te verses des dividendes ? Depuis 2026, la flat tax est passée à 31,4 %",
+ yt="Dividendes : depuis 2026, la flat tax est passée à 31,4 %",
+ trace="remuneration_dirigeant (43 occurrences) : douleurs « ne jamais toucher l'argent de sa société par peur d'être taxé à fond » (15/12), « ne se verser que des dividendes taxés » (03/12).",
+ src=[("service-public.gouv.fr F2329 : prélèvements sociaux 18,6 % sur les revenus de placement 2026 (LFSS 2026, art. 12), 17,2 % maintenu pour assurance vie, PEL, revenus fonciers ; flat tax à 31,4 %","https://www.service-public.gouv.fr/particuliers/vosdroits/F2329"),
+      ("service-public.gouv.fr F34913 : PFU = 12,8 % + prélèvements sociaux ; option barème avec abattement de 40 %, globale pour tous les revenus mobiliers","https://www.service-public.gouv.fr/particuliers/vosdroits/F34913")],
+ photos="Pexels (Jakub Zerdzicki, Tara Winstead).",
+ body="La LFSS 2026 a relevé la CSG sur les revenus de placement :\n• prélèvements sociaux : de 17,2 % à 18,6 % ;\n• avec 12,8 % d'impôt, la flat tax passe à 31,4 % pour les dividendes perçus depuis le 1er janvier 2026 ;\n• assurance vie, PEL et revenus fonciers restent à 17,2 % de prélèvements sociaux.\n\nL'alternative : le barème, avec un abattement de 40 % sur les dividendes. Mais l'option vaut pour tous tes revenus de placement de l'année.\n\nAvant ton prochain versement, fais les deux calculs.",
+ srcline="Source : service-public.gouv.fr (F2329, F34913).",tags="#dividendes #flattax #fiscalite #entrepreneur #fynovates"),
+'regul':dict(hook="Tu as oublié de déclarer des revenus ? Corrige avant le fisc : intérêts de retard divisés par 2",
+ yt="Revenus oubliés : corrige avant le fisc, tes intérêts de retard divisés par 2",
+ trace="mise_en_conformite (58 occurrences) et peur_du_controle (77) ; daily_ideas : « la peur de régulariser après des années sans déclarer » (01/12, 17/12).",
+ src=[("impots.gouv : intérêt de retard de 0,2 % par mois, soit 2,40 % par an","https://www.impots.gouv.fr/professionnel/questions/quelles-sont-les-consequences-si-je-ne-respecte-pas-mes-obligations"),
+      ("BOFiP BOI-CF-INF-10-10-20 : réduction de moitié de l'intérêt de retard en cas de déclaration rectificative spontanée de bonne foi (art. 1727 V CGI) ; 30 % en cours de contrôle (L. 62 LPF)","https://bofip.impots.gouv.fr/bofip/1458-PGP.html"),
+      ("BOFiP BOI-CF-INF-10-20-20 : majorations de 40 % (manquement délibéré) et 80 % (manœuvres frauduleuses), art. 1729 CGI","https://bofip.impots.gouv.fr/bofip/2592-PGP.html")],
+ photos="Pexels (Dhimas Aditya, Leeloo The First, Tima Miroshnichenko).",
+ body="Un impôt payé en retard coûte 0,2 % par mois (2,4 % par an). Mais :\n• déclaration rectificative spontanée, de bonne foi, avec paiement des droits : intérêts réduits de moitié ;\n• régularisation pendant un contrôle : réduction de 30 % seulement ;\n• manquement délibéré : 40 % de majoration ; manœuvres frauduleuses : 80 %.\n\nFais le point sur tes déclarations avant que quelqu'un d'autre le fasse.",
+ srcline="Sources : impots.gouv ; BOFiP (BOI-CF-INF-10-10-20, BOI-CF-INF-10-20-20).",tags="#impots #fiscalite #controlefiscal #entrepreneur #fynovates"),
+'ita':dict(hook="Tu passes plus de la moitié de l'année en Italie ? Tu y es résident fiscal, même sans le vouloir",
+ yt="Plus de la moitié de l'année en Italie : tu y es résident fiscal",
+ trace="manual_feedback : reel « La règle des 183 jours : le cauchemar du Français en Italie » (28 500 vues, format validé). residence_fiscale (233) : déclic « comprendre la règle des 183 jours » (20/11).",
+ src=[("Normattiva, D.Lgs. 209/2023, art. 1 (art. 2 TUIR) : majeure partie de la période d'imposition, fractions de jour, domicile = relations personnelles et familiales ; applicable depuis le 1er janvier 2024","https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-12-27;209~art1"),
+      ("Agenzia delle Entrate, règles générales : au moins 183 jours (184 les années bissextiles) ; présomption liée à l'inscription à l'anagrafe","https://www.agenziaentrate.gov.it/portale/regole-generali-per-persone-fisiche1")],
+ photos="Pexels (Atlantic Ambience, Ozan Tabakoğlu, Saya Omar). Carte : Natural Earth.",
+ body="Depuis 2024, tu es résident fiscal italien si, pendant la majeure partie de l'année, une seule de ces conditions est remplie :\n• résidence au sens civil ;\n• domicile, c'est-à-dire le lieu de tes relations personnelles et familiales ;\n• simple présence physique en Italie.\n\nConcrètement : 183 jours (184 les années bissextiles), fractions de journée comprises. Et l'inscription à l'anagrafe fait présumer la résidence, jusqu'à preuve du contraire.\n\nCompte tes jours de présence avant la fin de l'année.",
+ srcline="Sources : Normattiva (D.Lgs. 209/2023) ; Agenzia delle Entrate.",tags="#italie #residencefiscale #fiscalite #vivreenitalie #fynovates"),
+'ita300':dict(hook="Tu veux t'installer en Italie avec le forfait fiscal ? Depuis 2026, c'est 300 000 € par an",
+ yt="Italie : le forfait fiscal des nouveaux résidents passe à 300 000 € par an",
+ trace="choix_du_pays (105 occurrences) : déclics « un pays attractif aujourd'hui peut durcir ses règles du jour au lendemain » (16/11), « on choisit un pays pour sa vie réelle, pas seulement pour sa fiscalité » (03/12).",
+ src=[("Normattiva, loi 30/12/2025 n. 199, art. 1 c. 25 : 200 000 € remplacés par 300 000 € (50 000 € par membre de la famille), pour les transferts de résidence à partir du 1/1/2026","https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199~art1-com25"),
+      ("Agenzia delle Entrate, option nouveaux résidents (art. 24-bis TUIR) : 100 000 € jusqu'au 10/08/2024, puis 200 000 € ; 15 ans ; non-résident 9 des 10 années précédentes","https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/opzione-per-i-neo-residenti/infogen-opzionale-neo-residenti")],
+ photos="Pexels (Andriy Turko, Saya Omar, Leeloo The First). Carte : Natural Earth.",
+ body="Le forfait des nouveaux résidents remplace l'impôt italien sur tes revenus de l'étranger par un montant fixe :\n• 100 000 € au départ, 200 000 € pour les arrivées après le 10 août 2024 ;\n• 300 000 € depuis la loi de finances 2026, plus 50 000 € par membre de la famille ;\n• condition : ne pas avoir été résident italien au moins 9 des 10 années précédentes ;\n• 15 ans au maximum.\n\nAvant de choisir un pays pour un régime, vérifie le montant de l'année de ton arrivée.",
+ srcline="Sources : Normattiva (loi 199/2025) ; Agenzia delle Entrate.",tags="#italie #fiscalite #flattax #vivreenitalie #fynovates"),
+'dxbres':dict(hook="Tu pars vivre à Dubaï ? Pour y être résident fiscal : 183 jours, ou 90 avec conditions",
+ yt="Résident fiscal à Dubaï : 183 jours, ou 90 avec conditions",
+ trace="daily_ideas : « le piège du départ à Dubaï juste avant la déclaration » (07/11, 16/11, 24/11). choix_du_pays (105) : déclic « un pays où on passe 15 jours par an se fait contester facilement » (04/12).",
+ src=[("FTA des EAU, Cabinet Decision n° 85 de 2022, art. 4 : résidence principale et centre des intérêts, ou 183 jours sur 12 mois, ou 90 jours avec permis de résidence et logement permanent ou emploi","https://tax.gov.ae/Datafolder/Files/Legislation/Corporate%20Tax/Cabinet%20Decision%2085%20of%202022%20-%20For%20publishing.pdf"),
+      ("FTA des EAU, certificat de résidence fiscale","https://tax.gov.ae/en/services/issuance.of.tax.certificates.aspx"),
+      ("BOFiP BOI-IR-CHAMP-10 : critères français du domicile fiscal (foyer, activité, intérêts économiques), art. 4 B CGI","https://bofip.impots.gouv.fr/bofip/1911-PGP.html/identifiant=BOI-IR-CHAMP-10-20160728")],
+ photos="Pexels (Hanna Kapusenko, Christy Chacko, Rashed Monir). Carte : Natural Earth.",
+ body="Les Émirats ont fixé leurs critères de résidence fiscale en 2022 (Cabinet Decision n° 85). Tu es résident si :\n1. ta résidence principale et le centre de tes intérêts sont aux Émirats ;\n2. ou tu y passes 183 jours sur 12 mois consécutifs ;\n3. ou 90 jours, avec un permis de résidence, et un logement permanent ou un emploi sur place.\n\nC'est la base du certificat de résidence fiscale. Mais la France applique toujours ses propres critères : foyer, activité, intérêts économiques.\n\nGarde la preuve de chaque jour passé sur place.",
+ srcline="Sources : Federal Tax Authority des EAU (tax.gov.ae) ; BOFiP (BOI-IR-CHAMP-10).",tags="#dubai #residencefiscale #fiscalite #entrepreneur #fynovates"),
+'grc':dict(hook="Tu vises la Grèce ? Un forfait de 100 000 € par an peut remplacer l'impôt sur tes revenus étrangers",
+ yt="Grèce : un forfait de 100 000 € par an sur tes revenus étrangers",
+ trace="choix_du_pays (105 occurrences) : déclic « comprendre pourquoi un pays transparent avec la France change tout » (08/12) ; objection « structure à la mode parce que tout le monde en parle » (2).",
+ src=[("Ministère grec du Développement, texte de l'art. 5A du code de l'impôt sur le revenu (loi 4172/2013) : 100 000 € par an, 20 000 € par proche, non-résident 7 des 8 années précédentes, investissement de 500 000 € dans les 3 ans, 15 ans","https://ependyseis.mindev.gov.gr/uploads/photos/arthro-5a.pdf")],
+ photos="Pexels (Wendy Wei, Lexi Lauwers, Marios Potsis). Carte : Natural Earth.",
+ body="L'article 5A du code grec de l'impôt sur le revenu propose un forfait aux nouveaux résidents :\n• 100 000 € par an, quel que soit le niveau de tes revenus étrangers ;\n• 20 000 € de plus par proche ajouté ;\n• condition : ne pas avoir été résident fiscal grec 7 des 8 années précédentes ;\n• investir au moins 500 000 € en Grèce dans les 3 ans, sauf cas particulier ;\n• 15 ans au maximum.\n\nUn forfait, ce n'est pas zéro impôt. Fais le calcul sur tes vrais revenus.",
+ srcline="Source : ministère grec du Développement (art. 5A, loi 4172/2013).",tags="#grece #fiscalite #vivreengrece #francaisdeletranger #fynovates"),
+}
+posts={}
+for k,m in M.items():
+    hk=m['hook']; pt=f"🔴 {hk}.\n\n{m['body']}\n\n{m['srcline']}\nPhotos : {m['photos']}\n\n{m['tags']}"
+    posts[k]=dict(text=pt,tiktok_title=hk,yt_title=m['yt'][:100])
+    md=[f"# Short actu « {k} » (18/12/2026)","",f"**Hook à l'écran :** 🔴🇫🇷 | {hk}","","## Voix (une ligne = un plan)",""]
+    md+= [f"{i+1}. {l}" for i,l in enumerate(S[k])]
+    md+=["","## Trace FynoBrain","",m['trace'],"","## Sources officielles ("+LU+")",""]+[f"- {t} : {u}" for t,u in m['src']]
+    md+=["","## Crédits","",f"Photos : {m['photos']} Voix off générée par IA (ElevenLabs).","","## Texte du post","","```",pt,"```",""]
+    open(f"{OUT}/{k}_SCRIPT_ET_SOURCES.md","w").write('\n'.join(md))
+json.dump(posts,open(f"{OUT}/posts6.json","w"),ensure_ascii=False,indent=1)
+print('ok',len(posts))
