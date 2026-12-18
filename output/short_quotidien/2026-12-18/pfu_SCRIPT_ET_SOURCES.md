@@ -25,7 +25,7 @@ remuneration_dirigeant (43 occurrences) : douleurs « ne jamais toucher l'argent
 
 ## Crédits
 
-Photos : Pexels (Jakub Zerdzicki, Tara Winstead). Voix off générée par IA (ElevenLabs).
+Photos : Pexels (Jakub Zerdzicki, Tara Winstead). Carte : Natural Earth. Voix off générée par IA (ElevenLabs).
 
 ## Texte du post
 
@@ -42,7 +42,7 @@ L'alternative : le barème, avec un abattement de 40 % sur les dividendes. Mais 
 Avant ton prochain versement, fais les deux calculs.
 
 Source : service-public.gouv.fr (F2329, F34913).
-Photos : Pexels (Jakub Zerdzicki, Tara Winstead).
+Photos : Pexels (Jakub Zerdzicki, Tara Winstead). Carte : Natural Earth.
 
 #dividendes #flattax #fiscalite #entrepreneur #fynovates
 ```

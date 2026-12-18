@@ -48,7 +48,7 @@ M={
  trace="remuneration_dirigeant (43 occurrences) : douleurs « ne jamais toucher l'argent de sa société par peur d'être taxé à fond » (15/12), « ne se verser que des dividendes taxés » (03/12).",
  src=[("service-public.gouv.fr F2329 : prélèvements sociaux 18,6 % sur les revenus de placement 2026 (LFSS 2026, art. 12), 17,2 % maintenu pour assurance vie, PEL, revenus fonciers ; flat tax à 31,4 %","https://www.service-public.gouv.fr/particuliers/vosdroits/F2329"),
       ("service-public.gouv.fr F34913 : PFU = 12,8 % + prélèvements sociaux ; option barème avec abattement de 40 %, globale pour tous les revenus mobiliers","https://www.service-public.gouv.fr/particuliers/vosdroits/F34913")],
- photos="Pexels (Jakub Zerdzicki, Tara Winstead).",
+ photos="Pexels (Jakub Zerdzicki, Tara Winstead). Carte : Natural Earth.",
  body="La LFSS 2026 a relevé la CSG sur les revenus de placement :\n• prélèvements sociaux : de 17,2 % à 18,6 % ;\n• avec 12,8 % d'impôt, la flat tax passe à 31,4 % pour les dividendes perçus depuis le 1er janvier 2026 ;\n• assurance vie, PEL et revenus fonciers restent à 17,2 % de prélèvements sociaux.\n\nL'alternative : le barème, avec un abattement de 40 % sur les dividendes. Mais l'option vaut pour tous tes revenus de placement de l'année.\n\nAvant ton prochain versement, fais les deux calculs.",
  srcline="Source : service-public.gouv.fr (F2329, F34913).",tags="#dividendes #flattax #fiscalite #entrepreneur #fynovates"),
 'regul':dict(hook="Tu as oublié de déclarer des revenus ? Corrige avant le fisc : intérêts de retard divisés par 2",
