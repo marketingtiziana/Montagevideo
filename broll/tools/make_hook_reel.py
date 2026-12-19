@@ -93,7 +93,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src"); ap.add_argument("--start", type=float, default=0)
     ap.add_argument("--dur", type=float, default=9); ap.add_argument("--hook", required=True)
-    ap.add_argument("--cta", default="(la suite en description)")
+    ap.add_argument("--cta", default="")
     ap.add_argument("--style", default="serif_yellow", choices=STYLES)
     ap.add_argument("--pos", default="middle", choices=["top", "middle", "bottom"])
     ap.add_argument("--music"); ap.add_argument("--music-start", type=float, default=0)
