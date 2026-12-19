@@ -20,6 +20,7 @@ SANS_I = "/usr/share/fonts/opentype/inter/Inter-MediumItalic.otf"
 
 # font, taille, interligne, couleur, compression horizontale, ombre, police CTA
 STYLES = {
+    "minimal":      dict(font=SANS_B, size=54, lh=70, color=(255, 255, 255), squeeze=1.0, shadow=0.55, cta_font=SANS_I),
     "serif_yellow": dict(font=SERIF, size=128, lh=112, color=(246, 238, 186), squeeze=0.86, shadow=0.75, cta_font=SERIF_I),
     "serif_white":  dict(font=SERIF, size=118, lh=106, color=(255, 255, 255), squeeze=0.88, shadow=0.7, cta_font=SERIF_I),
     "italic_white": dict(font=SERIF_I, size=92, lh=96, color=(255, 255, 255), squeeze=1.0, shadow=0.6, cta_font=SERIF_I),
@@ -94,7 +95,7 @@ def main():
     ap.add_argument("src"); ap.add_argument("--start", type=float, default=0)
     ap.add_argument("--dur", type=float, default=9); ap.add_argument("--hook", required=True)
     ap.add_argument("--cta", default="")
-    ap.add_argument("--style", default="serif_yellow", choices=STYLES)
+    ap.add_argument("--style", default="minimal", choices=STYLES)
     ap.add_argument("--pos", default="middle", choices=["top", "middle", "bottom"])
     ap.add_argument("--music"); ap.add_argument("--music-start", type=float, default=0)
     ap.add_argument("--out", required=True)
