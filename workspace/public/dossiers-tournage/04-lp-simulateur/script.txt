@@ -1,0 +1,66 @@
+4 · LP SIMULATEUR
+
+Durée cible : 3 min 30
+Utilisée sur : landing Simulateur, bloc « Tu te reconnais ici ? » sous l'outil
+Objectif : expliquer que l'écart vient de la structure et pas du chiffre d'affaires, donner les 3 leviers, et pousser à valider l'estimation pendant un appel.
+
+À la fin, ton tableau doit ressembler à tableau.png (dans ce dossier).
+
+────────────────────────────────────────────────────────────
+0:00 à 0:20 · Accroche · face caméra
+
+À DIRE :
+« Tu ne paies pas trop d'impôts parce que tu gagnes trop. Tu paies trop parce que ta structure n'est plus adaptée à ce que tu gagnes. »
+
+CE QU'ON ATTEND DE TOI :
+  · Mot pour mot. Pause entre les deux phrases.
+
+────────────────────────────────────────────────────────────
+0:20 à 0:50 · Tension · plein écran tableau
+
+À DIRE :
+« Prenons un exemple : 100 000 euros de chiffre d'affaires. La plupart des entrepreneurs ont choisi leur statut au lancement, quand ils faisaient le quart de ça. Et ils ne l'ont jamais réévalué. »
+
+CE QU'ON ATTEND DE TOI :
+  · En haut : un cadre « 100 000 € de chiffre d'affaires ».
+
+────────────────────────────────────────────────────────────
+0:50 à 1:40 · Explication 1 : deux résultats · plein écran tableau
+
+À DIRE :
+« Avec le même chiffre, voilà ce qu'il te reste avec ta structure actuelle. Et voilà ce qu'il pourrait te rester avec une structure adaptée. Je ne te donne pas de chiffre exact, parce qu'il dépend de toi. Mais l'écart, lui, est bien réel. »
+
+CE QU'ON ATTEND DE TOI :
+  · Deux barres horizontales : la première courte en rouge, la seconde plus longue en or.
+  · Dis bien « je ne te donne pas de chiffre exact » : c'est ce qui rend la vidéo crédible.
+
+────────────────────────────────────────────────────────────
+1:40 à 2:30 · Explication 2 : les 3 leviers · plein écran tableau
+
+À DIRE :
+« Trois leviers font cet écart. Ton statut. Ta rémunération : salaire, dividendes, ou les deux. Et ta résidence fiscale. On ne joue jamais sur un seul levier. C'est l'équilibre des trois qui compte. »
+
+CE QU'ON ATTEND DE TOI :
+  · Trois curseurs côte à côte, un par levier.
+
+────────────────────────────────────────────────────────────
+2:30 à 3:00 · Explication 3 : ce que l'outil ne voit pas · plein écran tableau
+
+À DIRE :
+« Et le simulateur ne voit pas tout. Ta situation familiale, tes charges réelles, ton patrimoine, les conventions entre pays. Ça, on le regarde ensemble. »
+
+CE QU'ON ATTEND DE TOI :
+  · Un grand point d'interrogation, et quatre étiquettes autour.
+
+────────────────────────────────────────────────────────────
+3:00 à 3:30 · Appel à l'action · face caméra, tableau complet en fond
+
+À DIRE :
+« Le chiffre que tu viens de voir est une estimation. Pour le transformer en vrai plan, valide-le avec nous en 30 minutes. C'est gratuit, et tu repars avec tes prochaines étapes. Le bouton est juste en dessous. »
+
+CE QU'ON ATTEND DE TOI :
+  · Regard caméra, pointe vers le bas.
+
+════════════════════════════════════════════════════════════
+À VÉRIFIER AVANT DE TOURNER
+  · Les taux moyens utilisés par le simulateur, pour que ton discours colle aux résultats affichés.

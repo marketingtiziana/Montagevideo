@@ -1,0 +1,53 @@
+/* Plaquette A4 paysage — 8 DA de feed dans la palette Fynovates */
+;(function () {
+  const D = window.DAS2, CR = window.CRITERIA
+  const NV = '#0D082E', BE = '#E7E4DD', SA = '#D4B98C', WH = '#FFFFFF', GP = '#F1F1F3'
+  const FT = { K: 'Cormorant Garamond · Inter · Allura (signature)', L: 'Cormorant Garamond 600 · Inter', M: 'Instrument Serif · Inter · Allura (annotations)', N: 'Inter 800 / 500', O: 'Fraunces 300 · Inter', P: 'Bebas Neue · Instrument Serif · Inter', Q: 'Cormorant Garamond italique · Inter', R: 'Fraunces · Inter' }
+  const PL = { K: [['Blanc papier', WH], ['Bleu nuit', NV], ['Beige surligneur', BE]], L: [['Bleu nuit', NV], ['Sable doré', SA], ['Beige', BE], ['Blanc', WH]], M: [['Bleu nuit', NV], ['Papier', '#F6F3EC'], ['Beige onglet', BE], ['Sable annotation', SA]], N: [['Gris perle', GP], ['Bleu nuit', NV], ['Sable', SA], ['Blanc', WH]], O: [['Nuit profonde', '#07051C'], ['Bleu nuit', NV], ['Beige bandeau', BE], ['Sable', SA]], P: [['Blanc', WH], ['Bleu nuit', NV], ['Sable actif', SA], ['Beige', BE]], Q: [['Lin', BE], ['Passe-partout', WH], ['Bleu nuit', NV], ['Sable filet', SA]], R: [['Gris papier', GP], ['Bleu nuit', NV], ['Sable', SA], ['Violet gris', '#6B6890']] }
+  D.forEach((d) => { d.fonts = FT[d.id]; d.pal = PL[d.id] })
+  const fr = (t) => t.replace(/ ([?:!;»])/g, ' $1').replace(/« /g, '« ')
+  const pages = [], toc = []
+  const page = (inner, o = {}) => {
+    const n = pages.length + 1
+    if (o.toc) toc.push({ n, t: o.toc })
+    const foot = o.nofoot ? '' : `<div class="foot" style="${o.fc ? 'color:' + o.fc : ''}"><span>Tiziana Caci · 8 DA de feed · palette Fynovates</span><span>${o.label ? o.label + ' · ' : ''}${String(n).padStart(2, '0')}</span></div>`
+    pages.push(`<section class="page" style="${o.style || ''}">${fr(inner)}${foot}</section>`)
+  }
+  const F = (d, p) => `../propositions-fynovates/${d.id}-${d.slug}/${p}`
+  const P = (d, i) => F(d, `post-${String(i + 1).padStart(2, '0')}.jpg`)
+  const im = (src, css = '', cls = 'r') => `<img class="${cls}" src="${src}" style="${css}">`
+  const cell = (d, i, css = '') => `<div style="aspect-ratio:3/4;overflow:hidden;${css}"><img src="${P(d, i)}" style="width:100%;${i === 2 ? 'margin-top:-22%' : ''}"></div>`
+  const grid12 = (d, gap = 1, c = 3) => `<div class="grid" style="grid-template-columns:repeat(${c},1fr);gap:${gap}mm">${Array.from({ length: 12 }, (_, i) => cell(d, i)).join('')}</div>`
+  const lbl = (d) => `<div style="font:600 7pt Manrope;letter-spacing:.14em;margin-top:1.6mm;color:#6b6b6b">${d.id} · ${d.name.toUpperCase()}</div>`
+
+  page(`<div style="position:absolute;inset:0;background:#F2F2F0"></div><div style="position:relative"><div class="kick">Personal branding · direction artistique</div><div style="font:500 50pt/.95 'Cormorant Garamond';margin-top:8mm;color:#111">Huit DA de feed,<br><i>bleu Fynovates, beige, blanc</i></div><p class="lead">Huit grammaires de feed nouvelles, pensées pour une dirigeante et personnalité publique des affaires internationales, toutes dans la palette du cabinet : bleu nuit, beige, blanc, sable doré.</p></div>
+    <div style="position:absolute;left:17mm;right:17mm;bottom:18mm;display:grid;grid-template-columns:repeat(8,1fr);gap:3mm">${D.map((d) => `<div>${im(P(d, 0), 'width:100%')}<div style="font:700 7pt Manrope;margin-top:1.5mm;color:#111">${d.id}</div></div>`).join('')}</div>`, { nofoot: true, style: 'color:#111' })
+  const tocIdx = pages.length
+  page('__TOC__')
+  page(`<div class="kick">Méthode</div><h1>Une palette, <i>huit grammaires</i></h1>
+    <div class="grid g2" style="margin-top:7mm;gap:12mm"><div><h3>La palette commune</h3><div style="display:flex;gap:3mm">${[['Bleu nuit', NV, 'Officielle Fynovates'], ['Beige', BE, 'Maquettes Fynovates (à valider)'], ['Blanc', WH, 'Officielle'], ['Gris perle', GP, 'Maquettes (à valider)'], ['Sable doré', SA, 'Accent proposé']].map(([n, c, u]) => `<div style="flex:1"><div class="r" style="height:20mm;background:${c};box-shadow:inset 0 0 0 .25mm rgba(0,0,0,.12)"></div><div style="font:600 8pt Manrope;margin-top:1.5mm">${n}</div><div style="font:500 7.4pt Manrope;color:#777">${c}</div><p style="font-size:7.2pt;color:#888">${u}</p></div>`).join('')}</div>
+    <h3 style="margin-top:6mm">Le registre visé</h3>${['Une dirigeante, pas une influenceuse : sobriété, méthode, autorité calme', 'Une personnalité publique : couverture, plateau, brief, prise de parole', 'Le monde des affaires et de la fiscalité internationale, sans cliché de richesse', 'Tiziana présente sur au moins un post sur deux'].map((x) => `<div class="card" style="margin-bottom:2mm"><p>${x}</p></div>`).join('')}</div>
+    <div><h3>Les 12 publications testées (même ordre partout)</h3><p style="font-size:8.6pt">${['Portrait', 'Réflexion', 'Reel', 'Au bureau', 'Carrousel', 'Coulisses', 'Prise de position', 'Spontané', 'Actualité', 'International', 'Réflexion sur photo', 'Portrait éditorial'].map((x, i) => `<b>${i + 1}</b> ${x}`).join(' · ')}</p>
+    <h3 style="margin-top:6mm">Les huit grammaires</h3>${D.map((d) => `<p style="font-size:8.6pt;margin-bottom:1.5mm"><b>${d.id} · ${d.name}</b> — ${d.family}</p>`).join('')}
+    <h3 style="margin-top:4mm">Textes</h3><p style="font-size:8.6pt">Expressions validées du playbook et actualité factures électroniques (impots.gouv.fr). Noms de formats et titres de « couverture » : propositions. Aucun chiffre inventé dans les schémas.</p></div></div>`, { toc: 'Méthode' })
+  for (const s of [0, 4]) page(`<div class="kick">Vue d’ensemble</div><h1>Les feeds ${s ? 'O à R' : 'K à N'}</h1><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:7mm;margin-top:5mm">${D.slice(s, s + 4).map((d) => `<div>${grid12(d, 0.6)}${lbl(d)}</div>`).join('')}</div>`, s ? {} : { toc: 'Vue d’ensemble des 10 feeds' })
+
+  for (const d of D) {
+    const sw = `<div style="display:flex;gap:2.5mm">${d.pal.map(([n, c]) => `<div style="flex:1"><div class="r" style="height:12mm;background:${c};box-shadow:inset 0 0 0 .25mm rgba(0,0,0,.12)"></div><div style="font:600 7.4pt Manrope;margin-top:1.2mm">${n}</div><div style="font:500 7pt Manrope;color:#888">${c}</div></div>`).join('')}</div>`
+    page(`<div style="display:grid;grid-template-columns:92mm 1fr;gap:9mm;height:100%"><div><div class="kick">Proposition ${d.id} · ${d.family}</div><h1 style="font-size:30pt">${d.name}</h1><p style="margin-top:4mm">${d.concept}</p>
+      <h3 style="margin-top:5mm">Palette</h3>${sw}<h3 style="margin-top:5mm">Typographies</h3><p style="font-size:8.6pt">${d.fonts}</p>
+      <div class="card" style="margin-top:5mm"><p><b>Forces.</b> ${d.strengths}</p><p style="margin-top:1.5mm"><b>Risques.</b> ${d.risks}</p></div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;align-content:start">${[1, 6, 11].map((i) => im(P(d, i), 'width:100%', 'r sh')).join('')}${[3, 4, 8].map((i) => im(P(d, i), 'width:100%', 'r sh')).join('')}</div></div>`, { toc: `${d.id} · ${d.name}`, label: d.id })
+    page(`<div style="display:grid;grid-template-columns:60mm 1fr 52mm;gap:8mm;align-items:start"><div>${im(F(d, 'profil-instagram.png'), 'width:60mm', '')}</div><div><div class="kick">Proposition ${d.id}</div><h1 style="font-size:24pt;margin-bottom:4mm">Le feed complet</h1>${grid12(d, 1.2, 4)}</div><div><h3>Couverture de Reel</h3>${im(P(d, 2), 'width:100%', 'r sh')}<h3 style="margin-top:4mm">Stories à la une</h3><div style="display:flex;gap:2mm">${[1, 2, 3].map((k) => im(F(d, `highlight-${k}.jpg`), 'width:14mm;border-radius:50%;box-shadow:0 0 0 .3mm #ccc', '')).join('')}</div></div></div>`, { label: d.id })
+  }
+
+  const col = (v) => (v >= 9 ? '#222' : v >= 8 ? '#666' : '#aaa')
+  page(`<div class="kick">Évaluation</div><h1>Notation des huit propositions</h1><table class="t" style="margin-top:4mm"><tr><th>Proposition</th>${CR.map((c) => `<th style="font-size:5.8pt">${c}</th>`).join('')}<th>Total</th></tr>${D.map((d) => `<tr><td><b>${d.id}</b> ${d.name}</td>${d.scores.map((v) => `<td style="text-align:center"><span style="display:inline-block;width:6mm;height:6mm;line-height:6mm;border-radius:50%;background:${col(v)};color:#fff;font-weight:700;font-size:7.4pt">${v}</span></td>`).join('')}<td style="text-align:center;font-weight:700">${d.scores.reduce((a, b) => a + b)}/80</td></tr>`).join('')}</table><p class="cap" style="margin-top:3mm">Appréciations créatives pour lancer la discussion, pas des mesures.</p>`, { toc: 'Notation' })
+  page(`<div class="kick">Recommandations</div><h1>Comment choisir</h1><div class="grid g2" style="margin-top:6mm;gap:12mm"><div><h3>Notre lecture</h3><p><b>Les plus « dirigeante » :</b> K Le mémo, R Le brief, P La grille Whole Picture.<br><b>Les plus « personnalité publique » :</b> L La couverture, O Le plateau.<br><b>La plus méthode et conseil :</b> M Le dossier annoté, N Insight conseil.<br><b>La plus élégante :</b> Q Portrait galerie.</p><p style="margin-top:3mm">Combinaison forte : <b>K Le mémo</b> pour les réflexions, <b>L La couverture</b> pour les portraits et <b>P La grille</b> comme fil rouge méthode. Une base, deux formats d’appoint, la même palette.</p></div>
+    <div><h3>Prochaine étape</h3>${['Garder 2 ou 3 DA coup de cœur.', 'Choisir la variante de palette (F1–F4, W1–W4) qui l’accompagne.', 'Les montrer à Tiziana : dans laquelle se reconnaît-elle ?', 'Photos à réaliser : prise de parole (pour O), mains sur dossier (pour M), portraits studio (pour L et Q).'].map((x, i) => `<div class="card" style="margin-bottom:2mm"><p><b>0${i + 1}</b> &nbsp; ${x}</p></div>`).join('')}</div></div>`, { toc: 'Recommandations' })
+  page(`<div class="kick">Sources</div><h1>Photographies et crédits</h1><div class="grid g3" style="margin-top:6mm;gap:8mm"><div class="card"><h4>Tiziana</h4><p>Photos réelles du shooting, étalonnage et détourage uniquement. Aucune personne générée.</p></div><div class="card"><h4>Couleurs</h4><p>Bleu nuit #0D082E et blanc : palette officielle Fynovates. Beige #E7E4DD et gris #F1F1F3 : relevés sur maquettes, à valider. Sable #D4B98C : accent proposé.</p></div><div class="card"><h4>Typographies</h4><p>Inter, Bebas Neue, Cormorant Garamond, Instrument Serif, Fraunces, Allura — SIL Open Font License.</p></div></div>`, { toc: 'Sources' })
+
+  pages[tocIdx] = pages[tocIdx].replace('__TOC__', fr(`<div class="kick">Sommaire</div><h1>Contenu</h1><div class="toc" style="margin-top:6mm;columns:2;column-gap:14mm">${toc.map((t) => `<div class="row"><span>${t.t}</span><i>${String(t.n).padStart(2, '0')}</i></div>`).join('')}</div>`))
+  document.getElementById('book').innerHTML = pages.join('')
+  document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {})))).then(() => (document.body.dataset.ready = '1'))
+})()

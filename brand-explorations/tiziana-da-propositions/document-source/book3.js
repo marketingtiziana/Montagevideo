@@ -1,0 +1,41 @@
+/* Plaquette A4 paysage — 6 DA « prise de risque » (logique de feed + typographie), palette Fynovates */
+;(function () {
+  const D = window.DAR
+  const fr = (t) => t.replace(/ ([?:!;»])/g, ' $1').replace(/« /g, '« ')
+  const pages = [], toc = []
+  const N = '#0D082E', B = '#E7E4DD', BS = '#D4B98C'
+  const page = (inner, o = {}) => {
+    const n = pages.length + 1
+    if (o.toc) toc.push({ n, t: o.toc })
+    const foot = o.nofoot ? '' : `<div class="foot" style="color:${o.dark ? '#8E8CA8' : '#9a958c'}"><span>Tiziana Caci · 6 DA prise de risque · palette Fynovates</span><span>${o.label ? o.label + ' · ' : ''}${String(n).padStart(2, '0')}</span></div>`
+    pages.push(`<section class="page" style="${o.dark ? `background:${N};color:#fff` : ''}">${fr(inner)}${foot}</section>`)
+  }
+  const F = (d, p) => `../propositions-risque/${d.id}-${d.slug}/${p}`
+  const P = (d, i) => F(d, `post-${String(i + 1).padStart(2, '0')}.jpg`)
+  const im = (src, css = '', cls = 'r') => `<img class="${cls}" src="${src}" style="${css}">`
+  const kick = (x, c = BS) => `<div class="kick" style="color:${c}">${x}</div>`
+  const H = (x, s = 36, c = N, f = "'Bodoni Moda'", w = 700) => `<div style="font:${w} ${s}pt/.95 ${f};color:${c};margin-top:3mm">${x}</div>`
+  const SPEC = { S1: ["font:400 30pt/1 Anton", 'THE WHOLE PICTURE', "font:italic 400 15pt 'Bodoni Moda'", 'par Tiziana Caci'], S2: ["font:800 22pt/1 Unbounded", 'FACTURES ÉLECTRONIQUES', "font:400 11pt 'IBM Plex Mono'", '> qu’est-ce que cela change pour le reste ?'], S3: ["font:italic 700 34pt/1 'Bodoni Moda'", 'Comprendre', "font:500 12pt 'Space Grotesk'", '03 / 04 · LA MÉTHODE'], S4: ["font:700 30pt/1 'Bodoni Moda'", 'Je préfère <i style="font-weight:400">comprendre</i>', 'font:600 9pt Inter;letter-spacing:.3em', '— AVANT DE CHERCHER LA SOLUTION'], S5: ["font:400 30pt/1 Anton", 'PAS L’INVERSE.', "font:italic 400 17pt 'Playfair Display'", 'la dirigeante qui regarde l’ensemble'], S6: ["font:800 26pt/1 Unbounded", '01 · 02 · 03', "font:800 17pt Syne", 'Qu’est-ce que cela change ?'] }
+
+  page(`<div style="position:absolute;inset:0;background:${N}"></div><div style="position:relative;display:grid;grid-template-columns:100mm 1fr;gap:8mm;height:100%;align-items:center"><div>${kick('Personal branding · direction artistique')}<div style="font:400 64pt/.88 Anton;color:${B};margin-top:5mm">PRENDRE<br>DES RISQUES</div><div style="font:italic 400 18pt/1.25 'Bodoni Moda';color:${BS};margin-top:4mm">six logiques de feed, six typographies, une seule palette.</div><p style="color:#cfcde0;font-size:10pt;margin-top:5mm">Bleu nuit Fynovates, beige, blanc, sable : la palette reste sage, la mise en page et les lettres ne le sont plus.</p></div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:2.5mm;align-items:start">${D.map((d) => `<div>${im(F(d, 'planche-feed.jpg'), 'width:100%', '')}<div style="font:600 6.4pt Inter;color:${B};margin-top:1.5mm;letter-spacing:.1em">${d.id} · ${d.name.toUpperCase()}</div></div>`).join('')}</div></div>`, { nofoot: true })
+  const tocIdx = pages.length
+  page('__TOC__')
+  page(`${kick('Le principe', '#8a857c')}${H('Le risque est dans la grille, <i style="font-weight:400">pas dans la couleur</i>', 30)}
+    <div class="grid g3" style="margin-top:7mm;gap:6mm">${[['La grille compose l’image', 'Une ligne de trois posts devient une seule affiche ; des colonnes ont un rôle fixe ; des bandes de couleur structurent le fil. On regarde le profil, pas un post.'], ['La typographie porte le caractère', 'Anton ultra-condensé, Bodoni Moda à très fort contraste, IBM Plex Mono, Unbounded très large, Syne : des lettres qui ont une opinion.'], ['La personne reste au centre', 'Photos réelles de Tiziana, détourages, au moins un post sur deux avec elle. Textes : expressions validées et actualité sourcée uniquement.']].map(([a, b]) => `<div class="card"><div style="font:700 13pt 'Bodoni Moda';margin-bottom:2mm">${a}</div><p>${b}</p></div>`).join('')}</div>
+    <div class="grid g3" style="margin-top:6mm;gap:6mm">${[['Contrainte de publication', 'Les DA en mosaïque (S1, S4, S5) se publient par ligne complète de 3 posts, le même jour, dans l’ordre inverse (droite → gauche).'], ['Lecture en miniature', 'Chaque DA est montrée en planche de feed complète : c’est la vraie unité de lecture.'], ['Palette', 'Bleu nuit #0D082E et blanc (officiels Fynovates), beige #E7E4DD (maquettes, à valider), sable #D4B98C (accent proposé).']].map(([a, b]) => `<div class="card" style="background:#F1F1F3"><div style="font:700 12pt 'Bodoni Moda';margin-bottom:2mm">${a}</div><p>${b}</p></div>`).join('')}</div>`, { toc: 'Le principe' })
+  for (const d of D) {
+    const [f1, x1, f2, x2] = SPEC[d.id]
+    page(`<div style="display:grid;grid-template-columns:98mm 1fr;gap:10mm;height:100%"><div>${im(F(d, 'planche-feed.jpg'), 'height:178mm;width:auto', 'r sh')}</div>
+      <div>${kick(`Proposition ${d.id}`, '#8a857c')}${H(d.name, 34)}<div class="card" style="margin-top:5mm"><div class="kick" style="color:#8a857c">Logique du feed</div><p style="font-size:10.4pt;margin-top:1.5mm">${d.logic}</p></div>
+      <div class="card" style="margin-top:3mm"><div class="kick" style="color:#8a857c">Typographie</div><p style="margin-top:1mm">${d.typo}</p><div style="margin-top:3mm;background:${N};border-radius:1.6mm;padding:5mm"><div style="${f1};color:${B}">${x1}</div><div style="${f2};color:${BS};margin-top:2mm">${x2}</div></div></div>
+      <div class="card" style="margin-top:3mm;border-color:#e7c9c2;background:#fbf1ee"><div class="kick" style="color:#9A3B2E">Le risque assumé</div><p style="margin-top:1mm">${d.risk}</p></div></div></div>`, { toc: `${d.id} · ${d.name}`, label: d.id })
+    page(`<div style="display:grid;grid-template-columns:58mm 1fr;gap:8mm"><div>${im(F(d, 'profil-instagram.png'), 'width:58mm', '')}<p class="cap" style="margin-top:2mm">Le profil tel qu’il apparaît sur téléphone.</p></div>
+      <div><div class="kick" style="color:#8a857c">${d.id} · ${d.name} — posts en grand</div><div class="grid g4" style="gap:3mm;margin-top:3mm">${[0, 1, 2, 4, 6, 7, 8, 11].map((i) => im(P(d, i), 'width:100%')).join('')}</div></div></div>`, { label: d.id })
+  }
+  page(`${kick('Lecture', '#8a857c')}${H('Comparer les six risques', 30)}<table class="t" style="margin-top:5mm"><tr><th>DA</th><th>Le risque</th><th>Impact profil</th><th>Stature dirigeante</th><th>Production</th></tr>${[['S1 · La mosaïque', 'La grille = une affiche', '★★★★★', '★★★★', 'Exigeante (publier par 3)'], ['S2 · Le terminal', 'Esthétique d’analyse, mono', '★★★★', '★★★★', 'Facile'], ['S3 · Les trois colonnes', 'Rôle fixe par colonne', '★★★★★', '★★★★★', 'Disciplinée'], ['S4 · Le débordement', 'Phrases sur 3 cases', '★★★★★', '★★★★', 'Exigeante (publier par 3)'], ['S5 · Les bandes', 'Une couleur par ligne, détourage traversant', '★★★★★', '★★★★', 'Détourages nécessaires'], ['S6 · Le catalogue', 'Index, formes, typo très large', '★★★★', '★★★', 'Facile']].map((r) => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</table>
+    <div class="grid g2" style="margin-top:6mm;gap:8mm"><div class="card"><div style="font:700 13pt 'Bodoni Moda'">Notre lecture</div><p style="margin-top:1.5mm"><b>S3 Les trois colonnes</b> est le meilleur équilibre risque / stature : la méthode se lit dans la grille. <b>S1 La mosaïque</b> et <b>S4 Le débordement</b> créent le plus fort effet « profil », à réserver à des temps forts. <b>S2 Le terminal</b> est le plus singulier pour un cabinet fiscal.</p></div><div class="card"><div style="font:700 13pt 'Bodoni Moda'">Combinaison possible</div><p style="margin-top:1.5mm">Base <b>S3</b> au quotidien, et une ligne <b>S1</b> ou <b>S4</b> une fois par mois pour un lancement ou une prise de position forte.</p></div></div>`, { toc: 'Comparaison' })
+  pages[tocIdx] = pages[tocIdx].replace('__TOC__', fr(`${kick('Sommaire', '#8a857c')}${H('Contenu', 30)}<div class="toc" style="margin-top:6mm;columns:2;column-gap:14mm">${toc.map((t) => `<div class="row"><span>${t.t}</span><i>${String(t.n).padStart(2, '0')}</i></div>`).join('')}</div>`))
+  document.getElementById('book').innerHTML = pages.join('')
+  document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {})))).then(() => (document.body.dataset.ready = '1'))
+})()
