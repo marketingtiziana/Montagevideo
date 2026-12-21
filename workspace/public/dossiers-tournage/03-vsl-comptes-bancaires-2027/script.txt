@@ -1,0 +1,72 @@
+3 · VSL COMPTES BANCAIRES 2027
+
+Durée cible : 7 minutes
+Utilisée sur : page VSL Comptes Bancaires 2027, en haut de page
+Objectif : faire comprendre qu'un compte gelé se prévient, donner une configuration simple à retenir, rappeler l'obligation de déclaration, et pousser vers l'appel pour vérifier sa configuration.
+
+À la fin, ton tableau doit ressembler à tableau.png (dans ce dossier).
+
+────────────────────────────────────────────────────────────
+0:00 à 0:30 · Accroche · face caméra, tableau vide
+
+À DIRE :
+« Tu peux avoir tout fait légalement, et te réveiller un matin avec un compte bloqué. Plus de paiements clients, plus de virements, pendant des semaines. Dans cette vidéo, je te montre comment l'éviter, et ce que tu dois déclarer en 2027. »
+
+CE QU'ON ATTEND DE TOI :
+  · Ton concret, pas dramatique.
+  · Pause après « pendant des semaines ».
+
+────────────────────────────────────────────────────────────
+0:30 à 2:00 · Tension : les 3 signaux · plein écran tableau
+
+À DIRE :
+« Un compte n'est presque jamais gelé sans prévenir. Il y a trois signaux. Un : des flux incohérents avec l'activité que tu as déclarée à ta banque. Deux : des justificatifs absents le jour où la banque te les demande. Trois : un pays de résidence jamais mis à jour. »
+
+CE QU'ON ATTEND DE TOI :
+  · Colonne de gauche : trois petits drapeaux rouges, un par signal.
+  · Écris chaque signal en quelques mots.
+
+────────────────────────────────────────────────────────────
+2:00 à 4:00 · Explication 1 : la configuration en 3 étages · plein écran tableau
+
+À DIRE :
+« La configuration qu'on recommande, c'est trois comptes avec trois rôles. Un compte d'activité, qui encaisse tes clients. Un compte de réserve, où tu mets de côté tes impôts et ta trésorerie. Et un compte personnel dans ton pays de résidence, qui reçoit ta rémunération. Quand chaque euro a un chemin clair, la banque n'a plus de question à te poser. »
+
+CE QU'ON ATTEND DE TOI :
+  · Au centre : trois cadres empilés, reliés par des flèches vers le bas.
+  · Le compte de réserve en or : c'est celui que les gens oublient.
+  · Phrase finale mot pour mot.
+
+────────────────────────────────────────────────────────────
+4:00 à 5:15 · Explication 2 : ce qui se déclare · plein écran tableau
+
+À DIRE :
+« Côté fiscal, si tu es résident fiscal français, tu dois déclarer tes comptes ouverts, utilisés ou clos à l'étranger. Ça inclut les néobanques étrangères, et les comptes sur lesquels tu as une procuration. »
+
+CE QU'ON ATTEND DE TOI :
+  · Colonne de droite, titre « À DÉCLARER » en rouge.
+  · Trois puces.
+
+────────────────────────────────────────────────────────────
+5:15 à 6:00 · Explication 3 : le coût d'un oubli · plein écran tableau
+
+À DIRE :
+« Et l'oubli coûte 1 500 euros par compte non déclaré, et davantage dans certains pays. Sur trois comptes, fais le calcul. »
+
+CE QU'ON ATTEND DE TOI :
+  · Bandeau rouge en bas : « 1 500 € par compte non déclaré ».
+  · Laisse un silence après « fais le calcul ».
+
+────────────────────────────────────────────────────────────
+6:00 à 7:00 · Appel à l'action · face caméra, tableau complet en fond
+
+À DIRE :
+« Si tes comptes sont répartis entre plusieurs pays, ou si tu as déjà eu un blocage, réserve ton appel. En 30 minutes, on regarde ta configuration et on te dit ce qu'il faut ajuster, avant que ta banque ne te le demande. Le calendrier est juste sous cette vidéo. »
+
+CE QU'ON ATTEND DE TOI :
+  · Regard caméra, pointe vers le bas à la fin.
+
+════════════════════════════════════════════════════════════
+À VÉRIFIER AVANT DE TOURNER
+  · Le montant de l'amende pour un compte étranger non déclaré, et les cas où il est plus élevé.
+  · La liste exacte des comptes concernés par le 3916.

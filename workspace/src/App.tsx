@@ -29,6 +29,7 @@ const Funnels = lazy(() => import('./views/Funnels'))
 const Prescripteurs = lazy(() => import('./views/Prescripteurs'))
 const PostsPlanifies = lazy(() => import('./views/PostsPlanifies'))
 const ShootTodo = lazy(() => import('./views/ShootTodo'))
+const DossiersTournage = lazy(() => import('./views/DossiersTournage'))
 const LinkedinFnBranding = lazy(() => import('./views/plaquette/LinkedinFnBranding'))
 const PlaquetteAssets = lazy(() => import('./views/plaquette/Assets'))
 
@@ -80,6 +81,7 @@ export default function App() {
                 <Route path="/funnels" element={<Funnels />} />
                 <Route path="/prescripteurs" element={<Prescripteurs />} />
                 <Route path="/a-tourner" element={<ShootTodo />} />
+                <Route path="/dossiers-tournage" element={<DossiersTournage />} />
                 <Route path="/brand-book/:id" element={<BrandBook />} />
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/journeys" element={<Journeys />} />

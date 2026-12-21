@@ -31,6 +31,7 @@ export const NAV: NavGroup[] = [
     bg: '#6b1414',
     items: [
       { path: '/a-tourner', label: 'À tourner' },
+      { path: '/dossiers-tournage', label: 'Dossiers de tournage' },
       { path: '/questions-videos', label: 'Questions pour vidéos académiques' },
       { path: '/videos-inspiration', label: 'Les vidéos', section: 'À réagir' },
       { path: '/a-reagir/extraits', label: 'Extraits', section: 'À réagir' },

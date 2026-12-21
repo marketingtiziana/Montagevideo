@@ -1,0 +1,48 @@
+8 · LP CALENDRIER 2027
+
+Durée cible : 3 minutes
+Utilisée sur : landing Calendrier 2027, bloc « Tu te reconnais ici ? » sous le formulaire
+Objectif : montrer que les dates dépendent du profil, et pousser à faire vérifier lesquelles s'appliquent.
+
+À la fin, ton tableau doit ressembler à tableau.png (dans ce dossier).
+
+────────────────────────────────────────────────────────────
+0:00 à 0:15 · Accroche · face caméra
+
+À DIRE :
+« Le PDF te donne les dates. Cette vidéo te dit lesquelles te concernent vraiment. »
+
+CE QU'ON ATTEND DE TOI :
+  · Mot pour mot.
+
+────────────────────────────────────────────────────────────
+0:15 à 1:00 · Tension : deux mois à risque · plein écran tableau
+
+À DIRE :
+« Voici ton année fiscale 2027. Douze mois. Et deux mois concentrent l'essentiel du risque : mars et avril. Le 15 mars et le 15 avril. Une date ratée, c'est une pénalité. »
+
+CE QU'ON ATTEND DE TOI :
+  · Douze barres, une par mois.
+  · Mars et avril plus hautes, en or. Écris « 15 mars · 15 avril » dessous.
+
+────────────────────────────────────────────────────────────
+1:00 à 2:30 · Explication : ta ligne · plein écran tableau
+
+À DIRE :
+« Mais toutes les dates ne te concernent pas. Repère ta ligne. Tu as une LLC : le 15 avril, ou le 15 mars si elle a plusieurs associés. Une LTD : tes comptes annuels, selon ta date de clôture. Tu es en France : ta déclaration de revenus, en mai et juin. Tu es expatrié : tes revenus de source française, à déclarer quand même. »
+
+CE QU'ON ATTEND DE TOI :
+  · Quatre lignes de profil, chacune avec sa couleur.
+
+────────────────────────────────────────────────────────────
+2:30 à 3:00 · Appel à l'action · face caméra, tableau complet en fond
+
+À DIRE :
+« Tu as le calendrier. Si tu veux savoir quelles dates s'appliquent vraiment à toi, et si ta structure est en règle pour 2027, réserve ton diagnostic gratuit juste en dessous. »
+
+CE QU'ON ATTEND DE TOI :
+  · Regard caméra, pointe vers le bas.
+
+════════════════════════════════════════════════════════════
+À VÉRIFIER AVANT DE TOURNER
+  · Les dates 2027 exactes : 15 mars, 15 avril, période de déclaration de revenus en France.
