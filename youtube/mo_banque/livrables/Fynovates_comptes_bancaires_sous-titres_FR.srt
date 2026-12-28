@@ -1,0 +1,623 @@
+1
+00:00:00,500 --> 00:00:01,670
+Un compte à l'étranger.
+
+2
+00:00:01,890 --> 00:00:02,910
+Une néobanque.
+
+3
+00:00:03,045 --> 00:00:04,490
+Une carte qui marche partout.
+
+4
+00:00:04,721 --> 00:00:09,053
+Beaucoup pensent que si le compte n'est pas en France,
+le fisc français ne le voit pas.
+
+5
+00:00:09,219 --> 00:00:14,489
+En réalité, ce compte, l'administration peut
+en être informée sans que tu aies rien dit.
+
+6
+00:00:18,620 --> 00:00:22,196
+C'est une question qu'on nous pose très
+souvent en appel : « j'ai un compte
+
+7
+00:00:22,236 --> 00:00:24,589
+dans une néobanque, ou à l'étranger,
+
+8
+00:00:24,629 --> 00:00:28,192
+est-ce que je dois le déclarer Aujourd'hui,
+on voit ce que dit la loi,
+
+9
+00:00:28,529 --> 00:00:30,372
+ce que l'administration reçoit déjà,
+
+10
+00:00:30,886 --> 00:00:34,532
+pourquoi ta banque te pose autant de questions,
+et comment rester serein.
+
+11
+00:00:34,651 --> 00:00:38,455
+Petite précision avant de commencer :
+cette vidéo est informative.
+
+12
+00:00:38,705 --> 00:00:41,395
+Elle ne remplace pas un conseil
+adapté à ta situation.
+
+13
+00:00:42,517 --> 00:00:43,517
+Chapitre un.
+
+14
+00:00:43,720 --> 00:00:45,674
+Déclarer chaque compte, chaque année.
+
+15
+00:00:45,808 --> 00:00:48,151
+Si tu es domicilié
+fiscalement en France,
+
+16
+00:00:48,393 --> 00:00:53,529
+l'article 1649 A du Code général
+des impôts t'oblige à déclarer,
+
+17
+00:00:53,569 --> 00:00:57,123
+avec ta déclaration de revenus,
+les comptes ouverts, détenus,
+
+18
+00:00:57,163 --> 00:00:58,931
+utilisés ou clos à l'étranger.
+
+19
+00:00:59,079 --> 00:01:01,003
+Quatre verbes, et chacun compte.
+
+20
+00:01:01,326 --> 00:01:03,323
+Un compte fermé dans l'année se déclare.
+
+21
+00:01:03,666 --> 00:01:05,943
+Un compte utilisé une seule fois aussi.
+
+22
+00:01:06,112 --> 00:01:09,973
+Concrètement,
+tu coches la case 8UU de ta déclaration,
+
+23
+00:01:10,013 --> 00:01:13,803
+et tu remplis le formulaire 3916,
+une déclaration par compte.
+
+24
+00:01:14,010 --> 00:01:15,214
+Et les néobanques ?
+
+25
+00:01:15,254 --> 00:01:16,260
+Service-public.fr
+
+26
+00:01:17,117 --> 00:01:20,660
+rappelle qu'une néobanque est
+souvent domiciliée à l'étranger.
+
+27
+00:01:21,037 --> 00:01:23,420
+Le premier réflexe : regarde ton IBAN.
+
+28
+00:01:23,614 --> 00:01:27,340
+S'il ne commence pas par FR,
+c'est sûrement un compte à l'étranger.
+
+29
+00:01:27,496 --> 00:01:30,510
+Il existe une exception étroite :
+le compte de paiement en ligne,
+
+30
+00:01:30,550 --> 00:01:32,821
+adossé à un compte ouvert en France,
+
+31
+00:01:32,861 --> 00:01:35,340
+qui sert à des achats ou
+à des ventes de biens,
+
+32
+00:01:35,380 --> 00:01:37,766
+avec pas plus de 10 000 euros
+d'encaissements par an.
+
+33
+00:01:37,904 --> 00:01:40,424
+Et « utilisé », ça va loin.
+
+34
+00:01:40,464 --> 00:01:44,434
+Une simple procuration sur un compte
+à l'étranger suffit à t'obliger à Y
+
+35
+00:01:44,474 --> 00:01:46,306
+compris pour le compte d'une société.
+
+36
+00:01:47,103 --> 00:01:51,802
+En 2023, le Conseil d'État a jugé qu'un
+résident français qui utilisait le
+
+37
+00:01:51,842 --> 00:01:55,186
+compte bancaire d'une société
+étrangère devait le déclarer,
+
+38
+00:01:55,332 --> 00:01:57,706
+même si cette société
+en était la titulaire.
+
+39
+00:01:58,560 --> 00:01:59,560
+Chapitre deux.
+
+40
+00:01:59,687 --> 00:02:00,830
+Ce que coûte un oubli.
+
+41
+00:02:00,982 --> 00:02:05,749
+D'abord, l'amende : 1 500 euros par compte non déclaré,
+et par année concernée.
+
+42
+00:02:05,860 --> 00:02:09,486
+Elle passe à 10 000 euros par compte
+si le pays n'a pas conclu avec la
+
+43
+00:02:09,526 --> 00:02:13,650
+France de convention d'assistance qui permet
+d'accéder aux renseignements bancaires.
+
+44
+00:02:13,753 --> 00:02:15,343
+Ensuite, une présomption.
+
+45
+00:02:16,206 --> 00:02:18,289
+L'argent qui transite par
+un compte non déclaré,
+
+46
+00:02:18,329 --> 00:02:21,609
+vers l'étranger ou depuis l'étranger,
+est considéré,
+
+47
+00:02:21,649 --> 00:02:24,483
+sauf preuve contraire,
+comme un revenu imposable.
+
+48
+00:02:24,675 --> 00:02:30,601
+Et s'il y a un rappel d'impôt lié à ce compte non déclaré,
+il peut être majoré de 80 %.
+
+49
+00:02:30,718 --> 00:02:34,221
+L'administration peut aussi te demander
+d'expliquer l'origine des sommes.
+
+50
+00:02:34,584 --> 00:02:35,981
+Si tu ne la justifies pas,
+
+51
+00:02:36,171 --> 00:02:40,221
+ces avoirs peuvent être taxés comme une donation,
+au taux le plus élevé.
+
+52
+00:02:40,330 --> 00:02:41,506
+Enfin, le temps.
+
+53
+00:02:42,136 --> 00:02:45,869
+Le délai pendant lequel l'administration
+peut revenir sur ta situation passe
+
+54
+00:02:45,909 --> 00:02:47,106
+de trois à dix ans.
+
+55
+00:02:47,456 --> 00:02:51,299
+Sauf si tu prouves que le total
+de tes soldes à l'étranger n'a jamais
+
+56
+00:02:51,338 --> 00:02:53,306
+dépassé 50 000 euros dans l'année.
+
+57
+00:02:53,457 --> 00:02:56,570
+Bref, un compte oublié ne coûte
+pas seulement une amende.
+
+58
+00:02:57,453 --> 00:02:58,453
+Chapitre trois.
+
+59
+00:02:59,124 --> 00:03:00,927
+Ce que l'administration reçoit déjà.
+
+60
+00:03:01,163 --> 00:03:04,885
+Avec la norme commune de déclaration
+adoptée par l'OCDE en 2014,
+
+61
+00:03:05,270 --> 00:03:09,160
+les institutions financières des pays
+participants identifient la résidence
+
+62
+00:03:09,200 --> 00:03:10,465
+fiscale de leurs clients.
+
+63
+00:03:10,643 --> 00:03:14,250
+Elles transmettent ensuite les informations
+à leur propre administration,
+
+64
+00:03:14,420 --> 00:03:15,490
+qui les envoie
+
+65
+00:03:16,220 --> 00:03:17,590
+aux pays où résident
+les titulaires des comptes.
+
+66
+00:03:17,696 --> 00:03:23,170
+Dans l'Union européenne, ce mécanisme passe
+par une directive de 2014, appelée DAC 2.
+
+67
+00:03:23,345 --> 00:03:27,742
+Ce qui est transmis : ton identité,
+ton adresse, ton numéro fiscal,
+
+68
+00:03:27,999 --> 00:03:32,782
+le numéro du compte, son solde en fin d'année,
+et les intérêts ou autres revenus versés.
+
+69
+00:03:33,934 --> 00:03:35,821
+C'est pour ça qu'à l'ouverture,
+
+70
+00:03:35,924 --> 00:03:40,081
+ta banque te demande de certifier
+ta résidence fiscale et ton numéro fiscal.
+
+71
+00:03:40,214 --> 00:03:43,936
+Avec les États-Unis,
+c'est l'accord FATCA, signé en 2013.
+
+72
+00:03:44,891 --> 00:03:48,444
+Les informations circulent aussi
+dans l'autre sens : les États-Unis
+
+73
+00:03:48,484 --> 00:03:51,882
+transmettent des informations sur certains
+comptes de résidents français,
+
+74
+00:03:51,922 --> 00:03:53,616
+sans les soldes pour l'instant.
+
+75
+00:03:54,430 --> 00:03:58,633
+Retiens l'idée : ne pas déclarer un compte
+ne veut pas dire que personne ne le sait.
+
+76
+00:03:59,481 --> 00:04:00,481
+Chapitre quatre.
+
+77
+00:04:01,081 --> 00:04:03,080
+Pourquoi ta banque te
+pose autant de questions.
+
+78
+00:04:03,362 --> 00:04:04,999
+Ce n'est pas de la curiosité.
+
+79
+00:04:05,289 --> 00:04:06,919
+C'est la lutte contre le blanchiment.
+
+80
+00:04:07,316 --> 00:04:11,777
+En France, le Code monétaire et financier
+impose aux banques d'identifier
+
+81
+00:04:11,817 --> 00:04:17,279
+leur client, et de vérifier son identité sur document probant,
+avant d'entrer en relation.
+
+82
+00:04:17,521 --> 00:04:22,108
+Elles doivent aussi recueillir des informations
+sur l'objet et la nature de la relation.
+
+83
+00:04:22,490 --> 00:04:24,808
+Autrement dit :
+à quoi va servir ton compte.
+
+84
+00:04:24,988 --> 00:04:28,458
+Et pendant toute la relation,
+elles exercent une vigilance constante.
+
+85
+00:04:28,973 --> 00:04:32,398
+Tes opérations doivent rester cohérentes
+avec ce qu'elles savent de toi.
+
+86
+00:04:33,430 --> 00:04:35,627
+Si la banque ne peut
+pas remplir ces obligations,
+
+87
+00:04:35,953 --> 00:04:37,537
+elle n'exécute aucune opération,
+
+88
+00:04:37,577 --> 00:04:40,667
+et elle ne peut pas nouer ni
+poursuivre la relation avec toi.
+
+89
+00:04:40,864 --> 00:04:42,104
+Et le droit au compte ?
+
+90
+00:04:42,144 --> 00:04:43,261
+Il existe en France.
+
+91
+00:04:43,431 --> 00:04:46,661
+Si une banque te refuse et que tu
+n'as pas d'autre compte en France,
+
+92
+00:04:46,818 --> 00:04:48,581
+la Banque de France
+peut t'en désigner une,
+
+93
+00:04:48,621 --> 00:04:51,861
+qui doit t'ouvrir un compte
+avec des services bancaires de base.
+
+94
+00:04:52,027 --> 00:04:53,517
+Mais ce droit a des limites.
+
+95
+00:04:54,057 --> 00:04:57,257
+Il porte sur un compte de dépôt
+avec des services de base.
+
+96
+00:04:57,647 --> 00:05:01,107
+Et même la banque désignée peut fermer
+le compte dans des cas prévus par la
+
+97
+00:05:01,147 --> 00:05:05,037
+loi, notamment quand elle ne peut
+pas remplir ses obligations de vigilance.
+
+98
+00:05:05,970 --> 00:05:06,970
+Chapitre cinq.
+
+99
+00:05:07,213 --> 00:05:10,749
+Compte perso, compte de société,
+et ce qu'il faut préparer.
+
+100
+00:05:10,887 --> 00:05:12,970
+Si tu as une société à l'étranger,
+
+101
+00:05:13,315 --> 00:05:17,950
+une LTD anglaise ou une LLC
+américaine par exemple,
+
+102
+00:05:18,137 --> 00:05:21,990
+garde une règle simple :
+la société a son compte, et toi le tien.
+
+103
+00:05:22,129 --> 00:05:26,024
+Une LTD est juridiquement distincte
+des personnes qui la détiennent.
+
+104
+00:05:26,427 --> 00:05:30,749
+Au Royaume-Uni, l'argent en sort par
+des voies identifiées : un salaire,
+
+105
+00:05:30,789 --> 00:05:34,764
+des dividendes,
+ou un prêt d'administrateur suivi dans les comptes.
+
+106
+00:05:34,859 --> 00:05:37,642
+Encaisser les clients de ta société
+sur ton compte personnel,
+
+107
+00:05:37,682 --> 00:05:41,225
+ou payer tes dépenses perso
+avec le compte de la société,
+
+108
+00:05:41,399 --> 00:05:43,625
+brouille la frontière entre les deux.
+
+109
+00:05:44,168 --> 00:05:47,245
+Et c'est ce qui rend tes flux
+difficiles à justifier,
+
+110
+00:05:47,595 --> 00:05:49,605
+pour ta banque comme
+pour l'administration.
+
+111
+00:05:49,758 --> 00:05:53,647
+Et rappelle-toi : si tu es résident
+fiscal français et que tu utilises le
+
+112
+00:05:53,687 --> 00:05:57,788
+compte de ta société à l'étranger,
+il entre dans ta déclaration de comptes.
+
+113
+00:05:57,971 --> 00:06:01,781
+Pour ouvrir ou garder un compte sereinement,
+prépare quatre choses.
+
+114
+00:06:02,553 --> 00:06:05,993
+Un : tes justificatifs
+d'identité et d'adresse, à jour.
+
+115
+00:06:06,625 --> 00:06:09,809
+Deux : une explication
+claire de l'usage du compte.
+
+116
+00:06:10,129 --> 00:06:13,089
+À quoi il sert, pour quels montants,
+avec quels pays.
+
+117
+00:06:13,241 --> 00:06:18,289
+Trois : la cohérence entre ta résidence fiscale,
+ton activité et tes flux.
+
+118
+00:06:18,819 --> 00:06:22,589
+Ce que tu dis à ta banque doit
+correspondre à ce que tu déclares au fisc.
+
+119
+00:06:22,760 --> 00:06:25,813
+Quatre : les pièces qui expliquent
+l'origine de ton argent.
+
+120
+00:06:26,102 --> 00:06:29,393
+Contrats, factures,
+bulletins de salaire, actes de vente.
+
+121
+00:06:29,555 --> 00:06:32,745
+Et ce qu'il ne faut pas faire :
+oublier un compte qui dort,
+
+122
+00:06:32,986 --> 00:06:36,071
+donner à ta banque une résidence
+fiscale qui ne correspond pas à ta
+
+123
+00:06:36,111 --> 00:06:40,085
+situation réelle, ou faire transiter
+de l'argent sans pouvoir l'expliquer.
+
+124
+00:06:40,958 --> 00:06:41,836
+Pour conclure.
+
+125
+00:06:41,876 --> 00:06:46,336
+Avoir un compte à l'étranger,
+ou dans une néobanque étrangère, n'a rien d'interdit.
+
+126
+00:06:46,719 --> 00:06:48,976
+Le problème,
+c'est de ne pas le déclarer.
+
+127
+00:06:49,711 --> 00:06:55,047
+Chaque compte ouvert, détenu,
+utilisé ou clos se déclare, chaque année.
+
+128
+00:06:55,337 --> 00:06:59,247
+Et l'administration reçoit déjà beaucoup
+d'informations par l'échange automatique.
+
+129
+00:06:59,471 --> 00:07:03,148
+Ta meilleure protection,
+c'est la cohérence : entre ta résidence,
+
+130
+00:07:03,273 --> 00:07:06,088
+ton activité,
+tes comptes et tes déclarations.
+
+131
+00:07:06,300 --> 00:07:08,254
+Si tu veux faire le point
+sur tes comptes,
+
+132
+00:07:08,294 --> 00:07:12,197
+ta résidence et ta structure,
+réserve un appel avec l'équipe Fynovates.
+
+133
+00:07:12,960 --> 00:07:14,437
+Le lien est dans la description.
+

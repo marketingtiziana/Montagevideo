@@ -1,0 +1,346 @@
+0:00:13 Voilà, c'est section 1, OUQ, l'IRS, on se revoit vite.
+0:00:27 L'IRS peut vous réclamer 25 000 $ sans jamais vous envoyer de factures.
+0:00:48 L'IRS peut vous réclamer 25 000 $ sans jamais vous envoyer de factures.
+0:00:53 Pas de procès, pas de lettre d'avertissement à la miable, pas de relance politique
+0:00:58 qui vous laisserait le temps de réagir.
+0:01:00 La mente tombe automatiquement, même si votre société américaine
+0:01:04 américaine n'a encaissé pas un seul euro cette année. Et si vous êtes en train de vous dire,
+0:01:15 ça ne me concerne pas, je n'ai pas fait de chiffres d'affaires. Restez avec moi parce que c'est
+0:01:19 précisément cette phrase qui coûte aujourd'hui 25 000 dollars à des entrepreneurs francophones
+0:01:25 qui pensaient eux aussi être tranquilles. Soyez en clair sur une chose. Cette vidéo n'est
+0:01:38 Mais pas pour ceux qui cherchent une astuce, un raccourci, ou une façon de passer entre
+0:01:44 les gouttes.
+0:01:45 Si c'est ce que vous cherchez, honnêtement, fermez-la maintenant, vous perdiez, vous allez
+0:01:52 part de votre temps.
+0:01:53 Elle est pour vous, si vous avez créé une élèlcée américaine, que ce soit à de la
+0:02:03 hiver, au warming, au Nouveau-Mexique, peu importe, depuis la France, depuis la
+0:02:08 Belgique, la Suisse, ou depuis l'étranger, peu importe.
+0:02:11 Si vous avez branché un stripe ou vers un mercurier ou un wise ou un revue de business
+0:02:17 ou un relay, peu importe aussi, et considérez que le volet administratif est réglé, alors
+0:02:24 écoutez-moi bien, parce que si c'est votre cas, il y a une probabilité sérieuse qu'une
+0:02:33 obligation déclarative est démarrée dans votre dossier, sans que vous en ayez jamais
+0:02:40 été informé. C'est l'ignorance de beaucoup d'entrepreneurs. Dans les prochaines minutes,
+0:02:52 je vais vous montrer trois choses. D'abord, la transaction exacte qui a déclenché cette
+0:03:04 obligation dans votre dossier. Et je peux déjà vous dire que vous l'avez réalisée,
+0:03:11 parce que certainement, sans vous en rendre compte. Et je peux déjà vous dire, direct,
+0:03:18 que vous l'avez réalisé, parce que certainement, sans vous en rendre compte, ensuite, pourquoi
+0:03:25 cette amende ne vous a pas encore été notifiée et pourquoi ce silence n'est pas une bonne
+0:03:29 nouvelle, mais le pire des signaux et enfin ce qui est possible de faire proprement et
+0:03:43 dans les règles pour redresser une situation même ancienne.
+0:03:47 A la fin, je vais vous indiquer comment faire, vérifier votre cas précis.
+0:03:54 Mais d'abord, vous devez comprendre à quoi vous avez affaire.
+0:04:04 Commençons par le plus dérangeant, la nature de cet amende.
+0:04:24 La plupart des sanctions fiscales que vous connaissez, fonctionnent par étape.
+0:04:31 Un courrier, un rappel, un délai pour s'expliquer, une négociation parfois, vous avez le temps
+0:04:39 de voir venir.
+0:04:40 Mais celle-ci, non ? L'amende liée au formulaire 54-72, est-ce que l'administration américaine
+0:04:52 appelle une pénalité automatique ? 25 000 dollars par an et par formulaire manquant
+0:05:02 ou incorrect.
+0:05:03 Elle ne dépend pas d'un agent qui décide de vous viser.
+0:05:07 Elle s'applique de façon quasi-robotique,
+0:05:10 dès lors que le dépôt est absent, en retard, au jugé incomplet.
+0:05:15 Et voici ce que presque personne ne réalise le mot incomplet.
+0:05:26 Êtes un piège à lui seul.
+0:05:28 Il existe des dépôts que leur auteur croit envoyer
+0:05:32 et que l'IA reste considérée comme jamais reçue.
+0:05:35 Je vous montrerai tout à l'heure
+0:05:36 les détails techniques exacts qui font basculer un formulaire de l'un à l'autre.
+0:05:42 Mais pour l'instant, retenez simplement ceci.
+0:05:45 Croire avoir déclaré n'est pas avoir spécialement déclaré.
+0:05:50 Et la Mande ne reste pas figée.
+0:06:00 Si le manquement persiste après la notification de l'IRS, une pénalité supplémentaire
+0:06:09 de 25 000 $ par mois sans clenches,
+0:06:12 passer un délai de 90 jours.
+0:06:17 Faites le calcul un dossier
+0:06:19 qu'on laisse traîner par peur,
+0:06:21 par mé connaissance,
+0:06:23 ou simplement parce que,
+0:06:26 ou simplement parce qu'on ne sait pas
+0:06:28 par où commencer,
+0:06:29 peut tripler par trimestre.
+0:06:31 Je ne sais pas si vous vous rendez compte.
+0:06:40 Mais la mende elle-même
+0:06:42 n'est que la partie visible,
+0:06:50 Parce que pendant que ce dossier dort votre activité, elle tourne,
+0:06:55 il laisse des traces.
+0:06:56 Vos processeurs de paiement, Stripe et Pall ou peu importe,
+0:06:59 transmettent vos flux financiers.
+0:07:02 Ce sont des entreprises régulées, donc elles communiquent.
+0:07:07 Et le jour où une non conformité remonte,
+0:07:10 le risque n'est pas théorique, c'est le gel,
+0:07:14 un constat suspendu, un mercurie bloqué,
+0:07:17 du jour au lendemain.
+0:07:19 Vos revenus coupés nettes et sans préavis.
+0:07:22 Et il y a un deuxième front, parce que la majorité ignore complètement.
+0:07:33 Pendant que vous regardez vers l'Amérique votre propre administration fiscale.
+0:07:40 Elle regarde vers vous un compte bancaire ouvert à étranger au nom de votre société et non déclaré.
+0:07:54 C'est une porte ouverte ?
+0:07:56 Lors d'un contrôle croisé, ce type de mission ne passe pas pour une étourderie.
+0:08:02 Elle peut être requalifiée en activité occulte avec une majorisation qui peut atteindre 80%
+0:08:15 Vous voyez le piège ? Beaucoup d'entrepreneurs croient n'avoir qu'un seul problème américain
+0:08:24 En réalité, ils sont exposés à deux côtés de l'Atlantique
+0:08:29 En réalité, ils sont exposés des deux côtés de l'Atlantique, en même temps.
+0:08:33 Maintenant, je ne vous dis pas tout cela pour vous faire peur.
+0:08:42 Maintenant, je ne vous dis pas ça pour vous faire peur.
+0:08:44 Je vous le dis parce que vous avez le droit de le savoir.
+0:08:47 Et parce que contrairement à ce que cette situation peut donner l'impression,
+0:08:53 elle n'est pas sans issue.
+0:08:55 Une chose doit être absolument claire dans votre esprit.
+0:09:05 Il existe une manière propre.
+0:09:08 documentés et reconnus de redresser tout cela, y compris quand le retard remonte à plusieurs années,
+0:09:16 y compris quand on a déjà essayé soi-même et qu'on a peur d'avoir mal fait. Il existe même
+0:09:31 une notion juridique précise, un motif que l'administration américaine accepte, qui permet dans les bons cas
+0:09:38 de solliciter l'annulation des pénalités passées. Je vous expliquerai exactement comment
+0:09:47 elles fonctionnent mais avant cela vous devez comprendre pourquoi vous êtes presque certainement
+0:09:53 concerné et pour ça laissez-moi vous parler de quelqu'un, Marc, à 34 ans, il vend en ligne
+0:10:15 un petit commerce, quelques prestations de service à des clients à l'étranger. Rien.
+0:10:23 Rien d'aggravant.
+0:10:25 Un entrepreneur sérieux, prudent, qui voulait faire les choses bien.
+0:10:30 Il y a deux ans, il a créé une LLC aux États-Unis, comme des milliers d'autres,
+0:10:41 via une plateforme en ligne, en quelques clics.
+0:10:45 Pour quelques centaines de dollars.
+0:10:48 Le suite lui promettait votre société américaine en cinq minutes.
+0:10:53 Et c'est exactement ce qu'il obtenait.
+0:10:56 5 minutes plus tard, il avait une société, il a donc branché son stride pour voir un mercurier,
+0:11:07 tout fonctionnait. Pour lui, le dossier était bouclé, le volaime stratif rangé dans la case
+0:11:17 réglé et il pouvait se concentrer sur ce qui comptait le plus pour lui et faire tourner son
+0:11:21 activité. Et Marc a même fait une chose qu'il considérait comme une preuve de sérieux,
+0:11:36 Une démarche que 9 entrepreneurs sur 10 prennent pour un gage de conformité.
+0:11:44 Je vais vous révéler laquelle un peu plus loin parce que c'est précisément cette démarche
+0:11:52 censée le protéger qui a aggravé sa situation au lieu de la saignir mais sur le moment marque
+0:12:08 de remettre tranquille, sa structure tournait, aucune alarme, aucun signal, le silence parfait.
+0:12:13 Et puis une nuit, il était presque deux heures du matin, Marc faisait défiler un forum d'entrepreneurs,
+0:12:28 un fil de discussion et quelqu'un racontait avoir reçu un courrier de l'IRS. Une amende,
+0:12:36 25 000 dollars pour un formulaire dont cette personne, elle non plus, n'avait jamais
+0:12:43 entendu parler. Marc, il a lu le poste deux fois, puis les commentaires, puis il a tapé le numéro
+0:12:56 du formulaire dans une recherche et là, ce qu'il a décrit ensuite, je l'ai entendu des dizaines
+0:13:03 de fois, mot pour mot, j'ai senti le sol se dérober, parce qu'en quelques minutes, Marc a compris trois
+0:13:11 choses, parce qu'en quelques minutes, Marc a compris trois choses, d'un coup, que cette obligation
+0:13:18 existait qu'elle s'appliquait à lui et que l'horloge tournait en silence depuis le
+0:13:24 jour où il avait cliqué sur créer ma société deux ans plus tôt. Et pour être honnête si je
+0:13:39 connais l'histoire de Marc aussi précisément c'est parce que je passe mes journées à l'intersection
+0:13:44 exacte de deux mondes qui ne se parlent pas. D'un côté les cabins américains techniquement
+0:13:55 compétents mais inaccessibles hors de prix et qui n'ont aucune idée de ce qu'est un
+0:14:05 formulaire 2047 ou une déclaration de comptes à l'étranger et de l'autre les comptables européens
+0:14:11 sérieux sur le fisque local mais qui hausse les épaules mais qui hausse les épaules
+0:14:17 dès qu'on prononce le mot IRS. Entre les deux il y a un fossé et dans ce fossé
+0:14:25 des milliers de marques. Et dans ce fossé des milliers de personnes comme marques.
+0:14:33 Ce que j'ai découvert en étudiant ces dossiers, c'est que le problème n'est
+0:14:38 presque jamais la mauvaise foi. C'est un mécanisme, un mécanisme précis contre
+0:14:44 l'intuitif qui fait qu'une LLC devient déclarable bien avant que son
+0:14:50 propriétaire ne s'endoute. Et c'est exactement ce mécanisme que je vais
+0:14:54 vous montrer maintenant. Et je vous préviens, une fois que vous l'aurez compris, votre façon de voir
+0:15:15 votre LLC ne sera plus jamais la même. En fait, tout repose sur un malentendu, un seul, mais il est
+0:15:27 fondamental. Vous, vous mesurez votre situation avec un instrument, le chiffre d'affaires. Est-ce
+0:15:42 que j'ai vendu ? Est-ce que j'ai gagné de l'argent ? C'est logique, c'est intuitif et c'est
+0:15:49 et c'est exactement le mauvais instrument parce qu'en fait l'IRS, lui, ne mesure pas,
+0:16:01 parce qu'en fait l'IRS, lui, ne mesure pas du tout la même chose, il ne regarde pas vos chiffres
+0:16:07 d'affaires, il regarde pas vos transactions déclarables, ce sont deux mondes en fait totalement
+0:16:12 différents et le fossé entre ce que vous croyez compté et que l'administration compte réellement,
+0:16:19 c'est précisément dans ce fossé que tombent les 25 000 dollars.
+0:16:23 Laissez-moi vous expliquer ce que ça signifie concrètement.
+0:16:37 Et pour ça, je vais vous donner une image que vous n'oublirez jamais plus.
+0:16:42 Imaginez un nouveau nez quelques secondes. Après sa naissance, il n'a rien fait.
+0:16:52 Il n'a rien dit. Rien produit. Rien gagné.
+0:16:55 Et pourtant, il existe déjà administrativement un acte de naissance établi.
+0:17:01 Un dossier ouvert. Un numéro lui est attribué. Il est enregistré avant même d'avoir vécu sa première journée, on est d'accord.
+0:17:11 Eh bien votre LLC c'est exactement ça. C'est une entité fédérale qui n'est déjà déclarée.
+0:17:23 À la seconde où elle est créée. Elle enle dans le système avec des obligations attachées.
+0:17:29 qu'elle ait gagné un million ou pas un centime. C'est ce que j'appelle l'effet acte de naissance.
+0:17:37 Vous comprenez ? Et voilà pourquoi c'est vicieux. Vous, vous voyez, vous, vous croyez être dans une sorte
+0:17:52 de bac à sable, un site project inoffensif. Une petite société qui dort ou les règles sérieuses
+0:17:59 ne s'appliqueront que plus tard, le jour où vous gagneriez vraiment de l'argent.
+0:18:03 c'est faux en fait. Les règles sont là dès la première seconde. Le piège n'attend pas
+0:18:09 votre succès pour se refermer. Il se referme au moment exact, où vous vous sentez le plus en
+0:18:16 sécurité. Quand votre société est inactive par exemple, je vous avais promis au début de
+0:18:32 cette vidéo de vous montrer la transaction précise qui est déclenché cette obligation
+0:18:37 dans votre dossier. La voici.
+0:18:40 Rappelez-vous, quand vous avez créé votre LLC, vous avez payé les frais de création,
+0:18:52 le registre d'agent, peut-être un abonnement, un outil,
+0:19:00 un nom de domaine et vous avez payé tout ça presque certainement depuis votre compte personnel.
+0:19:09 personnelle. On est d'accord. Aux yeux de l'IRS, ce geste anodin porte un nom. C'est un apport en
+0:19:22 capital. C'est-à-dire une transaction entre vous, le propriétaire étranger, et votre société américaine.
+0:19:30 Autrement dit, une transaction déclarable. Un mouvement. Vous saisissez ce qui vient de se
+0:19:39 passé, le simple fait de paix et la naissance de votre société est en lui-même la première transaction
+0:19:47 déclarable. Vous n'avez vendu à personne, vous n'avez encaissé aucun client et l'obligation a quand
+0:19:56 même démarré. C'est mathématique, tout est laissé, même parfaitement inactive, réalise une
+0:20:02 transaction déclarable dès sa première année d'existence. C'est pour ça que la
+0:20:15 phrase je n'ai pas fait de chiffre d'affaires donc je n'ai rien déclaré et si dangereuse.
+0:20:21 Elle est construite sur le mauvais instrument de mesure. Le chiffre d'affaires n'a jamais
+0:20:28 été la question. Peu importe le montant. Concrètement cette obligation prend la forme
+0:20:43 d'un document, le formulaire 54-72, qui doit obligatoirement être rattaché à un autre,
+0:20:50 le 11-20, dit pro-format. L'un ne va pas sans l'autre. C'est la liasse que votre statut
+0:20:58 d'entité transparente, détenue par un étranger, vous impose de déposer chaque année.
+0:21:05 Et maintenant, je referme la boucle que j'ai ouverte tout à l'heure. Vous vous souvenez quand
+0:21:16 Quand je vous disais qu'il existe deux dépôts que leur auteur croit envoyer et que l'IRS
+0:21:23 considère comme jamais reçu, voici comment ça arrive.
+0:21:33 Premièrement, la signature.
+0:21:34 Sur ce formulaire, pour une entité transparente, une signature électronique standard est rejetée.
+0:21:43 Un document signé numériquement est traité comme non déposé.
+0:21:48 Deuxièmement, l'adresse.
+0:21:51 Cette liste ne part pas vers le sens de traitement habituel des sociétés.
+0:21:56 Elle a une destination spécifique, une entité dédiée à l'Obgaine dans l'Utah.
+0:22:02 Envoyer ailleurs, et bien en fait elle se perd.
+0:22:05 Troisièmement, la complétude.
+0:22:09 Si il manque votre numéro fiscal étranger, votre numéro fiscal personnel français par
+0:22:14 exemple belge ou suisse ou peu importe, ou si une case reste vide sans explication,
+0:22:20 le dossier est jugé substantiellement incomplet. Et aux yeux de l'IRS,
+0:22:26 substantiellement incomplet et qui vaut à jamais déposer. C'est rejeté.
+0:22:31 Vous voyez le problème, on peut faire tout le travail, y consacrer des heures,
+0:22:40 postez l'enveloppe et déclenchez quand même la monde pleine. L'effort produit une fausse
+0:22:49 sécurité et une fausse sécurité dans ce domaine. Elle est plus dangereuse que l'ignorance parce
+0:23:00 qu'elle vous en dort. Et c'est exactement ce qui est arrivé à Marc. Vous vous rappelez,
+0:23:21 je vous parlais de cette démarche qu'il avait faite et qu'il prenait pour une preuve de sérieux.
+0:23:26 La voici, Marc avait téléchargé le formulaire, il l'avait rempli sonneusement,
+0:23:32 enfin en tout cas du mieux qu'il pouvait, il avait signé et le troniquement et envoyé dans
+0:23:39 sa tête, il était en règle, il avait fait sa déclaration. Sauf que sa signature n'était pas
+0:23:52 valable pour ce type d'entité et l'enveloppe n'est pas partie au bon endroit. Marc n'avait
+0:23:58 n'avait pas une LLC non déclarée, il avait quelque chose de pire, sans le savoir une
+0:24:04 LLC qui croyait déclarer et qui pour l'hier reste ne l'avait jamais été. Le compteur
+0:24:11 souronnait toujours en fait. Alors que fait-on dans une situation pareille ? Surtout quand
+0:24:28 le retard remonte à un, deux ou voire trois ans, ce motif j'aurais dit que l'administration
+0:24:33 américaines acceptent et dont je vous avais promis d'en parler.
+0:24:38 Il porte un nom.
+0:24:40 La cause raisonnable.
+0:24:47 Le principe est le suivant.
+0:24:49 Les restres connaissent que certaines situations ne relèvent pas de
+0:24:53 la mauvaise foi, mais de l'erreur commise de bonne foi.
+0:24:59 Et sa propre jurisprudence admette qu'un contribuable qui s'est
+0:25:06 filles de bonne foi à ce qu'ils pensaient être. La bonne démarche à suivre peut dans les bons cas
+0:25:12 demander l'épénéité de retard. Peu demander que l'épénéité de retard soit levée. Je pèse mes
+0:25:21 mots. Demander ce n'est jamais automatique et lier reste reste seul desitionnaires. Mais la voie
+0:25:28 existe et elle est faite précisément pour les gens comme marque. Le principe de la solution donc
+0:25:36 n'est pas de rattraper un retard au petit bonheur, c'est de reconstruire proprement toute l'histoire
+0:25:43 de conformité de l'entité depuis sa naissance et d'endosser ce redressement à un dossier de
+0:25:50 cause raisonnable solide. Sur le papier c'est limpide, en pratique chaque détail technique
+0:25:57 que je viens de vous décrire, la signature, l'adresse, la complétude doit être irréprochable.
+0:26:05 Sans quoi le redressement reproduit l'erreur, qu'il était censé corriger. Vous voyez ?
+0:26:11 Et c'est là que la question devient, qui fait ce travail ? Et comment on assure,
+0:26:22 et comment on s'assure qu'il réside réellement à l'IRS ? C'est exactement pour répondre à
+0:26:43 à cette question que nous avons construite Finnovit.
+0:26:46 Et la porte d'entrée, le tout premier pas, c'est le diagnostic de conformité.
+0:26:57 Avant de parler de quoi que ce soit d'autre, il faut établir un fait simple.
+0:27:02 Où en êtes-vous vraiment ? Le diagnostic répond à trois questions précises.
+0:27:08 Votre formulaire 54-72, a-t-il déjà été déposé ?
+0:27:12 S'il l'a été, a-t-il été selon les normes où est-il dans l'acide, où est-il dans la
+0:27:21 situation de marque, envoyée mais jamais réellement reçue, quelles transactions déclarables ont
+0:27:32 été réalisées et lesquelles ont été omises ? Et sur combien d'exercices l'obligation
+0:27:37 court-elle déjà ? C'est une radiographie de votre structure.
+0:27:42 Pas une estimation à la louche, un état des lieux factuels.
+0:27:53 Et une fois ce diagnostic posé,
+0:28:03 voici ce qui nous distingue de tout ce que vous trouvez ailleurs pour être honnête.
+0:28:09 Vous vous souvenez de tous les points de rejet que je vous ai décris,
+0:28:14 la signature, l'adresse d'Ojden à l'Utah, le numéro fiscal à compétudes,
+0:28:21 Nous avons fait de l'heure neutralisation un protocole.
+0:28:25 Chaque liasse est préparée pour résister au rejet.
+0:28:31 Signature manuscrite valide.
+0:28:34 Acheminement vers la bonne entité, numéro fiscale renseignée, aucune case laissée vide.
+0:28:39 C'est ce que nous appelons le dépôt blindé.
+0:28:42 L'objectif n'est pas de remplir un formulaire.
+0:28:45 L'objectif est de produire un dépôt qui tient.
+0:28:49 Et il y a un point sur lequel je veux être catégorique parce que c'est le cœur de tout.
+0:28:58 Chaque liasse est vérifiée et signée pour un CPA agréé par l'IRS, dont le numéro de
+0:29:05 préparateur officiel engage la responsabilité professionnelle.
+0:29:10 Pourquoi c'est si important ? Parce que le marché est rempli de ce qu'on appelle des
+0:29:20 préparateurs fantômes, des plateformes ou des intermédiaires qui remplissent votre
+0:29:26 formulaires encaissent leurs honoraires mais refusent d'y apposer leurs signatures et leurs
+0:29:33 numéros. Résultat aux yeux de l'IRS, votre déclaration n'a aucun responsable. Le jour
+0:29:43 du problème, vous êtes seuls, avec un CPA qui signe votre dossier à un nom et une signature
+0:29:50 derrière lui, ça change tout. Et une signature derrière lui, ça change tout. Et nous ne
+0:30:00 nous n'arrotons pas la frontière américaine, parce que souvenez-vous le piège à deux fronts.
+0:30:05 Pendant que nous sécurisons votre liasse côté IRS, nous vous donnons aussi la marche à suivre
+0:30:15 côté, nous vous donnons aussi la marche à suivre exact pour intégrer légalement et
+0:30:21 proprement vos revenus et vos comptes, votre mercurie, votre wise, peu importe, dans votre
+0:30:27 déclaration de votre pays de résidence. Les bons formulaires, au bon endroit,
+0:30:32 la façon de façon cohérente avec ce qui est déposé aux États-Unis. Une seule structure
+0:30:39 carré des deux côtés de l'attentique. Un seul interlocuteur francophone qui parle à la fois la
+0:30:46 langue de l'IRS et celle de votre fiscale locale. C'est précisément le pont qui manque sur le marché.
+0:30:52 Celui qui ne, celui que ni le cabinet américain ni le comptable du coin, ne peut construire seul.
+0:30:59 Voilà ce que c'est concrètement une mise en conformité qui tient,
+0:31:07 pas un formulaire précollé dans l'urgence, un protocole.
+0:31:11 Maintenant vous vous demandez probablement ce que ça implique pour votre situation précisément.
+0:31:21 Et c'est exactement la bonne question parce que chaque dossier est différent.
+0:31:26 Alors laissez-moi vous expliquer ce que je vous propose à partir d'ici.
+0:31:37 Alors voici ce que je vous propose, pas un achat, pas un engagement, une étape
+0:31:51 simplement, une session stratégique personnalisée, donc c'est un échange en
+0:31:59 visio ou en téléphone avec un conseiller francophone qui connaît
+0:32:03 exactement la double réalité que je viens de vous décrire, il y reste d'un côté
+0:32:08 votre fils que local de l'autre et pendant cette session on ne vous
+0:32:14 ne vous récite pas un argumentaire. On regarde vos structures, votre LLC, votre année de création, vos comptes et ce que vous avez déposé ou pas.
+0:32:28 On établit où vous en êtes réellement et ce qu'il faudra faire pour assainir la situation.
+0:32:37 Je vais être très claire sur un point parce qu'il compte. Cette session n'est pas un piège commercial déguisé, je vous rassure.
+0:32:45 Vous n'aurez personne au bout de fil pour vous mettre la pression.
+0:32:49 Attention.
+0:32:54 L'objectif, en fait, est simple, est de vous donner de la clarté.
+0:32:58 Même si à la fin, vous décidez de ne rien faire avec nous.
+0:33:01 Il n'y a aucun engagement.
+0:33:02 Repartir en sachant précisément où vous en êtes.
+0:33:05 C'est déjà infiniment mieux que de continuer dans le flou.
+0:33:09 Et je sais que certains se demandent.
+0:33:19 Combien ça coûte ? La session ?
+0:33:21 Honnêtement, elle ne vous coûte rien, zéro.
+0:33:24 Mais ce n'est pas le bon calcul.
+0:33:25 Le vrai calcul, le seul qui compte, c'est celui-ci.
+0:33:32 D'un côté, vous avez le coût de l'inaction, 25 000 dollars, au minimum,
+0:33:38 par an et par formulaire.
+0:33:40 Une amende qui s'aggrave de 25 000 dollars de plus chaque mois,
+0:33:44 si elle est notifiée, quand on l'allait se traîner,
+0:33:48 sans compter le risque de gel de vos comptes.
+0:33:50 Ce serait une catastrophe ou un redrissement local pour une activité
+0:33:54 occulte.
+0:33:58 De l'autre côté, vous avez une session qui ne vous coûte rien
+0:34:02 et qui vous donne en une fois la réponse exacte à la question qui vous empêche peut-être de dormir.
+0:34:09 Mettez les deux dans la balance, il n'y a pas de comparaison,
+0:34:13 le seul vrai risque ici n'est pas de prendre ce rendez-vous,
+0:34:17 ce n'est pas de ne pas le prendre et de laisser leur loge continuer à tourner en silence.
+0:34:27 Donc voici ce que vous faites maintenant, juste en dessous de cette vidéo, vous trouverez un calendrier.
+0:34:40 Vous choisissez le créneau qui vous arrange, vous remplissez quelques questions, quelques informations de base sur votre situation.
+0:34:47 Honnêtement, ça nous permet d'arriver à préparer et de ne pas vous faire perdre du temps non plus.
+0:34:53 Et c'est tout.
+0:34:54 Une dernière chose, et je vous l'a dit, comme je la dirais à un proche,
+0:35:02 C'est amende à une particularité. Elle ne prévient pas. Elle ne vous enverra aucun
+0:35:10 signal avant de se déclencher. Ce qui veut dire que le seul moment où vous pouvez encore
+0:35:18 agir avant la cristallisation, c'est tant que vous n'avez rien reçu. Chaque mois d'attente
+0:35:27 ne fait que rapprocher le dossier de l'échéance alors que le simple fait d'engager une démarche
+0:35:32 aujourd'hui de bonne foi construit déjà une partie de ce qui vous protège.
+0:35:41 Réservez votre session stratégique, prenons les choses dans le bon ordre pendant qu'il
+0:35:47 l'est encore temps.
+0:35:48 Avant de vous laisser, je veux répondre à trois questions qui reviennent toujours,
+0:36:07 parce que je sais qu'elles peuvent vous retenir.
+0:36:10 La première, j'ai vu des prestataires qui font ça pour beaucoup moins cher.
+0:36:19 Pourquoi eux ? Vous pouvez.
+0:36:23 Mais sachez précisément ce que vous achetez.
+0:36:26 Beaucoup de ces off-le-cos sont ce qu'on appelle des préparateurs fantômes, en fait.
+0:36:31 Ils remplissent votre formulaire en caisse, leurs honoraires,
+0:36:35 et refuse d'y apposer leur signature et leur numéro de préparateur officiel.
+0:36:40 Aux yeux de l'IRS, votre déclaration n'a aucun responsable identifiable et le
+0:36:46 jour où le dossier est rejeté, égaré ou jugé incomplet, vous découvrez la
+0:36:52 vérité de la pire façon. Vous êtes seul, seul face aux 25 mille dollars.
+0:36:57 Le prix bas de départ ne vous a rien fait que de miser, il vous a juste laissé sans filer une
+0:37:08 l'assignée par un CPA agréé dont le numéro engage sa responsabilité, c'est exactement l'inverse.
+0:37:14 Un dossier qui a un nom derrière lui. Deuxième question et c'est la plus dangereuse de toutes.
+0:37:23 Les États-Unis n'ont pas signé le CRS, donc mon pays ne saura jamais que j'ai nélecés et se
+0:37:31 compte. Pourquoi déclarer ? Je vais te dire que parce que cette croyance a déjà coûté très cher
+0:37:36 à beaucoup de monde. L'absence de CRS ne vous rend pas invisible, elle vous donne juste l'illusion
+0:37:48 de l'aide. Vos processeurs de paiement, Stripe et Pall transmettent vos flux et un compte étranger
+0:37:54 non déclarés, ressort lors des contrôles croisés de votre proprenistration. Vous croyez
+0:38:01 vous cacher d'une caméra en restant pile devant la seconde et le résultat n'est pas
+0:38:10 une simple régularisation à l'amiable. C'est une requalification possible en activité occulte,
+0:38:17 avec une majoration qui peut atteindre 80%. Vous aurez optimisé une seule frontière en
+0:38:24 en laissant l'autre grande ouverte, la vraie sécurité, la seule, c'est de fermer les
+0:38:30 deux fronts en même temps. Et la dernière. Et la dernière, est-ce que c'est seulement
+0:38:42 légal, tout ça, gérer une LC depuis l'Europe ? Oui, totalement. C'est encadré par la
+0:38:48 convention fiscale entre la France et les États-Unis, par exemple. Si vous n'avez ni
+0:38:52 bureau ni salarié aux États-Unis, vos bénéfices n'y sont pas imposables. Mais c'est
+0:38:58 Tout le sujet de cette vidéo, cette convention n'est pas une dispense de déclaration.
+0:39:03 Être en règle et ne pas payer d'impôts américains ne s'oppose pas, ça va ensemble.
+0:39:09 La seule condition c'est de déclarer corps correctement des deux côtés.
+0:39:14 Alors si une seule chose que j'ai dit aujourd'hui à raisonner, si vous vous êtes reconnus,
+0:39:24 Si vous vous êtes reconnus, ne serez qu'un instant dans l'histoire de Marc, ne refermez pas cette vidéo en vous disant que je verrai ça plus tard.
+0:39:35 Dans ce dossier, c'est exactement ce qui transforme une situation gérable en facture à 25 000 dollars.
+0:39:43 Réservez votre session stratégique juste en dessous.
+0:39:47 On regarde votre situation ensemble, calmement et vous repartez enfin avec une réponse claire.
+0:39:53 Votre structure peut être carrée.
+0:39:55 La seule mauvaise décision, c'est de continuer à attendre un signal que l'IRS ne vous enverra jamais.
+0:40:03 C'est ça le problème.
+0:40:17 L'esthant, l'esthant, c'est...

@@ -14,3 +14,9 @@ final_words.json
 kept_words.json
 transcript.txt
 __pycache__/
+youtube/*/build/gfx/**/*.png
+youtube/*/build/media/
+youtube/shorts_llc/build/
+youtube/shorts_banque/build/
+*.zip
+youtube/short_top10/build/

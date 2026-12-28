@@ -1,0 +1,21 @@
+0:00 Introduction : aucune vente, et déjà 25 000 $ à l'IRS ?
+1:21 Partie 1 · Le statut réel de votre LLC
+2:04 Partie 2 · Ce qui déclenche vraiment l'obligation
+3:32 Partie 3 · Deux pièges qui invalident votre dépôt
+3:38 Piège 1 : les préparateurs fantômes (ghost preparers)
+4:02 Piège 2 : l'acheminement (adresse dédiée à Ogden)
+4:56 Récapitulatif
+5:17 Faire vérifier votre LLC
+
+---
+Proposition de description :
+
+Vous avez une LLC américaine, vous êtes non-résident et vous n'avez fait aucune vente ? Vous avez peut-être quand même une obligation déclarative auprès de l'IRS : le formulaire 5472, joint à un formulaire 1120 pro forma. L'amende pour défaut de dépôt est de 25 000 $ par formulaire, puis de 25 000 $ supplémentaires par période de 30 jours si le défaut continue plus de 90 jours après la notification de l'IRS.
+
+Sources officielles :
+- Instructions for Form 5472 (rév. 12/2024) : irs.gov/instructions/i5472
+- Treas. Reg. §1.6038A-1(c) et §1.6038A-4
+- IRS : Single member limited liability companies
+- IRS : PTIN requirements for tax return preparers ; IRS Tax Tip « Ghost preparers »
+
+Cette vidéo est informative et ne constitue pas un conseil fiscal personnalisé. Chaque situation doit être analysée individuellement.

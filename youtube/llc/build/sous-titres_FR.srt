@@ -1,0 +1,620 @@
+1
+00:00:00,500 --> 00:00:01,850
+Tout le monde parle de LLC.
+
+2
+00:00:02,212 --> 00:00:03,732
+Les entrepreneurs en parlent.
+
+3
+00:00:03,772 --> 00:00:05,502
+Les influenceurs la recommandent.
+
+4
+00:00:05,652 --> 00:00:08,622
+Les vidéos YouTube la présentent
+comme une solution miracle.
+
+5
+00:00:08,890 --> 00:00:11,468
+Mais combien savent réellement
+pourquoi ils en ont une ?
+
+6
+00:00:15,490 --> 00:00:18,915
+Aujourd'hui, on déconstruit
+le réflexe le plus répandu chez les
+
+7
+00:00:18,955 --> 00:00:22,213
+entrepreneurs francophones :
+« tout le monde a une LLC,
+
+8
+00:00:22,253 --> 00:00:26,088
+donc j'en veux Et on va voir comment
+choisir une structure selon ta
+
+9
+00:00:26,128 --> 00:00:28,009
+résidence, et pas selon la mode.
+
+10
+00:00:28,216 --> 00:00:32,000
+Petite précision avant de commencer :
+cette vidéo est informative.
+
+11
+00:00:32,374 --> 00:00:36,380
+Elle ne remplace pas un conseil juridique
+ou fiscal adapté à ta situation.
+
+12
+00:00:38,513 --> 00:00:39,475
+Chapitre un.
+
+13
+00:00:39,515 --> 00:00:40,515
+Le piège de la mode.
+
+14
+00:00:40,646 --> 00:00:42,369
+Le scénario est presque
+toujours le même.
+
+15
+00:00:42,635 --> 00:00:44,525
+Un entrepreneur voit passer une vidéo.
+
+16
+00:00:44,731 --> 00:00:45,731
+Puis une deuxième.
+
+17
+00:00:45,879 --> 00:00:49,545
+Puis un ami lui dit qu'il a ouvert
+sa LLC en quelques jours, en ligne.
+
+18
+00:00:49,756 --> 00:00:54,076
+Et très vite, la question n'est plus
+« est-ce que c'est adapté à ma situation ?
+
+19
+00:00:54,116 --> 00:00:57,942
+», mais « dans quel État américain
+C'est du mimétisme entrepreneurial.
+
+20
+00:00:58,225 --> 00:01:01,442
+On copie la structure de quelqu'un d'autre,
+sans copier sa situation.
+
+21
+00:01:01,720 --> 00:01:04,743
+Or une structure juridique,
+ce n'est pas un vêtement à la mode.
+
+22
+00:01:04,953 --> 00:01:06,963
+C'est un choix qui engage ta fiscalité,
+
+23
+00:01:07,113 --> 00:01:11,503
+tes obligations déclaratives et parfois
+ta responsabilité pendant des années.
+
+24
+00:01:11,616 --> 00:01:12,573
+Et le problème,
+
+25
+00:01:12,613 --> 00:01:16,233
+c'est que la personne que tu copies
+n'a peut-être ni ta résidence,
+
+26
+00:01:16,356 --> 00:01:18,273
+ni ton activité, ni tes clients.
+
+27
+00:01:19,794 --> 00:01:20,794
+Chapitre deux.
+
+28
+00:01:20,951 --> 00:01:23,048
+Ce qu'une LLC est réellement.
+
+29
+00:01:23,244 --> 00:01:27,612
+LLC, c'est l'abréviation de Limited
+Liability Company : une société à
+
+30
+00:01:27,652 --> 00:01:31,290
+responsabilité limitée,
+créée selon le droit d'un État américain.
+
+31
+00:01:31,405 --> 00:01:35,090
+Pas selon un droit fédéral unique :
+chaque État a sa propre loi,
+
+32
+00:01:35,285 --> 00:01:37,630
+ses propres frais et ses
+propres formalités.
+
+33
+00:01:37,783 --> 00:01:41,585
+Côté fiscal américain,
+une LLC n'a pas de statut figé.
+
+34
+00:01:41,940 --> 00:01:48,465
+Par défaut, une LLC à associé unique
+est traitée comme une entité dite «
+
+35
+00:01:48,827 --> 00:01:51,855
+disregarded » :
+l'administration américaine ne la voit pas,
+
+36
+00:01:51,895 --> 00:01:55,030
+elle regarde directement
+Avec plusieurs associés,
+
+37
+00:01:55,070 --> 00:01:57,908
+elle est traitée par défaut
+comme une société de personnes.
+
+38
+00:01:58,358 --> 00:02:02,028
+Et elle peut aussi choisir d'être
+imposée comme une société de capitaux.
+
+39
+00:02:03,154 --> 00:02:07,211
+Retiens bien cette idée :
+la LLC est une coquille juridique.
+
+40
+00:02:07,541 --> 00:02:11,171
+Ce qui se passe fiscalement dépend
+de la façon dont chaque pays la regarde.
+
+41
+00:02:11,397 --> 00:02:14,553
+Et c'est là que naît la confusion la plus coûteuse :
+confondre la structure
+
+42
+00:02:14,593 --> 00:02:16,907
+juridique et la résidence fiscale.
+
+43
+00:02:17,069 --> 00:02:21,806
+Créer une société dans un pays,
+ce n'est pas déménager fiscalement dans ce pays.
+
+44
+00:02:22,229 --> 00:02:25,986
+Ta société peut être
+immatriculée au Wyoming, toi,
+
+45
+00:02:26,083 --> 00:02:28,386
+tu restes résident là
+où tu vis réellement.
+
+46
+00:02:28,542 --> 00:02:33,700
+Donc non : une LLC ne rend pas tes revenus
+automatiquement non imposables.
+
+47
+00:02:33,962 --> 00:02:38,041
+Même quand une LLC détenue par
+un non-résident ne paie pas d'impôt fédéral
+
+48
+00:02:38,081 --> 00:02:42,080
+américain, faute d'activité
+et de revenus imposables aux États-Unis,
+
+49
+00:02:42,143 --> 00:02:44,700
+ça ne dit rien de ce que ton propre
+pays va te réclamer.
+
+50
+00:02:45,591 --> 00:02:46,591
+Chapitre trois.
+
+51
+00:02:47,268 --> 00:02:49,945
+Le facteur que tout le monde oublie :
+ta résidence.
+
+52
+00:02:50,194 --> 00:02:51,324
+C'est le cœur du sujet.
+
+53
+00:02:51,841 --> 00:02:55,906
+La même LLC peut produire des résultats
+radicalement différents selon
+
+54
+00:02:55,946 --> 00:02:57,964
+l'endroit où tu es résident fiscal.
+
+55
+00:02:58,082 --> 00:03:00,237
+Premier cas :
+tu es résident fiscal français.
+
+56
+00:03:00,504 --> 00:03:03,437
+La France impose ses résidents
+sur leurs revenus mondiaux.
+
+57
+00:03:03,477 --> 00:03:05,994
+Ta LLC ne te fait
+pas sortir de ce cadre.
+
+58
+00:03:06,211 --> 00:03:10,931
+Et surtout, la France applique sa propre analyse :
+elle compare la LLC aux
+
+59
+00:03:10,971 --> 00:03:14,101
+formes de sociétés françaises
+pour décider comment l'imposer.
+
+60
+00:03:14,638 --> 00:03:18,161
+Et sa conclusion n'est pas forcément
+la même que celle des États-Unis.
+
+61
+00:03:18,310 --> 00:03:21,680
+Et si tu diriges ta LLC
+depuis ton salon à Lyon,
+
+62
+00:03:21,870 --> 00:03:23,410
+la question de la direction effective,
+
+63
+00:03:23,450 --> 00:03:27,020
+et même d'un établissement en France,
+peut se poser très concrètement.
+
+64
+00:03:28,391 --> 00:03:31,717
+Deuxième cas : tu es résident
+dans un autre pays européen.
+
+65
+00:03:32,699 --> 00:03:37,980
+Chaque pays a ses propres règles de classification
+et ses propres dispositifs anti-abus.
+
+66
+00:03:38,190 --> 00:03:42,080
+Ce qui fonctionne pour un résident d'un
+pays peut être requalifié dans un autre.
+
+67
+00:03:42,235 --> 00:03:46,645
+Troisième cas : tu es réellement
+résident fiscal aux Émirats arabes unis.
+
+68
+00:03:47,464 --> 00:03:51,585
+Réellement, ça veut dire avec des critères
+vérifiables : du temps passé sur
+
+69
+00:03:51,625 --> 00:03:54,729
+place, un logement,
+le centre de tes intérêts.
+
+70
+00:03:54,769 --> 00:03:56,069
+Pas une adresse de façade.
+
+71
+00:03:56,213 --> 00:04:00,433
+Les Émirats n'imposent pas les salaires ni
+les revenus d'investissement personnels.
+
+72
+00:04:00,775 --> 00:04:04,293
+Mais ils appliquent un impôt
+sur les sociétés depuis 2023.
+
+73
+00:04:04,910 --> 00:04:09,198
+Et la question devient alors :
+est-ce qu'une LLC américaine t'apporte quoi
+
+74
+00:04:09,238 --> 00:04:12,820
+que ce soit, ou est-ce qu'elle ajoute
+juste une couche de complexité ?
+
+75
+00:04:12,860 --> 00:04:15,408
+Quatrième cas :
+tu changes vraiment de résidence.
+
+76
+00:04:16,179 --> 00:04:20,119
+Là, l'ordre des opérations compte
+autant que la destination : la date du
+
+77
+00:04:20,159 --> 00:04:23,069
+départ, ce que tu détiens
+au moment où tu pars,
+
+78
+00:04:23,355 --> 00:04:26,049
+l'endroit où ton activité
+est réellement pilotée.
+
+79
+00:04:26,170 --> 00:04:30,829
+Quatre situations, une même LLC,
+et quatre conséquences fiscales différentes.
+
+80
+00:04:31,968 --> 00:04:34,329
+Aucune juridiction n'est
+avantageuse par magie.
+
+81
+00:04:34,519 --> 00:04:36,169
+Tout dépend de ta situation réelle.
+
+82
+00:04:37,087 --> 00:04:38,087
+Chapitre quatre.
+
+83
+00:04:38,234 --> 00:04:39,879
+Les erreurs qui peuvent coûter cher.
+
+84
+00:04:40,119 --> 00:04:44,629
+Erreur numéro un : créer la LLC avant
+d'avoir étudié les conséquences dans
+
+85
+00:04:44,669 --> 00:04:45,829
+ton pays de résidence.
+
+86
+00:04:46,101 --> 00:04:50,551
+Erreur numéro deux : confondre le lieu
+d'incorporation et ta résidence fiscale.
+
+87
+00:04:51,139 --> 00:04:54,351
+L'adresse de ta société au Delaware
+ne dit rien de l'endroit où tu vis.
+
+88
+00:04:54,516 --> 00:04:58,175
+Erreur numéro trois :
+ignorer la direction effective.
+
+89
+00:04:58,625 --> 00:05:01,955
+Là où se prennent réellement les décisions,
+là peut se trouver l'imposition.
+
+90
+00:05:02,267 --> 00:05:05,794
+Erreur numéro quatre :
+négliger les obligations déclaratives.
+
+91
+00:05:06,234 --> 00:05:10,772
+Aux États-Unis, une LLC à associé
+unique détenue par un étranger doit
+
+92
+00:05:10,812 --> 00:05:15,254
+déposer chaque année une déclaration spécifique,
+le formulaire 5472.
+
+93
+00:05:16,004 --> 00:05:18,894
+Et l'oubli peut coûter vingt-cinq
+mille dollars par formulaire.
+
+94
+00:05:19,021 --> 00:05:21,491
+Et dans ton pays aussi :
+en France, par exemple,
+
+95
+00:05:21,628 --> 00:05:24,781
+un compte bancaire ouvert à l'étranger
+doit être déclaré chaque année,
+
+96
+00:05:24,821 --> 00:05:25,951
+sous peine d'amende.
+
+97
+00:05:26,107 --> 00:05:31,397
+Erreur numéro cinq : oublier les règles
+de transparence et de classification des entités.
+
+98
+00:05:31,927 --> 00:05:36,037
+Ta LLC peut être transparente
+pour un pays et opaque pour l'autre,
+
+99
+00:05:36,131 --> 00:05:37,937
+avec des conséquences très différentes.
+
+100
+00:05:38,273 --> 00:05:41,509
+Erreur numéro six :
+sous-estimer le coût de conformité.
+
+101
+00:05:41,826 --> 00:05:45,509
+Frais annuels de l'État,
+agent enregistré, comptabilité,
+
+102
+00:05:45,626 --> 00:05:50,269
+déclarations, banque :
+une LLC a un coût récurrent, chaque année.
+
+103
+00:05:50,407 --> 00:05:51,677
+Et l'erreur numéro sept,
+
+104
+00:05:51,804 --> 00:05:55,213
+celle qui résume toutes les autres :
+croire qu'une LLC permet
+
+105
+00:05:55,253 --> 00:05:56,937
+automatiquement d'éviter l'impôt.
+
+106
+00:05:57,240 --> 00:05:58,277
+Ce n'est pas le cas.
+
+107
+00:06:00,368 --> 00:06:01,150
+Chapitre cinq.
+
+108
+00:06:01,190 --> 00:06:03,540
+Comment choisir intelligemment.
+
+109
+00:06:03,664 --> 00:06:07,294
+Avant de créer quoi que ce soit,
+pose-toi sept questions, dans cet ordre.
+
+110
+00:06:07,812 --> 00:06:11,152
+Un :
+où suis-je réellement résident fiscal ?
+
+111
+00:06:11,477 --> 00:06:14,743
+Deux : où mon entreprise
+est-elle effectivement dirigée ?
+
+112
+00:06:14,823 --> 00:06:16,589
+Trois : où se trouvent mes clients ?
+
+113
+00:06:16,678 --> 00:06:20,169
+Quatre : quelle est la nature
+exacte de mon activité ?
+
+114
+00:06:20,452 --> 00:06:23,970
+Cinq : dans quels pays mes
+revenus sont-ils imposables ?
+
+115
+00:06:24,229 --> 00:06:29,415
+Six : quelles obligations déclaratives
+vais-je devoir respecter, dans chaque pays ?
+
+116
+00:06:29,455 --> 00:06:32,685
+Et sept : quel est le coût
+réel de cette structure,
+
+117
+00:06:32,965 --> 00:06:35,515
+non pas la première année,
+mais sur plusieurs années ?
+
+118
+00:06:35,646 --> 00:06:37,743
+Si tu ne sais pas répondre
+à l'une de ces questions,
+
+119
+00:06:37,886 --> 00:06:39,703
+ce n'est pas le moment
+de créer une structure.
+
+120
+00:06:40,036 --> 00:06:42,303
+C'est le moment de faire
+analyser ta situation.
+
+121
+00:06:42,925 --> 00:06:45,288
+La meilleure structure n'est
+pas la plus populaire.
+
+122
+00:06:45,455 --> 00:06:50,168
+C'est celle qui correspond à ta réalité juridique,
+fiscale et opérationnelle.
+
+123
+00:06:51,060 --> 00:06:51,891
+Pour conclure.
+
+124
+00:06:51,931 --> 00:06:55,001
+Ne choisis pas une LLC parce
+que tout le monde en possède une.
+
+125
+00:06:55,202 --> 00:06:58,342
+Choisis une structure parce
+qu'elle correspond à ta résidence,
+
+126
+00:06:58,512 --> 00:07:00,802
+à ton activité et à ta stratégie.
+
+127
+00:07:00,920 --> 00:07:04,140
+Une bonne optimisation commence
+par comprendre sa situation,
+
+128
+00:07:04,180 --> 00:07:05,675
+pas par copier celle des autres.
+
+129
+00:07:05,839 --> 00:07:09,296
+Si tu veux faire le point sur ta situation,
+résidence, activité,
+
+130
+00:07:09,413 --> 00:07:12,296
+structure, réserve un appel
+avec l'équipe Fynovates.
+
+131
+00:07:12,659 --> 00:07:14,336
+Le lien est dans la description.
+

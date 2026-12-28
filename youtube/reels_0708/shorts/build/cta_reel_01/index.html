@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@import url("/home/user/Montagevideo/youtube/v5/assets/fonts/local.css"); @import url("/home/user/Montagevideo/youtube/v5/assets/fonts/brand_local.css");
+:root{--ink:#0D082E;--acc:#5B4BFF;--acc2:#A99FFF;--ok:#2F9E6B;--warn:#E5484D;--ios:#007AFF;
+ --serif:"Lexend","Inter Tight",sans-serif;--sans:"Inter Tight","Inter",sans-serif;--wide:"Lexend Exa","Lexend",sans-serif;
+ --ease:cubic-bezier(.16,1.1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);--in:cubic-bezier(.7,0,.2,1)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:var(--sans);color:#fff;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+.bg{position:absolute;inset:0;background:radial-gradient(80% 60% at 45% 30%,#1E1758 0%,#0D082E 60%,#07041A 100%)}
+.grid{position:absolute;inset:0;opacity:.09;background-image:linear-gradient(rgba(169,159,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(169,159,255,.6) 1px,transparent 1px);background-size:72px 72px}
+.safe{position:absolute;left:40px;top:24px;width:840px;height:740px}
+.sc{position:absolute;inset:0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes slideL{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{transform:translateY(110%)}to{transform:none}}
+@keyframes wipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes devIn{from{opacity:0;transform:translateY(120px) rotate(var(--r,0deg)) scale(.92)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes scIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes scOut{to{opacity:0;transform:translateY(-40px) scale(.96)}}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes typing{from{width:0}}
+@keyframes blink{50%{opacity:0}}
+.kick{font:600 17px/1 var(--wide);letter-spacing:.16em;text-transform:uppercase;color:var(--acc2)}
+.title{font:700 46px/1.08 var(--serif);letter-spacing:-.02em}
+/* ---- appareils ---- */
+.phone{position:absolute;width:360px;height:740px;border-radius:58px;background:#0b0a10;padding:14px;box-shadow:0 50px 100px -30px rgba(0,0,0,.85),inset 0 0 0 3px #2c2838,inset 0 0 0 6px #0b0a10}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:#fff;color:#111}
+.phone .isl{position:absolute;left:50%;top:12px;width:110px;height:32px;margin-left:-55px;border-radius:20px;background:#000;z-index:20}
+.phone .sb{position:absolute;left:0;right:0;top:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 36px;font:600 17px var(--sans);z-index:19}
+.tablet{position:absolute;width:820px;height:600px;border-radius:40px;background:#0b0a10;padding:20px;box-shadow:0 50px 100px -30px rgba(0,0,0,.85),inset 0 0 0 3px #2c2838}
+.tablet .scr{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#fff;color:#111}
+.safbar{height:56px;background:#F2F2F7;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #ddd}
+.safbar .u{flex:1;height:36px;border-radius:10px;background:#E3E3E8;display:flex;align-items:center;justify-content:center;gap:6px;font:500 16px var(--sans);color:#333}
+.mk{position:absolute;border:4px solid var(--acc);background:rgba(91,75,255,.10);border-radius:6px}
+/* ---- écrans d'applis ---- */
+.app-h{padding:62px 22px 10px;font:800 32px/1.05 var(--sans);letter-spacing:-.01em;color:#111}
+.app-sub{padding:0 22px 12px;font:500 16px var(--sans);color:#8a8a8e}
+.cell{display:flex;align-items:center;gap:14px;margin:0 14px 10px;padding:14px;background:#F2F2F7;border-radius:16px;font:600 18px/1.25 var(--sans);color:#111}
+.ckb{width:30px;height:30px;flex:none;border-radius:50%;border:2.5px solid #C7C7CC;position:relative}
+.ckb .on{position:absolute;inset:-2.5px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18);padding:14px 20px 26px;color:#111}
+.sheet .grab{width:46px;height:5px;border-radius:3px;background:#D1D1D6;margin:0 auto 12px}
+.sheet .h{font:800 24px/1.1 var(--sans)} .sheet .s{font:500 15px var(--sans);color:#8a8a8e;margin-top:3px}
+.chip{display:inline-flex;align-items:center;gap:8px;margin:10px 6px 0 0;padding:9px 12px;border-radius:12px;font:700 16px/1.15 var(--sans)}
+.chip.ok{background:#E6F4EC;color:#1E7A50} .chip.warn{background:#FDE8E8;color:#C0392B} .chip.acc{background:#ECEAFF;color:#3B2FD0}
+.searchbar{position:absolute;left:14px;right:14px;top:60px;height:50px;border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;align-items:center;gap:10px;padding:0 14px;font:500 18px var(--sans);color:#8a8a8e;z-index:5}
+/* ---- cartes d'info hors écran ---- */
+.info{position:absolute;background:#fff;color:var(--ink);border-radius:20px;padding:20px 22px;box-shadow:0 30px 60px -25px rgba(0,0,0,.7);border-left:8px solid var(--acc)}
+.info.ok{border-left-color:var(--ok)} .info.warn{border-left-color:var(--warn)}
+.info .h{font:600 15px/1 var(--wide);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.info.ok .h{color:var(--ok)} .info.warn .h{color:var(--warn)}
+.info .v{font:700 30px/1.12 var(--serif);letter-spacing:-.01em;margin-top:8px} .info .s{font:500 18px/1.3 var(--sans);color:#6B6880;margin-top:6px}
+
+.cover{position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 35%,#231B66 0%,#0D082E 60%,#07041A 100%);animation:cov .45s cubic-bezier(.7,0,.2,1) 0s both}
+@keyframes cov{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.g{position:absolute;inset:0;opacity:.09;background-image:linear-gradient(rgba(169,159,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(169,159,255,.6) 1px,transparent 1px);background-size:72px 72px;animation:fade .5s ease .2s both}
+.col{position:absolute;left:60px;width:840px;top:300px;display:flex;flex-direction:column;align-items:center;text-align:center}
+</style></head><body><div class="cover"></div><div class="g"></div>
+<img src="/home/user/Montagevideo/youtube/v5/assets/brand/icon_white_knockout.png" style="position:absolute;left:440px;top:150px;width:80px;animation:fade 0.4s var(--ease) 0.35s both;">
+<div class="col">
+ <div style="width:200px;height:200px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 20px rgba(91,75,255,.18);animation:popIn 0.55s var(--spring) 0.45s both;"><svg viewBox="0 0 64 64" width="110" height="110" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"><path d="M10 14 H54 A4 4 0 0 1 58 18 V42 A4 4 0 0 1 54 46 H28 L16 56 V46 H10 A4 4 0 0 1 6 42 V18 A4 4 0 0 1 10 14 Z"/><path d="M18 26 H46 M18 34 H38" stroke-linecap="round"/></svg></div>
+ <div style="font:700 64px/1 var(--serif);margin-top:60px;animation:fadeUp 0.5s var(--spring) 0.60s both;">Commente</div>
+ <div style="margin-top:26px;padding:26px 54px;border-radius:26px;background:#fff;color:var(--ink);font:800 104px/1 var(--serif);letter-spacing:.02em;animation:popIn 0.55s var(--spring) 0.80s both;">DIAGNOSTIC</div>
+ <div style="font:600 46px/1.2 var(--serif);color:var(--acc2);margin-top:40px;max-width:760px;animation:fadeUp 0.5s var(--spring) 1.05s both;">pour savoir si ta structure tient la route</div>
+ <div style="margin-top:80px;display:flex;align-items:center;gap:28px;padding:26px 40px;border-radius:28px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);animation:popIn 0.55s var(--spring) 1.35s both;">
+   <svg viewBox="0 0 64 64" width="110" height="110" fill="none" stroke="#A99FFF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="14" width="52" height="38" rx="6"/><path d="M8 18 L32 36 L56 18"/></svg><div style="text-align:left"><div style="font:600 22px/1 var(--wide);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)">La réponse arrive</div>
+   <div style="font:800 54px/1.05 var(--sans);margin-top:10px">en message privé</div></div></div>
+</div>
+<script>window.READY=true;</script></body></html>

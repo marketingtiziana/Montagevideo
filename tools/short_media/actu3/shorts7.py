@@ -1,0 +1,86 @@
+# Métadonnées des 10 shorts actu du 19/12/2026 : hook, trace FynoBrain, sources officielles,
+# crédits photo et texte du post Metricool. Écrit output/short_quotidien/2026-12-19/<clé>_SCRIPT_ET_SOURCES.md
+# et posts7.json. Usage : python3 shorts7.py
+import json,os,sys
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../..')
+OUT=os.path.join(R,'output/short_quotidien/2026-12-19'); os.makedirs(OUT,exist_ok=True)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tts7.py')).read().split('ST=dict')[0].replace('D=sys.argv[1]',''))
+LU='lues le 19/12/2026'
+M={
+'vop':dict(hook="Tu encaisses sur le compte de ta société ? Si ton client tape le mauvais nom, sa banque affiche : ne correspond pas",
+ yt="Virement : depuis octobre 2025, la banque vérifie le nom avant l'IBAN",
+ trace="banque_et_paiements (443 occurrences, 1er thème des appels, vu le 18/12) : douleur « stress au premier encaissement client faute de savoir recevoir les fonds proprement » (18/12). daily_ideas / call_insights : « Le nom du document ne correspond pas : la phrase qui bloque ton compte pro » (18/12).",
+ src=[("Banque de France / CNMP, infographie « La vérification du bénéficiaire » : à partir du 9 octobre 2025, service gratuit et obligatoire, virements SEPA classiques et instantanés, nom et IBAN, 4 résultats, le payeur peut valider à ses risques ; raison sociale ou nom commercial pour une entreprise","https://www.banque-france.fr/system/files/2025-09/CNMP_Infographie-Verification-du-beneficiaire.pdf")],
+ photos="Pexels (Tim Douglas, cottonbro studio, Nataliya Vaitkevich). Carte : Natural Earth.",
+ body="Depuis le 9 octobre 2025, chaque virement SEPA (classique ou instantané) passe par la vérification du bénéficiaire :\n• la banque du payeur demande à la tienne si le nom saisi correspond à l'IBAN ;\n• pour une entreprise, c'est la raison sociale ou le nom commercial qui est vérifié ;\n• 4 réponses : correspond, correspond partiellement, ne correspond pas, vérification impossible ;\n• ton client peut valider quand même, mais il assume le risque que les fonds n'arrivent pas au bon destinataire.\n\nLe service est obligatoire et gratuit. Mets sur chaque facture le nom exact du titulaire du compte, tel qu'il figure sur ton RIB.",
+ srcline="Source : Banque de France / Comité national des moyens de paiement.",tags="#banque #virement #entrepreneur #facturation #fynovates"),
+'cash':dict(hook="Tu vis à l'étranger et tu paies en espèces en France ? Le plafond n'est pas le même que pour les résidents",
+ yt="Paiement en espèces en France : 1 000 €, ou 10 000 à 15 000 € si tu vis à l'étranger",
+ trace="peur_du_controle (77 occurrences) et banque_et_paiements (443). manual_feedback : format « les trucs qu'un Français n'a pas le droit de faire » (57 000 vues) et « 6 signaux d'alerte » (ventes en cash sans trace).",
+ src=[("service-public.gouv.fr F10999 : 1 000 € si le débiteur a son domicile fiscal en France ; domicile fiscal hors de France et dépenses personnelles : 15 000 € si le professionnel est soumis à la lutte anti-blanchiment, 10 000 € sinon ; amende jusqu'à 5 % partagée entre débiteur et créancier (art. L112-6 à L112-8 CMF)","https://www.service-public.gouv.fr/particuliers/vosdroits/F10999")],
+ photos="Pexels (Markus Spiske, Ann Hannes, Willfried Wende). Carte : Natural Earth.",
+ body="Paiement en espèces d'un particulier à un professionnel en France :\n• 1 000 € maximum si ton domicile fiscal est en France ;\n• domicile fiscal hors de France et dépense personnelle : 15 000 € si le professionnel est soumis aux règles anti-blanchiment, 10 000 € sinon ;\n• au-delà : amende jusqu'à 5 % des sommes payées en espèces, partagée entre toi et le professionnel.\n\nPour une grosse dépense, garde la preuve de ton domicile fiscal à l'étranger, ou paie par virement.",
+ srcline="Source : service-public.gouv.fr (F10999 ; Code monétaire et financier, art. L112-6 à L112-8).",tags="#especes #fiscalite #francaisdeletranger #nonresident #fynovates"),
+'douane':dict(hook="Tu quittes l'Union européenne avec 10 000 € en liquide ? Sans déclaration, jusqu'à 50 % d'amende",
+ yt="10 000 € en liquide hors de l'UE : sans déclaration, jusqu'à 50 % d'amende",
+ trace="banque_et_paiements (443 occurrences) et peur_du_controle (77). manual_feedback : format « règle + interdit » (57 000 vues) et « 6 signaux d'alerte » (ventes en cash sans trace).",
+ src=[("douane.gouv.fr, démarche « Vous voyagez avec de l'argent liquide… d'un montant supérieur ou égal à 10 000 euros, depuis ou vers un pays hors de l'UE » : espèces, chèques au porteur, chèques de voyage, or ; obligation pour la personne qui transporte ; DALIA au plus tôt 30 jours avant ; amende jusqu'à 50 % (art. L152-4 CMF), règlement (UE) 2018/1672","https://www.douane.gouv.fr/index.php/demarche/vous-voyagez-avec-de-largent-liquide-especes-instruments-negociables-au-porteur-or-0")],
+ photos="Pexels (Atlantic Ambience, Robert Grant, Wolfgang Weiser). Carte : Natural Earth.",
+ body="Tu entres ou sors de l'UE avec 10 000 € ou plus (ou l'équivalent en devises) ? Déclaration obligatoire à la douane.\n• Ça vise les billets et pièces, les chèques au porteur, les chèques de voyage et l'or.\n• L'obligation pèse sur la personne qui transporte, même si l'argent ne lui appartient pas.\n• En ligne sur DALIA (au plus tôt 30 jours avant) ou sur formulaire, avant de passer la frontière.\n• Sinon : amende jusqu'à 50 % de la somme, et la douane peut retenir l'argent.\n\nTu déménages avec du liquide ou de l'or ? Déclare-le avant de partir.",
+ srcline="Source : douane.gouv.fr (art. L152-4 du Code monétaire et financier ; règlement UE 2018/1672).",tags="#douane #demenagement #vivrealetranger #fiscalite #fynovates"),
+'efact':dict(hook="Tu factures en micro-entreprise ? Le PDF envoyé par mail, c'est bientôt fini",
+ yt="Micro-entreprise : la facture électronique obligatoire au 1er septembre 2027",
+ trace="complexite_administrative (203 occurrences, vu le 18/12) : douleur « la friction technique bloque tant que personne n'a montré la démarche » (16/12). plafond_micro (23) et tva (62).",
+ src=[("impots.gouv, Fiche 1 « Que va-t-il se passer pour mon entreprise ? » (mise à jour juin 2026) : réception pour toutes depuis le 1er septembre 2026, émission GE/ETI au 1er septembre 2026, PME et micro au 1er septembre 2027 ; PDF ordinaire par mail plus conforme ; plateforme agréée","https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiche-1_que-va-t-il-se-passer-pour-mon-entreprise.pdf"),
+      ("impots.gouv, Fiche 2 « Mon entreprise sera-t-elle obligée de facturer électroniquement ? » (mise à jour octobre 2026) : micro-entrepreneurs en franchise de TVA concernés, factures aux professionnels ayant un SIREN en France","https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiche-2_mon-entreprise-sera-t-elle-obligee-de-facturer-electroniquement.pdf")],
+ photos="Pexels (Mikhail Nilov, cottonbro studio). Carte : Natural Earth.",
+ body="La facturation électronique entre entreprises arrive par étapes :\n• depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques ;\n• les grandes entreprises et ETI les émettent déjà ;\n• PME et micro-entreprises : émission obligatoire au 1er septembre 2027, même en franchise de TVA ;\n• une facture scannée ou un PDF ordinaire envoyé par mail n'est plus conforme : la facture passe par une plateforme agréée.\n\nC'est pour tes factures à des professionnels ayant un SIREN en France. Demande dès maintenant à ton logiciel s'il est relié à une plateforme agréée.",
+ srcline="Source : impots.gouv (fiches facturation électronique n° 1 et 2).",tags="#facturationelectronique #microentreprise #autoentrepreneur #TVA #fynovates"),
+'esp':dict(hook="Tu vis entre la France et l'Espagne ? Même sous 183 jours, l'Espagne peut te considérer résident fiscal",
+ yt="Espagne : même sous 183 jours, tu peux y être résident fiscal",
+ trace="residence_fiscale (235 occurrences, 2e thème) : déclic « comprendre que la résidence fiscale de l'année est le pays où on passe le plus de temps » (18/12). manual_feedback : reel « règle des 183 jours » (28 500 vues) et « 10 trucs à ne pas faire en Espagne » (57 000 vues).",
+ src=[("BOE, loi 35/2006 (IRPF), art. 9 : plus de 183 jours sur l'année civile, absences ponctuelles comptées sauf résidence fiscale prouvée ailleurs ; centre des activités ou intérêts économiques ; présomption si le conjoint non séparé et les enfants mineurs résident en Espagne","https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764")],
+ photos="Pexels (Alonso Romero, Irbaf photo, Germán Latasa). Carte : Natural Earth.",
+ body="Article 9 de la loi espagnole sur l'impôt sur le revenu. Tu es résident fiscal en Espagne si :\n1. tu y passes plus de 183 jours sur l'année civile (les absences ponctuelles comptent, sauf si tu prouves ta résidence fiscale ailleurs) ;\n2. ou le centre de tes activités ou de tes intérêts économiques y est.\n\nEt une présomption : si ton conjoint non séparé et tes enfants mineurs vivent en Espagne, tu es présumé résident, sauf preuve contraire.\n\nAvant de choisir ton pays, regarde où vivent ta famille et ton activité.",
+ srcline="Source : BOE (loi 35/2006, art. 9).",tags="#espagne #residencefiscale #vivreenespagne #fiscalite #fynovates"),
+'prt':dict(hook="Tu dors au Portugal plus de 183 nuits ? Tu y es résident fiscal, et pas seulement sur l'année civile",
+ yt="Portugal : 183 nuits sur 12 mois glissants et tu es résident fiscal",
+ trace="residence_fiscale (235 occurrences) : déclic « la résidence fiscale de l'année est le pays où on passe le plus de temps » (18/12). daily_ideas : « La règle des jours : le cauchemar du Français qui croit être parti » (15/12). manual_feedback : reel 183 jours (28 500 vues).",
+ src=[("Portal das Finanças, Código do IRS, art. 16 : plus de 183 jours consécutifs ou non sur toute période de 12 mois commençant ou finissant dans l'année ; ou logement laissant supposer une résidence habituelle ; jour de présence = tout jour incluant une nuitée ; résident dès le premier jour de présence (sauf résident l'année précédente)","https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs16.aspx")],
+ photos="Pexels (Max Avans, Ertabbt, Efe Ersoy). Carte : Natural Earth.",
+ body="Article 16 du code portugais de l'impôt sur le revenu. Tu es résident fiscal au Portugal si :\n• tu y restes plus de 183 jours, consécutifs ou non, sur n'importe quelle période de 12 mois qui commence ou finit dans l'année ;\n• ou, avec moins de jours, tu y as un logement qui laisse penser que tu veux en faire ta résidence habituelle.\n\nUn jour compte dès qu'il inclut une nuit sur place. Et en principe, tu es résident dès le premier jour de ta présence.\n\nCompte tes nuits sur 12 mois glissants, pas seulement sur l'année.",
+ srcline="Source : Portal das Finanças (Código do IRS, art. 16).",tags="#portugal #residencefiscale #vivreauportugal #fiscalite #fynovates"),
+'sui':dict(hook="Tu rêves du forfait fiscal suisse ? Pour l'impôt fédéral, ta base minimum est de 435 000 CHF",
+ yt="Forfait fiscal suisse : une base minimum de 435 000 CHF en 2026",
+ trace="choix_du_pays (105 occurrences) : objection « croire que telle structure à la mode est forcément le meilleur choix parce que tout le monde en parle » (16/11) ; déclic « on choisit un pays pour sa vie réelle, pas seulement pour sa fiscalité » (03/12).",
+ src=[("AFC (estv.admin.ch), circulaire n° 44 : art. 14 LIFD, pas de nationalité suisse, première installation ou après 10 ans d'absence, aucune activité lucrative en Suisse, conditions remplies par les deux époux ; base minimum 400 000 francs ou 7 fois le loyer annuel","https://www.estv.admin.ch/dam/fr/sd-web/pl0PXAcAAxJq/dbst-ks-2018-1-044-d-fr.pdf"),
+      ("AFC, lettre-circulaire 220 : imposition d'après la dépense (art. 14, al. 3, let. a LIFD) 435 000 CHF en 2026, 437 000 CHF en 2027","https://www.estv.admin.ch/dam/fr/sd-web/sqbIsYvx0tZg/2-220-D-2026-fr.pdf")],
+ photos="Pexels (Sergio Zhukov, Rob Brennecke, Ludovic Delot). Carte : Natural Earth.",
+ body="L'imposition d'après la dépense (art. 14 de la loi fédérale sur l'impôt fédéral direct) calcule l'impôt sur ton train de vie, pas sur tes revenus. Conditions :\n• ne pas avoir la nationalité suisse ;\n• t'installer en Suisse pour la première fois, ou après au moins 10 ans d'absence ;\n• ne pas y exercer d'activité lucrative.\n\nBase minimum pour l'impôt fédéral : 435 000 CHF en 2026 (437 000 en 2027), ou 7 fois ton loyer annuel si c'est plus. Les cantons ont leurs propres règles. Et si ton conjoint travaille en Suisse, vous perdez le forfait tous les deux.",
+ srcline="Source : Administration fédérale des contributions (circulaire n° 44 ; lettre-circulaire 220).",tags="#suisse #forfaitfiscal #fiscalite #vivreensuisse #fynovates"),
+'uk':dict(hook="Tu pensais t'installer à Londres avec le statut de non-dom ? Il n'existe plus depuis avril 2025",
+ yt="Royaume-Uni : le statut non-dom supprimé, place au régime de 4 ans",
+ trace="choix_du_pays (105 occurrences) : déclic « un pays attractif aujourd'hui peut durcir ses règles du jour au lendemain » (16/11) ; objection « structure à la mode parce que tout le monde en parle » (2).",
+ src=[("GOV.UK, « Reforming the taxation of non-UK domiciled individuals » : remplacement du domicile par un régime fondé sur la résidence au 6 avril 2025 ; 100 % d'exonération des revenus et plus-values étrangers les 4 premières années pour qui n'a pas été résident fiscal britannique les 10 années précédentes ; droits de succession : résident de long terme après 10 ans sur 20","https://www.gov.uk/government/publications/tax-changes-for-non-uk-domiciled-individuals/reforming-the-taxation-of-non-uk-domiciled-individuals")],
+ photos="Pexels (Andras Stefuca, Lauren Boswell, Gonzalo Mendiola). Carte : Natural Earth.",
+ body="Depuis le 6 avril 2025, le Royaume-Uni taxe selon la résidence, plus selon le domicile. La remittance basis des non-dom est supprimée.\n• À la place : un régime de 4 ans pour les nouveaux arrivants, avec 100 % d'exonération sur les revenus et plus-values étrangers pendant les 4 premières années de résidence.\n• Condition : ne pas avoir été résident fiscal britannique pendant les 10 années précédant ton arrivée.\n• Droits de succession : après 10 ans de résidence sur les 20 dernières années, ton patrimoine étranger entre dans le champ.\n\nSi le Royaume-Uni est sur ta liste, compte tes années de résidence avant de partir.",
+ srcline="Source : GOV.UK (HM Treasury / HMRC).",tags="#royaumeuni #londres #fiscalite #nondom #fynovates"),
+'vitale':dict(hook="Tu pars travailler à l'étranger et tu gardes ta carte Vitale au cas où ? Tu dois la rendre",
+ yt="Partir travailler à l'étranger : ta carte Vitale doit être rendue",
+ trace="residence_fiscale (235 occurrences). daily_ideas : « Tu as gardé ta carte vitale au cas où » parmi les cases du radar (15/12 et 17/12). manual_feedback : hook « si tu coches 2 de ces 6 cases » (37 000 vues).",
+ src=[("service-public.gouv.fr F407 « Assurance maladie d'un Français vivant à l'étranger » : départ pour travailler à l'étranger, fin de la dépendance à la sécurité sociale française ; carte Vitale à restituer (utilisable seulement si on réside et est assuré en France) ; UE/EEE/Suisse : régime du pays d'installation ; ailleurs : convention bilatérale ou règles locales ; CFE en adhésion volontaire, en plus du régime obligatoire local ; retraité : pas obligé de rendre la carte","https://www.service-public.gouv.fr/particuliers/vosdroits/F407")],
+ photos="Pexels (Leeloo The First, RDNE Stock project, Pew Nguyen). Carte : Natural Earth.",
+ body="Tu pars vivre et travailler à l'étranger ?\n• Tu cesses de dépendre de la sécurité sociale française.\n• Ta carte Vitale est à restituer : elle n'est utilisable que si tu résides et es assuré en France (les retraités, eux, peuvent la garder).\n• UE, EEE ou Suisse : c'est le régime de ton pays d'installation. Ailleurs : tout dépend d'une convention de sécurité sociale avec la France, sinon des règles locales.\n• La Caisse des Français de l'étranger (CFE) permet une adhésion volontaire, en plus des cotisations obligatoires locales.\n\nAvant de partir, vérifie ta couverture santé dans ton futur pays.",
+ srcline="Source : service-public.gouv.fr (F407).",tags="#santé #securitesociale #vivrealetranger #fynovates"),
+}
+posts={}
+for k,m in M.items():
+    hk=m['hook']; pt=f"🔴 {hk}.\n\n{m['body']}\n\n{m['srcline']}\nPhotos : {m['photos']}\n\n{m['tags']}"
+    posts[k]=dict(text=pt,tiktok_title=hk,yt_title=m['yt'][:100])
+    md=[f"# Short actu « {k} » (19/12/2026)","",f"**Hook à l'écran :** 🔴🇫🇷 | {hk}","","## Voix (une ligne = un plan)",""]
+    md+= [f"{i+1}. {l}" for i,l in enumerate(S[k])]
+    md+=["","## Trace FynoBrain","",m['trace'],"","## Sources officielles ("+LU+")",""]+[f"- {t} : {u}" for t,u in m['src']]
+    md+=["","## Crédits","",f"Photos : {m['photos']} Voix off générée par IA (ElevenLabs).","","## Texte du post","","```",pt,"```",""]
+    open(f"{OUT}/{k}_SCRIPT_ET_SOURCES.md","w").write('\n'.join(md))
+json.dump(posts,open(f"{OUT}/posts7.json","w"),ensure_ascii=False,indent=1)
+print('ok',len(posts))
