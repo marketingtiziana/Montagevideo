@@ -1,0 +1,111 @@
+# Voix (ElevenLabs) des shorts actu du 01/01/2027 ; une ligne = un plan.
+# Usage : python3 tts20.py <dossier_sortie> [clé ...]
+# thai180 : la 1re ligne a été refaite sans previous_text/next_text (« cent quatre-vingts » mal prononcé sinon).
+import json,urllib.request,os,sys
+D=sys.argv[1]
+S={
+'monac':["Tu es français et tu pars vivre à Monaco pour ne plus payer d'impôt ? En principe, la France continue de t'imposer.",
+ "C'est écrit dans un accord entre la France et Monaco. Il date de mille neuf cent soixante-trois.",
+ "Tu as la nationalité française et tu t'installes à Monaco ? Tu paies l'impôt sur le revenu en France.",
+ "Exactement comme si tu habitais encore en France.",
+ "Donc tous tes revenus comptent. Pas seulement ceux de France.",
+ "Il y a des exceptions. Par exemple, les Français nés à Monaco, et qui y ont toujours vécu.",
+ "Le Conseil d'État l'a confirmé en deux mille quatorze.",
+ "Cette règle vise la nationalité française. Pas les autres habitants de Monaco.",
+ "Avant de choisir Monaco, fais vérifier ta situation par un professionnel."],
+'esp210':["Tu as une maison de vacances en Espagne, et tu vis en France ? Même si tu ne la loues pas, tu dois y payer un impôt.",
+ "L'Espagne considère que ton logement te rapporte un revenu. Même s'il est vide.",
+ "Le calcul part de la valeur cadastrale. Elle est écrite sur ta taxe foncière espagnole.",
+ "On prend deux pour cent de cette valeur. Ou un virgule un pour cent, dans certaines communes.",
+ "Et sur ce montant, tu paies dix-neuf pour cent, si tu vis dans l'Union européenne.",
+ "Exemple : une valeur de cent mille euros. À deux pour cent, l'impôt est de trois cent quatre-vingts euros.",
+ "La déclaration se fait avec le formulaire deux cent dix.",
+ "Les dates ont changé. Pour deux mille vingt-six, c'est du premier avril au trente et un décembre deux mille vingt-sept.",
+ "Retrouve ta taxe foncière espagnole, et prépare ta déclaration."],
+'cni27':["Ta carte d'identité française date de deux mille douze, et elle a l'air périmée ? Elle est peut-être encore valable, jusqu'en deux mille vingt-sept.",
+ "Ça concerne l'ancienne carte : la bleue, plastifiée.",
+ "Sa durée est passée de dix à quinze ans. Mais la date écrite dessus n'a pas changé.",
+ "Il fallait être majeur le jour où la carte a été faite.",
+ "Une carte de deux mille treize, elle, va jusqu'en deux mille vingt-huit.",
+ "Mais en voyage, attention. La Belgique, la Norvège et la Roumanie, par exemple, ne l'acceptent pas.",
+ "L'Espagne et le Portugal la tolèrent d'habitude, sans l'avoir confirmé officiellement.",
+ "Si tu as un passeport valable, prends-le. C'est plus sûr.",
+ "Sinon, demande une nouvelle carte avant de partir."],
+'thai180':["Tu vis en Thaïlande plus de cent quatre-vingts jours par an ? Tu y deviens résident fiscal.",
+ "Le compte se fait sur l'année civile. Et plusieurs séjours s'additionnent.",
+ "Un résident paie l'impôt thaïlandais sur ses revenus de Thaïlande.",
+ "Et en principe, aussi sur l'argent gagné à l'étranger, quand il le fait entrer dans le pays.",
+ "L'impôt est progressif. Le taux le plus haut est de trente-cinq pour cent.",
+ "La déclaration se fait au plus tard fin mars, pour l'année d'avant.",
+ "Tu restes moins longtemps ? Seuls tes revenus de Thaïlande y sont imposés.",
+ "Et quitter la France ne suffit pas toujours. Ton foyer ou ton travail peuvent te garder résident français.",
+ "Compte tes jours, et garde tes tampons d'entrée et de sortie."],
+'permi7':["Tu pars à l'étranger et tu comptes y conduire ? Dans certains pays, ton permis français ne suffit pas.",
+ "Dans l'Union européenne, au Royaume-Uni et en Suisse, il suffit.",
+ "Ailleurs, certains pays demandent en plus un permis international.",
+ "Il coûte sept euros cinquante, et la demande se fait en ligne.",
+ "Fais-la au moins un mois avant ton départ.",
+ "Parce que si tu vis déjà à l'étranger, tu ne peux plus le demander en France.",
+ "La limite, c'est cent quatre-vingt-cinq jours par an là-bas. Sauf pour des études, ou une mission temporaire.",
+ "Dans ce cas, il faut échanger ton permis français, si c'est possible. Ou passer le permis local.",
+ "Avant de partir, vérifie ce que demande ton pays d'arrivée."],
+'arce60':["Tu es au chômage et tu crées ton entreprise ? Tu peux recevoir soixante pour cent de tes droits restants, en deux fois.",
+ "C'est une aide de France Travail. Elle s'appelle l'Arce.",
+ "La première moitié est versée au début de ton activité. La deuxième, six mois après.",
+ "Exemple : il te reste vingt mille euros de droits. L'aide est de douze mille euros, moins une retenue de trois pour cent.",
+ "Attention à l'ordre : ton entreprise doit être créée après la fin de ton contrat de travail.",
+ "Et il faut d'abord obtenir l'Acre, la réduction de cotisations pour les créateurs.",
+ "Pour le deuxième versement, tu dois toujours exercer ton activité. Et ne pas avoir de CDI à temps plein.",
+ "Si tu choisis cette aide, tu ne peux plus cumuler tes allocations avec tes revenus.",
+ "Compare les deux options avec France Travail, avant de créer."],
+'retr1k':["Tu touches une retraite imposée en France ? Ton abattement de dix pour cent est maintenant limité à mille euros.",
+ "L'abattement, c'est une somme enlevée de ta retraite, avant de calculer l'impôt.",
+ "Jusqu'ici, il pouvait monter à quatre mille quatre cent trente-neuf euros.",
+ "La limite vaut pour tout le foyer fiscal. Pas pour chaque personne.",
+ "Exemple : un couple touche trente mille euros de retraites. Avant, il déduisait trois mille euros. Maintenant, mille.",
+ "Son revenu imposable monte donc de deux mille euros.",
+ "Tu n'as pas payé d'impôt sur tes revenus de deux mille vingt-cinq ? Une exception peut te protéger cette année.",
+ "Les pensions d'invalidité et les pensions alimentaires ne sont pas concernées.",
+ "Vérifie le montant retenu dans ta prochaine déclaration."],
+'itin3':["Tu as un numéro fiscal américain à ton nom ? Si tu ne l'utilises pas pendant trois ans, il expire.",
+ "Il sert aux personnes qui n'ont pas de numéro de sécurité sociale américain.",
+ "Il expire un trente et un décembre, après trois années de suite sans déclaration d'impôt américaine.",
+ "Ne le confonds pas avec le numéro de ta LLC. C'est un autre numéro.",
+ "Il a expiré, et tu dois faire une déclaration ? Tu dois le renouveler.",
+ "Sinon, le traitement peut prendre du retard. Et tu risques des pénalités et des intérêts.",
+ "Le renouvellement se fait avec un formulaire du fisc américain.",
+ "Il apparaît seulement sur des documents qui déclarent tes paiements ? Pas besoin de le renouveler.",
+ "Regarde la date de ta dernière déclaration américaine."],
+'depg10':["Tu quittes ton logement en France pour partir à l'étranger ? Ton propriétaire a un ou deux mois pour te rendre ton dépôt de garantie.",
+ "Un mois, si l'état des lieux de sortie est conforme à celui d'entrée.",
+ "Deux mois, s'il y a des différences.",
+ "Le délai commence le jour où tu rends les clés.",
+ "Il est en retard ? Il te doit en plus dix pour cent du loyer, pour chaque mois commencé.",
+ "Exemple : un loyer de huit cents euros, et trois mois de retard. Ça fait deux cent quarante euros de plus.",
+ "Mais si le retard vient de ton adresse, que tu n'as pas donnée, tu perds cette pénalité.",
+ "Pour réclamer, envoie une lettre recommandée avec avis de réception.",
+ "Donne ta nouvelle adresse le jour des clés, même à l'étranger."],
+'urs30':["Tu es indépendant, ou tu as des salariés en France ? L'Urssaf peut contrôler tes trois dernières années.",
+ "Elle vérifie tes cotisations, et les montants que tu as déclarés.",
+ "Le contrôle commence par un avis. En principe, au moins trente jours avant.",
+ "En cas de fraude ou de travail dissimulé, elle peut remonter plus loin : cinq ans.",
+ "À la fin, tu reçois une lettre d'observations.",
+ "Elle peut dire que tout est en ordre. Ou te demander de payer des cotisations.",
+ "Tu as au moins trente jours pour répondre.",
+ "Pendant ce délai, l'Urssaf ne peut pas t'envoyer de mise en demeure.",
+ "Garde tes factures, tes contrats et tes déclarations bien classés."],
+}
+ST=dict(stability=0.5,similarity_boost=0.75,style=0.15,use_speaker_boost=True,speed=1.12)
+from concurrent.futures import ThreadPoolExecutor
+def one(a):
+    k,i,L=a; o=f"{D}/{k}/s{i+1:02d}.mp3"
+    if os.path.exists(o): return
+    b=dict(text=L[i],model_id="eleven_multilingual_v2",voice_settings=ST,previous_text=L[i-1] if i else None,next_text=L[i+1] if i+1<len(L) else None)
+    r=urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/yG4Uc56cLYQyZFnWaYv2?output_format=mp3_44100_192",data=json.dumps(b).encode(),headers={"Content-Type":"application/json","xi-api-key":"proxy-injected","User-Agent":"Mozilla/5.0"})
+    d=urllib.request.urlopen(r,timeout=120).read(); open(o,"wb").write(d)
+J=[]
+for k,L in S.items():
+    if len(sys.argv)>2 and k not in sys.argv[2:]: continue
+    os.makedirs(f"{D}/{k}",exist_ok=True); J+=[(k,i,L) for i in range(len(L))]
+with ThreadPoolExecutor(4) as ex: list(ex.map(one,J))
+print("ok",len(J))
