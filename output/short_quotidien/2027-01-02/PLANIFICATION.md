@@ -25,7 +25,9 @@ D'autres vidéos hors routine dépassent toujours le plafond de 2 par jour en ja
 - uknum (11/03) : seuils lus sur une page GOV.UK du 26/03/2026 ;
 - auto80 (11/03) : 80 € confirmés pour 2027 par le BOE ; le total de 88,64 € est celui de 2026 ;
 - conge (14/03) et assur (15/03) : fiches service-public vérifiées en avril et mai 2025 ;
-- reprises des fournées précédentes : retr1k, thai180, urs30, pret5, recla, diss, cfem, radz, cryp, cptd, rfisc, cparts, impat (loi de finances), autoliq (08/01), ein (22/01), lmnp27 (02/03), pret10 (05/03).
+- reprises des fournées précédentes : retr1k, thai180, urs30, pret5, recla, diss, cfem, radz, cryp, cptd, rfisc, cparts, impat (loi de finances), ein (22/01), lmnp27 (02/03), pret10 (05/03).
+
+**autoliq (08/01 18:00), à trancher avant le 8 janvier :** la légende cite « art. 259-1 du CGI » pour les clients hors UE, alors que les règles de TVA sont passées dans le Code des impositions sur les biens et services le 01/01/2027. Le rescrit officiel BOI-RES-TVA-000253 (07/10/2026) traite du sujet : https://bofip.impots.gouv.fr/doctrine/BOI-RES-TVA-000253. Site injoignable le 02/01 (fermé jusqu'au 4 janvier) : le lire dès la réouverture. Des sites non officiels disent que l'ancienne mention reste admise, avec des dates de fin différentes.
 
 Voix : les 10 voix ont été transcrites automatiquement pour contrôler les chiffres. Le total de 88,64 € était mal compris dans auto80 : la ligne dit maintenant « presque 89 euros », et l'écran montre 88,64 €.
 
